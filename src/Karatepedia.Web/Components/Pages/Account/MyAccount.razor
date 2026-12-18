@@ -1,0 +1,37 @@
+@page "/conta"
+@attribute [Authorize]
+@inject ICurrentUser CurrentUser
+
+<SeoHead Title="Minha conta" NoIndex />
+
+<div class="container-page py-14">
+    <p class="eyebrow">道場 · Dōjō</p>
+    <h1 class="mt-3 text-4xl font-bold">Olá, @_user?.Name</h1>
+
+    @if (_user is { Roles.Count: 0 })
+    {
+        <div class="card mt-8 max-w-2xl p-6">
+            <h2 class="text-lg font-semibold">Conta criada, aguardando liberação</h2>
+            <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">
+                Peça a um administrador para dar a você o papel de <strong>Editor</strong> (envia conteúdo para revisão)
+                ou de <strong>Revisor</strong> (aprova ou devolve). Até lá, a conta funciona só para leitura.
+            </p>
+        </div>
+    }
+    else if (_user is not null)
+    {
+        <div class="mt-6 flex flex-wrap gap-2">
+            @foreach (var role in _user.Roles.Order())
+            {
+                <span class="chip chip-active">@role</span>
+            }
+        </div>
+        <a href="/admin" class="btn-primary mt-8 inline-flex">Ir para o painel editorial</a>
+    }
+</div>
+
+@code {
+    private CurrentUserInfo? _user;
+
+    protected override async Task OnInitializedAsync() => _user = await CurrentUser.GetAsync(CancellationToken.None);
+}

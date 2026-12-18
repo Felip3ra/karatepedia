@@ -1,0 +1,44 @@
+@* Linha do tempo das decisões editoriais. *@
+@if (Events.Count == 0)
+{
+    <p class="text-sm text-sumi-400">@Empty</p>
+}
+else
+{
+    <ol class="relative space-y-5 border-l border-washi-200 pl-6 dark:border-sumi-800">
+        @foreach (var e in Events)
+        {
+            <li class="relative">
+                <span class="@Dot(e.Action) absolute -left-[31px] top-1.5 h-3 w-3 rounded-full ring-4 ring-washi-50 dark:ring-sumi-950"></span>
+                <p class="text-sm">
+                    <strong>@e.UserName</strong> @($"{Labels.Action(e.Action)} ")
+                    @if (ShowContent)
+                    {
+                        <a href="/admin/revisao/@e.Type.ToString().ToLowerInvariant()/@e.ContentId" class="link">@e.ContentTitle</a>
+                        <span class="text-sumi-400"> (@Labels.Content(e.Type))</span>
+                    }
+                </p>
+                <p class="mt-0.5 text-xs text-sumi-400">@Labels.When(e.At)</p>
+                @if (e.Comment is not null)
+                {
+                    <blockquote class="mt-2 rounded-lg bg-washi-100 px-3 py-2 text-sm text-sumi-600 dark:bg-sumi-900 dark:text-washi-200">@e.Comment</blockquote>
+                }
+            </li>
+        }
+    </ol>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<EditorialEventDto> Events { get; set; } = [];
+
+    [Parameter] public bool ShowContent { get; set; }
+
+    [Parameter] public string Empty { get; set; } = "Nenhuma decisão registrada ainda.";
+
+    private static string Dot(EditorialAction action) => action switch
+    {
+        EditorialAction.Approved => "bg-emerald-500",
+        EditorialAction.ChangesRequested => "bg-shu-500",
+        _ => "bg-amber-400",
+    };
+}

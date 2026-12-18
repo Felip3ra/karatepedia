@@ -1,5 +1,7 @@
 @using System.Net.Http
+@using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Routing
 @using Microsoft.AspNetCore.Components.Web
@@ -27,7 +29,12 @@
 @using Karatepedia.Application.Features.Grading
 @using Karatepedia.Application.Features.Glossary
 @using Karatepedia.Application.Features.Search
+@using Karatepedia.Application.Features.Editorial
+@using Karatepedia.Application.Features.Users
+@using Karatepedia.Application.Abstractions
+@using Karatepedia.Domain.Editorial
 @using Karatepedia.Web
 @using Karatepedia.Web.Components
 @using Karatepedia.Web.Components.Layout
 @using Karatepedia.Web.Components.Shared
+@using Karatepedia.Web.Security

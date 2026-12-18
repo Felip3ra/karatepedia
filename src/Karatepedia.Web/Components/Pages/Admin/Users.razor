@@ -1,0 +1,81 @@
+@page "/admin/usuarios"
+@attribute [Authorize(Roles = Roles.Admin)]
+@inject IMediator Mediator
+
+<SeoHead Title="Usuários" NoIndex />
+<AdminNav Title="Usuários e papéis" />
+
+<div class="container-page py-10">
+    <div class="grid gap-4 text-sm sm:grid-cols-3">
+        <div class="card p-4"><strong>Admin</strong><p class="mt-1 text-sumi-500 dark:text-sumi-300">Gerencia usuários e papéis. Também revisa.</p></div>
+        <div class="card p-4"><strong>Revisor</strong><p class="mt-1 text-sumi-500 dark:text-sumi-300">Faixa preta que aprova ou devolve conteúdo.</p></div>
+        <div class="card p-4"><strong>Editor</strong><p class="mt-1 text-sumi-500 dark:text-sumi-300">Escreve e envia conteúdo para revisão.</p></div>
+    </div>
+
+    @if (_error is not null)
+    {
+        <p class="mt-6 rounded-lg bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" role="alert">@_error</p>
+    }
+
+    @if (_users is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="card mt-8 overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="text-left text-xs uppercase tracking-wider text-sumi-400">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold">Nome</th>
+                        <th class="px-4 py-3 font-semibold">E-mail</th>
+                        <th class="px-4 py-3 font-semibold">Papéis (clique para ligar ou desligar)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-washi-200 dark:divide-sumi-800">
+                    @foreach (var user in _users)
+                    {
+                        <tr>
+                            <td class="px-4 py-3 font-medium">@user.DisplayName</td>
+                            <td class="px-4 py-3 text-sumi-500 dark:text-sumi-300">@user.Email</td>
+                            <td class="px-4 py-3">
+                                <div class="flex flex-wrap gap-2">
+                                    @foreach (var role in Roles.All)
+                                    {
+                                        var has = user.Roles.Contains(role);
+                                        <form method="post" @formname="@($"role-{user.Id}-{role}")" @onsubmit="() => ToggleAsync(user.Id, role, !has)">
+                                            <AntiforgeryToken />
+                                            <button type="submit" class="chip @(has ? "chip-active" : "")" aria-pressed="@(has ? "true" : "false")">
+                                                @(has ? "✓ " : "+ ")@role
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<UserDto>? _users;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        var result = await Mediator.Send(new ListUsersQuery());
+        _users = result.IsSuccess ? result.Value : [];
+    }
+
+    private async Task ToggleAsync(string userId, string role, bool enabled)
+    {
+        var result = await Mediator.Send(new SetUserRoleCommand(userId, role, enabled));
+        _error = result.IsFailure ? result.Error.Message : null;
+        await LoadAsync();
+    }
+}

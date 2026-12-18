@@ -1,5 +1,5 @@
 <header class="sticky top-0 z-40 border-b border-washi-200/80 bg-washi-50/80 backdrop-blur-md dark:border-sumi-800/80 dark:bg-sumi-950/80">
-    <div class="container-page flex h-16 items-center gap-6">
+    <div class="container-page flex h-16 items-center gap-3 xl:gap-6">
         <a href="/" class="group flex items-center gap-2.5">
             <EnsoMark Class="h-9 w-9 text-shu-500 transition group-hover:rotate-12" />
             <span class="flex flex-col leading-none">
@@ -12,7 +12,7 @@
             @foreach (var item in NavItems.All)
             {
                 <NavLink href="@item.Href" Match="@(item.Href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)"
-                         class="rounded-lg px-2.5 py-2 text-sm font-medium text-sumi-600 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-200 dark:hover:bg-sumi-900 dark:hover:text-white"
+                         class="rounded-lg px-2 py-2 text-sm font-medium text-sumi-600 xl:px-2.5 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-200 dark:hover:bg-sumi-900 dark:hover:text-white"
                          ActiveClass="!bg-shu-50 !text-shu-600 dark:!bg-shu-500/10 dark:!text-shu-400">
                     @item.Label
                 </NavLink>
@@ -39,6 +39,34 @@
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
             </a>
 
+            <AuthorizeView>
+                <Authorized>
+                    <details class="relative">
+                        <summary class="grid h-8 w-8 cursor-pointer list-none place-items-center rounded-full bg-shu-500 text-sm font-bold text-white" title="@Name(context.User)" aria-label="Menu da conta">
+                            @Name(context.User)[..1].ToUpperInvariant()
+                        </summary>
+                        <div class="card absolute right-0 mt-2 flex w-56 flex-col p-2 text-sm">
+                            <p class="truncate px-3 py-2 font-semibold">@Name(context.User)</p>
+                            <AuthorizeView Roles="@Roles.AnyStaff" Context="staff">
+                                <a href="/admin" class="rounded-lg px-3 py-2 hover:bg-washi-100 dark:hover:bg-sumi-800">Painel editorial</a>
+                            </AuthorizeView>
+                            <a href="/conta" class="rounded-lg px-3 py-2 hover:bg-washi-100 dark:hover:bg-sumi-800">Minha conta</a>
+                            <form method="post" action="/conta/sair">
+                                <AntiforgeryToken />
+                                <input type="hidden" name="returnUrl" value="/" />
+                                <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-shu-600 hover:bg-washi-100 dark:text-shu-400 dark:hover:bg-sumi-800">Sair</button>
+                            </form>
+                        </div>
+                    </details>
+                </Authorized>
+                <NotAuthorized>
+                    <a href="/conta/entrar" title="Entrar (equipe editorial)" aria-label="Entrar"
+                       class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+                    </a>
+                </NotAuthorized>
+            </AuthorizeView>
+
             <details class="group relative lg:hidden">
                 <summary class="list-none cursor-pointer rounded-lg p-2 text-sumi-600 hover:bg-washi-100 dark:text-washi-200 dark:hover:bg-sumi-900" aria-label="Menu">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -53,3 +81,8 @@
         </div>
     </div>
 </header>
+
+@code {
+    private static string Name(System.Security.Claims.ClaimsPrincipal user) =>
+        user.FindFirst(Karatepedia.Infrastructure.Identity.KaratepediaClaims.DisplayName)?.Value ?? user.Identity?.Name ?? "?";
+}

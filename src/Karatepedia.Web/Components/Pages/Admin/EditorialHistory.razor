@@ -1,0 +1,30 @@
+@page "/admin/historico"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@inject IMediator Mediator
+
+<SeoHead Title="Histórico editorial" NoIndex />
+<AdminNav Title="Histórico editorial" />
+
+<div class="container-page max-w-3xl py-10">
+    <p class="mb-8 text-sm text-sumi-500 dark:text-sumi-300">
+        Cada aprovação, devolução e envio fica registrado aqui, com quem decidiu, quando e o comentário. O registro não pode ser editado.
+    </p>
+    @if (_events is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <EditorialTimeline Events="_events" ShowContent />
+    }
+</div>
+
+@code {
+    private IReadOnlyList<EditorialEventDto>? _events;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListEditorialHistoryQuery(Take: 300));
+        _events = result.IsSuccess ? result.Value : [];
+    }
+}

@@ -1,0 +1,78 @@
+@page "/conta/entrar"
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Identity
+@using Karatepedia.Infrastructure.Identity
+@inject SignInManager<AppUser> SignInManager
+@inject NavigationManager Navigation
+
+<SeoHead Title="Entrar" NoIndex />
+
+<div class="container-page flex justify-center py-16">
+    <div class="card w-full max-w-md p-8">
+        <p class="eyebrow">入門 · Nyūmon</p>
+        <h1 class="mt-2 text-3xl font-bold">Entrar</h1>
+        <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">Acesso da equipe editorial: quem escreve e quem revisa o conteúdo. Para ler a enciclopédia, não é preciso conta.</p>
+
+        @if (_error is not null)
+        {
+            <p class="mt-5 rounded-lg bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" role="alert">@_error</p>
+        }
+
+        <EditForm Model="Input" FormName="login" OnValidSubmit="SignInAsync" class="mt-6 space-y-4">
+            <DataAnnotationsValidator />
+            <div>
+                <label for="email" class="text-sm font-medium">E-mail</label>
+                <InputText id="email" type="email" @bind-Value="Input.Email" autocomplete="username" class="input mt-1 w-full" />
+                <ValidationMessage For="() => Input.Email" class="mt-1 text-xs text-shu-600" />
+            </div>
+            <div>
+                <label for="password" class="text-sm font-medium">Senha</label>
+                <InputText id="password" type="password" @bind-Value="Input.Password" autocomplete="current-password" class="input mt-1 w-full" />
+                <ValidationMessage For="() => Input.Password" class="mt-1 text-xs text-shu-600" />
+            </div>
+            <label class="flex items-center gap-2 text-sm">
+                <InputCheckbox @bind-Value="Input.RememberMe" class="h-4 w-4 accent-shu-500" /> Manter conectado
+            </label>
+            <button type="submit" class="btn-primary w-full justify-center">Entrar</button>
+        </EditForm>
+
+        <p class="mt-6 text-center text-sm text-sumi-500 dark:text-sumi-300">
+            Ainda não tem conta? <a href="/conta/cadastrar" class="link">Criar conta</a>
+        </p>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromForm(Name = "Input")] private LoginInput? Form { get; set; }
+
+    private LoginInput Input => Form ??= new();
+
+    [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
+
+    private string? _error;
+
+    private async Task SignInAsync()
+    {
+        var result = await SignInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
+        if (result.Succeeded)
+        {
+            Navigation.NavigateTo(LocalUrl.Sanitize(ReturnUrl, "/admin"));
+            return;
+        }
+
+        _error = result.IsLockedOut
+            ? "Muitas tentativas. A conta foi bloqueada por alguns minutos."
+            : "E-mail ou senha incorretos.";
+    }
+
+    private sealed class LoginInput
+    {
+        [Required(ErrorMessage = "Informe o e-mail."), EmailAddress(ErrorMessage = "E-mail inválido.")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Informe a senha.")]
+        public string Password { get; set; } = string.Empty;
+
+        public bool RememberMe { get; set; }
+    }
+}
