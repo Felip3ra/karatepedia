@@ -1,0 +1,118 @@
+@page "/busca"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="@(string.IsNullOrWhiteSpace(Q) ? "Busca" : $"Busca: {Q}")" NoIndex />
+
+<div class="container-page py-14">
+    <p class="eyebrow">探す · Sagasu</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Busca</h1>
+
+    <form action="/busca" method="get" role="search" class="mt-8 flex max-w-2xl gap-3">
+        <label for="busca-q" class="sr-only">Buscar na Karatepedia</label>
+        <input id="busca-q" name="q" type="search" value="@Q" autofocus autocomplete="off" maxlength="80"
+               placeholder="Ex.: heian, oi-zuki, kiai, Funakoshi, 平安…" class="input flex-1 !py-3 text-base" />
+        <button type="submit" class="btn-primary !px-6">Buscar</button>
+    </form>
+    <p class="mt-3 text-xs text-sumi-400">Acentos, hífens e maiúsculas não fazem diferença. Aceita também a escrita japonesa.</p>
+
+    @if (string.IsNullOrWhiteSpace(Q))
+    {
+        <div class="mt-12">
+            <p class="text-sm font-semibold text-sumi-500 dark:text-sumi-300">Sugestões</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+                @foreach (var s in Suggestions)
+                {
+                    <a href="/busca?q=@Uri.EscapeDataString(s)" class="chip">@s</a>
+                }
+            </div>
+        </div>
+    }
+    else if (_loading)
+    {
+        <PageLoading />
+    }
+    else if (_error is not null)
+    {
+        <p class="mt-10 text-sumi-500">@_error</p>
+    }
+    else if (_results is { Count: 0 })
+    {
+        <div class="card mt-10 flex flex-col items-center gap-3 p-10 text-center">
+            <span class="kanji text-5xl text-sumi-300">無</span>
+            <h2 class="text-xl font-semibold">Nada encontrado para "@Q"</h2>
+            <p class="max-w-md text-sm text-sumi-500 dark:text-sumi-300">Tente um termo mais curto ou outra grafia, ou explore o <a href="/glossario" class="link">glossário</a>.</p>
+        </div>
+    }
+    else if (_results is not null)
+    {
+        <div class="mt-10 flex flex-wrap items-center gap-2">
+            <span class="mr-2 text-sm text-sumi-500 dark:text-sumi-300">@_results.Count @(_results.Count == 1 ? "resultado" : "resultados")</span>
+            <a href="/busca?q=@Uri.EscapeDataString(Q!)" class="chip @(SelectedKind is null ? "chip-active" : "")">Tudo</a>
+            @foreach (var g in _results.GroupBy(r => r.Kind).OrderBy(g => g.Key))
+            {
+                <a href="/busca?q=@Uri.EscapeDataString(Q!)&tipo=@g.Key.ToString().ToLowerInvariant()"
+                   class="chip @(SelectedKind == g.Key ? "chip-active" : "")">@Labels.Kind(g.Key) <span class="ml-1 opacity-60">@g.Count()</span></a>
+            }
+        </div>
+
+        <ol class="mt-6 space-y-3">
+            @foreach (var r in _results.Where(r => SelectedKind is null || r.Kind == SelectedKind))
+            {
+                <li>
+                    <a href="@r.Url" class="card card-hover flex gap-4 p-5">
+                        <span class="kanji grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-washi-100 text-lg text-shu-600 dark:bg-sumi-800 dark:text-shu-400">@Labels.KindKanji(r.Kind)</span>
+                        <span class="min-w-0">
+                            <span class="flex flex-wrap items-baseline gap-x-3">
+                                <span class="text-lg font-semibold">@r.Title</span>
+                                @if (r.Subtitle is not null)
+                                {
+                                    <span class="text-sm text-sumi-400">@r.Subtitle</span>
+                                }
+                            </span>
+                            <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-shu-500">@Labels.Kind(r.Kind)</span>
+                            <span class="mt-1.5 block text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@r.Snippet</span>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ol>
+    }
+</div>
+
+@code {
+    private static readonly string[] Suggestions = ["heian", "kiai", "zenkutsu", "mae geri", "Funakoshi", "JKA", "contagem", "平安"];
+
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
+
+    [SupplyParameterFromQuery(Name = "tipo")] public string? Tipo { get; set; }
+
+    private SearchKind? SelectedKind => Enum.TryParse<SearchKind>(Tipo, ignoreCase: true, out var k) ? k : null;
+
+    private IReadOnlyList<SearchResultDto>? _results;
+    private string? _error;
+    private bool _loading;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _results = null;
+        _error = null;
+        if (string.IsNullOrWhiteSpace(Q))
+        {
+            return;
+        }
+
+        _loading = true;
+        var result = await Mediator.Send(new SearchQuery(Q));
+        if (result.IsSuccess)
+        {
+            _results = result.Value.Results;
+        }
+        else
+        {
+            _error = result.Error.Message;
+        }
+
+        _loading = false;
+    }
+}

@@ -1,9 +1,11 @@
+using Karatepedia.Application.Features.Glossary;
 using Karatepedia.Application.Features.Grading;
 using Karatepedia.Application.Features.History;
 using Karatepedia.Application.Features.Katas;
 using Karatepedia.Application.Features.Kihon;
 using Karatepedia.Application.Features.Masters;
 using Karatepedia.Application.Features.Philosophy;
+using Karatepedia.Application.Features.Search;
 using Karatepedia.Application.Features.Sources;
 using Karatepedia.Application.Features.Techniques;
 using Karatepedia.Domain.Common;
@@ -59,4 +61,15 @@ public interface IPhilosophyReadRepository
 public interface IGradingReadRepository
 {
     Task<IReadOnlyList<GradingSyllabusDto>> ListAsync(CancellationToken cancellationToken);
+}
+
+public interface IGlossaryReadRepository
+{
+    Task<GlossaryDto> ListAsync(CancellationToken cancellationToken);
+}
+
+/// <summary>Fonte dos documentos indexados pela busca global.</summary>
+public interface ISearchIndexSource
+{
+    Task<IReadOnlyList<SearchDocument>> GetDocumentsAsync(CancellationToken cancellationToken);
 }

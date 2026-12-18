@@ -2,7 +2,7 @@
 @attribute [StreamRendering]
 @inject IMediator Mediator
 
-<PageTitle>Karatepedia · A enciclopédia do karatê</PageTitle>
+<SeoHead Title="Karatepedia" Path="/" />
 
 @* ---------- Hero ---------- *@
 <section class="relative overflow-hidden">
@@ -21,6 +21,12 @@
                 <a href="/katas" class="btn-primary !px-6 !py-3 text-base">Explorar as katas</a>
                 <a href="/roleta" class="btn-ghost !px-6 !py-3 text-base">🎯 Girar a roleta</a>
             </div>
+            <form action="/busca" method="get" role="search" class="mt-6 flex max-w-md gap-2">
+                <label for="home-q" class="sr-only">Buscar na Karatepedia</label>
+                <input id="home-q" name="q" type="search" autocomplete="off" placeholder="Busque uma kata, técnica, termo ou mestre…" class="input flex-1" />
+                <button type="submit" class="btn-ghost">Buscar</button>
+            </form>
+            <p class="mt-2 text-xs text-sumi-400">Não sabe um termo? Veja o <a href="/glossario" class="link">glossário</a>.</p>
         </div>
         <div class="relative mx-auto hidden aspect-square w-full max-w-sm lg:block">
             <div class="absolute inset-0 rounded-full bg-gradient-to-br from-shu-500/10 to-kin-400/10 blur-2xl"></div>

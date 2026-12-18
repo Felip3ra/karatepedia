@@ -20,6 +20,15 @@
         </nav>
 
         <div class="ml-auto flex items-center gap-1">
+            <form action="/busca" method="get" role="search" class="mr-1 hidden xl:block">
+                <label for="kp-search" class="sr-only">Buscar</label>
+                <input id="kp-search" name="q" type="search" autocomplete="off" placeholder="Buscar…   /"
+                       class="input !w-40 !rounded-lg !py-1.5 text-sm transition-all focus:!w-56" />
+            </form>
+            <a href="/busca" title="Buscar (atalho: /)" aria-label="Buscar"
+               class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 xl:hidden dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            </a>
             <button type="button" onclick="karatepedia.theme.toggle()" title="Alternar tema claro/escuro" aria-label="Alternar tema"
                     class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
                 <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
