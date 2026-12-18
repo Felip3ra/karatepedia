@@ -58,5 +58,11 @@ $env:KARATEPEDIA_ARTIFACTS = "C:\kp-build"
 - [ ] **Revisão técnica:** conferir pontos divergentes e páginas exatas no Best Karate
 - [x] **Fase 2:** mestres e linhagem (13), linha do tempo (19 marcos), Dōjō Kun e Nijū Kun, programa de exames da JKA
 - [x] **Fase 3:** busca global (atalho `/`), glossário com 58 termos, SEO (metatags, Open Graph, sitemap.xml e robots.txt)
-- [ ] **Fase 4:** área administrativa (Identity), fluxo editorial, histórico de revisões
+- [x] **Fase 4:** área editorial com login (ASP.NET Core Identity), papéis Admin, Revisor e Editor, fila de revisão (aprovar, devolver com comentário, reenviar) e histórico imutável das decisões
+
+### Primeiro acesso à área editorial
+
+Em `Development`, a primeira conta criada em `/conta/cadastrar` vira **Admin** (configuração `Identity:FirstUserIsAdmin`). Em produção essa opção fica desligada: ligue-a só para criar o primeiro administrador. Depois, o Admin libera os papéis dos outros usuários em `/admin/usuarios`.
+
+A Fase 4 adicionou tabelas novas. Como o banco ainda é criado com `EnsureCreated`, apague o `karatepedia.db` local para recriá-lo.
 - [ ] **Fase 5:** quiz, flashcards, diário de treino (roleta ponderada), i18n, PWA
