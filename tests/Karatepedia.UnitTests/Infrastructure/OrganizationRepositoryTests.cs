@@ -183,11 +183,30 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Attendance_is_saved_and_students_see_only_their_own_count()
+    {
+        await CreateAsync(org => org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today.AddDays(-10)));
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            var org = (await repo.FindAsync(Slug.From("abt"), Ct))!;
+            var aluno = org.MemberFor("aluno")!;
+            org.RecordTraining(Today.AddDays(-3), [aluno.Id], null, "Sensei", Today);
+            org.RecordTraining(Today, [], null, "Sensei", Today);
+            await repo.SaveChangesAsync(Ct);
+        }
+
+        var asStudent = (await GetAsync("aluno")).Value;
+        Assert.Equal((1, 2, 50), (asStudent.Me.Attendance.Present, asStudent.Me.Attendance.Total, asStudent.Me.Attendance.Percent));
+        Assert.Empty(asStudent.Trainings);
+        Assert.Equal(2, (await GetAsync("sensei")).Value.Trainings.Count);
+    }
+
+    [Fact]
     public async Task Upgrader_adds_missing_tables_to_an_existing_database()
     {
         await using (var db = await _factory.CreateDbContextAsync(Ct))
         {
-            foreach (var table in new[] { "OrganizationInvites", "OrganizationExamItems", "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
+            foreach (var table in new[] { "OrganizationTrainings", "OrganizationInvites", "OrganizationExamItems", "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
             {
 #pragma warning disable EF1002
                 await db.Database.ExecuteSqlRawAsync($"DROP TABLE \"{table}\"", Ct);

@@ -40,7 +40,17 @@ public sealed record MemberDto(
     DateOnly JoinedOn,
     Guid? CurrentRankId,
     IReadOnlyList<ExamDto> Exams,
-    ExamEligibility? NextExam);
+    ExamEligibility? NextExam,
+    AttendanceDto Attendance);
+
+/// <summary>Presença desde a última graduação (ou desde a entrada): treinos em que esteve, de quantos registrados.</summary>
+public sealed record AttendanceDto(DateOnly Since, int Present, int Total)
+{
+    public int? Percent => Total == 0 ? null : (int)Math.Round(100.0 * Present / Total);
+}
+
+/// <summary>Treino com a lista de presença (só o responsável recebe).</summary>
+public sealed record TrainingDto(Guid Id, DateOnly Date, string? Notes, string RecordedBy, IReadOnlyList<Guid> Attendees);
 
 /// <summary>
 /// O que o usuário pode ver da organização. O responsável recebe todos os membros;
@@ -55,7 +65,8 @@ public sealed record OrganizationDetailsDto(
     Guid MyMemberId,
     IReadOnlyList<RankDto> Ranks,
     IReadOnlyList<MemberDto> Members,
-    IReadOnlyList<InviteDto> Invites)
+    IReadOnlyList<InviteDto> Invites,
+    IReadOnlyList<TrainingDto> Trainings)
 {
     public bool IsResponsible => MyRole == OrganizationRole.Responsible;
 
@@ -112,6 +123,9 @@ internal sealed class GetOrganizationHandler(OrganizationAccess access)
             [.. visibleMembers.OrderByDescending(m => m.Role).ThenBy(m => m.DisplayName, StringComparer.CurrentCulture).Select(m => ToDto(organization, m))],
             me.Role == OrganizationRole.Responsible
                 ? [.. organization.Invites.Select(i => new InviteDto(i.Id, i.CreatedOn, i.ExpiresOn, i.Uses, i.Revoked, i.CreatedBy))]
+                : [],
+            me.Role == OrganizationRole.Responsible
+                ? [.. organization.Trainings.Select(t => new TrainingDto(t.Id, t.Date, t.Notes, t.RecordedBy, t.Attendees))]
                 : []);
     }
 
@@ -122,5 +136,13 @@ internal sealed class GetOrganizationHandler(OrganizationAccess access)
         new(m.Id, m.UserId, m.DisplayName, m.Role, m.JoinedOn, m.CurrentRankId,
             [.. m.Exams.Select(e => new ExamDto(e.Id, e.RankId, e.Date, e.Passed, e.Notes, e.RecordedBy,
                 [.. e.Items.Select(i => new ExamItemDto(i.Section, i.Item, i.Score, i.Comment))]))],
-            m.Role == OrganizationRole.Member ? organization.NextExamFor(m) : null);
+            m.Role == OrganizationRole.Member ? organization.NextExamFor(m) : null,
+            Attendance(organization, m));
+
+    private static AttendanceDto Attendance(Organization organization, OrganizationMember m)
+    {
+        var since = m.Exams.Where(e => e.Passed).Select(e => (DateOnly?)e.Date).Max() ?? m.JoinedOn;
+        var (present, total) = organization.AttendanceSince(m.Id, since);
+        return new AttendanceDto(since, present, total);
+    }
 }

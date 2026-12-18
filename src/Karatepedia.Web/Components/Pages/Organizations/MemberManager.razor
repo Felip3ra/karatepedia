@@ -96,6 +96,12 @@
                     <span class="flex items-center gap-2 text-sm"><BeltMark Color="@rank.BeltColor" /> @rank.Name (@rank.Grade)</span>
                 }
                 <span class="text-xs text-sumi-400">desde @OrgLabels.Date(member.JoinedOn)</span>
+                @if (member.Role == OrganizationRole.Member && member.Attendance.Total > 0)
+                {
+                    <span class="text-xs text-sumi-400" title="Desde @OrgLabels.Date(member.Attendance.Since)">
+                        presença @member.Attendance.Present/@member.Attendance.Total (@member.Attendance.Percent%)
+                    </span>
+                }
                 @if (member.NextExam is { } nextExam && Org.Rank(nextExam.NextRankId) is { } nextRank)
                 {
                     @if (nextExam.IsEligibleOn(today))

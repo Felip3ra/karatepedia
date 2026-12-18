@@ -78,6 +78,7 @@ public sealed class Organization : Entity
     private readonly List<OrganizationMember> _members = [];
     private readonly List<OrganizationRank> _ranks = [];
     private readonly List<OrganizationInvite> _invites = [];
+    private readonly List<TrainingSession> _trainings = [];
 
     private Organization()
     {
@@ -108,6 +109,9 @@ public sealed class Organization : Entity
     public IReadOnlyList<OrganizationRank> Ranks => [.. _ranks.OrderBy(r => r.Order)];
 
     public IReadOnlyList<OrganizationInvite> Invites => [.. _invites.OrderByDescending(i => i.CreatedOn)];
+
+    /// <summary>Treinos com a lista de presença, do mais recente para o mais antigo.</summary>
+    public IReadOnlyList<TrainingSession> Trainings => [.. _trainings.OrderByDescending(t => t.Date)];
 
     public static Result<Organization> Create(
         string name, string acronym, string? description, string responsibleUserId, string responsibleName, DateOnly today)
@@ -186,6 +190,52 @@ public sealed class Organization : Entity
         return added;
     }
 
+    /// <summary>
+    /// Registra a presença de um treino. Um treino por dia: registrar de novo a mesma data substitui a lista.
+    /// </summary>
+    public Result<TrainingSession> RecordTraining(
+        DateOnly date, IReadOnlyCollection<Guid> presentMemberIds, string? notes, string recordedBy, DateOnly today)
+    {
+        if (date > today)
+        {
+            return OrganizationErrors.FutureTraining;
+        }
+
+        if (presentMemberIds.Any(id => _members.All(m => m.Id != id)))
+        {
+            return OrganizationErrors.MemberNotFound;
+        }
+
+        var session = _trainings.FirstOrDefault(t => t.Date == date);
+        if (session is null)
+        {
+            session = new TrainingSession(date);
+            _trainings.Add(session);
+        }
+
+        session.Update(presentMemberIds, notes, recordedBy);
+        return session;
+    }
+
+    public Result RemoveTraining(Guid trainingId)
+    {
+        var session = _trainings.FirstOrDefault(t => t.Id == trainingId);
+        if (session is null)
+        {
+            return Result.Failure(OrganizationErrors.TrainingNotFound);
+        }
+
+        _trainings.Remove(session);
+        return Result.Success();
+    }
+
+    /// <summary>Presença do aluno desde uma data: treinos em que esteve e treinos registrados no período.</summary>
+    public (int Present, int Total) AttendanceSince(Guid memberId, DateOnly since)
+    {
+        var period = _trainings.Where(t => t.Date >= since).ToList();
+        return (period.Count(t => t.Attendees.Contains(memberId)), period.Count);
+    }
+
     public OrganizationMember? MemberFor(string userId) => _members.FirstOrDefault(m => m.UserId == userId);
 
     public OrganizationRole? RoleOf(string userId) => MemberFor(userId)?.Role;
@@ -221,6 +271,11 @@ public sealed class Organization : Entity
         }
 
         _members.Remove(member);
+        foreach (var session in _trainings)
+        {
+            session.Forget(memberId);
+        }
+
         return Result.Success();
     }
 
@@ -616,6 +671,42 @@ public sealed class ExamRecord : Entity
     public string RecordedBy { get; private set; }
 }
 
+/// <summary>Um treino do dojo, com a lista de quem esteve presente.</summary>
+public sealed class TrainingSession : Entity
+{
+    private readonly List<string> _attendees = [];
+
+    private TrainingSession()
+    {
+        RecordedBy = string.Empty;
+    }
+
+    internal TrainingSession(DateOnly date)
+        : this()
+    {
+        Date = date;
+    }
+
+    public DateOnly Date { get; private set; }
+
+    public string? Notes { get; private set; }
+
+    public string RecordedBy { get; private set; }
+
+    /// <summary>Ids dos membros presentes.</summary>
+    public IReadOnlyList<Guid> Attendees => [.. _attendees.Select(Guid.Parse)];
+
+    internal void Update(IEnumerable<Guid> attendees, string? notes, string recordedBy)
+    {
+        _attendees.Clear();
+        _attendees.AddRange(attendees.Distinct().Select(id => id.ToString("D")));
+        Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim();
+        RecordedBy = recordedBy;
+    }
+
+    internal void Forget(Guid memberId) => _attendees.Remove(memberId.ToString("D"));
+}
+
 /// <summary>Link de convite para alunos entrarem na organização.</summary>
 public sealed class OrganizationInvite : Entity
 {
@@ -696,6 +787,8 @@ public static class OrganizationErrors
     public static readonly Error RankNotFound = Error.NotFound("Organization.RankNotFound", "Faixa não encontrada no programa.");
     public static readonly Error RankInUse = Error.Conflict("Organization.RankInUse", "Há alunos com esta faixa ou com exames nela: não é possível removê-la.");
     public static readonly Error ProgramInUse = Error.Conflict("Organization.ProgramInUse", "O programa já está em uso por alunos: altere as faixas uma a uma.");
+    public static readonly Error FutureTraining = Error.Validation("Organization.FutureTraining", "A data do treino não pode estar no futuro.");
+    public static readonly Error TrainingNotFound = Error.NotFound("Organization.TrainingNotFound", "Treino não encontrado.");
     public static readonly Error InvalidInvite = Error.NotFound("Organization.InvalidInvite", "Convite inválido, vencido ou revogado. Peça um link novo ao seu sensei.");
     public static readonly Error ExamNotFound = Error.NotFound("Organization.ExamNotFound", "Exame não encontrado.");
     public static readonly Error InvalidExamItem = Error.Validation("Organization.InvalidExamItem", "A ficha tem um item sem nome ou com conceito inválido.");

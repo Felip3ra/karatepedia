@@ -79,6 +79,9 @@
             case Tab.Progress:
                 <MyProgress Org="_org" KataNames="_kataNames" />
                 break;
+            case Tab.Attendance:
+                <AttendanceManager Org="_org" OnCommand="RunAsync" />
+                break;
             case Tab.Members:
                 <MemberManager Org="_org" KataNames="_kataNames" OnCommand="RunAsync" OnReload="ReloadAsync" />
                 break;
@@ -90,7 +93,7 @@
 </div>
 
 @code {
-    private enum Tab { Program, Progress, Members }
+    private enum Tab { Program, Progress, Members, Attendance }
 
     [Parameter] public string Slug { get; set; } = string.Empty;
 
@@ -107,7 +110,7 @@
     private string? _description;
 
     private IEnumerable<(Tab, string)> Tabs => _org!.IsResponsible
-        ? [(Tab.Program, "Programa de faixas"), (Tab.Members, $"Alunos ({_org.Members.Count})")]
+        ? [(Tab.Program, "Programa de faixas"), (Tab.Members, $"Alunos ({_org.Members.Count})"), (Tab.Attendance, "Presença")]
         : [(Tab.Program, "Programa de faixas"), (Tab.Progress, "Meu progresso")];
 
     protected override async Task OnParametersSetAsync()

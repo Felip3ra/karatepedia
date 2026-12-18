@@ -37,6 +37,7 @@ internal sealed class OrganizationRepository(IDbContextFactory<KaratepediaDbCont
             .Include(o => o.Members).ThenInclude(m => m.Exams).ThenInclude(e => e.Items)
             .Include(o => o.Ranks)
             .Include(o => o.Invites)
+            .Include(o => o.Trainings)
             .AsSplitQuery();
 
     public async Task<bool> ExistsAsync(Slug slug, CancellationToken cancellationToken) =>

@@ -208,6 +208,30 @@ public sealed class OrganizationTests
     }
 
     [Fact]
+    public void Attendance_has_one_training_per_day_and_counts_since_a_date()
+    {
+        var org = NewOrganization();
+        var a = org.AddMember("a", "Aluno A", OrganizationRole.Member, Today).Value;
+        var b = org.AddMember("b", "Aluno B", OrganizationRole.Member, Today).Value;
+
+        org.RecordTraining(Today.AddDays(-7), [a.Id, b.Id], null, "Sensei", Today);
+        org.RecordTraining(Today, [a.Id], "Kata", "Sensei", Today);
+        org.RecordTraining(Today, [a.Id, b.Id, a.Id], "Kata e kumite", "Sensei", Today);
+
+        Assert.Equal(2, org.Trainings.Count);
+        Assert.Equal([a.Id, b.Id], org.Trainings[0].Attendees);
+        Assert.Equal((2, 2), org.AttendanceSince(b.Id, Today.AddDays(-30)));
+        Assert.Equal((1, 1), org.AttendanceSince(b.Id, Today));
+        Assert.Equal(OrganizationErrors.FutureTraining, org.RecordTraining(Today.AddDays(1), [], null, "Sensei", Today).Error);
+        Assert.Equal(OrganizationErrors.MemberNotFound, org.RecordTraining(Today, [Guid.NewGuid()], null, "Sensei", Today).Error);
+
+        org.RemoveMember(b.Id);
+        Assert.All(org.Trainings, t => Assert.DoesNotContain(b.Id, t.Attendees));
+        Assert.True(org.RemoveTraining(org.Trainings[0].Id).IsSuccess);
+        Assert.Single(org.Trainings);
+    }
+
+    [Fact]
     public void Ranks_keep_their_order_and_can_be_moved()
     {
         var org = NewOrganization();

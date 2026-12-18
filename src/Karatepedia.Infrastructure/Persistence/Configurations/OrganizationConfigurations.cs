@@ -21,6 +21,22 @@ internal sealed class OrganizationConfiguration : IEntityTypeConfiguration<Organ
         builder.Navigation(o => o.Ranks).UsePropertyAccessMode(PropertyAccessMode.Field);
         builder.HasMany(o => o.Invites).WithOne().HasForeignKey("OrganizationId").IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(o => o.Invites).UsePropertyAccessMode(PropertyAccessMode.Field);
+        builder.HasMany(o => o.Trainings).WithOne().HasForeignKey("OrganizationId").IsRequired().OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(o => o.Trainings).UsePropertyAccessMode(PropertyAccessMode.Field);
+    }
+}
+
+internal sealed class TrainingSessionConfiguration : IEntityTypeConfiguration<TrainingSession>
+{
+    public void Configure(EntityTypeBuilder<TrainingSession> builder)
+    {
+        builder.ToTable("OrganizationTrainings");
+        builder.Property(t => t.Id).ValueGeneratedNever();
+        builder.Property(t => t.Notes).HasMaxLength(300);
+        builder.Property(t => t.RecordedBy).HasMaxLength(120).IsRequired();
+        builder.Ignore(t => t.Attendees);
+        builder.HasStringList("_attendees", "Attendees");
+        builder.HasIndex("OrganizationId", nameof(TrainingSession.Date)).IsUnique();
     }
 }
 
