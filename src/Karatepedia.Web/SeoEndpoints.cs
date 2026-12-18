@@ -15,7 +15,7 @@ internal static class SeoEndpoints
     /// <summary>Páginas fixas indexáveis (configurações, busca e erros ficam de fora).</summary>
     private static readonly string[] StaticPaths =
     [
-        "/", "/katas", "/tecnicas", "/kihon", "/mestres", "/historia", "/filosofia", "/graduacao", "/glossario", "/treino", "/roleta", "/quiz", "/flashcards", "/diario", "/fontes",
+        "/", "/estilos", "/katas", "/tecnicas", "/kihon", "/mestres", "/historia", "/filosofia", "/graduacao", "/glossario", "/treino", "/roleta", "/quiz", "/flashcards", "/diario", "/fontes",
     ];
 
     public static IEndpointRouteBuilder MapSeoEndpoints(this IEndpointRouteBuilder app)
@@ -33,6 +33,12 @@ internal static class SeoEndpoints
             if (katas.IsSuccess)
             {
                 paths.AddRange(katas.Value.Select(k => $"/katas/{k.Slug}"));
+            }
+
+            var styles = await mediator.Send(new Karatepedia.Application.Features.Styles.ListStylesQuery(), ct);
+            if (styles.IsSuccess)
+            {
+                paths.AddRange(styles.Value.Select(s => $"/estilos/{s.Slug}"));
             }
 
             var techniques = await mediator.Send(new ListTechniquesQuery(), ct);
