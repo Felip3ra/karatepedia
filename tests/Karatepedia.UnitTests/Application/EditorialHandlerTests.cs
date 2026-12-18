@@ -114,6 +114,8 @@ public sealed class EditorialHandlerTests
             Task.FromResult(Result.Success());
 
         public Task<int> CountInRoleAsync(string role, CancellationToken cancellationToken) => Task.FromResult(admins);
+
+        public Task<UserDto?> FindByEmailAsync(string email, CancellationToken cancellationToken) => Task.FromResult<UserDto?>(null);
     }
 
     private sealed class FakeStore : IEditorialStore

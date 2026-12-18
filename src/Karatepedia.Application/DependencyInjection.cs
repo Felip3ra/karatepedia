@@ -23,6 +23,7 @@ public static class DependencyInjection
         });
 
         services.AddSingleton(TimeProvider.System);
+        services.AddScoped<Features.Organizations.OrganizationAccess>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
 
         // Estratégias de sorteio da roleta (OCP: um modo novo é só uma classe nova).
