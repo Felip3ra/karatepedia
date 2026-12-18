@@ -105,6 +105,12 @@
   }
 
   document.addEventListener("click", (e) => {
+    // Botões de impressão (ex.: ficha de avaliação) funcionam também em páginas estáticas.
+    if (e.target.closest && e.target.closest("[data-print]")) {
+      window.print();
+      return;
+    }
+
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.target && a.target !== "_self") return;

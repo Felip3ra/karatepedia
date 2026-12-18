@@ -13,6 +13,7 @@
             }
             <span class="badge @(exam.Passed ? "text-emerald-700 dark:text-emerald-300" : "text-shu-600 dark:text-shu-300")">@(exam.Passed ? "Aprovado" : "Não aprovado")</span>
             <span class="text-xs text-sumi-400">por @exam.RecordedBy</span>
+            <a class="link text-xs" href="/organizacoes/@Org.Slug/exames/@exam.Id" target="_blank" rel="noopener">Imprimir</a>
             @if (OnCorrect.HasDelegate)
             {
                 <span class="ml-auto flex gap-2 text-xs">
