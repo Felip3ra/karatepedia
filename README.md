@@ -57,6 +57,6 @@ $env:KARATEPEDIA_ARTIFACTS = "C:\kp-build"
 - [x] **Fase 1 (conteúdo):** passo a passo das 5 Heian e 3 Tekki
 - [ ] **Revisão técnica:** conferir pontos divergentes e páginas exatas no Best Karate
 - [x] **Fase 2:** mestres e linhagem (13), linha do tempo (19 marcos), Dōjō Kun e Nijū Kun, programa de exames da JKA
-- [ ] **Fase 3:** busca global, glossário, SEO
+- [x] **Fase 3:** busca global (atalho `/`), glossário com 58 termos, SEO (metatags, Open Graph, sitemap.xml e robots.txt)
 - [ ] **Fase 4:** área administrativa (Identity), fluxo editorial, histórico de revisões
 - [ ] **Fase 5:** quiz, flashcards, diário de treino (roleta ponderada), i18n, PWA
