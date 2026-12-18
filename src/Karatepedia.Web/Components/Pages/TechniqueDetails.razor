@@ -32,6 +32,7 @@ else
                 <div class="mt-4 flex flex-wrap gap-2">
                     <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@Labels.Category(_t.Category)</span>
                     <ReviewBadge Status="_t.ReviewStatus" />
+                    <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/tecnica/@_t.Slug" class="badge bg-washi-100 text-sumi-700 hover:text-shu-600 dark:bg-sumi-800 dark:text-washi-200">✎ Editar</a></AuthorizeView>
                 </div>
                 <p class="mt-6 text-lg leading-relaxed text-sumi-700 dark:text-washi-200">@_t.Summary</p>
 

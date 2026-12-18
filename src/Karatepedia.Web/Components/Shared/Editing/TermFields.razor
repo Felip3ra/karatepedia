@@ -1,0 +1,16 @@
+@* Nome japonês: kanji, romaji e tradução. *@
+<div class="grid gap-4 sm:grid-cols-3">
+    <label class="text-sm font-medium">Kanji
+        <input class="input mt-1 font-serif" @bind="Term.Kanji" maxlength="60" />
+    </label>
+    <label class="text-sm font-medium">Romaji
+        <input class="input mt-1" @bind="Term.Romaji" maxlength="120" required />
+    </label>
+    <label class="text-sm font-medium">Tradução
+        <input class="input mt-1" @bind="Term.Translation" maxlength="200" />
+    </label>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public TermForm Term { get; set; } = new();
+}

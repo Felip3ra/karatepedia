@@ -1,0 +1,236 @@
+@page "/admin/editar/kata/{Slug}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@rendermode InteractiveServer
+@inject IMediator Mediator
+
+<SeoHead Title="Editar kata" NoIndex />
+<AdminNav Title="Editar kata" />
+
+<div class="container-page space-y-6 py-10">
+    <a href="/admin/editar" class="link text-sm">← Voltar para o conteúdo</a>
+
+    @if (_loadError is not null)
+    {
+        <ErrorState Message="@_loadError" />
+    }
+    else if (_data is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-3xl font-bold">@_term.Romaji</h2>
+            <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@_data.StyleName</span>
+            <ReviewBadge Status="_status" />
+            <a href="/katas/@_data.Slug" target="_blank" class="link ml-auto text-sm">Ver no site ↗</a>
+        </div>
+
+        <section class="card space-y-4 p-6">
+            <h2 class="text-lg font-semibold">Ficha</h2>
+            <TermFields Term="_term" />
+            <label class="block text-sm font-medium">Descrição
+                <textarea class="input mt-1 min-h-28" @bind="_description" maxlength="2000"></textarea>
+            </label>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium">Forma do embusen
+                    <input class="input mt-1" @bind="_embusenShape" maxlength="40" placeholder="Ex.: I (工)" />
+                </label>
+                <label class="text-sm font-medium">Número de movimentos
+                    @if (_rows.Count > 0)
+                    {
+                        <input class="input mt-1" value="@_rows.Count" disabled />
+                        <span class="mt-1 block text-xs font-normal text-sumi-400">Com passo a passo, é o número de linhas abaixo.</span>
+                    }
+                    else
+                    {
+                        <input class="input mt-1" type="number" min="0" max="200" @bind="_movementCount" />
+                        <span class="mt-1 block text-xs font-normal text-sumi-400">Zero quando a contagem varia entre linhagens.</span>
+                    }
+                </label>
+            </div>
+        </section>
+
+        <section class="card p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="text-lg font-semibold">Passo a passo <span class="text-sm font-normal text-sumi-400">@_rows.Count movimentos</span></h2>
+                <p class="text-xs text-sumi-400">Direção: N é o shōmen no início. Posição em passos, a partir do yōi (Y positivo = para a frente).</p>
+            </div>
+
+            <div class="mt-5 grid gap-6 xl:grid-cols-[1fr_22rem]">
+                <div class="space-y-3">
+                    @for (var i = 0; i < _rows.Count; i++)
+                    {
+                        var index = i;
+                        var row = _rows[index];
+                        var number = index + 1;
+                        <div class="@RowClass(number)" @onclick="() => _selected = number">
+                            <div class="flex flex-wrap items-end gap-2">
+                                <span class="w-8 pb-2.5 text-center font-bold text-shu-600">@number</span>
+                                <label class="min-w-40 flex-1 text-xs font-medium">Técnica
+                                    <select class="input mt-1" @bind="row.Technique">
+                                        <option value="">Escolha…</option>
+                                        @foreach (var t in _data.Techniques.Where(t => !t.IsStance))
+                                        {
+                                            <option value="@t.Slug">@t.Label</option>
+                                        }
+                                    </select>
+                                </label>
+                                <label class="min-w-36 flex-1 text-xs font-medium">Base
+                                    <select class="input mt-1" @bind="row.Stance">
+                                        <option value="">Escolha…</option>
+                                        @foreach (var t in _data.Techniques.Where(t => t.IsStance))
+                                        {
+                                            <option value="@t.Slug">@t.Label</option>
+                                        }
+                                    </select>
+                                </label>
+                                <label class="w-28 text-xs font-medium">Lado
+                                    <select class="input mt-1" @bind="row.Side">
+                                        @foreach (var side in Enum.GetValues<BodySide>())
+                                        {
+                                            <option value="@side">@Labels.Side(side)</option>
+                                        }
+                                    </select>
+                                </label>
+                                <label class="w-36 text-xs font-medium">Nível
+                                    <select class="input mt-1" @bind="row.Level">
+                                        @foreach (var level in Enum.GetValues<TargetLevel>())
+                                        {
+                                            <option value="@level">@Labels.Level(level)</option>
+                                        }
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="mt-2 flex flex-wrap items-end gap-2 pl-10">
+                                <label class="w-40 text-xs font-medium">Direção
+                                    <select class="input mt-1" @bind="row.Facing">
+                                        @foreach (var direction in Enum.GetValues<Direction>())
+                                        {
+                                            <option value="@direction">@direction · @Labels.Facing(direction)</option>
+                                        }
+                                    </select>
+                                </label>
+                                <label class="w-20 text-xs font-medium">X
+                                    <input class="input mt-1" type="number" step="0.1" min="-20" max="20" @bind="row.X" />
+                                </label>
+                                <label class="w-20 text-xs font-medium">Y
+                                    <input class="input mt-1" type="number" step="0.1" min="-20" max="20" @bind="row.Y" />
+                                </label>
+                                <label class="flex items-center gap-2 pb-2.5 text-xs font-medium">
+                                    <input type="checkbox" @bind="row.IsKiai" /> Kiai
+                                </label>
+                                <label class="min-w-48 flex-1 text-xs font-medium">Nota
+                                    <input class="input mt-1" @bind="row.Notes" maxlength="500" />
+                                </label>
+                                <div class="flex gap-1 pb-1">
+                                    <button type="button" class="chip" title="Inserir movimento depois deste" @onclick="() => InsertAfter(index)">+</button>
+                                    <button type="button" class="chip" title="Remover este movimento" @onclick="() => RemoveAt(index)">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <button type="button" class="chip" @onclick="() => InsertAfter(_rows.Count - 1)">+ Adicionar movimento no fim</button>
+                </div>
+
+                @if (_rows.Count > 0)
+                {
+                    <aside class="order-first xl:order-last xl:sticky xl:top-24 xl:self-start">
+                        <div class="card mx-auto aspect-[4/5] max-w-sm p-3">
+                            <EmbusenDiagram Movements="Preview" Current="_selected" OnSelect="n => _selected = n" />
+                        </div>
+                        <p class="mt-2 text-center text-xs text-sumi-400">Prévia do embusen. Clique num ponto ou numa linha para destacar.</p>
+                    </aside>
+                }
+            </div>
+        </section>
+
+        <CitationEditor Rows="_citations" Sources="_data.Sources" />
+
+        <SaveBar @bind-Summary="_summary" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private KataEditDto? _data;
+    private string? _loadError;
+    private TermForm _term = new();
+    private string _description = string.Empty;
+    private string? _embusenShape;
+    private int _movementCount;
+    private List<MovementRow> _rows = [];
+    private List<CitationRow> _citations = [];
+    private ReviewStatus _status;
+    private int _selected;
+    private string _summary = string.Empty;
+    private bool _saving;
+    private string? _message;
+    private string? _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var result = await Mediator.Send(new GetKataForEditQuery(Slug));
+        if (result.IsFailure)
+        {
+            _loadError = result.Error.Message;
+            return;
+        }
+
+        _data = result.Value;
+        _term = TermForm.From(_data.Name);
+        _description = _data.Description;
+        _embusenShape = _data.EmbusenShape;
+        _movementCount = _data.MovementCount;
+        _rows = [.. _data.Movements.Select(MovementRow.From)];
+        _citations = CitationRow.From(_data.Citations);
+        _status = _data.Status;
+    }
+
+    private IReadOnlyList<KataMovementDto> Preview =>
+        [.. _rows.Select((r, i) => new KataMovementDto(
+            i + 1,
+            new TechniqueRefDto(r.Technique, r.Technique, string.Empty, string.Empty),
+            new TechniqueRefDto(r.Stance, r.Stance, string.Empty, string.Empty),
+            r.Side, r.Level, r.Facing, r.X, r.Y, r.IsKiai, r.Notes))];
+
+    private string RowClass(int number) =>
+        "cursor-pointer rounded-xl border p-3 transition " +
+        (number == _selected ? "border-shu-400 bg-shu-50/50 dark:border-shu-500/60 dark:bg-shu-500/5" : "border-washi-200 dark:border-sumi-800");
+
+    private void InsertAfter(int index)
+    {
+        var copy = index >= 0 && index < _rows.Count ? _rows[index].CopyForNext() : new MovementRow();
+        _rows.Insert(index + 1, copy);
+        _selected = index + 2;
+    }
+
+    private void RemoveAt(int index)
+    {
+        _rows.RemoveAt(index);
+        _selected = Math.Min(_selected, _rows.Count);
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _message = null;
+        _error = null;
+        var count = _rows.Count > 0 ? _rows.Count : _movementCount;
+        var result = await Mediator.Send(new SaveKataCommand(
+            Slug, _term.ToDto(), _description, _embusenShape, count,
+            [.. _rows.Select(r => r.ToInput())], CitationRow.ToInputs(_citations), _summary));
+        _saving = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        _movementCount = count;
+        _status = ReviewStatus.PendingReview;
+        _summary = string.Empty;
+        _message = "Salvo. A kata voltou para a fila de revisão.";
+    }
+}

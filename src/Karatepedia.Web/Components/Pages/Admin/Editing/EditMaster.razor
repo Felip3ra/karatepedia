@@ -1,0 +1,142 @@
+@page "/admin/editar/mestre/{Slug}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@rendermode InteractiveServer
+@inject IMediator Mediator
+
+<SeoHead Title="Editar mestre" NoIndex />
+<AdminNav Title="Editar mestre" />
+
+<div class="container-page space-y-6 py-10">
+    <a href="/admin/editar" class="link text-sm">← Voltar para o conteúdo</a>
+
+    @if (_loadError is not null)
+    {
+        <ErrorState Message="@_loadError" />
+    }
+    else if (_data is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-3xl font-bold">@_term.Romaji</h2>
+            <ReviewBadge Status="_status" />
+            <a href="/mestres/@_data.Slug" target="_blank" class="link ml-auto text-sm">Ver no site ↗</a>
+        </div>
+
+        <section class="card space-y-4 p-6">
+            <TermFields Term="_term" />
+            <div class="grid gap-4 sm:grid-cols-4">
+                <label class="text-sm font-medium sm:col-span-2">Grupo
+                    <select class="input mt-1" @bind="_era">
+                        @foreach (var era in Enum.GetValues<MasterEra>())
+                        {
+                            <option value="@era">@Labels.Era(era)</option>
+                        }
+                    </select>
+                </label>
+                <label class="text-sm font-medium">Ordem no grupo
+                    <input class="input mt-1" type="number" min="0" @bind="_order" />
+                </label>
+                <label class="text-sm font-medium">Papel
+                    <input class="input mt-1" @bind="_role" maxlength="200" />
+                </label>
+                <label class="text-sm font-medium">Nascimento (ano)
+                    <input class="input mt-1" type="number" @bind="_birth" />
+                </label>
+                <label class="text-sm font-medium">Falecimento (ano)
+                    <input class="input mt-1" type="number" @bind="_death" />
+                </label>
+                <label class="text-sm font-medium sm:col-span-2">Local de nascimento
+                    <input class="input mt-1" @bind="_birthplace" maxlength="200" />
+                </label>
+            </div>
+            <label class="block text-sm font-medium">Nota sobre as datas <span class="font-normal text-sumi-400">(quando as fontes divergem)</span>
+                <input class="input mt-1" @bind="_dateNote" maxlength="500" />
+            </label>
+            <label class="block text-sm font-medium">Resumo
+                <textarea class="input mt-1 min-h-32" @bind="_summaryText" maxlength="3000"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Professores <span class="font-normal text-sumi-400">(um por linha; use o identificador do mestre, como itosu-anko, para criar o link)</span>
+                <textarea class="input mt-1 min-h-24" @bind="_teachers"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Destaques <span class="font-normal text-sumi-400">(um por linha)</span>
+                <textarea class="input mt-1 min-h-24" @bind="_highlights"></textarea>
+            </label>
+        </section>
+
+        <CitationEditor Rows="_citations" Sources="_data.Sources" />
+
+        <SaveBar @bind-Summary="_change" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private MasterEditDto? _data;
+    private string? _loadError;
+    private TermForm _term = new();
+    private MasterEra _era;
+    private int _order;
+    private int? _birth;
+    private int? _death;
+    private string _birthplace = string.Empty;
+    private string _role = string.Empty;
+    private string _summaryText = string.Empty;
+    private string? _dateNote;
+    private string _teachers = string.Empty;
+    private string _highlights = string.Empty;
+    private List<CitationRow> _citations = [];
+    private ReviewStatus _status;
+    private string _change = string.Empty;
+    private bool _saving;
+    private string? _message;
+    private string? _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var result = await Mediator.Send(new GetMasterForEditQuery(Slug));
+        if (result.IsFailure)
+        {
+            _loadError = result.Error.Message;
+            return;
+        }
+
+        _data = result.Value;
+        _term = TermForm.From(_data.Name);
+        _era = _data.Era;
+        _order = _data.Order;
+        _birth = _data.BirthYear;
+        _death = _data.DeathYear;
+        _birthplace = _data.Birthplace;
+        _role = _data.Role;
+        _summaryText = _data.Summary;
+        _dateNote = _data.DateNote;
+        _teachers = Lines.Join(_data.Teachers);
+        _highlights = Lines.Join(_data.Highlights);
+        _citations = CitationRow.From(_data.Citations);
+        _status = _data.Status;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _message = null;
+        _error = null;
+        var result = await Mediator.Send(new SaveMasterCommand(
+            Slug, _term.ToDto(), _era, _order, _birth, _death, _birthplace, _role, _summaryText, _dateNote,
+            Lines.Split(_teachers), Lines.Split(_highlights), CitationRow.ToInputs(_citations), _change));
+        _saving = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        _status = ReviewStatus.PendingReview;
+        _change = string.Empty;
+        _message = "Salvo. O mestre voltou para a fila de revisão.";
+    }
+}

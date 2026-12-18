@@ -298,11 +298,26 @@ public static class Labels
         _ => type.ToString(),
     };
 
+    /// <summary>Endereço do editor do conteúdo, a partir do endereço público; nulo se o tipo ainda não tem editor.</summary>
+    public static string? EditorUrl(ContentType type, string publicUrl)
+    {
+        var slug = publicUrl.TrimEnd('/').Split('/')[^1];
+        return type switch
+        {
+            ContentType.Kata => $"/admin/editar/kata/{slug}",
+            ContentType.Technique => $"/admin/editar/tecnica/{slug}",
+            ContentType.Master => $"/admin/editar/mestre/{slug}",
+            ContentType.Style => $"/admin/editar/estilo/{slug}",
+            _ => null,
+        };
+    }
+
     public static string Action(EditorialAction action) => action switch
     {
         EditorialAction.Submitted => "enviou para revisão",
         EditorialAction.Approved => "aprovou",
         EditorialAction.ChangesRequested => "devolveu para correção",
+        EditorialAction.Edited => "editou",
         _ => action.ToString(),
     };
 

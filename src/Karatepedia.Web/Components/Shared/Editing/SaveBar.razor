@@ -1,0 +1,35 @@
+@* Resumo da alteração e botão de salvar. Toda edição volta para a fila de revisão. *@
+<section class="card sticky bottom-4 z-10 space-y-3 p-5 shadow-lg">
+    @if (Message is not null)
+    {
+        <p class="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">@Message</p>
+    }
+    @if (Error is not null)
+    {
+        <p class="rounded-lg bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" role="alert">@Error</p>
+    }
+    <div class="flex flex-wrap items-end gap-3">
+        <label class="min-w-72 flex-1 text-sm font-medium">O que mudou?
+            <input class="input mt-1" value="@Summary" @onchange="SummaryChangedAsync" maxlength="1000"
+                   placeholder="Ex.: corrigi a direção do movimento 13 conforme o Best Karate, vol. 5" />
+        </label>
+        <button type="button" class="btn-primary" disabled="@Saving" @onclick="OnSave">@(Saving ? "Salvando…" : "Salvar e enviar para revisão")</button>
+    </div>
+    <p class="text-xs text-sumi-400">Ao salvar, o conteúdo volta para "aguardando revisão" e a alteração fica registrada no histórico, com o seu nome.</p>
+</section>
+
+@code {
+    [Parameter] public string Summary { get; set; } = string.Empty;
+
+    [Parameter] public EventCallback<string> SummaryChanged { get; set; }
+
+    [Parameter] public bool Saving { get; set; }
+
+    [Parameter] public string? Message { get; set; }
+
+    [Parameter] public string? Error { get; set; }
+
+    [Parameter] public EventCallback OnSave { get; set; }
+
+    private Task SummaryChangedAsync(ChangeEventArgs e) => SummaryChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty);
+}

@@ -1,0 +1,155 @@
+@page "/admin/fontes/nova"
+@page "/admin/fontes/{Id:guid}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@rendermode InteractiveServer
+@inject IMediator Mediator
+@inject NavigationManager Navigation
+
+<SeoHead Title="@(Id is null ? "Nova fonte" : "Editar fonte")" NoIndex />
+<AdminNav Title="@(Id is null ? "Nova fonte" : "Editar fonte")" />
+
+<div class="container-page space-y-6 py-10">
+    <a href="/admin/editar#fontes" class="link text-sm">← Voltar para o conteúdo</a>
+
+    @if (_loadError is not null)
+    {
+        <ErrorState Message="@_loadError" />
+    }
+    else if (!_loaded)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <section class="card space-y-4 p-6">
+            <p class="text-sm text-sumi-500 dark:text-sumi-300">
+                Cadastre só fontes confiáveis: obras de mestres e instrutores reconhecidos, documentos de federações e sites oficiais.
+                A Karatepedia cita as obras, mas não copia o texto nem as fotos delas.
+            </p>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium sm:col-span-2">Título
+                    <input class="input mt-1" @bind="_title" maxlength="300" />
+                </label>
+                <label class="text-sm font-medium">Autor ou instituição
+                    <input class="input mt-1" @bind="_author" maxlength="300" />
+                </label>
+                <label class="text-sm font-medium">Editora
+                    <input class="input mt-1" @bind="_publisher" maxlength="200" />
+                </label>
+                <label class="text-sm font-medium">Tipo
+                    <select class="input mt-1" @bind="_kind">
+                        @foreach (var kind in Enum.GetValues<SourceKind>())
+                        {
+                            <option value="@kind">@Labels.SourceKindLabel(kind)</option>
+                        }
+                    </select>
+                </label>
+                <label class="text-sm font-medium">Confiabilidade
+                    <select class="input mt-1" @bind="_reliability">
+                        @foreach (var reliability in Enum.GetValues<SourceReliability>())
+                        {
+                            <option value="@reliability">@Labels.Reliability(reliability)</option>
+                        }
+                    </select>
+                    <span class="mt-1 block text-xs font-normal text-sumi-400">@Labels.ReliabilityDescription(_reliability)</span>
+                </label>
+                <label class="text-sm font-medium">Ano
+                    <input class="input mt-1" type="number" @bind="_year" />
+                </label>
+                <label class="text-sm font-medium">Endereço (site ou vídeo)
+                    <input class="input mt-1" type="url" @bind="_url" maxlength="500" placeholder="https://" />
+                </label>
+            </div>
+            <label class="block text-sm font-medium">Observações <span class="font-normal text-sumi-400">(edição, volume, divergências)</span>
+                <textarea class="input mt-1 min-h-20" @bind="_notes" maxlength="1000"></textarea>
+            </label>
+        </section>
+
+        <section class="card space-y-3 p-5">
+            @if (_message is not null)
+            {
+                <p class="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">@_message</p>
+            }
+            @if (_error is not null)
+            {
+                <p class="rounded-lg bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" role="alert">@_error</p>
+            }
+            <button type="button" class="btn-primary" disabled="@_saving" @onclick="SaveAsync">@(_saving ? "Salvando…" : Id is null ? "Cadastrar fonte" : "Salvar fonte")</button>
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+
+    private bool _loaded;
+    private string? _loadError;
+    private string _title = string.Empty;
+    private string _author = string.Empty;
+    private SourceKind _kind = SourceKind.Book;
+    private SourceReliability _reliability = SourceReliability.TechnicalReference;
+    private int? _year;
+    private string? _publisher;
+    private string? _url;
+    private string? _notes;
+    private bool _saving;
+    private string? _message;
+    private string? _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id is { } id)
+        {
+            var sources = await Mediator.Send(new ListSourcesQuery());
+            var source = sources.IsSuccess ? sources.Value.FirstOrDefault(s => s.Id == id) : null;
+            if (source is null)
+            {
+                _loadError = "Fonte não encontrada.";
+                return;
+            }
+
+            _title = source.Title;
+            _author = source.Author;
+            _kind = source.Kind;
+            _reliability = source.Reliability;
+            _year = source.Year;
+            _publisher = source.Publisher;
+            _url = source.Url;
+            _notes = source.Notes;
+        }
+
+        _loaded = true;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _message = null;
+        _error = null;
+        var result = await Mediator.Send(new SaveSourceCommand(Id, _title, _author, _kind, _reliability, _year, _publisher, _url, _notes));
+        _saving = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        if (Id is null)
+        {
+            Navigation.NavigateTo($"/admin/fontes/{result.Value}?nova=1");
+            return;
+        }
+
+        _message = "Fonte salva.";
+    }
+
+    [SupplyParameterFromQuery(Name = "nova")] public int? Created { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (Created == 1)
+        {
+            _message = "Fonte cadastrada. Ela já aparece na lista de fontes dos editores.";
+        }
+    }
+}
