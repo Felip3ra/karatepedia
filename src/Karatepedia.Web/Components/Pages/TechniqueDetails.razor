@@ -8,12 +8,13 @@
 }
 else if (_t is null)
 {
-    <PageTitle>Técnica não encontrada · Karatepedia</PageTitle>
+    <SeoHead Title="Técnica não encontrada" NoIndex />
     <ErrorState Kanji="技" Title="Técnica não encontrada" Message="Essa técnica ainda não está no catálogo." BackHref="/tecnicas" BackLabel="Ver todas as técnicas" />
 }
 else
 {
-    <PageTitle>@_t.Name.Romaji (@_t.Name.Kanji) · Karatepedia</PageTitle>
+    <SeoHead Title="@($"{_t.Name.Romaji} ({_t.Name.Kanji})")" Path="@($"/tecnicas/{_t.Slug}")" Type="article"
+             Description="@($"{_t.Name.Romaji}, {_t.Name.Translation}. {_t.Summary}")" />
 
     <div class="container-page py-12">
         <nav class="text-sm text-sumi-400" aria-label="Trilha">

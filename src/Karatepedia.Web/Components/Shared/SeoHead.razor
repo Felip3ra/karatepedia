@@ -1,0 +1,65 @@
+@* Título, descrição e metatags de compartilhamento (Open Graph) de cada página. *@
+@inject NavigationManager Navigation
+
+<PageTitle>@FullTitle</PageTitle>
+<HeadContent>
+    <meta name="description" content="@ShortDescription" />
+    <link rel="canonical" href="@CanonicalUrl" />
+    <meta property="og:site_name" content="Karatepedia" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="@Type" />
+    <meta property="og:title" content="@FullTitle" />
+    <meta property="og:description" content="@ShortDescription" />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta name="twitter:card" content="summary" />
+    @if (NoIndex)
+    {
+        <meta name="robots" content="noindex" />
+    }
+</HeadContent>
+
+@code {
+    public const string DefaultDescription =
+        "Karatepedia: a enciclopédia do karatê Shotokan. Katas passo a passo, técnicas, kihon, mestres e história, com fontes citadas.";
+
+    private const int MaxDescription = 160;
+
+    /// <summary>Título da página; o nome do site é acrescentado automaticamente.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+
+    [Parameter] public string? Description { get; set; }
+
+    /// <summary>Caminho canônico (ex.: "/katas/heian-shodan"). Sem ele, usa a URL atual sem a query string.</summary>
+    [Parameter] public string? Path { get; set; }
+
+    [Parameter] public string Type { get; set; } = "website";
+
+    /// <summary>Para páginas que não devem aparecer em buscadores (erros, configurações, resultados de busca).</summary>
+    [Parameter] public bool NoIndex { get; set; }
+
+    private string FullTitle => Title == "Karatepedia" ? "Karatepedia · A enciclopédia do karatê" : $"{Title} · Karatepedia";
+
+    private string CanonicalUrl
+    {
+        get
+        {
+            var path = Path ?? new Uri(Navigation.Uri).AbsolutePath;
+            return new Uri(new Uri(Navigation.BaseUri), path.TrimStart('/')).ToString();
+        }
+    }
+
+    private string ShortDescription
+    {
+        get
+        {
+            var text = string.IsNullOrWhiteSpace(Description) ? DefaultDescription : Description.Trim();
+            if (text.Length <= MaxDescription)
+            {
+                return text;
+            }
+
+            var cut = text.LastIndexOf(' ', MaxDescription - 1);
+            return text[..(cut > 0 ? cut : MaxDescription - 1)].TrimEnd(',', '.', ';', ':') + "…";
+        }
+    }
+}
