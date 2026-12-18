@@ -168,3 +168,10 @@ document.addEventListener('keydown', (e) => {
     window.location.href = '/busca';
   }
 });
+
+// PWA: instala o service worker (só funciona em HTTPS ou localhost).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => { /* sem PWA, o site segue normal */ });
+  });
+}
