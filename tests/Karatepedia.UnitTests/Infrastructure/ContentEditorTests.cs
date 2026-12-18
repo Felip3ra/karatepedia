@@ -130,7 +130,7 @@ public sealed class ContentEditorTests : IAsyncLifetime
     [Fact]
     public async Task A_kata_without_step_by_step_can_receive_one()
     {
-        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("bassai-dai"), Ct)).Value;
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("jion"), Ct)).Value;
         Assert.Empty(form.Movements);
 
         MovementInput[] movements =
@@ -141,7 +141,7 @@ public sealed class ContentEditorTests : IAsyncLifetime
         var result = await Save(new SaveKataCommand(form.Slug, form.Name, form.Description, form.EmbusenShape, 2, movements, form.Citations, "Início do passo a passo."));
 
         Assert.True(result.IsSuccess, result.Error.Message);
-        var reloaded = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("bassai-dai"), Ct)).Value;
+        var reloaded = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("jion"), Ct)).Value;
         Assert.Equal(2, reloaded.Movements.Count);
         Assert.Equal(2, reloaded.MovementCount);
     }
