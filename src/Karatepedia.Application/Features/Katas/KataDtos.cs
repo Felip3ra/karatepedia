@@ -27,7 +27,13 @@ public sealed record KataMovementDto(
     double X,
     double Y,
     bool IsKiai,
-    string? Notes);
+    string? Notes)
+{
+    /// <summary>
+    /// A nota pede conferência: as fontes divergem ("Conferir: ...") ou o dado é uma proposta ("A conferir: ...").
+    /// </summary>
+    public bool NeedsCheck => Notes?.Contains("conferir", StringComparison.OrdinalIgnoreCase) == true;
+}
 
 public sealed record KataNavDto(string Slug, string Romaji);
 

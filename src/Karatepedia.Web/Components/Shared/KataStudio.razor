@@ -7,6 +7,16 @@
             <p class="eyebrow">Embusen</p>
             <p class="text-xs text-sumi-400">Clique nos pontos para navegar</p>
         </div>
+        @if (ToCheck.Count > 0)
+        {
+            <div class="mx-2 mb-2 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200" role="note">
+                <span>
+                    <strong>@ToCheck.Count @(ToCheck.Count == 1 ? "movimento a conferir" : "movimentos a conferir")</strong>:
+                    as fontes divergem ou a direção é uma proposta ainda sem revisão técnica.
+                </span>
+                <button type="button" class="chip ml-auto !py-0.5 text-xs" @onclick="NextToCheck">Próximo a conferir →</button>
+            </div>
+        }
         <div class="aspect-square w-full">
             <EmbusenDiagram Movements="Kata.Movements" Current="_current" OnSelect="GoTo" />
         </div>
@@ -35,6 +45,10 @@
                     {
                         <span class="badge animate-pulse bg-shu-500 text-white">KIAI!</span>
                     }
+                    @if (m.NeedsCheck)
+                    {
+                        <span class="badge bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">Conferir</span>
+                    }
                 </div>
                 <h3 class="mt-3 text-3xl font-semibold">
                     <a href="/tecnicas/@m.Technique.Slug" class="hover:text-shu-600">@m.Technique.Romaji</a>
@@ -60,7 +74,7 @@
                 </dl>
                 @if (!string.IsNullOrWhiteSpace(m.Notes))
                 {
-                    <p class="mt-4 border-l-2 border-shu-400 pl-3 text-sm italic text-sumi-600 dark:text-washi-200">@m.Notes</p>
+                    <p class="mt-4 border-l-2 pl-3 text-sm italic @(m.NeedsCheck ? "border-amber-400 text-amber-900 dark:text-amber-200" : "border-shu-400 text-sumi-600 dark:text-washi-200")">@m.Notes</p>
                 }
             }
         </div>
@@ -101,6 +115,10 @@
                         {
                             <span class="badge bg-shu-100 text-shu-700 dark:bg-shu-500/20 dark:text-shu-300">kiai</span>
                         }
+                        @if (mv.NeedsCheck)
+                        {
+                            <span class="badge bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200" title="@mv.Notes">conferir</span>
+                        }
                     </button>
                 </li>
             }
@@ -117,6 +135,15 @@
     private CancellationTokenSource? _cts;
 
     private KataMovementDto? CurrentMovement => Kata.Movements.FirstOrDefault(m => m.Number == _current);
+
+    private IReadOnlyList<int> ToCheck => [.. Kata.Movements.Where(m => m.NeedsCheck).Select(m => m.Number)];
+
+    /// <summary>Vai para o próximo movimento marcado para conferir, voltando ao primeiro depois do último.</summary>
+    private void NextToCheck()
+    {
+        var list = ToCheck;
+        GoTo(list.FirstOrDefault(n => n > _current, list[0]));
+    }
 
     private double Progress => Kata.Movements.Count == 0 ? 0 : 100.0 * _current / Kata.Movements.Count;
 
