@@ -69,6 +69,12 @@ internal sealed class KataConfiguration : IEntityTypeConfiguration<Kata>
             movement.Property(m => m.Facing).HasConversion<string>().HasMaxLength(4);
         });
         builder.Navigation(k => k.Movements).UsePropertyAccessMode(PropertyAccessMode.Field);
+        builder.ComplexProperty(k => k.Video, v =>
+        {
+            v.Property(x => x.YouTubeId).HasMaxLength(11).IsRequired();
+            v.Property(x => x.Channel).HasMaxLength(120).IsRequired();
+            v.Property(x => x.Caption).HasMaxLength(300).IsRequired();
+        });
         builder.HasCitedContent("KataCitations");
     }
 }

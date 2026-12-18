@@ -89,10 +89,34 @@ internal static class SeedKatas
                 }
             }
 
+            if (Videos.TryGetValue(seed.Slug, out var video))
+            {
+                kata.ShowVideo(video);
+            }
+
             kata.SubmitForReview();
             yield return kata;
         }
     }
+
+    private const string JkaChannel = "Japan Karate Association 公益社団法人日本空手協会";
+
+    /// <summary>
+    /// Vídeos do canal oficial da JKA no YouTube (youtube.com/@japankarateassociation2049), só onde a kata aparece inteira.
+    /// São demonstrações em campeonato, não aulas: a JKA vende o material de ensino em DVD.
+    /// </summary>
+    private static readonly Dictionary<string, KataVideo> Videos = new()
+    {
+        ["gojushiho-sho"] = new("m_w694ANE5Y", JkaChannel, "Gojūshiho Shō em campeonato da JKA.", isVertical: true),
+        ["unsu"] = new("ekoLETp6j6k", JkaChannel, "Unsu da campeã feminina de kata num campeonato da JKA.", isVertical: true),
+        ["sochin"] = new("Bu91GfKvGKE", JkaChannel, "Sōchin de um finalista masculino (4º a 8º lugar) num campeonato da JKA.", isVertical: true),
+        ["meikyo"] = new("T3dqKFnhIQ8", JkaChannel, "Meikyō da equipe masculina da República Tcheca, 2º lugar por equipes num campeonato da JKA.", isVertical: true),
+        ["bassai-sho"] = new("uKN4HX482cU", JkaChannel, "Bassai Shō em demonstração da JKA.", isVertical: true),
+    };
+
+    /// <summary>Vídeo cadastrado no código para cada kata, para atualizar bancos já existentes.</summary>
+    public static IEnumerable<(Guid KataId, KataVideo Video)> SeedVideos() =>
+        Videos.Select(pair => (SeedIds.For("kata:" + pair.Key), pair.Value));
 
     /// <summary>Passo a passo atual de cada kata que o tem, para atualizar bancos já existentes.</summary>
     public static IEnumerable<(Guid KataId, List<KataMovement> Movements)> StepByStepMovements() =>

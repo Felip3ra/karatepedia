@@ -47,6 +47,34 @@ else
     </section>
 
     <div class="container-page mt-10 space-y-10">
+        @if (_kata.Video is { } video)
+        {
+            <section>
+                <h2 class="section-title mb-6">Vídeo</h2>
+                <figure class="card overflow-hidden p-4">
+                    <div class="mx-auto overflow-hidden rounded-xl bg-sumi-950 @(video.IsVertical ? "aspect-[9/16] max-w-xs" : "aspect-video max-w-3xl")">
+                        <iframe src="@video.EmbedUrl" title="@video.Caption" class="h-full w-full" loading="lazy"
+                                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <figcaption class="mx-auto mt-3 max-w-3xl text-center text-sm text-sumi-500 dark:text-sumi-300">
+                        @video.Caption
+                        <span class="block text-xs text-sumi-400">
+                            Vídeo do canal <strong class="font-medium text-sumi-600 dark:text-washi-200">@video.Channel</strong> no YouTube ·
+                            <a href="@video.WatchUrl" target="_blank" rel="noopener noreferrer" class="link">ver no original ↗</a>
+                        </span>
+                    </figcaption>
+                </figure>
+            </section>
+        }
+        else if (_kata.StyleSlug == "shotokan")
+        {
+            <p class="rounded-xl border border-dashed border-washi-300 px-4 py-3 text-sm text-sumi-500 dark:border-sumi-700 dark:text-sumi-300">
+                🎥 Ainda não há vídeo de fonte confiável para esta kata. O material oficial de kata da JKA é vendido em DVD:
+                <a href="https://www.jka.or.jp/jka-news/dvd-5/" target="_blank" rel="noopener noreferrer" class="link">Karate-dō Kata (JKA) ↗</a>.
+            </p>
+        }
+
         @if (_kata.Movements.Count > 0)
         {
             <section>

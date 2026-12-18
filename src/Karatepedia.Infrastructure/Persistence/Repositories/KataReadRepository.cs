@@ -97,6 +97,7 @@ internal sealed class KataReadRepository(IDbContextFactory<KaratepediaDbContext>
             kata.Citations.ToDtos(sources),
             previous,
             next,
-            style.Slug.Value);
+            style.Slug.Value,
+            KataVideoDto.From(kata.Video));
     }
 }

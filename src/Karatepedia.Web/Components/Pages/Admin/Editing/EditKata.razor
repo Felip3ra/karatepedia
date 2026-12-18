@@ -51,6 +51,38 @@
             </div>
         </section>
 
+        <section class="card space-y-4 p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="text-lg font-semibold">Vídeo</h2>
+                <p class="text-xs text-sumi-400">Só YouTube, de canal confiável (federação, associação, mestre reconhecido). Deixe o link vazio para remover.</p>
+            </div>
+            <label class="block text-sm font-medium">Link do YouTube
+                <input class="input mt-1" @bind="_videoUrl" @bind:after="OnVideoUrlChanged" maxlength="300" placeholder="https://www.youtube.com/watch?v=… ou /shorts/…" />
+            </label>
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium">Canal (crédito)
+                    <input class="input mt-1" @bind="_videoChannel" maxlength="120" placeholder="Ex.: Japan Karate Association" />
+                </label>
+                <label class="text-sm font-medium">Legenda
+                    <input class="input mt-1" @bind="_videoCaption" maxlength="300" placeholder="O que o vídeo mostra" />
+                </label>
+            </div>
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" @bind="_videoVertical" /> Vídeo vertical (Shorts)
+            </label>
+            @if (!string.IsNullOrWhiteSpace(_videoUrl))
+            {
+                @if (KataVideo.ParseId(_videoUrl) is { } videoId)
+                {
+                    <p class="text-xs text-sumi-400">Vídeo reconhecido: <a href="https://www.youtube.com/watch?v=@videoId" target="_blank" rel="noopener noreferrer" class="link">@videoId ↗</a></p>
+                }
+                else
+                {
+                    <p class="text-xs text-red-600 dark:text-red-400">Esse link não é de um vídeo do YouTube.</p>
+                }
+            }
+        </section>
+
         <section class="card p-6">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-lg font-semibold">Passo a passo <span class="text-sm font-normal text-sumi-400">@_rows.Count movimentos</span></h2>
@@ -160,6 +192,10 @@
     private string _description = string.Empty;
     private string? _embusenShape;
     private int _movementCount;
+    private string _videoUrl = string.Empty;
+    private string _videoChannel = string.Empty;
+    private string _videoCaption = string.Empty;
+    private bool _videoVertical;
     private List<MovementRow> _rows = [];
     private List<CitationRow> _citations = [];
     private ReviewStatus _status;
@@ -183,9 +219,21 @@
         _description = _data.Description;
         _embusenShape = _data.EmbusenShape;
         _movementCount = _data.MovementCount;
+        _videoUrl = _data.Video?.Url ?? string.Empty;
+        _videoChannel = _data.Video?.Channel ?? string.Empty;
+        _videoCaption = _data.Video?.Caption ?? string.Empty;
+        _videoVertical = _data.Video?.IsVertical ?? false;
         _rows = [.. _data.Movements.Select(MovementRow.From)];
         _citations = CitationRow.From(_data.Citations);
         _status = _data.Status;
+    }
+
+    private void OnVideoUrlChanged()
+    {
+        if (_videoUrl.Contains("/shorts/", StringComparison.OrdinalIgnoreCase))
+        {
+            _videoVertical = true;
+        }
     }
 
     private IReadOnlyList<KataMovementDto> Preview =>
@@ -220,7 +268,8 @@
         var count = _rows.Count > 0 ? _rows.Count : _movementCount;
         var result = await Mediator.Send(new SaveKataCommand(
             Slug, _term.ToDto(), _description, _embusenShape, count,
-            [.. _rows.Select(r => r.ToInput())], CitationRow.ToInputs(_citations), _summary));
+            [.. _rows.Select(r => r.ToInput())], CitationRow.ToInputs(_citations), _summary,
+            new KataVideoInput(_videoUrl, _videoChannel, _videoCaption, _videoVertical)));
         _saving = false;
         if (result.IsFailure)
         {

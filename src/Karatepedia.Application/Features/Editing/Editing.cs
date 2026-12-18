@@ -65,6 +65,9 @@ public sealed record MovementInput(
     bool IsKiai,
     string? Notes);
 
+/// <summary>Vídeo da kata no formulário: link do YouTube, canal de origem, legenda e se é vertical (Shorts).</summary>
+public sealed record KataVideoInput(string Url, string Channel, string Caption, bool IsVertical);
+
 public sealed record KataEditDto(
     string Slug,
     string StyleName,
@@ -76,7 +79,8 @@ public sealed record KataEditDto(
     IReadOnlyList<MovementInput> Movements,
     IReadOnlyList<CitationInput> Citations,
     IReadOnlyList<TechniqueOptionDto> Techniques,
-    IReadOnlyList<SourceOptionDto> Sources);
+    IReadOnlyList<SourceOptionDto> Sources,
+    KataVideoInput? Video = null);
 
 public sealed record TechniqueEditDto(
     string Slug,
@@ -164,6 +168,32 @@ internal static class EditFlow
         }
 
         content.ShowPicture(picture.Value);
+        return Result.Success();
+    }
+
+    /// <summary>
+    /// Troca o vídeo da kata: nulo mantém o atual e link vazio remove. Só aceita YouTube, com canal e legenda.
+    /// </summary>
+    public static Result ApplyVideo(Kata kata, KataVideoInput? input)
+    {
+        if (input is null)
+        {
+            return Result.Success();
+        }
+
+        if (string.IsNullOrWhiteSpace(input.Url))
+        {
+            kata.ShowVideo(null);
+            return Result.Success();
+        }
+
+        var video = KataVideo.Create(input.Url, input.Channel, input.Caption, input.IsVertical);
+        if (video.IsFailure)
+        {
+            return Result.Failure(video.Error);
+        }
+
+        kata.ShowVideo(video.Value);
         return Result.Success();
     }
 

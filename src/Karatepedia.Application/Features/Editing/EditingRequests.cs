@@ -102,7 +102,8 @@ internal sealed class GetKataForEditHandler(IContentEditor editor) : IQueryHandl
         return new KataEditDto(
             kata.Slug.Value, await session.StyleNameAsync(kata.StyleId, cancellationToken), kata.Name.ToForm(), kata.Description,
             kata.EmbusenShape, kata.MovementCount, kata.ReviewStatus, movements, EditFlow.Citations(kata), options,
-            await EditFlow.SourceOptionsAsync(session, cancellationToken));
+            await EditFlow.SourceOptionsAsync(session, cancellationToken),
+            kata.Video is { } video ? new KataVideoInput(video.WatchUrl, video.Channel, video.Caption, video.IsVertical) : null);
     }
 }
 
@@ -114,7 +115,8 @@ public sealed record SaveKataCommand(
     int MovementCount,
     IReadOnlyList<MovementInput> Movements,
     IReadOnlyList<CitationInput> Citations,
-    string ChangeSummary) : ICommand<Result>, IRequireRole
+    string ChangeSummary,
+    KataVideoInput? Video = null) : ICommand<Result>, IRequireRole
 {
     public IReadOnlyList<string> RequiredRoles => Roles.Staff;
 }
@@ -127,6 +129,12 @@ internal sealed class SaveKataValidator : AbstractValidator<SaveKataCommand>
         RuleFor(c => c.Description).NotEmpty().WithMessage("Escreva a descrição da kata.").MaximumLength(2000);
         RuleFor(c => c.EmbusenShape).MaximumLength(40);
         RuleFor(c => c.MovementCount).InclusiveBetween(0, 200);
+        When(c => c.Video is not null && !string.IsNullOrWhiteSpace(c.Video.Url), () =>
+        {
+            RuleFor(c => c.Video!.Url).MaximumLength(300);
+            RuleFor(c => c.Video!.Channel).NotEmpty().WithMessage("Informe o canal que publicou o vídeo.").MaximumLength(120);
+            RuleFor(c => c.Video!.Caption).NotEmpty().WithMessage("Descreva o que o vídeo mostra.").MaximumLength(300);
+        });
         RuleFor(c => c.Movements).Must((c, m) => m.Count == 0 || m.Count == c.MovementCount)
             .WithMessage("O número de movimentos precisa bater com o passo a passo.");
         RuleForEach(c => c.Movements).ChildRules(m =>
@@ -165,6 +173,12 @@ internal sealed class SaveKataHandler(IContentEditor editor, ICurrentUser curren
             if (edited.IsFailure)
             {
                 return edited;
+            }
+
+            var video = EditFlow.ApplyVideo(kata, command.Video);
+            if (video.IsFailure)
+            {
+                return video;
             }
 
             if (movements.Value.Count == 0)
