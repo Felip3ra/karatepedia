@@ -1,0 +1,138 @@
+@page "/organizacoes/{Slug}/ficha/{RankId:guid}"
+@page "/organizacoes/{Slug}/exames/{ExamId:guid}"
+@attribute [Authorize]
+@using Karatepedia.Application.Features.Organizations
+@using Karatepedia.Domain.Organizations
+@inject IMediator Mediator
+
+@* Página de impressão: a ficha em branco (para levar ao exame) ou a ficha de um exame registrado. *@
+<SeoHead Title="@(_title ?? "Ficha de avaliação")" NoIndex />
+
+<div class="container-page kp-print py-10">
+    <div class="mb-6 flex flex-wrap items-center gap-3" data-noprint>
+        <a href="/organizacoes/@Slug" class="link text-sm">← Voltar à organização</a>
+        @if (_org is not null && _rank is not null)
+        {
+            <button type="button" class="btn-primary ml-auto" data-print>Imprimir ou salvar em PDF</button>
+        }
+    </div>
+
+    @if (_org is null || _rank is null)
+    {
+        <ErrorState Title="Ficha não encontrada" Message="A organização, a faixa ou o exame não existe, ou você não tem acesso a ele." />
+    }
+    else
+    {
+        <header class="border-b border-sumi-300 pb-4">
+            <p class="eyebrow">@_org.Name (@_org.Acronym)</p>
+            <h1 class="mt-2 text-3xl font-bold">Ficha de avaliação · @_rank.Name (@_rank.Grade)</h1>
+        </header>
+
+        <dl class="mt-5 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-3">
+            <div><dt class="font-semibold">Aluno</dt><dd class="kp-blank">@_member?.DisplayName</dd></div>
+            <div><dt class="font-semibold">Data</dt><dd class="kp-blank">@(_exam is null ? null : OrgLabels.Date(_exam.Date))</dd></div>
+            <div><dt class="font-semibold">Examinador</dt><dd class="kp-blank">@_exam?.RecordedBy</dd></div>
+        </dl>
+
+        @foreach (var group in _lines.GroupBy(l => l.Section))
+        {
+            <h2 class="eyebrow mt-8">@OrgLabels.Section(group.Key)</h2>
+            <table class="mt-2 w-full border-collapse text-sm">
+                <thead>
+                    <tr class="border-b border-sumi-300 text-left">
+                        <th class="py-1 pr-2 font-semibold">Item</th>
+                        @foreach (var score in Enum.GetValues<ExamScore>())
+                        {
+                            <th class="w-16 px-1 py-1 text-center text-xs font-semibold">@OrgLabels.Score(score)</th>
+                        }
+                        <th class="w-2/5 py-1 pl-2 font-semibold">Comentário</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in group)
+                    {
+                        <tr class="border-b border-sumi-200">
+                            <td class="py-2 pr-2">@line.Item</td>
+                            @foreach (var score in Enum.GetValues<ExamScore>())
+                            {
+                                <td class="px-1 py-2 text-center" aria-label="@OrgLabels.Score(score)">
+                                    <span class="kp-box">@(line.Score == score ? "✕" : null)</span>
+                                </td>
+                            }
+                            <td class="py-2 pl-2 text-sumi-600">@line.Comment</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <section class="mt-8 grid gap-6 text-sm sm:grid-cols-2">
+            <div>
+                <p class="font-semibold">Resultado</p>
+                <p class="mt-2 flex gap-6">
+                    <span><span class="kp-box">@(_exam?.Passed == true ? "✕" : null)</span> Aprovado</span>
+                    <span><span class="kp-box">@(_exam?.Passed == false ? "✕" : null)</span> Não aprovado</span>
+                </p>
+            </div>
+            <div>
+                <p class="font-semibold">Observações</p>
+                <p class="kp-blank mt-2 min-h-12">@_exam?.Notes</p>
+            </div>
+        </section>
+
+        @if (_exam is null)
+        {
+            <p class="mt-10 text-sm">Assinatura do examinador: <span class="kp-blank inline-block w-72"></span></p>
+            <p class="mt-6 text-xs text-sumi-400">
+                Conceitos: Insuficiente · Regular · Bom · Ótimo. A ficha sugere aprovação quando nenhum item fica insuficiente;
+                a decisão final é da banca.
+            </p>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    [Parameter] public Guid? RankId { get; set; }
+
+    [Parameter] public Guid? ExamId { get; set; }
+
+    private OrganizationDetailsDto? _org;
+    private RankDto? _rank;
+    private MemberDto? _member;
+    private ExamDto? _exam;
+    private string? _title;
+    private List<PrintLine> _lines = [];
+
+    private sealed record PrintLine(ExamSection Section, string Item, ExamScore? Score = null, string? Comment = null);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var org = await Mediator.Send(new GetOrganizationQuery(Slug));
+        if (org.IsFailure)
+        {
+            return;
+        }
+
+        _org = org.Value;
+        if (ExamId is { } examId)
+        {
+            // O aluno só recebe o próprio registro, então só acha os próprios exames.
+            _member = _org.Members.FirstOrDefault(m => m.Exams.Any(e => e.Id == examId));
+            _exam = _member?.Exams.First(e => e.Id == examId);
+            _rank = _org.Rank(_exam?.RankId);
+            _lines = [.. _exam?.Items.Select(i => new PrintLine(i.Section, i.Item, i.Score, i.Comment)) ?? []];
+            _title = _member is null ? null : $"Ficha de {_member.DisplayName}";
+            return;
+        }
+
+        _rank = _org.Rank(RankId);
+        var katas = await Mediator.Send(new ListKatasQuery());
+        var kataNames = katas.IsSuccess
+            ? katas.Value.ToDictionary(k => k.Slug, k => k.Romaji, StringComparer.OrdinalIgnoreCase)
+            : new Dictionary<string, string>();
+        _lines = [.. ExamSheet.For(_rank, kataNames).Select(l => new PrintLine(l.Section, l.Item))];
+        _title = _rank is null ? null : $"Ficha em branco · {_rank.Name}";
+    }
+}

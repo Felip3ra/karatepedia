@@ -102,6 +102,7 @@
                         <h3 class="text-sm font-semibold">Ficha de avaliação <span class="font-normal text-sumi-400">(opcional)</span></h3>
                         <p class="mt-1 text-xs text-sumi-400">
                             Vem do programa da faixa. Deixe "Não avaliado" no que não entrou no exame; só os itens com conceito são salvos.
+                            <a class="link" href="/organizacoes/@Org.Slug/ficha/@_examRank" target="_blank" rel="noopener">Imprimir a ficha em branco</a>
                         </p>
                         @foreach (var group in _sheet.GroupBy(r => r.Section))
                         {
@@ -223,29 +224,8 @@
         }
     }
 
-    private void BuildSheet()
-    {
-        var rank = Org.Ranks.FirstOrDefault(r => r.Id == _examRank);
-        _sheet = rank is null ? [] :
-        [
-            .. rank.Kihon.Select(k => new SheetRow(ExamSection.Kihon, k)),
-            .. rank.Katas.Select(k => new SheetRow(ExamSection.Kata, KataNames.GetValueOrDefault(k, k))),
-            .. KumiteRows(rank.Kumite),
-            .. rank.Theory.Select(t => new SheetRow(ExamSection.Theory, t)),
-        ];
-    }
-
-    /// <summary>O kumite do programa é um texto livre: o item leva a primeira frase e o texto inteiro vira dica.</summary>
-    private static IEnumerable<SheetRow> KumiteRows(string? kumite)
-    {
-        if (string.IsNullOrWhiteSpace(kumite))
-        {
-            yield break;
-        }
-
-        var name = kumite.Split('.', 2)[0].Trim();
-        yield return new SheetRow(ExamSection.Kumite, name.Length > 0 ? name : "Kumite", kumite);
-    }
+    private void BuildSheet() =>
+        _sheet = [.. ExamSheet.For(Org.Ranks.FirstOrDefault(r => r.Id == _examRank), KataNames).Select(l => new SheetRow(l.Section, l.Item, l.Hint))];
 
     private void SuggestResult()
     {
