@@ -1,0 +1,122 @@
+@page "/admin/editar/tecnica/{Slug}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@rendermode InteractiveServer
+@inject IMediator Mediator
+
+<SeoHead Title="Editar técnica" NoIndex />
+<AdminNav Title="Editar técnica" />
+
+<div class="container-page space-y-6 py-10">
+    <a href="/admin/editar" class="link text-sm">← Voltar para o conteúdo</a>
+
+    @if (_loadError is not null)
+    {
+        <ErrorState Message="@_loadError" />
+    }
+    else if (_data is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-3xl font-bold">@_term.Romaji</h2>
+            <ReviewBadge Status="_status" />
+            <a href="/tecnicas/@_data.Slug" target="_blank" class="link ml-auto text-sm">Ver no site ↗</a>
+        </div>
+
+        <section class="card space-y-4 p-6">
+            <TermFields Term="_term" />
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium">Categoria
+                    <select class="input mt-1" @bind="_category">
+                        @foreach (var category in Enum.GetValues<TechniqueCategory>())
+                        {
+                            <option value="@category">@Labels.Category(category)</option>
+                        }
+                    </select>
+                </label>
+                <label class="text-sm font-medium">Superfície de contato
+                    <input class="input mt-1" @bind="_contactSurface" maxlength="120" placeholder="Ex.: seiken" />
+                </label>
+            </div>
+            <label class="block text-sm font-medium">Resumo
+                <textarea class="input mt-1 min-h-24" @bind="_summaryText" maxlength="2000"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Execução <span class="font-normal text-sumi-400">(um passo por linha)</span>
+                <textarea class="input mt-1 min-h-36" @bind="_steps"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Erros comuns <span class="font-normal text-sumi-400">(um por linha)</span>
+                <textarea class="input mt-1 min-h-28" @bind="_errors"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Variações entre escolas
+                <textarea class="input mt-1 min-h-20" @bind="_styleNote" maxlength="1000"></textarea>
+            </label>
+        </section>
+
+        <CitationEditor Rows="_citations" Sources="_data.Sources" />
+
+        <SaveBar @bind-Summary="_change" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private TechniqueEditDto? _data;
+    private string? _loadError;
+    private TermForm _term = new();
+    private TechniqueCategory _category;
+    private string _summaryText = string.Empty;
+    private string _steps = string.Empty;
+    private string _errors = string.Empty;
+    private string? _contactSurface;
+    private string? _styleNote;
+    private List<CitationRow> _citations = [];
+    private ReviewStatus _status;
+    private string _change = string.Empty;
+    private bool _saving;
+    private string? _message;
+    private string? _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var result = await Mediator.Send(new GetTechniqueForEditQuery(Slug));
+        if (result.IsFailure)
+        {
+            _loadError = result.Error.Message;
+            return;
+        }
+
+        _data = result.Value;
+        _term = TermForm.From(_data.Name);
+        _category = _data.Category;
+        _summaryText = _data.Summary;
+        _steps = Lines.Join(_data.ExecutionSteps);
+        _errors = Lines.Join(_data.CommonErrors);
+        _contactSurface = _data.ContactSurface;
+        _styleNote = _data.StyleNote;
+        _citations = CitationRow.From(_data.Citations);
+        _status = _data.Status;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _message = null;
+        _error = null;
+        var result = await Mediator.Send(new SaveTechniqueCommand(
+            Slug, _term.ToDto(), _category, _summaryText, Lines.Split(_steps), Lines.Split(_errors),
+            _contactSurface, _styleNote, CitationRow.ToInputs(_citations), _change));
+        _saving = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        _status = ReviewStatus.PendingReview;
+        _change = string.Empty;
+        _message = "Salvo. A técnica voltou para a fila de revisão.";
+    }
+}

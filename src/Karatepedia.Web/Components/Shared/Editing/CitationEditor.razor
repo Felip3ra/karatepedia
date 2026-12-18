@@ -1,0 +1,38 @@
+@using Karatepedia.Application.Features.Editing
+@* Fontes citadas pelo conteúdo, com a localização dentro de cada uma (página, capítulo). *@
+<section class="card p-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-semibold">Fontes citadas</h2>
+        <a href="/admin/fontes/nova" target="_blank" class="link text-sm">Cadastrar nova fonte ↗</a>
+    </div>
+    <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">Todo conteúdo precisa de pelo menos uma fonte. Indique a página ou o trecho quando puder.</p>
+    <ul class="mt-4 space-y-3">
+        @foreach (var row in Rows)
+        {
+            <li class="flex flex-wrap items-end gap-3">
+                <label class="min-w-72 flex-[2] text-sm font-medium">Fonte
+                    <select class="input mt-1" @bind="row.SourceId">
+                        <option value="@Guid.Empty">Escolha…</option>
+                        @foreach (var source in Sources)
+                        {
+                            <option value="@source.Id">@source.Label</option>
+                        }
+                    </select>
+                </label>
+                <label class="min-w-40 flex-1 text-sm font-medium">Página ou trecho
+                    <input class="input mt-1" @bind="row.Locator" maxlength="120" placeholder="p. 42" />
+                </label>
+                <button type="button" class="chip" @onclick="() => Rows.Remove(row)" aria-label="Remover citação">Remover</button>
+            </li>
+        }
+    </ul>
+    <button type="button" class="chip mt-4" @onclick="Add">+ Citar outra fonte</button>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public List<CitationRow> Rows { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlyList<SourceOptionDto> Sources { get; set; } = [];
+
+    private void Add() => Rows.Add(new CitationRow());
+}

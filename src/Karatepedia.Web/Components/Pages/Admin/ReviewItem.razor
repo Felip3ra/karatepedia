@@ -31,7 +31,13 @@
                         <span class="text-sm text-sumi-500 dark:text-sumi-300">· revisado por @item.ReviewedBy</span>
                     }
                 </div>
-                <a href="@item.Url" target="_blank" rel="noopener" class="btn-ghost mt-6 inline-flex">Abrir no site ↗</a>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="@item.Url" target="_blank" rel="noopener" class="btn-ghost inline-flex">Abrir no site ↗</a>
+                    @if (Labels.EditorUrl(item.Type, item.Url) is { } editor)
+                    {
+                        <a href="@editor" class="btn-ghost inline-flex">✎ Editar</a>
+                    }
+                </div>
 
                 @if (_message is not null)
                 {

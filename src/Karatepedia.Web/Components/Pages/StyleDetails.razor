@@ -31,6 +31,7 @@ else
                     <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">Raiz: @Labels.Lineage(lineage)</span>
                 }
                 <ReviewBadge Status="_style.ReviewStatus" />
+                <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/estilo/@_style.Slug" class="badge bg-washi-100 text-sumi-700 hover:text-shu-600 dark:bg-sumi-800 dark:text-washi-200">✎ Editar</a></AuthorizeView>
             </div>
             <p class="mt-6 max-w-3xl leading-relaxed text-sumi-600 dark:text-washi-200">@_style.Description</p>
         </div>

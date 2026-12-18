@@ -1,0 +1,142 @@
+@page "/admin/editar/estilo/{Slug}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@rendermode InteractiveServer
+@inject IMediator Mediator
+
+<SeoHead Title="Editar estilo" NoIndex />
+<AdminNav Title="Editar estilo" />
+
+<div class="container-page space-y-6 py-10">
+    <a href="/admin/editar" class="link text-sm">← Voltar para o conteúdo</a>
+
+    @if (_loadError is not null)
+    {
+        <ErrorState Message="@_loadError" />
+    }
+    else if (_data is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-3xl font-bold">@_term.Romaji</h2>
+            <ReviewBadge Status="_status" />
+            <a href="/estilos/@_data.Slug" target="_blank" class="link ml-auto text-sm">Ver no site ↗</a>
+        </div>
+        <p class="text-sm text-sumi-500 dark:text-sumi-300">As katas do estilo são editadas uma a uma, em <a href="/admin/editar" class="link">Conteúdo</a>.</p>
+
+        <section class="card space-y-4 p-6">
+            <TermFields Term="_term" />
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium">Fundador (como aparece no site)
+                    <input class="input mt-1" @bind="_founder" maxlength="200" />
+                </label>
+                <label class="text-sm font-medium">Página do fundador em Mestres
+                    <select class="input mt-1" @bind="_founderSlug">
+                        <option value="">Sem link</option>
+                        @foreach (var master in _data.Masters)
+                        {
+                            <option value="@master.Slug">@master.Name</option>
+                        }
+                    </select>
+                </label>
+                <label class="text-sm font-medium">Raiz
+                    <select class="input mt-1" @bind="_lineage">
+                        <option value="">Não informada</option>
+                        @foreach (var lineage in Enum.GetValues<StyleLineage>())
+                        {
+                            <option value="@lineage">@Labels.Lineage(lineage)</option>
+                        }
+                    </select>
+                </label>
+                <label class="text-sm font-medium">Ordem na lista de estilos
+                    <input class="input mt-1" type="number" min="0" @bind="_order" />
+                </label>
+            </div>
+            <label class="block text-sm font-medium">Origem
+                <input class="input mt-1" @bind="_origin" maxlength="200" />
+            </label>
+            <label class="block text-sm font-medium">Descrição
+                <textarea class="input mt-1 min-h-32" @bind="_description" maxlength="3000"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Características <span class="font-normal text-sumi-400">(uma por linha)</span>
+                <textarea class="input mt-1 min-h-28" @bind="_traits"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Nota sobre as katas
+                <textarea class="input mt-1 min-h-20" @bind="_kataNote" maxlength="500"></textarea>
+            </label>
+        </section>
+
+        <CitationEditor Rows="_citations" Sources="_data.Sources" />
+
+        <SaveBar @bind-Summary="_change" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private StyleEditDto? _data;
+    private string? _loadError;
+    private TermForm _term = new();
+    private string _founder = string.Empty;
+    private string _founderSlug = string.Empty;
+    private string _lineage = string.Empty;
+    private int _order;
+    private string? _origin;
+    private string _description = string.Empty;
+    private string _traits = string.Empty;
+    private string? _kataNote;
+    private List<CitationRow> _citations = [];
+    private ReviewStatus _status;
+    private string _change = string.Empty;
+    private bool _saving;
+    private string? _message;
+    private string? _error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var result = await Mediator.Send(new GetStyleForEditQuery(Slug));
+        if (result.IsFailure)
+        {
+            _loadError = result.Error.Message;
+            return;
+        }
+
+        _data = result.Value;
+        _term = TermForm.From(_data.Name);
+        _founder = _data.Founder;
+        _founderSlug = _data.FounderSlug ?? string.Empty;
+        _lineage = _data.Lineage?.ToString() ?? string.Empty;
+        _order = _data.Order;
+        _origin = _data.Origin;
+        _description = _data.Description;
+        _traits = Lines.Join(_data.Traits);
+        _kataNote = _data.KataNote;
+        _citations = CitationRow.From(_data.Citations);
+        _status = _data.Status;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _message = null;
+        _error = null;
+        StyleLineage? lineage = Enum.TryParse<StyleLineage>(_lineage, out var parsed) ? parsed : null;
+        var result = await Mediator.Send(new SaveStyleCommand(
+            Slug, _term.ToDto(), _founder, _description, _order, lineage, _origin,
+            string.IsNullOrEmpty(_founderSlug) ? null : _founderSlug, _kataNote, Lines.Split(_traits),
+            CitationRow.ToInputs(_citations), _change));
+        _saving = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        _status = ReviewStatus.PendingReview;
+        _change = string.Empty;
+        _message = "Salvo. O estilo voltou para a fila de revisão.";
+    }
+}

@@ -1,0 +1,164 @@
+@page "/admin/editar"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Editar conteúdo" NoIndex />
+<AdminNav Title="Editar conteúdo" />
+
+<div class="container-page py-10">
+    <form method="get" class="flex flex-wrap items-end gap-3" data-enhance>
+        <label class="min-w-72 flex-1 text-sm font-medium">Buscar
+            <input class="input mt-1" name="q" value="@Q" placeholder="Nome em romaji, kanji ou tradução" />
+        </label>
+        <button type="submit" class="btn-primary">Buscar</button>
+        @if (!string.IsNullOrWhiteSpace(Q))
+        {
+            <a href="/admin/editar" class="btn-ghost">Limpar</a>
+        }
+    </form>
+    <p class="mt-3 text-sm text-sumi-500 dark:text-sumi-300">Toda edição volta para a fila de revisão e fica registrada no histórico.</p>
+
+    @if (_katas is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="mt-8 grid gap-8 lg:grid-cols-2">
+            <section class="card p-6 lg:row-span-2 @(_katas.Count == 0 ? "hidden" : "")">
+                <h2 class="text-lg font-semibold">Katas <span class="text-sm font-normal text-sumi-400">@_katas.Count</span></h2>
+                @foreach (var style in _katas.GroupBy(k => k.StyleName))
+                {
+                    <h3 class="eyebrow mt-5">@style.Key</h3>
+                    <ul class="mt-2 divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var kata in style)
+                        {
+                            <li class="flex items-center gap-3 py-2 text-sm">
+                                <a href="/admin/editar/kata/@kata.Slug" class="link">@kata.Romaji</a>
+                                <span class="kanji text-sumi-400">@kata.Kanji</span>
+                                @if (kata.HasStepByStep)
+                                {
+                                    <span class="text-xs text-sumi-400">passo a passo</span>
+                                }
+                                <span class="ml-auto"><ReviewBadge Status="kata.ReviewStatus" Compact /></span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+
+            @if (_styles!.Count > 0 || string.IsNullOrWhiteSpace(Q))
+            {
+                <section class="card p-6">
+                    <h2 class="text-lg font-semibold">Estilos <span class="text-sm font-normal text-sumi-400">@_styles.Count</span></h2>
+                    <ul class="mt-3 divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var style in _styles)
+                        {
+                            <li class="flex items-center gap-3 py-2 text-sm">
+                                <a href="/admin/editar/estilo/@style.Slug" class="link">@style.Name.Romaji</a>
+                                <span class="kanji text-sumi-400">@style.Name.Kanji</span>
+                                <span class="ml-auto"><ReviewBadge Status="style.ReviewStatus" Compact /></span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            @if (_masters!.Count > 0 || string.IsNullOrWhiteSpace(Q))
+            {
+                <section class="card p-6">
+                    <h2 class="text-lg font-semibold">Mestres <span class="text-sm font-normal text-sumi-400">@_masters.Count</span></h2>
+                    <ul class="mt-3 divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var master in _masters)
+                        {
+                            <li class="flex items-center gap-3 py-2 text-sm">
+                                <a href="/admin/editar/mestre/@master.Slug" class="link">@master.Name.Romaji</a>
+                                <span class="text-xs text-sumi-400">@Labels.Era(master.Era)</span>
+                                <span class="ml-auto"><ReviewBadge Status="master.ReviewStatus" Compact /></span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            @if (_techniques!.Count > 0 || string.IsNullOrWhiteSpace(Q))
+            {
+                <section class="card p-6">
+                    <h2 class="text-lg font-semibold">Técnicas <span class="text-sm font-normal text-sumi-400">@_techniques.Count</span></h2>
+                    <ul class="mt-3 divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var technique in _techniques)
+                        {
+                            <li class="flex items-center gap-3 py-2 text-sm">
+                                <a href="/admin/editar/tecnica/@technique.Slug" class="link">@technique.Name.Romaji</a>
+                                <span class="text-xs text-sumi-400">@Labels.Category(technique.Category)</span>
+                                <span class="ml-auto"><ReviewBadge Status="technique.ReviewStatus" Compact /></span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            @if (_sources!.Count > 0 || string.IsNullOrWhiteSpace(Q))
+            {
+                <section id="fontes" class="card p-6">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <h2 class="text-lg font-semibold">Fontes <span class="text-sm font-normal text-sumi-400">@_sources.Count</span></h2>
+                        <a href="/admin/fontes/nova" class="chip">+ Nova fonte</a>
+                    </div>
+                    <ul class="mt-3 divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var source in _sources)
+                        {
+                            <li class="flex items-center gap-3 py-2 text-sm">
+                                <a href="/admin/fontes/@source.Id" class="link">@source.Title</a>
+                                <span class="truncate text-xs text-sumi-400">@source.Author</span>
+                                <span class="ml-auto"><ReliabilityBadge Level="source.Reliability" /></span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            @if (_katas.Count + _styles.Count + _masters.Count + _techniques.Count + _sources.Count == 0)
+            {
+                <p class="text-sm text-sumi-500 dark:text-sumi-300 lg:col-span-2">Nada encontrado para "@Q".</p>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
+
+    private IReadOnlyList<KataSummaryDto>? _katas;
+    private IReadOnlyList<StyleSummaryDto>? _styles;
+    private IReadOnlyList<MasterSummaryDto>? _masters;
+    private IReadOnlyList<TechniqueSummaryDto>? _techniques;
+    private IReadOnlyList<SourceDto>? _sources;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var katas = await Mediator.Send(new ListKatasQuery());
+        var styles = await Mediator.Send(new ListStylesQuery());
+        var masters = await Mediator.Send(new ListMastersQuery());
+        var techniques = await Mediator.Send(new ListTechniquesQuery());
+        var sources = await Mediator.Send(new ListSourcesQuery());
+
+        _styles = Filter(styles.IsSuccess ? styles.Value : [], s => [s.Name.Romaji, s.Name.Kanji, s.Name.Translation]);
+        _katas = Filter(katas.IsSuccess ? katas.Value : [], k => [k.Romaji, k.Kanji, k.Meaning, k.StyleName]);
+        _masters = Filter(masters.IsSuccess ? masters.Value : [], m => [m.Name.Romaji, m.Name.Kanji]);
+        _techniques = Filter(techniques.IsSuccess ? techniques.Value : [], t => [t.Name.Romaji, t.Name.Kanji, t.Name.Translation]);
+        _sources = Filter(sources.IsSuccess ? sources.Value : [], s => [s.Title, s.Author]);
+    }
+
+    private List<T> Filter<T>(IEnumerable<T> items, Func<T, string?[]> fields)
+    {
+        if (string.IsNullOrWhiteSpace(Q))
+        {
+            return [.. items];
+        }
+
+        var q = Q.Trim();
+        return [.. items.Where(i => fields(i).Any(f => f is not null && f.Contains(q, StringComparison.CurrentCultureIgnoreCase)))];
+    }
+}
