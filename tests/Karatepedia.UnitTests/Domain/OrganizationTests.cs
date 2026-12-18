@@ -23,6 +23,22 @@ public sealed class OrganizationTests
     }
 
     [Fact]
+    public void Details_can_change_but_the_slug_stays()
+    {
+        var org = NewOrganization();
+
+        Assert.True(org.UpdateDetails("  Academia Teste  ", "act", "  Dojo central  ").IsSuccess);
+        Assert.Equal("Academia Teste", org.Name);
+        Assert.Equal("ACT", org.Acronym);
+        Assert.Equal("Dojo central", org.Description);
+        Assert.Equal("abt", org.Slug.Value);
+
+        Assert.True(org.UpdateDetails("Academia Teste", "ACT", " ").IsSuccess);
+        Assert.Null(org.Description);
+        Assert.Equal(OrganizationErrors.NameRequired, org.UpdateDetails(" ", "ACT", null).Error);
+    }
+
+    [Fact]
     public void The_last_responsible_cannot_leave_or_be_demoted()
     {
         var org = NewOrganization();

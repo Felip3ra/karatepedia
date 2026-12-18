@@ -85,6 +85,20 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Only_the_responsible_edits_the_details_and_they_are_saved()
+    {
+        await CreateAsync(org => org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today));
+        var command = new UpdateOrganizationCommand("abt", "Academia Brasileira Teste", "ABT", "Dojo central");
+
+        Assert.Equal(OrganizationErrors.OnlyResponsible, (await UpdateAsync(command, "aluno")).Error);
+        Assert.True((await UpdateAsync(command, "sensei")).IsSuccess);
+
+        var saved = (await GetAsync("aluno")).Value;
+        Assert.Equal("Academia Brasileira Teste", saved.Name);
+        Assert.Equal("Dojo central", saved.Description);
+    }
+
+    [Fact]
     public async Task Upgrader_adds_missing_tables_to_an_existing_database()
     {
         await using (var db = await _factory.CreateDbContextAsync(Ct))
@@ -125,6 +139,12 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
     {
         await using var repo = new OrganizationRepository(_factory);
         return await new ImportProgramHandler(new OrganizationAccess(repo, new User(userId)), repo).Handle(command, Ct);
+    }
+
+    private async Task<Result> UpdateAsync(UpdateOrganizationCommand command, string userId)
+    {
+        await using var repo = new OrganizationRepository(_factory);
+        return await new UpdateOrganizationHandler(new OrganizationAccess(repo, new User(userId)), repo).Handle(command, Ct);
     }
 
     private sealed class User(string id) : ICurrentUser
