@@ -20,7 +20,13 @@ public sealed record RankDto(
     string? Emphasis,
     IReadOnlyList<string> Theory);
 
-public sealed record ExamDto(Guid Id, Guid RankId, DateOnly Date, bool Passed, string? Notes, string RecordedBy);
+public sealed record ExamItemDto(ExamSection Section, string Item, ExamScore Score, string? Comment);
+
+public sealed record ExamDto(Guid Id, Guid RankId, DateOnly Date, bool Passed, string? Notes, string RecordedBy, IReadOnlyList<ExamItemDto> Items)
+{
+    /// <summary>Itens que pedem atenção (insuficiente ou regular), para o aluno saber o que treinar.</summary>
+    public IEnumerable<ExamItemDto> ToImprove => Items.Where(i => i.Score <= ExamScore.Fair);
+}
 
 public sealed record MemberDto(
     Guid Id,
@@ -105,5 +111,6 @@ internal sealed class GetOrganizationHandler(OrganizationAccess access)
 
     private static MemberDto ToDto(OrganizationMember m) =>
         new(m.Id, m.UserId, m.DisplayName, m.Role, m.JoinedOn, m.CurrentRankId,
-            [.. m.Exams.Select(e => new ExamDto(e.Id, e.RankId, e.Date, e.Passed, e.Notes, e.RecordedBy))]);
+            [.. m.Exams.Select(e => new ExamDto(e.Id, e.RankId, e.Date, e.Passed, e.Notes, e.RecordedBy,
+                [.. e.Items.Select(i => new ExamItemDto(i.Section, i.Item, i.Score, i.Comment))]))]);
 }

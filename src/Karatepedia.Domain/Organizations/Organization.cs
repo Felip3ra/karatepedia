@@ -11,6 +11,40 @@ public enum OrganizationRole
     Responsible = 2,
 }
 
+/// <summary>Parte do exame a que um item da ficha pertence.</summary>
+public enum ExamSection
+{
+    Kihon = 1,
+    Kata = 2,
+    Kumite = 3,
+    Theory = 4,
+}
+
+/// <summary>Conceito dado a um item da ficha de avaliação.</summary>
+public enum ExamScore
+{
+    Insufficient = 1,
+    Fair = 2,
+    Good = 3,
+    Excellent = 4,
+}
+
+/// <summary>Um item avaliado no exame (ex.: Kata · Heian Shodan · Bom), como o responsável o informa.</summary>
+public sealed record ExamItemData(ExamSection Section, string Item, ExamScore Score, string? Comment = null);
+
+/// <summary>Regra da ficha: sugere aprovação quando nenhum item ficou insuficiente.</summary>
+public static class ExamEvaluation
+{
+    public const int MaxItems = 100;
+
+    /// <summary>Resultado sugerido pela ficha, ou null quando nada foi avaliado. A decisão final é do responsável.</summary>
+    public static bool? SuggestedResult(IEnumerable<ExamScore> scores)
+    {
+        var list = scores.ToList();
+        return list.Count == 0 ? null : list.All(s => s != ExamScore.Insufficient);
+    }
+}
+
 /// <summary>Dados de uma faixa do programa, como o responsável os informa.</summary>
 public sealed record RankData(
     string Name,
@@ -234,9 +268,20 @@ public sealed class Organization : Entity
         return Result.Success();
     }
 
-    /// <summary>Registra um exame. Se aprovado, a faixa do exame vira a faixa atual do aluno.</summary>
-    public Result RecordExam(Guid memberId, Guid rankId, DateOnly date, bool passed, string? notes, string recordedBy, DateOnly today)
+    /// <summary>
+    /// Registra um exame, com a ficha de avaliação opcional. Se aprovado, a faixa do exame vira a faixa atual do aluno.
+    /// </summary>
+    public Result RecordExam(
+        Guid memberId, Guid rankId, DateOnly date, bool passed, string? notes, string recordedBy, DateOnly today,
+        IReadOnlyList<ExamItemData>? items = null)
     {
+        items ??= [];
+        if (items.Count > ExamEvaluation.MaxItems
+            || items.Any(i => string.IsNullOrWhiteSpace(i.Item) || !Enum.IsDefined(i.Section) || !Enum.IsDefined(i.Score)))
+        {
+            return Result.Failure(OrganizationErrors.InvalidExamItem);
+        }
+
         var member = _members.FirstOrDefault(m => m.Id == memberId);
         if (member is null)
         {
@@ -253,7 +298,7 @@ public sealed class Organization : Entity
             return Result.Failure(OrganizationErrors.FutureExam);
         }
 
-        member.AddExam(new ExamRecord(rankId, date, passed, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(), recordedBy));
+        member.AddExam(new ExamRecord(rankId, date, passed, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(), recordedBy, items));
         return Result.Success();
     }
 
@@ -395,19 +440,25 @@ public sealed class OrganizationRank : Entity
 
 public sealed class ExamRecord : Entity
 {
+    private readonly List<ExamItem> _items = [];
+
     private ExamRecord()
     {
         RecordedBy = string.Empty;
     }
 
-    internal ExamRecord(Guid rankId, DateOnly date, bool passed, string? notes, string recordedBy)
+    internal ExamRecord(Guid rankId, DateOnly date, bool passed, string? notes, string recordedBy, IReadOnlyList<ExamItemData> items)
     {
         RankId = rankId;
         Date = date;
         Passed = passed;
         Notes = notes;
         RecordedBy = recordedBy;
+        _items.AddRange(items.Select((item, index) => new ExamItem(index + 1, item)));
     }
+
+    /// <summary>Ficha de avaliação, na ordem em que foi preenchida. Vazia em exames registrados sem ficha.</summary>
+    public IReadOnlyList<ExamItem> Items => [.. _items.OrderBy(i => i.Order)];
 
     public Guid RankId { get; private set; }
 
@@ -418,6 +469,35 @@ public sealed class ExamRecord : Entity
     public string? Notes { get; private set; }
 
     public string RecordedBy { get; private set; }
+}
+
+/// <summary>Item da ficha de avaliação de um exame.</summary>
+public sealed class ExamItem : Entity
+{
+    private ExamItem()
+    {
+        Item = string.Empty;
+    }
+
+    internal ExamItem(int order, ExamItemData data)
+    {
+        Order = order;
+        Section = data.Section;
+        Item = data.Item.Trim();
+        Score = data.Score;
+        Comment = string.IsNullOrWhiteSpace(data.Comment) ? null : data.Comment.Trim();
+    }
+
+    public int Order { get; private set; }
+
+    public ExamSection Section { get; private set; }
+
+    /// <summary>O que foi avaliado (ex.: "Heian Shodan", "Gohon kumite").</summary>
+    public string Item { get; private set; }
+
+    public ExamScore Score { get; private set; }
+
+    public string? Comment { get; private set; }
 }
 
 public static class OrganizationErrors
@@ -431,6 +511,7 @@ public static class OrganizationErrors
     public static readonly Error RankNotFound = Error.NotFound("Organization.RankNotFound", "Faixa não encontrada no programa.");
     public static readonly Error RankInUse = Error.Conflict("Organization.RankInUse", "Há alunos com esta faixa ou com exames nela: não é possível removê-la.");
     public static readonly Error ProgramInUse = Error.Conflict("Organization.ProgramInUse", "O programa já está em uso por alunos: altere as faixas uma a uma.");
+    public static readonly Error InvalidExamItem = Error.Validation("Organization.InvalidExamItem", "A ficha tem um item sem nome ou com conceito inválido.");
     public static readonly Error FutureExam = Error.Validation("Organization.FutureExam", "A data do exame não pode estar no futuro.");
     public static readonly Error NotFound = Error.NotFound("Organization.NotFound", "Organização não encontrada.");
     public static readonly Error SlugTaken = Error.Conflict("Organization.SlugTaken", "Já existe uma organização com esta sigla.");

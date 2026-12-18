@@ -89,6 +89,38 @@ public sealed class OrganizationTests
     }
 
     [Fact]
+    public void The_sheet_suggests_passing_only_without_insufficient_items()
+    {
+        Assert.Null(ExamEvaluation.SuggestedResult([]));
+        Assert.True(ExamEvaluation.SuggestedResult([ExamScore.Fair, ExamScore.Excellent]));
+        Assert.False(ExamEvaluation.SuggestedResult([ExamScore.Good, ExamScore.Insufficient]));
+    }
+
+    [Fact]
+    public void An_exam_keeps_its_sheet_in_order_and_rejects_unnamed_items()
+    {
+        var org = NewOrganization();
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu", "heian-shodan")).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+
+        var invalid = org.RecordExam(aluno.Id, blue.Id, Today, true, null, "Sensei", Today,
+            [new ExamItemData(ExamSection.Kata, " ", ExamScore.Good)]);
+        Assert.Equal(OrganizationErrors.InvalidExamItem, invalid.Error);
+        Assert.Empty(aluno.Exams);
+
+        org.RecordExam(aluno.Id, blue.Id, Today, true, null, "Sensei", Today,
+        [
+            new ExamItemData(ExamSection.Kihon, " Oi-zuki ", ExamScore.Excellent, "  "),
+            new ExamItemData(ExamSection.Kata, "Heian Shodan", ExamScore.Fair, "Embusen saiu da linha"),
+        ]);
+
+        var items = Assert.Single(aluno.Exams).Items;
+        Assert.Equal(["Oi-zuki", "Heian Shodan"], items.Select(i => i.Item));
+        Assert.Null(items[0].Comment);
+        Assert.Equal("Embusen saiu da linha", items[1].Comment);
+    }
+
+    [Fact]
     public void Ranks_keep_their_order_and_can_be_moved()
     {
         var org = NewOrganization();

@@ -68,5 +68,21 @@ internal sealed class ExamRecordConfiguration : IEntityTypeConfiguration<ExamRec
         builder.Property(e => e.Id).ValueGeneratedNever();
         builder.Property(e => e.Notes).HasMaxLength(500);
         builder.Property(e => e.RecordedBy).HasMaxLength(120).IsRequired();
+
+        builder.HasMany(e => e.Items).WithOne().HasForeignKey("ExamId").OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(e => e.Items).UsePropertyAccessMode(PropertyAccessMode.Field);
+    }
+}
+
+internal sealed class ExamItemConfiguration : IEntityTypeConfiguration<ExamItem>
+{
+    public void Configure(EntityTypeBuilder<ExamItem> builder)
+    {
+        builder.ToTable("OrganizationExamItems");
+        builder.Property(i => i.Id).ValueGeneratedNever();
+        builder.Property(i => i.Section).HasConversion<string>().HasMaxLength(20);
+        builder.Property(i => i.Score).HasConversion<string>().HasMaxLength(20);
+        builder.Property(i => i.Item).HasMaxLength(200).IsRequired();
+        builder.Property(i => i.Comment).HasMaxLength(300);
     }
 }

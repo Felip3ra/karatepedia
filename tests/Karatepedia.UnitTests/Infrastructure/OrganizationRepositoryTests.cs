@@ -40,7 +40,8 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
             var org = (await repo.FindAsync(Slug.From("abt"), Ct))!;
             var blue = org.SaveRank(null, OrganizationTests.Rank("Faixa azul", "7º kyu", "heian-shodan")).Value;
             var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
-            org.RecordExam(aluno.Id, blue.Id, Today, true, "Ótimo kiai", "Sensei", Today);
+            org.RecordExam(aluno.Id, blue.Id, Today, true, "Ótimo kiai", "Sensei", Today,
+                [new ExamItemData(ExamSection.Kata, "Heian Shodan", ExamScore.Fair, "Rever o embusen")]);
             await repo.SaveChangesAsync(Ct);
         }
 
@@ -49,7 +50,11 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
         var member = reloaded.MemberFor("aluno")!;
         Assert.Equal(["heian-shodan"], reloaded.Ranks.Single().Katas);
         Assert.Equal(reloaded.Ranks.Single().Id, member.CurrentRankId);
-        Assert.Equal("Ótimo kiai", Assert.Single(member.Exams).Notes);
+        var exam = Assert.Single(member.Exams);
+        Assert.Equal("Ótimo kiai", exam.Notes);
+        var item = Assert.Single(exam.Items);
+        Assert.Equal((ExamSection.Kata, "Heian Shodan", ExamScore.Fair, "Rever o embusen"), (item.Section, item.Item, item.Score, item.Comment));
+        Assert.Single(Assert.Single((await GetAsync("aluno")).Value.Members).Exams.Single().ToImprove);
         Assert.Single(await check.ListAsync("aluno", Ct));
         Assert.Empty(await check.ListAsync("estranho", Ct));
     }
@@ -103,7 +108,7 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
     {
         await using (var db = await _factory.CreateDbContextAsync(Ct))
         {
-            foreach (var table in new[] { "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
+            foreach (var table in new[] { "OrganizationExamItems", "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
             {
 #pragma warning disable EF1002
                 await db.Database.ExecuteSqlRawAsync($"DROP TABLE \"{table}\"", Ct);
