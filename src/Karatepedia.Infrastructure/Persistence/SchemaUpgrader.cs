@@ -12,23 +12,29 @@ namespace Karatepedia.Infrastructure.Persistence;
 /// </summary>
 internal static partial class SchemaUpgrader
 {
+    /// <summary>
+    /// Cria as tabelas que faltam, depois as colunas novas das tabelas existentes e só então os índices,
+    /// porque um índice novo pode usar uma coluna que ainda não existe no banco antigo.
+    /// </summary>
     public static async Task UpgradeAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
     {
         await AddMissingTablesAsync(db, cancellationToken);
         await AddMissingColumnsAsync(db, cancellationToken);
+        await AddMissingIndexesAsync(db, cancellationToken);
     }
 
-    public static async Task AddMissingTablesAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    public static Task AddMissingTablesAsync(KaratepediaDbContext db, CancellationToken cancellationToken) =>
+        RunCreateScriptAsync(db, CreateTable(), "CREATE TABLE IF NOT EXISTS ", cancellationToken);
+
+    public static Task AddMissingIndexesAsync(KaratepediaDbContext db, CancellationToken cancellationToken) =>
+        RunCreateScriptAsync(db, CreateIndex(), "CREATE $1INDEX IF NOT EXISTS ", cancellationToken);
+
+    private static async Task RunCreateScriptAsync(KaratepediaDbContext db, Regex statementStart, string replacement, CancellationToken cancellationToken)
     {
         var script = db.Database.GenerateCreateScript();
-        foreach (var statement in script.Split(';').Select(s => s.Trim()).Where(s => s.Length > 0))
+        foreach (var statement in script.Split(';').Select(s => s.Trim()).Where(s => statementStart.IsMatch(s)))
         {
-            var idempotent = CreateTable().Replace(statement, "CREATE TABLE IF NOT EXISTS ", 1);
-            idempotent = CreateIndex().Replace(idempotent, "CREATE $1INDEX IF NOT EXISTS ", 1);
-            if (idempotent.StartsWith("CREATE", StringComparison.Ordinal) && idempotent.Contains("IF NOT EXISTS", StringComparison.Ordinal))
-            {
-                await ExecuteAsync(db, idempotent, cancellationToken);
-            }
+            await ExecuteAsync(db, statementStart.Replace(statement, replacement, 1), cancellationToken);
         }
     }
 
