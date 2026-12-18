@@ -276,30 +276,82 @@ public sealed class Organization : Entity
         IReadOnlyList<ExamItemData>? items = null)
     {
         items ??= [];
-        if (items.Count > ExamEvaluation.MaxItems
-            || items.Any(i => string.IsNullOrWhiteSpace(i.Item) || !Enum.IsDefined(i.Section) || !Enum.IsDefined(i.Score)))
+        var member = _members.FirstOrDefault(m => m.Id == memberId);
+        var invalid = ValidateExam(member, rankId, date, today, items);
+        if (invalid is not null)
         {
-            return Result.Failure(OrganizationErrors.InvalidExamItem);
+            return Result.Failure(invalid);
         }
 
+        member!.AddExam(new ExamRecord(rankId, date, passed, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(), recordedBy, items));
+        return Result.Success();
+    }
+
+    /// <summary>
+    /// Corrige um exame registrado: troca faixa, data, resultado, observações e ficha.
+    /// A faixa atual do aluno é recalculada como se o exame tivesse sido registrado já certo.
+    /// </summary>
+    public Result CorrectExam(
+        Guid memberId, Guid examId, Guid rankId, DateOnly date, bool passed, string? notes, string recordedBy, DateOnly today,
+        IReadOnlyList<ExamItemData>? items = null)
+    {
+        items ??= [];
+        var member = _members.FirstOrDefault(m => m.Id == memberId);
+        var exam = member?.Exams.FirstOrDefault(e => e.Id == examId);
+        if (member is not null && exam is null)
+        {
+            return Result.Failure(OrganizationErrors.ExamNotFound);
+        }
+
+        var invalid = ValidateExam(member, rankId, date, today, items);
+        if (invalid is not null)
+        {
+            return Result.Failure(invalid);
+        }
+
+        member!.RemoveExam(exam!);
+        member.AddExam(new ExamRecord(rankId, date, passed, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(), recordedBy, items));
+        return Result.Success();
+    }
+
+    /// <summary>Apaga um exame registrado por engano. A faixa atual volta a seguir o exame aprovado mais recente.</summary>
+    public Result RemoveExam(Guid memberId, Guid examId)
+    {
         var member = _members.FirstOrDefault(m => m.Id == memberId);
         if (member is null)
         {
             return Result.Failure(OrganizationErrors.MemberNotFound);
         }
 
+        var exam = member.Exams.FirstOrDefault(e => e.Id == examId);
+        if (exam is null)
+        {
+            return Result.Failure(OrganizationErrors.ExamNotFound);
+        }
+
+        member.RemoveExam(exam);
+        return Result.Success();
+    }
+
+    private Error? ValidateExam(OrganizationMember? member, Guid rankId, DateOnly date, DateOnly today, IReadOnlyList<ExamItemData> items)
+    {
+        if (items.Count > ExamEvaluation.MaxItems
+            || items.Any(i => string.IsNullOrWhiteSpace(i.Item) || !Enum.IsDefined(i.Section) || !Enum.IsDefined(i.Score)))
+        {
+            return OrganizationErrors.InvalidExamItem;
+        }
+
+        if (member is null)
+        {
+            return OrganizationErrors.MemberNotFound;
+        }
+
         if (_ranks.All(r => r.Id != rankId))
         {
-            return Result.Failure(OrganizationErrors.RankNotFound);
+            return OrganizationErrors.RankNotFound;
         }
 
-        if (date > today)
-        {
-            return Result.Failure(OrganizationErrors.FutureExam);
-        }
-
-        member.AddExam(new ExamRecord(rankId, date, passed, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(), recordedBy, items));
-        return Result.Success();
+        return date > today ? OrganizationErrors.FutureExam : null;
     }
 
     /// <summary>Define a faixa atual sem exame (ex.: aluno que já chegou graduado).</summary>
@@ -363,9 +415,20 @@ public sealed class OrganizationMember : Entity
         _exams.Add(exam);
 
         // A faixa atual acompanha o exame aprovado mais recente.
-        CurrentRankId = _exams.Where(e => e.Passed).OrderByDescending(e => e.Date).Select(e => (Guid?)e.RankId).FirstOrDefault()
-            ?? CurrentRankId;
+        CurrentRankId = LatestPassedRank() ?? CurrentRankId;
     }
+
+    internal void RemoveExam(ExamRecord exam)
+    {
+        _exams.Remove(exam);
+
+        // Sem o exame, a faixa volta a ser a do aprovado mais recente. Se não sobrou nenhum e a faixa atual
+        // tinha vindo deste exame, o aluno fica sem faixa; uma faixa definida à mão (sem exame) é mantida.
+        CurrentRankId = LatestPassedRank() ?? (exam.Passed && CurrentRankId == exam.RankId ? null : CurrentRankId);
+    }
+
+    private Guid? LatestPassedRank() =>
+        _exams.Where(e => e.Passed).OrderByDescending(e => e.Date).Select(e => (Guid?)e.RankId).FirstOrDefault();
 }
 
 public sealed class OrganizationRank : Entity
@@ -511,6 +574,7 @@ public static class OrganizationErrors
     public static readonly Error RankNotFound = Error.NotFound("Organization.RankNotFound", "Faixa não encontrada no programa.");
     public static readonly Error RankInUse = Error.Conflict("Organization.RankInUse", "Há alunos com esta faixa ou com exames nela: não é possível removê-la.");
     public static readonly Error ProgramInUse = Error.Conflict("Organization.ProgramInUse", "O programa já está em uso por alunos: altere as faixas uma a uma.");
+    public static readonly Error ExamNotFound = Error.NotFound("Organization.ExamNotFound", "Exame não encontrado.");
     public static readonly Error InvalidExamItem = Error.Validation("Organization.InvalidExamItem", "A ficha tem um item sem nome ou com conceito inválido.");
     public static readonly Error FutureExam = Error.Validation("Organization.FutureExam", "A data do exame não pode estar no futuro.");
     public static readonly Error NotFound = Error.NotFound("Organization.NotFound", "Organização não encontrada.");

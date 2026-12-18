@@ -121,6 +121,45 @@ public sealed class OrganizationTests
     }
 
     [Fact]
+    public void Removing_or_correcting_an_exam_recomputes_the_current_rank()
+    {
+        var org = NewOrganization();
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu")).Value;
+        var yellow = org.SaveRank(null, Rank("Faixa amarela", "6º kyu")).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+        org.RecordExam(aluno.Id, blue.Id, Today.AddMonths(-6), true, null, "Sensei", Today);
+        org.RecordExam(aluno.Id, yellow.Id, Today, true, null, "Sensei", Today);
+        var wrong = aluno.Exams.First(e => e.RankId == yellow.Id);
+
+        Assert.True(org.CorrectExam(aluno.Id, wrong.Id, yellow.Id, Today, false, "Kata incompleta", "Sensei", Today,
+            [new ExamItemData(ExamSection.Kata, "Heian Nidan", ExamScore.Insufficient)]).IsSuccess);
+        Assert.Equal(blue.Id, aluno.CurrentRankId);
+        var corrected = aluno.Exams.First(e => e.RankId == yellow.Id);
+        Assert.False(corrected.Passed);
+        Assert.Single(corrected.Items);
+
+        Assert.True(org.RemoveExam(aluno.Id, corrected.Id).IsSuccess);
+        Assert.True(org.RemoveExam(aluno.Id, aluno.Exams.Single().Id).IsSuccess);
+        Assert.Null(aluno.CurrentRankId);
+        Assert.Equal(OrganizationErrors.ExamNotFound, org.RemoveExam(aluno.Id, Guid.NewGuid()).Error);
+    }
+
+    [Fact]
+    public void Removing_an_exam_keeps_a_rank_set_by_hand()
+    {
+        var org = NewOrganization();
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu")).Value;
+        var yellow = org.SaveRank(null, Rank("Faixa amarela", "6º kyu")).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+        org.SetCurrentRank(aluno.Id, yellow.Id);
+        org.RecordExam(aluno.Id, blue.Id, Today, false, null, "Sensei", Today);
+
+        org.RemoveExam(aluno.Id, aluno.Exams.Single().Id);
+
+        Assert.Equal(yellow.Id, aluno.CurrentRankId);
+    }
+
+    [Fact]
     public void Ranks_keep_their_order_and_can_be_moved()
     {
         var org = NewOrganization();

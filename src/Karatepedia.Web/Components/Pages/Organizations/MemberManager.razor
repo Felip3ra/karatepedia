@@ -60,6 +60,10 @@
             @if (_examFor == member.Id)
             {
                 <div class="mt-4 grid gap-3 rounded-xl bg-washi-100 p-4 sm:grid-cols-[1fr_10rem_auto] dark:bg-sumi-900">
+                    @if (_correcting is not null)
+                    {
+                        <p class="text-sm font-semibold sm:col-span-3">Corrigindo o exame de @_correctingLabel</p>
+                    }
                     <label class="text-sm font-medium">Faixa
                         <select class="input mt-1 w-full" @bind="_examRank" @bind:after="BuildSheet">
                             @foreach (var r in Org.Ranks)
@@ -121,8 +125,8 @@
                         <input class="input mt-1 w-full" @bind="_examNotes" maxlength="500" />
                     </label>
                     <div class="flex gap-3 sm:col-span-3">
-                        <button type="button" class="btn-primary" @onclick="() => RecordAsync(member)">Salvar exame</button>
-                        <button type="button" class="btn-ghost" @onclick="() => _examFor = null">Cancelar</button>
+                        <button type="button" class="btn-primary" @onclick="() => RecordAsync(member)">@(_correcting is null ? "Salvar exame" : "Salvar correção")</button>
+                        <button type="button" class="btn-ghost" @onclick="CloseExam">Cancelar</button>
                     </div>
                     <p class="text-xs text-sumi-400 sm:col-span-3">Exame aprovado muda a faixa atual do aluno. Para quem já chegou graduado, registre o exame anterior com a data aproximada.</p>
                 </div>
@@ -136,7 +140,7 @@
                 }
                 else
                 {
-                    <ExamHistory Org="Org" Exams="member.Exams" />
+                    <ExamHistory Org="Org" Exams="member.Exams" OnCorrect="exam => OpenCorrection(member, exam)" OnRemove="exam => RemoveExam(member, exam)" />
                 }
             }
         </li>
@@ -151,6 +155,8 @@
     private string _email = string.Empty;
     private OrganizationRole _role = OrganizationRole.Member;
     private Guid? _examFor;
+    private Guid? _correcting;
+    private string? _correctingLabel;
     private Guid? _historyFor;
     private Guid? _confirmRemove;
     private Guid _examRank;
@@ -260,6 +266,7 @@
         var current = Org.Rank(member.CurrentRankId);
         var next = current is null ? Org.Ranks.FirstOrDefault() : Org.Ranks.FirstOrDefault(r => r.Order > current.Order) ?? current;
         _examFor = member.Id;
+        _correcting = null;
         _examRank = next?.Id ?? Guid.Empty;
         _examDate = Labels.Today();
         _examPassed = true;
@@ -267,12 +274,57 @@
         BuildSheet();
     }
 
+    /// <summary>Abre o formulário com os dados do exame, inclusive a ficha, para corrigir.</summary>
+    private void OpenCorrection(MemberDto member, ExamDto exam)
+    {
+        _examFor = member.Id;
+        _correcting = exam.Id;
+        _correctingLabel = exam.Date.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        _examRank = exam.RankId;
+        _examDate = exam.Date;
+        _examPassed = exam.Passed;
+        _examNotes = exam.Notes;
+        BuildSheet();
+        foreach (var item in exam.Items)
+        {
+            var row = _sheet.FirstOrDefault(r => r.Section == item.Section && r.Item == item.Item && r.Score is null);
+            if (row is null)
+            {
+                row = new SheetRow(item.Section, item.Item);
+                _sheet.Add(row);
+            }
+
+            row.Score = item.Score;
+            row.Comment = item.Comment;
+        }
+    }
+
+    private void CloseExam()
+    {
+        _examFor = null;
+        _correcting = null;
+    }
+
+    private async Task RemoveExam(MemberDto member, ExamDto exam)
+    {
+        await OnCommand((new RemoveExamCommand(Org.Slug, member.Id, exam.Id), $"Exame de {member.DisplayName} apagado."));
+        if (_correcting == exam.Id)
+        {
+            CloseExam();
+        }
+    }
+
     private async Task RecordAsync(MemberDto member)
     {
-        if (await OnCommand((new RecordExamCommand(Org.Slug, member.Id, _examRank, _examDate, _examPassed, _examNotes,
-            [.. _sheet.Where(r => r.Score is not null).Select(r => new ExamItemData(r.Section, r.Item, r.Score!.Value, r.Comment))]), $"Exame de {member.DisplayName} registrado.")))
+        IReadOnlyList<ExamItemData> items =
+            [.. _sheet.Where(r => r.Score is not null).Select(r => new ExamItemData(r.Section, r.Item, r.Score!.Value, r.Comment))];
+        IOrganizationCommand command = _correcting is { } examId
+            ? new CorrectExamCommand(Org.Slug, member.Id, examId, _examRank, _examDate, _examPassed, _examNotes, items)
+            : new RecordExamCommand(Org.Slug, member.Id, _examRank, _examDate, _examPassed, _examNotes, items);
+        var success = _correcting is null ? $"Exame de {member.DisplayName} registrado." : $"Exame de {member.DisplayName} corrigido.";
+        if (await OnCommand((command, success)))
         {
-            _examFor = null;
+            CloseExam();
         }
     }
 }
