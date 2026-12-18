@@ -55,7 +55,18 @@ public sealed record RankData(
     IReadOnlyList<string> Kihon,
     string? Kumite,
     string? Emphasis,
-    IReadOnlyList<string> Theory);
+    IReadOnlyList<string> Theory,
+    int? MinMonths = null);
+
+/// <summary>
+/// Próximo exame de um aluno: a faixa seguinte e a partir de quando ele cumpre o tempo mínimo.
+/// EligibleFrom nulo = a faixa não tem tempo mínimo cadastrado.
+/// </summary>
+public sealed record ExamEligibility(Guid NextRankId, DateOnly Since, DateOnly? EligibleFrom)
+{
+    /// <summary>Cumpre o tempo mínimo na data. Sem mínimo cadastrado não há como saber: devolve false.</summary>
+    public bool IsEligibleOn(DateOnly today) => EligibleFrom is { } from && from <= today;
+}
 
 /// <summary>
 /// Organização (associação ou dojo) com membros e um programa de faixas próprio.
@@ -372,6 +383,24 @@ public sealed class Organization : Entity
         return Result.Success();
     }
 
+    /// <summary>
+    /// Próximo exame do aluno. O tempo conta desde o último exame aprovado (ou da entrada na organização,
+    /// para quem ainda não tem exame aprovado). Nulo quando o aluno já está na última faixa.
+    /// </summary>
+    public ExamEligibility? NextExamFor(OrganizationMember member)
+    {
+        var ordered = Ranks;
+        var current = ordered.FirstOrDefault(r => r.Id == member.CurrentRankId);
+        var next = current is null ? (ordered.Count > 0 ? ordered[0] : null) : ordered.FirstOrDefault(r => r.Order > current.Order);
+        if (next is null)
+        {
+            return null;
+        }
+
+        var since = member.Exams.Where(e => e.Passed).Select(e => (DateOnly?)e.Date).Max() ?? member.JoinedOn;
+        return new ExamEligibility(next.Id, since, next.MinMonths is { } months ? since.AddMonths(months) : null);
+    }
+
     private bool IsLastResponsible(OrganizationMember member) =>
         member.Role == OrganizationRole.Responsible && _members.Count(m => m.Role == OrganizationRole.Responsible) == 1;
 }
@@ -474,6 +503,9 @@ public sealed class OrganizationRank : Entity
 
     public IReadOnlyList<string> Theory => _theory.AsReadOnly();
 
+    /// <summary>Tempo mínimo, em meses, na faixa anterior para prestar exame para esta. Nulo = sem mínimo.</summary>
+    public int? MinMonths { get; private set; }
+
     internal void SetOrder(int order) => Order = order;
 
     internal void Update(RankData data)
@@ -482,6 +514,7 @@ public sealed class OrganizationRank : Entity
         Grade = data.Grade.Trim();
         BeltColor = IsHexColor(data.BeltColor) ? data.BeltColor.ToLowerInvariant() : "#d6d3d1";
         Requirements = Clean(data.Requirements);
+        MinMonths = data.MinMonths is > 0 and <= 240 ? data.MinMonths : null;
         Kumite = Clean(data.Kumite);
         Emphasis = Clean(data.Emphasis);
         Replace(_katas, data.Katas);

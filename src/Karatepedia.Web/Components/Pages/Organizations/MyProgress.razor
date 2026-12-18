@@ -24,6 +24,23 @@
         }
         else
         {
+            @if (me.NextExam is { } eligibility)
+            {
+                <p class="mt-3 rounded-lg px-3 py-2 text-sm @(eligibility.IsEligibleOn(Labels.Today()) ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-washi-100 text-sumi-600 dark:bg-sumi-900 dark:text-sumi-300")">
+                    @if (eligibility.EligibleFrom is null)
+                    {
+                        <text>Sem tempo mínimo cadastrado: combine a data com seu sensei.</text>
+                    }
+                    else if (eligibility.IsEligibleOn(Labels.Today()))
+                    {
+                        <text>Você já cumpre o tempo mínimo (desde @OrgLabels.Date(eligibility.EligibleFrom.Value)). Fale com seu sensei sobre o exame.</text>
+                    }
+                    else
+                    {
+                        <text>Tempo mínimo cumprido a partir de @OrgLabels.Date(eligibility.EligibleFrom.Value).</text>
+                    }
+                </p>
+            }
             <div class="mt-3"><RankDetails Rank="next" KataNames="KataNames" /></div>
         }
     </section>

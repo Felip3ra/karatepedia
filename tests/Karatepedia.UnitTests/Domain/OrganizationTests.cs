@@ -160,6 +160,36 @@ public sealed class OrganizationTests
     }
 
     [Fact]
+    public void Next_exam_counts_the_minimum_time_since_the_last_passed_exam()
+    {
+        var org = NewOrganization();
+        var white = org.SaveRank(null, Rank("Faixa branca", "8º kyu") with { MinMonths = 2 }).Value;
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu") with { MinMonths = 3 }).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+
+        var first = org.NextExamFor(aluno)!;
+        Assert.Equal((white.Id, Today.AddMonths(2)), (first.NextRankId, first.EligibleFrom));
+        Assert.False(first.IsEligibleOn(Today));
+
+        org.RecordExam(aluno.Id, white.Id, Today.AddMonths(-4), true, null, "Sensei", Today);
+        var second = org.NextExamFor(aluno)!;
+        Assert.Equal(blue.Id, second.NextRankId);
+        Assert.Equal(Today.AddMonths(-1), second.EligibleFrom);
+        Assert.True(second.IsEligibleOn(Today));
+
+        org.RecordExam(aluno.Id, blue.Id, Today, true, null, "Sensei", Today);
+        Assert.Null(org.NextExamFor(aluno));
+    }
+
+    [Theory]
+    [InlineData("Mínimo de 2 meses de treino", 2)]
+    [InlineData("Mínimo de 3 meses de treino (até 12 anos)", 3)]
+    [InlineData("1 ano na faixa anterior", 12)]
+    [InlineData("Sem prazo", null)]
+    public void Import_reads_the_minimum_time_from_old_requirements(string text, int? months) =>
+        Assert.Equal(months, Karatepedia.Application.Features.Organizations.ImportProgramHandler.MinMonthsFrom(text));
+
+    [Fact]
     public void Ranks_keep_their_order_and_can_be_moved()
     {
         var org = NewOrganization();

@@ -18,7 +18,8 @@ public sealed record RankDto(
     IReadOnlyList<string> Kihon,
     string? Kumite,
     string? Emphasis,
-    IReadOnlyList<string> Theory);
+    IReadOnlyList<string> Theory,
+    int? MinMonths);
 
 public sealed record ExamItemDto(ExamSection Section, string Item, ExamScore Score, string? Comment);
 
@@ -35,7 +36,8 @@ public sealed record MemberDto(
     OrganizationRole Role,
     DateOnly JoinedOn,
     Guid? CurrentRankId,
-    IReadOnlyList<ExamDto> Exams);
+    IReadOnlyList<ExamDto> Exams,
+    ExamEligibility? NextExam);
 
 /// <summary>
 /// O que o usuário pode ver da organização. O responsável recebe todos os membros;
@@ -103,14 +105,15 @@ internal sealed class GetOrganizationHandler(OrganizationAccess access)
             me.Role,
             me.Id,
             [.. organization.Ranks.Select(ToDto)],
-            [.. visibleMembers.OrderByDescending(m => m.Role).ThenBy(m => m.DisplayName, StringComparer.CurrentCulture).Select(ToDto)]);
+            [.. visibleMembers.OrderByDescending(m => m.Role).ThenBy(m => m.DisplayName, StringComparer.CurrentCulture).Select(m => ToDto(organization, m))]);
     }
 
     internal static RankDto ToDto(OrganizationRank r) =>
-        new(r.Id, r.Order, r.Name, r.Grade, r.BeltColor, r.Requirements, r.Katas, r.Kihon, r.Kumite, r.Emphasis, r.Theory);
+        new(r.Id, r.Order, r.Name, r.Grade, r.BeltColor, r.Requirements, r.Katas, r.Kihon, r.Kumite, r.Emphasis, r.Theory, r.MinMonths);
 
-    private static MemberDto ToDto(OrganizationMember m) =>
+    private static MemberDto ToDto(Organization organization, OrganizationMember m) =>
         new(m.Id, m.UserId, m.DisplayName, m.Role, m.JoinedOn, m.CurrentRankId,
             [.. m.Exams.Select(e => new ExamDto(e.Id, e.RankId, e.Date, e.Passed, e.Notes, e.RecordedBy,
-                [.. e.Items.Select(i => new ExamItemDto(i.Section, i.Item, i.Score, i.Comment))]))]);
+                [.. e.Items.Select(i => new ExamItemDto(i.Section, i.Item, i.Score, i.Comment))]))],
+            m.Role == OrganizationRole.Member ? organization.NextExamFor(m) : null);
 }

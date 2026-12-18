@@ -34,6 +34,8 @@ internal static class OrgLabels
         _ => "text-sky-700 dark:text-sky-300",
     };
 
+    public static string Date(DateOnly date) => date.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+
     public static string Lines(IEnumerable<string> items) => string.Join('\n', items);
 
     public static string[] Split(string? text) =>
