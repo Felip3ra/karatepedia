@@ -1,0 +1,140 @@
+using Karatepedia.Application.Abstractions;
+using Karatepedia.Application.Features.Organizations;
+using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Organizations;
+using Karatepedia.Infrastructure.Persistence;
+using Karatepedia.Infrastructure.Persistence.Repositories;
+using Karatepedia.Infrastructure.Persistence.Seed;
+using Karatepedia.UnitTests.Domain;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+namespace Karatepedia.UnitTests.Infrastructure;
+
+/// <summary>Organizações contra SQLite em memória: mapeamento, unidade de trabalho e regras de acesso.</summary>
+public sealed class OrganizationRepositoryTests : IAsyncLifetime
+{
+    private static readonly DateOnly Today = new(2026, 12, 18);
+    private readonly SqliteConnection _connection = new("DataSource=:memory:");
+    private IDbContextFactory<KaratepediaDbContext> _factory = null!;
+
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    public async ValueTask InitializeAsync()
+    {
+        await _connection.OpenAsync(Ct);
+        _factory = new Factory(new DbContextOptionsBuilder<KaratepediaDbContext>().UseSqlite(_connection).Options);
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        await DataSeeder.SeedAsync(db, Ct);
+    }
+
+    public async ValueTask DisposeAsync() => await _connection.DisposeAsync();
+
+    [Fact]
+    public async Task Changes_to_a_loaded_organization_are_saved_as_new_rows()
+    {
+        await CreateAsync();
+
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            var org = (await repo.FindAsync(Slug.From("abt"), Ct))!;
+            var blue = org.SaveRank(null, OrganizationTests.Rank("Faixa azul", "7º kyu", "heian-shodan")).Value;
+            var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+            org.RecordExam(aluno.Id, blue.Id, Today, true, "Ótimo kiai", "Sensei", Today);
+            await repo.SaveChangesAsync(Ct);
+        }
+
+        await using var check = new OrganizationRepository(_factory);
+        var reloaded = (await check.FindAsync(Slug.From("abt"), Ct))!;
+        var member = reloaded.MemberFor("aluno")!;
+        Assert.Equal(["heian-shodan"], reloaded.Ranks.Single().Katas);
+        Assert.Equal(reloaded.Ranks.Single().Id, member.CurrentRankId);
+        Assert.Equal("Ótimo kiai", Assert.Single(member.Exams).Notes);
+        Assert.Single(await check.ListAsync("aluno", Ct));
+        Assert.Empty(await check.ListAsync("estranho", Ct));
+    }
+
+    [Fact]
+    public async Task Members_see_only_themselves_and_outsiders_see_nothing()
+    {
+        await CreateAsync(org => org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today));
+
+        var asStudent = await GetAsync("aluno");
+        Assert.Equal(OrganizationRole.Member, asStudent.Value.MyRole);
+        Assert.Equal("aluno", Assert.Single(asStudent.Value.Members).UserId);
+
+        var asSensei = await GetAsync("sensei");
+        Assert.Equal(2, asSensei.Value.Members.Count);
+
+        Assert.Equal(OrganizationErrors.NotFound, (await GetAsync("estranho")).Error);
+    }
+
+    [Fact]
+    public async Task Only_the_responsible_changes_the_program()
+    {
+        await CreateAsync(org => org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today));
+        var command = new ImportProgramCommand("abt", """{"ranks":[{"name":"Faixa azul","grade":"7º kyu","beltColor":"#2563eb","katas":["heian-shodan"]}]}""");
+
+        var denied = await ImportAsync(command, "aluno");
+        var allowed = await ImportAsync(command, "sensei");
+
+        Assert.Equal(OrganizationErrors.OnlyResponsible, denied.Error);
+        Assert.True(allowed.IsSuccess);
+        Assert.Equal("Faixa azul", Assert.Single((await GetAsync("sensei")).Value.Ranks).Name);
+        Assert.Equal(OrganizationCommandErrors.InvalidImport, (await ImportAsync(command with { Json = "{" }, "sensei")).Error);
+    }
+
+    [Fact]
+    public async Task Upgrader_adds_missing_tables_to_an_existing_database()
+    {
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            foreach (var table in new[] { "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
+            {
+#pragma warning disable EF1002
+                await db.Database.ExecuteSqlRawAsync($"DROP TABLE \"{table}\"", Ct);
+#pragma warning restore EF1002
+            }
+
+            await SchemaUpgrader.AddMissingTablesAsync(db, Ct);
+            Assert.True(await db.Styles.AnyAsync(Ct));
+        }
+
+        await CreateAsync();
+        await using var repo = new OrganizationRepository(_factory);
+        Assert.NotNull(await repo.FindAsync(Slug.From("abt"), Ct));
+    }
+
+    private async Task CreateAsync(Action<Organization>? setup = null)
+    {
+        await using var repo = new OrganizationRepository(_factory);
+        Assert.False(await repo.ExistsAsync(Slug.From("abt"), Ct));
+        var org = OrganizationTests.NewOrganization();
+        setup?.Invoke(org);
+        repo.Add(org);
+        await repo.SaveChangesAsync(Ct);
+    }
+
+    private async Task<Result<OrganizationDetailsDto>> GetAsync(string userId)
+    {
+        await using var repo = new OrganizationRepository(_factory);
+        return await new GetOrganizationHandler(new OrganizationAccess(repo, new User(userId))).Handle(new GetOrganizationQuery("abt"), Ct);
+    }
+
+    private async Task<Result> ImportAsync(ImportProgramCommand command, string userId)
+    {
+        await using var repo = new OrganizationRepository(_factory);
+        return await new ImportProgramHandler(new OrganizationAccess(repo, new User(userId)), repo).Handle(command, Ct);
+    }
+
+    private sealed class User(string id) : ICurrentUser
+    {
+        public Task<CurrentUserInfo?> GetAsync(CancellationToken cancellationToken) =>
+            Task.FromResult<CurrentUserInfo?>(new CurrentUserInfo(id, id, new HashSet<string>()));
+    }
+
+    private sealed class Factory(DbContextOptions<KaratepediaDbContext> options) : IDbContextFactory<KaratepediaDbContext>
+    {
+        public KaratepediaDbContext CreateDbContext() => new(options);
+    }
+}

@@ -12,6 +12,8 @@ public interface IUserDirectory
 {
     Task<IReadOnlyList<UserDto>> ListAsync(CancellationToken cancellationToken);
 
+    Task<UserDto?> FindByEmailAsync(string email, CancellationToken cancellationToken);
+
     Task<Result> SetRoleAsync(string userId, string role, bool enabled, CancellationToken cancellationToken);
 
     Task<int> CountInRoleAsync(string role, CancellationToken cancellationToken);

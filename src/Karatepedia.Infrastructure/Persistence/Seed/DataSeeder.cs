@@ -9,6 +9,7 @@ internal static class DataSeeder
     public static async Task SeedAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
     {
         await db.Database.EnsureCreatedAsync(cancellationToken);
+        await SchemaUpgrader.AddMissingTablesAsync(db, cancellationToken);
         if (await db.Styles.AnyAsync(cancellationToken))
         {
             return;

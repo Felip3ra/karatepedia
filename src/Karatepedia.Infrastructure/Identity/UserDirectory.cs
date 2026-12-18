@@ -21,6 +21,12 @@ internal sealed class UserDirectory(UserManager<AppUser> users, RoleManager<Iden
         return result;
     }
 
+    public async Task<UserDto?> FindByEmailAsync(string email, CancellationToken cancellationToken)
+    {
+        var user = await users.FindByEmailAsync(email.Trim());
+        return user is null ? null : new UserDto(user.Id, user.Email ?? string.Empty, user.DisplayName, [.. (await users.GetRolesAsync(user)).Order()]);
+    }
+
     public async Task<Result> SetRoleAsync(string userId, string role, bool enabled, CancellationToken cancellationToken)
     {
         var user = await users.FindByIdAsync(userId);
