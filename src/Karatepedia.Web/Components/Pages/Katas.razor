@@ -2,22 +2,40 @@
 @attribute [StreamRendering]
 @inject IMediator Mediator
 
-<SeoHead Title="Katas do Shotokan" Path="/katas" Description="As 26 katas do Shotokan: Heian, Tekki, intermediárias e avançadas, com significado, número de movimentos, embusen e passo a passo." />
+<SeoHead Title="@($"Katas do {StyleName}")" Path="/katas"
+         Description="Katas por estilo: as 26 do Shotokan com significado, número de movimentos, embusen e passo a passo, e as principais katas de Gōjū-ryū, Shitō-ryū, Wadō-ryū, Kyokushin e outros estilos." />
 
 <div class="container-page py-14">
     <p class="eyebrow">型 · Kata</p>
-    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Katas do Shotokan</h1>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Katas do @StyleName</h1>
     <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
-        As 26 katas da Japan Karate Association, em ordem de aprendizado. Katas com o selo <strong>passo a passo</strong> têm embusen interativo e modo treino.
+        @if (IsShotokan)
+        {
+            <text>As 26 katas da Japan Karate Association, em ordem de aprendizado. Katas com o selo <strong>passo a passo</strong> têm embusen interativo e modo treino.</text>
+        }
+        else
+        {
+            <text>As principais katas do estilo, com nome, significado e origem. A lista e a ordem variam entre linhagens. <a href="/estilos/@SelectedStyle" class="link">Sobre o @StyleName</a>.</text>
+        }
     </p>
 
-    <div class="mt-8 flex flex-wrap gap-2">
-        <a href="/katas" class="chip @(SelectedGroup is null ? "chip-active" : "")">Todas</a>
-        @foreach (var g in Enum.GetValues<KataGroup>())
+    <nav class="mt-8 flex flex-wrap gap-2" aria-label="Estilos">
+        @foreach (var style in _styles)
         {
-            <a href="/katas?grupo=@Labels.GroupSlug(g)" class="chip @(SelectedGroup == g ? "chip-active" : "")">@Labels.Group(g)</a>
+            <a href="/katas?estilo=@style.Slug" class="chip @(style.Slug == SelectedStyle ? "chip-active" : "")">@style.Name.Romaji</a>
         }
-    </div>
+    </nav>
+
+    @if (_katas is { Count: > 0 })
+    {
+        <div class="mt-4 flex flex-wrap gap-2">
+            <a href="/katas?estilo=@SelectedStyle" class="chip @(SelectedGroup is null ? "chip-active" : "")">Todas</a>
+            @foreach (var g in _groups)
+            {
+                <a href="/katas?estilo=@SelectedStyle&grupo=@Labels.GroupSlug(g)" class="chip @(SelectedGroup == g ? "chip-active" : "")">@Labels.Group(g)</a>
+            }
+        </div>
+    }
 
     @if (_katas is null)
     {
@@ -25,7 +43,7 @@
     }
     else
     {
-        @foreach (var group in _katas.GroupBy(k => k.Group))
+        @foreach (var group in _katas.Where(k => SelectedGroup is null || k.Group == SelectedGroup).GroupBy(k => k.Group))
         {
             <section class="mt-12">
                 <div class="flex items-baseline gap-3">
@@ -42,7 +60,10 @@
                             <h3 class="mt-3 text-lg font-semibold">@kata.Romaji</h3>
                             <p class="text-sm text-sumi-500 dark:text-sumi-300">@kata.Meaning</p>
                             <div class="mt-4 flex flex-wrap items-center gap-2">
-                                <span class="badge bg-washi-100 text-sumi-600 dark:bg-sumi-800 dark:text-washi-200">@kata.MovementCount movimentos</span>
+                                @if (kata.MovementCount > 0)
+                                {
+                                    <span class="badge bg-washi-100 text-sumi-600 dark:bg-sumi-800 dark:text-washi-200">@kata.MovementCount movimentos</span>
+                                }
                                 @if (kata.HasStepByStep)
                                 {
                                     <span class="badge bg-shu-500 text-white">▶ passo a passo</span>
@@ -58,17 +79,36 @@
 </div>
 
 @code {
+    private const string DefaultStyle = "shotokan";
+
     [SupplyParameterFromQuery(Name = "grupo")] public string? Grupo { get; set; }
 
+    [SupplyParameterFromQuery(Name = "estilo")] public string? Estilo { get; set; }
+
+    private IReadOnlyList<StyleSummaryDto> _styles = [];
     private IReadOnlyList<KataSummaryDto>? _katas;
+    private IReadOnlyList<KataGroup> _groups = [];
+
+    private string SelectedStyle => string.IsNullOrWhiteSpace(Estilo) ? DefaultStyle : Estilo.ToLowerInvariant();
+
+    private bool IsShotokan => SelectedStyle == DefaultStyle;
+
+    private string StyleName => _styles.FirstOrDefault(s => s.Slug == SelectedStyle)?.Name.Romaji ?? "Shotokan";
 
     private KataGroup? SelectedGroup =>
-        Enum.GetValues<KataGroup>().Cast<KataGroup?>().FirstOrDefault(g => Labels.GroupSlug(g!.Value) == Grupo?.ToLowerInvariant());
+        _groups.Cast<KataGroup?>().FirstOrDefault(g => Labels.GroupSlug(g!.Value) == Grupo?.ToLowerInvariant());
 
     protected override async Task OnParametersSetAsync()
     {
         _katas = null;
-        var result = await Mediator.Send(new ListKatasQuery(SelectedGroup));
+        if (_styles.Count == 0)
+        {
+            var styles = await Mediator.Send(new ListStylesQuery());
+            _styles = styles.IsSuccess ? styles.Value : [];
+        }
+
+        var result = await Mediator.Send(new ListKatasQuery(Style: SelectedStyle));
         _katas = result.IsSuccess ? result.Value : [];
+        _groups = [.. _katas.Select(k => k.Group).Distinct()];
     }
 }

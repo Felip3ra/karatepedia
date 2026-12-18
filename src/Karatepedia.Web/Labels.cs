@@ -23,6 +23,8 @@ public static class Labels
         KataGroup.Tekki => "Tekki",
         KataGroup.Intermediate => "Intermediárias",
         KataGroup.Advanced => "Superiores",
+        KataGroup.Fundamental => "Básicas",
+        KataGroup.Classical => "Clássicas",
         _ => group.ToString(),
     };
 
@@ -32,10 +34,27 @@ public static class Labels
         KataGroup.Tekki => "Katas laterais em kiba-dachi, para base e quadril.",
         KataGroup.Intermediate => "Katas de nível intermediário e avançado, a partir da faixa marrom.",
         KataGroup.Advanced => "Katas superiores, estudadas geralmente após a faixa preta.",
+        KataGroup.Fundamental => "As primeiras katas do estilo, que ensinam a base e a respiração.",
+        KataGroup.Classical => "As demais katas do currículo do estilo.",
         _ => string.Empty,
     };
 
     public static string GroupSlug(KataGroup group) => group.ToString().ToLowerInvariant();
+
+    /// <summary>Grupos das katas do Shotokan, os únicos usados na roleta.</summary>
+    public static readonly IReadOnlyList<KataGroup> ShotokanGroups =
+        [KataGroup.Heian, KataGroup.Tekki, KataGroup.Intermediate, KataGroup.Advanced];
+
+    public static string Lineage(Karatepedia.Domain.Styles.StyleLineage lineage) => lineage switch
+    {
+        Karatepedia.Domain.Styles.StyleLineage.ShuriTe => "Shuri-te",
+        Karatepedia.Domain.Styles.StyleLineage.NahaTe => "Naha-te",
+        Karatepedia.Domain.Styles.StyleLineage.Both => "Shuri-te e Naha-te",
+        Karatepedia.Domain.Styles.StyleLineage.Chinese => "Kenpō do sul da China",
+        _ => lineage.ToString(),
+    };
+
+    public static string Movements(int count) => count > 0 ? $"{count} movimentos" : "Movimentos variam por linhagem";
 
     public static string Category(TechniqueCategory category) => category switch
     {
@@ -172,6 +191,7 @@ public static class Labels
         MasterEra.Foundation => "A fundação do Shotokan",
         MasterEra.JkaFounders => "Os fundadores da JKA",
         MasterEra.International => "A expansão pelo mundo",
+        MasterEra.StyleFounders => "Fundadores de outros estilos",
         _ => era.ToString(),
     };
 
@@ -181,6 +201,7 @@ public static class Labels
         MasterEra.Foundation => "Funakoshi leva o karatê a Tóquio e, com o filho Yoshitaka, dá ao Shotokan a forma que conhecemos.",
         MasterEra.JkaFounders => "Alunos de Funakoshi que organizaram o ensino depois da guerra, cada um à sua maneira.",
         MasterEra.International => "Instrutores formados no Japão que levaram o Shotokan às Américas, à Europa e à Ásia.",
+        MasterEra.StyleFounders => "Os mestres que deram origem ao Gōjū-ryū, Shitō-ryū, Wadō-ryū, Kyokushin, Uechi-ryū, Shōrin-ryū e Isshin-ryū.",
         _ => string.Empty,
     };
 
@@ -190,6 +211,7 @@ public static class Labels
         MasterEra.Foundation => "創始",
         MasterEra.JkaFounders => "協会",
         MasterEra.International => "世界",
+        MasterEra.StyleFounders => "流祖",
         _ => string.Empty,
     };
 

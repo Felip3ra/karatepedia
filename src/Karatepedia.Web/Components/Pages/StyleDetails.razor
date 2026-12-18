@@ -1,0 +1,118 @@
+@page "/estilos/{Slug}"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+@if (_loading)
+{
+    <PageLoading />
+}
+else if (_style is null)
+{
+    <SeoHead Title="Estilo não encontrado" NoIndex />
+    <ErrorState Kanji="流" Title="Estilo não encontrado" Message="Não encontramos esse estilo." BackHref="/estilos" BackLabel="Ver todos os estilos" />
+}
+else
+{
+    <SeoHead Title="@($"{_style.Name.Romaji} ({_style.Name.Kanji})")" Path="@($"/estilos/{_style.Slug}")" Type="article"
+             Description="@($"{_style.Name.Romaji}: {_style.Description}")" />
+
+    <section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+        <div class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-serif text-[12rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">@_style.Name.Kanji</div>
+        <div class="container-page relative py-12">
+            <nav class="text-sm text-sumi-400" aria-label="Trilha"><a href="/estilos" class="hover:text-shu-600">Estilos</a></nav>
+            <div class="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
+                <h1 class="text-5xl font-bold sm:text-6xl">@_style.Name.Romaji</h1>
+                <span class="kanji pb-1 text-4xl text-shu-500">@_style.Name.Kanji</span>
+            </div>
+            <p class="mt-3 text-lg italic text-sumi-500 dark:text-sumi-300">"@_style.Name.Translation"</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+                @if (_style.Lineage is { } lineage)
+                {
+                    <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">Raiz: @Labels.Lineage(lineage)</span>
+                }
+                <ReviewBadge Status="_style.ReviewStatus" />
+            </div>
+            <p class="mt-6 max-w-3xl leading-relaxed text-sumi-600 dark:text-washi-200">@_style.Description</p>
+        </div>
+    </section>
+
+    <div class="container-page mt-10 space-y-12 pb-4">
+        <div class="grid gap-6 lg:grid-cols-[20rem_1fr]">
+            <dl class="card space-y-4 p-6 text-sm">
+                <div>
+                    <dt class="eyebrow">Fundador</dt>
+                    <dd class="mt-1">
+                        @if (_style.FounderRef is { Slug: { } founderSlug } founder)
+                        {
+                            <a href="/mestres/@founderSlug" class="link">@_style.Founder</a>
+                        }
+                        else
+                        {
+                            @_style.Founder
+                        }
+                    </dd>
+                </div>
+                @if (_style.Origin is not null)
+                {
+                    <div>
+                        <dt class="eyebrow">Origem</dt>
+                        <dd class="mt-1">@_style.Origin</dd>
+                    </div>
+                }
+            </dl>
+
+            @if (_style.Traits.Count > 0)
+            {
+                <section class="card p-6">
+                    <h2 class="text-xl font-semibold">Características</h2>
+                    <ul class="mt-4 space-y-3 text-sm text-sumi-600 dark:text-washi-200">
+                        @foreach (var trait in _style.Traits)
+                        {
+                            <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-shu-500"></span>@trait</li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+
+        <section>
+            <div class="flex flex-wrap items-baseline gap-3">
+                <h2 class="section-title">Katas</h2>
+                <span class="text-sm text-sumi-400">@_style.Katas.Count</span>
+                <a href="/katas?estilo=@_style.Slug" class="link ml-auto text-sm">Ver em Katas →</a>
+            </div>
+            @if (_style.KataNote is not null)
+            {
+                <p class="mt-1 max-w-3xl text-sm text-sumi-500 dark:text-sumi-300">@_style.KataNote</p>
+            }
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (var kata in _style.Katas)
+                {
+                    <a href="/katas/@kata.Slug" class="card card-hover group flex flex-col p-5">
+                        <span class="kanji text-2xl text-sumi-800 transition group-hover:text-shu-600 dark:text-washi-100">@kata.Kanji</span>
+                        <h3 class="mt-2 font-semibold">@kata.Romaji</h3>
+                        <p class="text-sm text-sumi-500 dark:text-sumi-300">@kata.Meaning</p>
+                        <p class="mt-3 text-xs text-sumi-400">@Labels.Group(kata.Group)</p>
+                    </a>
+                }
+            </div>
+        </section>
+
+        <CitationList Citations="_style.Citations" Status="_style.ReviewStatus" />
+    </div>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private StyleDetailsDto? _style;
+    private bool _loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        var result = await Mediator.Send(new GetStyleBySlugQuery(Slug));
+        _style = result.IsSuccess ? result.Value : null;
+        _loading = false;
+    }
+}

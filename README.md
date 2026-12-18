@@ -67,6 +67,10 @@ Em `Development`, a primeira conta criada em `/conta/cadastrar` vira **Admin** (
 A Fase 4 adicionou tabelas novas. Como o banco ainda é criado com `EnsureCreated`, apague o `karatepedia.db` local para recriá-lo.
 - [x] **Fase 5:** quiz e flashcards (repetição espaçada) gerados a partir do conteúdo, diário de treino com roleta ponderada, interface em português e inglês, PWA instalável com páginas offline
 
+### Outros estilos
+
+Além do Shotokan (com passo a passo), há uma visão geral de Gōjū-ryū, Shitō-ryū, Wadō-ryū, Kyokushin, Uechi-ryū, Shōrin-ryū e Isshin-ryū em `/estilos`: fundador, origem, características e as principais katas (nome, kanji, significado e origem). O número de movimentos dessas katas não é informado, porque muda entre linhagens. Todo o conteúdo novo entra aguardando revisão técnica. Um banco já existente recebe as colunas e os estilos novos na inicialização, sem perder dados.
+
 ### Organizações
 
 Associações e dojos podem ter o próprio programa de faixas dentro do site (`/organizacoes`). O administrador cria a organização e indica o responsável (sensei), que adiciona os alunos pelo e-mail da conta, cadastra ou importa o programa (JSON) e registra os exames. Tudo é privado: só os membros veem o programa, e cada aluno vê só a própria faixa e o próprio histórico. Esse conteúdo é da organização, não da enciclopédia, e não fica no repositório.

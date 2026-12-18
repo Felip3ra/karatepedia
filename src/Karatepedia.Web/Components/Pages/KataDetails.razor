@@ -9,19 +9,19 @@
 else if (_kata is null)
 {
     <SeoHead Title="Kata não encontrada" NoIndex />
-    <ErrorState Kanji="型" Title="Kata não encontrada" Message="Não encontramos essa kata. Veja a lista completa das katas do Shotokan." BackHref="/katas" BackLabel="Ver todas as katas" />
+    <ErrorState Kanji="型" Title="Kata não encontrada" Message="Não encontramos essa kata. Veja a lista de katas por estilo." BackHref="/katas" BackLabel="Ver todas as katas" />
 }
 else
 {
     <SeoHead Title="@($"{_kata.Name.Romaji} ({_kata.Name.Kanji})")" Path="@($"/katas/{_kata.Slug}")" Type="article"
-             Description="@($"{_kata.Name.Romaji}, \"{_kata.Name.Translation}\": {_kata.MovementCount} movimentos. {_kata.Description}")" />
+             Description="@($"{_kata.Name.Romaji} ({_kata.StyleName}), \"{_kata.Name.Translation}\". {_kata.Description}")" />
 
     <section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
         <div class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-serif text-[14rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">@_kata.Name.Kanji</div>
         <div class="container-page relative py-12">
             <nav class="text-sm text-sumi-400" aria-label="Trilha">
-                <a href="/katas" class="hover:text-shu-600">Katas</a> <span class="mx-1">/</span>
-                <a href="/katas?grupo=@Labels.GroupSlug(_kata.Group)" class="hover:text-shu-600">@Labels.Group(_kata.Group)</a>
+                <a href="/katas?estilo=@_kata.StyleSlug" class="hover:text-shu-600">Katas</a> <span class="mx-1">/</span>
+                <a href="/katas?estilo=@_kata.StyleSlug&grupo=@Labels.GroupSlug(_kata.Group)" class="hover:text-shu-600">@Labels.Group(_kata.Group)</a>
             </nav>
             <div class="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
                 <h1 class="text-5xl font-bold sm:text-6xl">@_kata.Name.Romaji</h1>
@@ -29,8 +29,8 @@ else
             </div>
             <p class="mt-3 text-lg italic text-sumi-500 dark:text-sumi-300">"@_kata.Name.Translation"</p>
             <div class="mt-6 flex flex-wrap gap-2">
-                <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@_kata.StyleName</span>
-                <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@_kata.MovementCount movimentos</span>
+                <a href="/estilos/@_kata.StyleSlug" class="badge bg-washi-100 text-sumi-700 hover:text-shu-600 dark:bg-sumi-800 dark:text-washi-200">@_kata.StyleName</a>
+                <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@Labels.Movements(_kata.MovementCount)</span>
                 @if (_kata.KiaiCount > 0)
                 {
                     <span class="badge bg-shu-100 text-shu-700 dark:bg-shu-500/15 dark:text-shu-300">@_kata.KiaiCount kiais</span>
@@ -51,6 +51,14 @@ else
             <section>
                 <h2 class="section-title mb-6">Passo a passo</h2>
                 <KataStudio Kata="_kata" @rendermode="InteractiveServer" />
+            </section>
+        }
+        else if (_kata.StyleSlug != "shotokan")
+        {
+            <section class="card p-6 text-sm text-sumi-500 dark:text-sumi-300">
+                Por enquanto, as katas de outros estilos têm só a visão geral: o passo a passo detalhado está disponível para o Shotokan.
+                A sequência muda entre as linhagens do estilo; para aprender, siga o seu sensei.
+                <a href="/estilos/@_kata.StyleSlug" class="link">Ver o estilo @_kata.StyleName</a>.
             </section>
         }
         else

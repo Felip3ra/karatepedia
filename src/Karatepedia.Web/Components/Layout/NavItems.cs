@@ -6,6 +6,7 @@ public static class NavItems
 {
     public static readonly IReadOnlyList<NavItem> All =
     [
+        new("estilos", "Estilos"),
         new("katas", "Katas"),
         new("tecnicas", "Técnicas"),
         new("kihon", "Kihon"),

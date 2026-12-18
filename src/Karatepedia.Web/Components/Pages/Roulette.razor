@@ -33,7 +33,7 @@
                     <section class="card p-5">
                         <p class="eyebrow">Grupos</p>
                         <div class="mt-3 flex flex-wrap gap-2">
-                            @foreach (var g in Enum.GetValues<KataGroup>())
+                            @foreach (var g in Labels.ShotokanGroups)
                             {
                                 <button type="button" disabled="@_spinning" @onclick="() => ToggleGroup(g)"
                                         class="chip @(_groups.Contains(g) ? "chip-active" : "")">@Labels.Group(g)</button>
