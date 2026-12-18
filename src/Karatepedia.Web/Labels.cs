@@ -1,4 +1,6 @@
 using Karatepedia.Application.Features.Roulette;
+using Karatepedia.Application.Features.Search;
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.History;
 using Karatepedia.Domain.Katas;
 using Karatepedia.Domain.Kihon;
@@ -207,5 +209,51 @@ public static class Labels
         PreceptSet.DojoKun => "Dōjō Kun",
         PreceptSet.NijuKun => "Shōtō Nijū Kun",
         _ => set.ToString(),
+    };
+
+    public static string Category(GlossaryCategory category) => category switch
+    {
+        GlossaryCategory.Dojo => "Dojo e etiqueta",
+        GlossaryCategory.Commands => "Comandos",
+        GlossaryCategory.Counting => "Contagem",
+        GlossaryCategory.Directions => "Direções e níveis",
+        GlossaryCategory.Concepts => "Conceitos",
+        GlossaryCategory.Training => "Modalidades de treino",
+        _ => category.ToString(),
+    };
+
+    public static string CategoryKanji(GlossaryCategory category) => category switch
+    {
+        GlossaryCategory.Dojo => "礼",
+        GlossaryCategory.Commands => "号令",
+        GlossaryCategory.Counting => "数",
+        GlossaryCategory.Directions => "方向",
+        GlossaryCategory.Concepts => "理",
+        GlossaryCategory.Training => "稽古",
+        _ => string.Empty,
+    };
+
+    public static string Kind(SearchKind kind) => kind switch
+    {
+        SearchKind.Kata => "Kata",
+        SearchKind.Technique => "Técnica",
+        SearchKind.Glossary => "Glossário",
+        SearchKind.Master => "Mestre",
+        SearchKind.Kihon => "Kihon",
+        SearchKind.History => "História",
+        SearchKind.Philosophy => "Filosofia",
+        _ => kind.ToString(),
+    };
+
+    public static string KindKanji(SearchKind kind) => kind switch
+    {
+        SearchKind.Kata => "型",
+        SearchKind.Technique => "技",
+        SearchKind.Glossary => "語",
+        SearchKind.Master => "師",
+        SearchKind.Kihon => "基",
+        SearchKind.History => "史",
+        SearchKind.Philosophy => "心",
+        _ => string.Empty,
     };
 }

@@ -23,6 +23,8 @@ public static class DependencyInjection
         services.AddScoped<IHistoryReadRepository, HistoryReadRepository>();
         services.AddScoped<IPhilosophyReadRepository, PhilosophyReadRepository>();
         services.AddScoped<IGradingReadRepository, GradingReadRepository>();
+        services.AddScoped<IGlossaryReadRepository, GlossaryReadRepository>();
+        services.AddScoped<ISearchIndexSource, SearchIndexSource>();
 
         return services;
     }

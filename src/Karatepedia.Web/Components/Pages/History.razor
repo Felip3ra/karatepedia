@@ -2,7 +2,7 @@
 @attribute [StreamRendering]
 @inject IMediator Mediator
 
-<PageTitle>História do Shotokan · Karatepedia</PageTitle>
+<SeoHead Title="História do Shotokan" Path="/historia" Description="Linha do tempo do karatê Shotokan, de Okinawa no século XIX à estreia olímpica, com as divergências entre as fontes registradas." />
 
 <section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
     <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">歴史</div>
@@ -39,7 +39,7 @@
                     <ol class="relative border-l-2 border-shu-200 dark:border-shu-500/30">
                         @foreach (var e in group)
                         {
-                            <li class="relative mb-8 pl-8">
+                            <li id="evento-@e.Id.ToString("N")" class="relative mb-8 scroll-mt-24 pl-8">
                                 <span class="absolute -left-[0.55rem] top-1.5 h-4 w-4 rounded-full border-[3px] border-shu-500 bg-washi-50 dark:bg-sumi-950"></span>
                                 <p class="font-mono text-sm font-semibold text-shu-600 dark:text-shu-400">@e.DateLabel</p>
                                 <article class="card mt-2 p-5">

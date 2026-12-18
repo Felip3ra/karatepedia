@@ -140,3 +140,17 @@
     theme: { get: getTheme, set: setTheme, toggle: toggleTheme },
   };
 })();
+
+// Atalho "/" para a busca (como em muitos sites de documentação).
+document.addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const el = document.activeElement;
+  if (el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return;
+  e.preventDefault();
+  const input = document.getElementById('kp-search');
+  if (input && input.offsetParent !== null) {
+    input.focus();
+  } else {
+    window.location.href = '/busca';
+  }
+});
