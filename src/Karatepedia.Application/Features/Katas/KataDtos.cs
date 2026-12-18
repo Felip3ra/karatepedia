@@ -37,6 +37,12 @@ public sealed record KataMovementDto(
 
 public sealed record KataNavDto(string Slug, string Romaji);
 
+public sealed record KataVideoDto(string WatchUrl, string EmbedUrl, string Channel, string Caption, bool IsVertical)
+{
+    public static KataVideoDto? From(Domain.Katas.KataVideo? video) =>
+        video is null ? null : new(video.WatchUrl, video.EmbedUrl, video.Channel, video.Caption, video.IsVertical);
+}
+
 public sealed record KataDetailsDto(
     string Slug,
     JapaneseTermDto Name,
@@ -51,7 +57,8 @@ public sealed record KataDetailsDto(
     IReadOnlyList<CitationDto> Citations,
     KataNavDto? Previous,
     KataNavDto? Next,
-    string StyleSlug)
+    string StyleSlug,
+    KataVideoDto? Video = null)
 {
     public int KiaiCount => Movements.Count(m => m.IsKiai);
 }

@@ -64,6 +64,12 @@ public sealed class Kata : CitedContent
 
     public IReadOnlyList<KataMovement> Movements => _movements.AsReadOnly();
 
+    /// <summary>Vídeo de um canal confiável no YouTube, quando houver.</summary>
+    public KataVideo? Video { get; private set; }
+
+    /// <summary>Troca o vídeo da kata; nulo remove.</summary>
+    public void ShowVideo(KataVideo? video) => Video = video;
+
     public bool HasStepByStep => _movements.Count > 0;
 
     /// <summary>Edita os dados gerais. Com passo a passo cadastrado, a contagem precisa continuar batendo com ele.</summary>

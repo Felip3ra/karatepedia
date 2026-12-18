@@ -67,6 +67,19 @@ public sealed class SeedIntegrityTests
     }
 
     [Fact]
+    public void Seed_videos_are_valid_youtube_ids_from_the_official_jka_channel()
+    {
+        var withVideo = Katas.Where(k => k.Video is not null).ToList();
+
+        Assert.Equal(["bassai-sho", "gojushiho-sho", "meikyo", "sochin", "unsu"], withVideo.Select(k => k.Slug.Value).Order());
+        Assert.All(withVideo, k =>
+        {
+            Assert.Equal(k.Video!.YouTubeId, KataVideo.ParseId(k.Video.WatchUrl));
+            Assert.StartsWith("Japan Karate Association", k.Video.Channel, StringComparison.Ordinal);
+        });
+    }
+
+    [Fact]
     public void Every_movement_references_existing_techniques()
     {
         var missing = Katas

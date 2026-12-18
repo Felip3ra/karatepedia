@@ -63,6 +63,37 @@ public sealed class ContentEditorTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task The_editor_sets_replaces_and_removes_a_kata_video_and_the_seed_does_not_bring_it_back()
+    {
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("unsu"), Ct)).Value;
+        Assert.NotNull(form.Video);
+        Assert.Equal("https://www.youtube.com/watch?v=ekoLETp6j6k", form.Video.Url);
+
+        async Task<Result> SaveVideo(KataVideoInput? video, string summary) =>
+            await Save(new SaveKataCommand(form.Slug, form.Name, form.Description, form.EmbusenShape, form.MovementCount, form.Movements, form.Citations, summary, video));
+
+        var invalid = await SaveVideo(new KataVideoInput("https://vimeo.com/123", "Canal", "Legenda", false), "Vídeo de outro site.");
+        Assert.Equal(KataVideoErrors.NotYouTube, invalid.Error);
+
+        Assert.True((await SaveVideo(new KataVideoInput("https://youtu.be/dQw4w9WgXcQ", "Outro canal", "Outra legenda", false), "Troquei o vídeo.")).IsSuccess);
+        Assert.True((await SaveVideo(null, "Sem mexer no vídeo.")).IsSuccess);
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            var kata = await db.Katas.SingleAsync(k => k.Slug == Slug.From("unsu"), Ct);
+            Assert.Equal(("dQw4w9WgXcQ", "Outro canal", false), (kata.Video!.YouTubeId, kata.Video.Channel, kata.Video.IsVertical));
+        }
+
+        Assert.True((await SaveVideo(new KataVideoInput(string.Empty, string.Empty, string.Empty, false), "Removi o vídeo.")).IsSuccess);
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            await DataSeeder.SeedAsync(db, Ct);
+        }
+
+        await using var check = await _factory.CreateDbContextAsync(Ct);
+        Assert.Null((await check.Katas.SingleAsync(k => k.Slug == Slug.From("unsu"), Ct)).Video);
+    }
+
+    [Fact]
     public async Task Restarting_the_site_keeps_what_was_edited()
     {
         var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("heian-godan"), Ct)).Value;

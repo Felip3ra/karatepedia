@@ -96,6 +96,16 @@ internal static class DataSeeder
             }
         }
 
+        // Vídeos novos só entram em katas sem vídeo e nunca editadas: um vídeo trocado ou removido no editor fica como está.
+        foreach (var (kataId, video) in SeedKatas.SeedVideos().Where(v => !edited.Contains(v.KataId)))
+        {
+            var kata = await db.Katas.FirstOrDefaultAsync(k => k.Id == kataId, cancellationToken);
+            if (kata is { Video: null })
+            {
+                kata.ShowVideo(video);
+            }
+        }
+
         await db.SaveChangesAsync(cancellationToken);
     }
 
