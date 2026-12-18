@@ -1,0 +1,59 @@
+using Karatepedia.Domain.Katas;
+using Karatepedia.Infrastructure.Persistence.Seed;
+
+namespace Karatepedia.UnitTests.Infrastructure;
+
+/// <summary>Protege o conteúdo inicial: slugs digitados errado só apareceriam em tempo de execução.</summary>
+public sealed class SeedIntegrityTests
+{
+    private static readonly List<Kata> Katas = SeedKatas.All(Guid.NewGuid()).ToList();
+    private static readonly HashSet<Guid> TechniqueIds = SeedTechniques.All().Select(t => t.Id).ToHashSet();
+
+    [Fact]
+    public void There_are_26_shotokan_katas() => Assert.Equal(26, Katas.Count);
+
+    [Theory]
+    [InlineData("heian-shodan", 21)]
+    [InlineData("heian-nidan", 26)]
+    [InlineData("heian-sandan", 20)]
+    [InlineData("heian-yondan", 27)]
+    [InlineData("heian-godan", 23)]
+    [InlineData("tekki-shodan", 29)]
+    [InlineData("tekki-nidan", 24)]
+    [InlineData("tekki-sandan", 36)]
+    public void Heian_and_tekki_have_complete_step_by_step_with_two_kiai(string slug, int movements)
+    {
+        var kata = Katas.Single(k => k.Slug.Value == slug);
+
+        Assert.Equal(movements, kata.Movements.Count);
+        Assert.Equal(2, kata.Movements.Count(m => m.IsKiai));
+    }
+
+    [Fact]
+    public void Every_movement_references_existing_techniques()
+    {
+        var missing = Katas
+            .SelectMany(k => k.Movements.Select(m => (k.Slug.Value, m.Number, m.TechniqueId, m.StanceId)))
+            .Where(x => !TechniqueIds.Contains(x.TechniqueId) || !TechniqueIds.Contains(x.StanceId))
+            .Select(x => $"{x.Value} #{x.Number}")
+            .ToList();
+
+        Assert.Empty(missing);
+    }
+
+    [Fact]
+    public void Every_kihon_step_references_existing_techniques()
+    {
+        var missing = SeedKihon.All()
+            .SelectMany(d => d.Steps.Select(s => (d.Slug.Value, s.Order, s.TechniqueId, s.StanceId)))
+            .Where(x => !TechniqueIds.Contains(x.TechniqueId) || !TechniqueIds.Contains(x.StanceId))
+            .Select(x => $"{x.Value} #{x.Order}")
+            .ToList();
+
+        Assert.Empty(missing);
+    }
+
+    [Fact]
+    public void Technique_slugs_are_unique() =>
+        Assert.Equal(SeedTechniques.All().Count(), SeedTechniques.All().Select(t => t.Slug.Value).Distinct().Count());
+}
