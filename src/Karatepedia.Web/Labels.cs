@@ -246,6 +246,8 @@ public static class Labels
         GlossaryCategory.Directions => "Direções e níveis",
         GlossaryCategory.Concepts => "Conceitos",
         GlossaryCategory.Training => "Modalidades de treino",
+        GlossaryCategory.HandWeapons => "Armas naturais: mão e braço",
+        GlossaryCategory.FootWeapons => "Armas naturais: perna e pé",
         _ => category.ToString(),
     };
 
@@ -257,6 +259,8 @@ public static class Labels
         GlossaryCategory.Directions => "方向",
         GlossaryCategory.Concepts => "理",
         GlossaryCategory.Training => "稽古",
+        GlossaryCategory.HandWeapons => "手",
+        GlossaryCategory.FootWeapons => "足",
         _ => string.Empty,
     };
 

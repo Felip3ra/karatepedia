@@ -1,4 +1,5 @@
 using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Infrastructure.Persistence.Seed;
 
 namespace Karatepedia.UnitTests.Infrastructure;
@@ -36,5 +37,37 @@ public sealed class GlossarySeedTests
         Assert.All(links, l => Assert.StartsWith("/", l, StringComparison.Ordinal));
         Assert.All(links.Where(l => l.StartsWith("/tecnicas/", StringComparison.Ordinal)), l => Assert.Contains(l, techniques));
         Assert.All(links.Where(l => l.StartsWith("/katas/", StringComparison.Ordinal)), l => Assert.Contains(l, katas));
+    }
+    [Fact]
+    public void Body_weapons_cover_hand_and_foot_and_link_to_their_own_page()
+    {
+        var weapons = Terms.Where(t => t.Category.IsBodyWeapon()).ToList();
+
+        Assert.Equal(19, weapons.Count(t => t.Category == Karatepedia.Domain.Glossary.GlossaryCategory.HandWeapons));
+        Assert.Equal(7, weapons.Count(t => t.Category == Karatepedia.Domain.Glossary.GlossaryCategory.FootWeapons));
+        Assert.All(weapons, w =>
+        {
+            Assert.Equal($"/armas-naturais#{w.Slug.Value}", w.SeeAlso);
+            Assert.Contains(w.Citations, c => c.SourceId == SeedSources.DynamicKarate);
+        });
+    }
+
+    [Fact]
+    public void Every_contact_surface_of_the_catalog_names_a_body_weapon()
+    {
+        var weapons = Terms.Where(t => t.Category.IsBodyWeapon())
+            .Select(t => new Karatepedia.Application.Common.JapaneseTermDto(t.Term.Kanji, t.Term.Romaji, t.Term.Translation))
+            .ToList();
+
+        var unmatched = SeedTechniques.All()
+            .Select(t => t.ContactSurface)
+            .OfType<string>()
+            .Where(s => !weapons.Any(w => Karatepedia.Application.Features.Glossary.BodyWeaponMatcher.Uses(s, w)))
+            .Distinct()
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        // Superfícies genéricas, sem nome próprio de arma natural no catálogo.
+        Assert.Equal(["Palma", "Ponta dos dedos (shihon)"], unmatched);
     }
 }

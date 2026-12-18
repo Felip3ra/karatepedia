@@ -6,6 +6,7 @@ using Karatepedia.Application.Features.History;
 using Karatepedia.Application.Features.Masters;
 using Karatepedia.Application.Features.Philosophy;
 using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.History;
 using Karatepedia.Domain.Masters;
 using Karatepedia.Domain.Philosophy;
@@ -172,10 +173,15 @@ internal sealed class GradingReadRepository(IDbContextFactory<KaratepediaDbConte
 
 internal sealed class GlossaryReadRepository(IDbContextFactory<KaratepediaDbContext> factory) : IGlossaryReadRepository
 {
-    public async Task<GlossaryDto> ListAsync(CancellationToken cancellationToken)
+    public Task<GlossaryDto> ListAsync(CancellationToken cancellationToken) =>
+        ListAsync(Enum.GetValues<GlossaryCategory>().ToHashSet(), cancellationToken);
+
+    public async Task<GlossaryDto> ListAsync(IReadOnlySet<GlossaryCategory> categories, CancellationToken cancellationToken)
     {
+        ArgumentNullException.ThrowIfNull(categories);
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        var terms = await db.GlossaryTerms.AsNoTracking().ToListAsync(cancellationToken);
+        var wanted = categories.ToList();
+        var terms = await db.GlossaryTerms.AsNoTracking().Where(t => wanted.Contains(t.Category)).ToListAsync(cancellationToken);
         var sources = await db.Sources.AsNoTracking().ToDictionaryAsync(s => s.Id, cancellationToken);
 
         return new GlossaryDto(

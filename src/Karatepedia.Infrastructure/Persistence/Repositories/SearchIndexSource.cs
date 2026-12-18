@@ -1,5 +1,6 @@
 using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Features.Search;
+using Karatepedia.Domain.Glossary;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 
@@ -40,7 +41,7 @@ internal sealed class SearchIndexSource(IDbContextFactory<KaratepediaDbContext> 
 
         foreach (var g in await db.GlossaryTerms.AsNoTracking().ToListAsync(cancellationToken))
         {
-            documents.Add(new(SearchKind.Glossary, g.Term.Romaji, Join(g.Term.Kanji, g.Term.Translation), $"/glossario#{g.Slug}", g.Definition));
+            documents.Add(new(SearchKind.Glossary, g.Term.Romaji, Join(g.Term.Kanji, g.Term.Translation), g.Category.IsBodyWeapon() ? $"/armas-naturais#{g.Slug}" : $"/glossario#{g.Slug}", g.Definition));
         }
 
         foreach (var m in await db.Masters.AsNoTracking().ToListAsync(cancellationToken))

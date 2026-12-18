@@ -1,0 +1,102 @@
+@page "/armas-naturais"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Armas naturais do corpo no karatê" Path="/armas-naturais"
+         Description="Os nomes das partes do corpo usadas para golpear e defender no karatê: seiken, shutō, nukite, empi, sokutō, koshi e outras, com escrita japonesa e as técnicas que usam cada uma." />
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">武器</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">体の武器 · Karada no buki</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Armas naturais</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            No karatê, &quot;mãos vazias&quot; não quer dizer mãos sem recursos. Cada parte do corpo que golpeia ou defende tem nome
+            próprio, e a mesma técnica muda de nome conforme a superfície usada.
+        </p>
+        @if (_weapons is { Weapons.Count: > 0 })
+        {
+            <nav class="mt-8 flex flex-wrap gap-2" aria-label="Partes do corpo">
+                @foreach (var c in _weapons.Weapons.Select(w => w.Term.Category).Distinct())
+                {
+                    <a href="/armas-naturais#@Anchor(c)" class="chip"><span class="kanji mr-1.5 text-shu-500">@Labels.CategoryKanji(c)</span>@GroupTitle(c)</a>
+                }
+            </nav>
+        }
+    </div>
+</section>
+
+<div class="container-page space-y-14 py-12">
+    @if (_weapons is null)
+    {
+        <PageLoading />
+    }
+    else if (_weapons.Weapons.Count == 0)
+    {
+        <p class="text-sumi-500 dark:text-sumi-300">Nenhuma arma natural cadastrada ainda.</p>
+    }
+    else
+    {
+        @foreach (var group in _weapons.Weapons.GroupBy(w => w.Term.Category))
+        {
+            <section id="@Anchor(group.Key)" class="scroll-mt-24">
+                <div class="mb-6 flex items-center gap-3">
+                    <span class="kanji grid h-11 min-w-11 place-items-center rounded-xl bg-shu-500 px-2 text-base text-white">@Labels.CategoryKanji(group.Key)</span>
+                    <div>
+                        <h2 class="section-title">@GroupTitle(group.Key)</h2>
+                        <p class="text-sm text-sumi-500 dark:text-sumi-300">@group.Count() superfícies</p>
+                    </div>
+                </div>
+                <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach (var w in group)
+                    {
+                        <article id="@w.Term.Slug" class="card flex scroll-mt-24 flex-col p-5 target:ring-2 target:ring-shu-400">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold">@w.Term.Term.Romaji</h3>
+                                    <p class="text-sm italic text-shu-600 dark:text-shu-400">@w.Term.Term.Translation</p>
+                                </div>
+                                <span class="kanji shrink-0 text-3xl text-sumi-800 dark:text-washi-100" lang="ja">@w.Term.Term.Kanji</span>
+                            </div>
+                            <p class="mt-3 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@w.Term.Definition</p>
+                            @if (w.Techniques.Count > 0)
+                            {
+                                <div class="mt-auto pt-4">
+                                    <p class="eyebrow">Usada em</p>
+                                    <div class="mt-2 flex flex-wrap gap-1.5">
+                                        @foreach (var t in w.Techniques)
+                                        {
+                                            <a href="/tecnicas/@t.Slug" class="chip text-xs">@t.Name.Romaji</a>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
+            </section>
+        }
+
+        <aside class="card border-l-4 border-l-shu-500 p-5 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">
+            A nomenclatura varia entre escolas e livros: a mesma superfície pode ter dois nomes (empi ou hiji, koshi ou jōsokutei),
+            e algumas formas de mão, como a mão de águia e a cabeça de galo, quase não aparecem no treino atual.
+            Os nomes seguem o vocabulário do Shotokan.
+        </aside>
+
+        <CitationList Citations="_weapons.Citations" Status="_weapons.Weapons.Min(w => w.Term.ReviewStatus)" />
+    }
+</div>
+
+@code {
+    private BodyWeaponsDto? _weapons;
+
+    private static string Anchor(GlossaryCategory category) => category == GlossaryCategory.HandWeapons ? "mao-e-braco" : "perna-e-pe";
+
+    private static string GroupTitle(GlossaryCategory category) => category == GlossaryCategory.HandWeapons ? "Mão e braço" : "Perna e pé";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListBodyWeaponsQuery());
+        _weapons = result.IsSuccess ? result.Value : new BodyWeaponsDto([], []);
+    }
+}
