@@ -1,4 +1,5 @@
 @using Karatepedia.Application.Features.Organizations
+@using Karatepedia.Domain.Organizations
 <ol class="mt-4 space-y-3 text-sm">
     @foreach (var exam in Exams)
     {
@@ -15,6 +16,38 @@
             @if (exam.Notes is not null)
             {
                 <span class="w-full pl-0 text-sumi-500 sm:pl-[6.75rem] dark:text-sumi-300">@exam.Notes</span>
+            }
+            @if (exam.Items.Count > 0)
+            {
+                <div class="w-full pl-0 sm:pl-[6.75rem]">
+                    @if (exam.ToImprove.Any())
+                    {
+                        <p class="text-sumi-500 dark:text-sumi-300">
+                            <span class="font-medium">A melhorar:</span>
+                            @string.Join(", ", exam.ToImprove.Select(i => $"{i.Item} ({OrgLabels.Score(i.Score).ToLowerInvariant()})"))
+                        </p>
+                    }
+                    <details class="mt-1">
+                        <summary class="link cursor-pointer text-xs">Ficha de avaliação (@exam.Items.Count @(exam.Items.Count == 1 ? "item" : "itens"))</summary>
+                        @foreach (var group in exam.Items.GroupBy(i => i.Section))
+                        {
+                            <p class="eyebrow mt-3">@OrgLabels.Section(group.Key)</p>
+                            <ul class="mt-1 space-y-1">
+                                @foreach (var item in group)
+                                {
+                                    <li class="flex flex-wrap gap-x-2">
+                                        <span>@item.Item</span>
+                                        <span class="badge @OrgLabels.ScoreClass(item.Score)">@OrgLabels.Score(item.Score)</span>
+                                        @if (item.Comment is not null)
+                                        {
+                                            <span class="text-sumi-400">— @item.Comment</span>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </details>
+                </div>
             }
         </li>
     }

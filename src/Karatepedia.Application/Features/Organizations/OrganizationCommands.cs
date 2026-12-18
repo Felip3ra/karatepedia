@@ -180,11 +180,26 @@ internal sealed class SetMemberRoleHandler(OrganizationAccess access, IOrganizat
 
 // ---------- Faixa e exames dos alunos ----------
 
-public sealed record RecordExamCommand(string Slug, Guid MemberId, Guid RankId, DateOnly Date, bool Passed, string? Notes = null) : IOrganizationCommand;
+/// <summary>Registra um exame. A ficha de avaliação (Items) é opcional: sem ela, vale só o resultado e as observações.</summary>
+public sealed record RecordExamCommand(
+    string Slug, Guid MemberId, Guid RankId, DateOnly Date, bool Passed, string? Notes = null, IReadOnlyList<ExamItemData>? Items = null)
+    : IOrganizationCommand;
 
 internal sealed class RecordExamValidator : AbstractValidator<RecordExamCommand>
 {
-    public RecordExamValidator() => RuleFor(c => c.Notes).MaximumLength(500);
+    public RecordExamValidator()
+    {
+        RuleFor(c => c.Notes).MaximumLength(500);
+        RuleFor(c => c.Items!.Count).LessThanOrEqualTo(ExamEvaluation.MaxItems)
+            .WithMessage("Itens demais na ficha.").When(c => c.Items is not null);
+        RuleForEach(c => c.Items).ChildRules(item =>
+        {
+            item.RuleFor(i => i.Item).NotEmpty().WithMessage("Todo item da ficha precisa de nome.").MaximumLength(200);
+            item.RuleFor(i => i.Comment).MaximumLength(300).WithMessage("Comentário de item com no máximo 300 caracteres.");
+            item.RuleFor(i => i.Section).IsInEnum();
+            item.RuleFor(i => i.Score).IsInEnum();
+        });
+    }
 }
 
 internal sealed class RecordExamHandler(OrganizationAccess access, IOrganizationRepository organizations, TimeProvider clock)
@@ -192,7 +207,7 @@ internal sealed class RecordExamHandler(OrganizationAccess access, IOrganization
 {
     protected override Result Apply(RecordExamCommand command, OrganizationContext context) =>
         context.Organization.RecordExam(command.MemberId, command.RankId, command.Date, command.Passed, command.Notes,
-            context.User.Name, DateOnly.FromDateTime(clock.GetLocalNow().DateTime));
+            context.User.Name, DateOnly.FromDateTime(clock.GetLocalNow().DateTime), command.Items);
 }
 
 public sealed record SetMemberRankCommand(string Slug, Guid MemberId, Guid? RankId) : IOrganizationCommand;

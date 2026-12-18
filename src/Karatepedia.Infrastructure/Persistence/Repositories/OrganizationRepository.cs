@@ -29,7 +29,7 @@ internal sealed class OrganizationRepository(IDbContextFactory<KaratepediaDbCont
     {
         var db = await RenewAsync(cancellationToken);
         return await db.Set<Organization>()
-            .Include(o => o.Members).ThenInclude(m => m.Exams)
+            .Include(o => o.Members).ThenInclude(m => m.Exams).ThenInclude(e => e.Items)
             .Include(o => o.Ranks)
             .AsSplitQuery()
             .FirstOrDefaultAsync(o => o.Slug == slug, cancellationToken);

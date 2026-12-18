@@ -61,7 +61,7 @@
             {
                 <div class="mt-4 grid gap-3 rounded-xl bg-washi-100 p-4 sm:grid-cols-[1fr_10rem_auto] dark:bg-sumi-900">
                     <label class="text-sm font-medium">Faixa
-                        <select class="input mt-1 w-full" @bind="_examRank">
+                        <select class="input mt-1 w-full" @bind="_examRank" @bind:after="BuildSheet">
                             @foreach (var r in Org.Ranks)
                             {
                                 <option value="@r.Id">@r.Name (@r.Grade)</option>
@@ -70,6 +70,53 @@
                     </label>
                     <label class="text-sm font-medium">Data<input class="input mt-1 w-full" type="date" @bind="_examDate" /></label>
                     <label class="flex items-center gap-2 self-end pb-2 text-sm font-medium"><input type="checkbox" @bind="_examPassed" /> Aprovado</label>
+
+                    <section class="sm:col-span-3" aria-label="Ficha de avaliação">
+                        <h3 class="text-sm font-semibold">Ficha de avaliação <span class="font-normal text-sumi-400">(opcional)</span></h3>
+                        <p class="mt-1 text-xs text-sumi-400">
+                            Vem do programa da faixa. Deixe "Não avaliado" no que não entrou no exame; só os itens com conceito são salvos.
+                        </p>
+                        @foreach (var group in _sheet.GroupBy(r => r.Section))
+                        {
+                            <p class="eyebrow mt-4">@OrgLabels.Section(group.Key)</p>
+                            <ul class="mt-2 space-y-2">
+                                @foreach (var row in group)
+                                {
+                                    <li class="grid gap-2 sm:grid-cols-[1fr_9rem_1fr] sm:items-center">
+                                        <span class="text-sm" title="@row.Hint">@row.Item</span>
+                                        <select class="input w-full py-1 text-sm" aria-label="Conceito de @row.Item" @bind="row.Score" @bind:after="SuggestResult">
+                                            <option value="">Não avaliado</option>
+                                            @foreach (var score in Enum.GetValues<ExamScore>())
+                                            {
+                                                <option value="@score">@OrgLabels.Score(score)</option>
+                                            }
+                                        </select>
+                                        <input class="input w-full py-1 text-sm" placeholder="Comentário (opcional)" maxlength="300"
+                                               aria-label="Comentário sobre @row.Item" @bind="row.Comment" />
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        <div class="mt-4 flex flex-wrap items-end gap-2">
+                            <select class="input w-auto py-1 text-sm" aria-label="Parte do novo item" @bind="_newSection">
+                                @foreach (var section in Enum.GetValues<ExamSection>())
+                                {
+                                    <option value="@section">@OrgLabels.Section(section)</option>
+                                }
+                            </select>
+                            <input class="input min-w-48 flex-1 py-1 text-sm" placeholder="Outro item (ex.: kiai, postura)" maxlength="200"
+                                   aria-label="Nome do novo item" @bind="_newItem" />
+                            <button type="button" class="chip" @onclick="AddSheetItem">+ Item</button>
+                        </div>
+                        @if (Suggestion is { } suggestion)
+                        {
+                            <p class="mt-4 text-sm" role="status">
+                                Sugestão da ficha:
+                                <strong class="@(suggestion.Passed ? "text-emerald-700 dark:text-emerald-300" : "text-shu-600 dark:text-shu-300")">@(suggestion.Passed ? "Aprovado" : "Não aprovado")</strong>
+                                <span class="text-sumi-400">· @suggestion.Reason. A decisão final é sua, na caixa "Aprovado".</span>
+                            </p>
+                        }
+                    </section>
                     <label class="text-sm font-medium sm:col-span-3">Observações (opcional)
                         <input class="input mt-1 w-full" @bind="_examNotes" maxlength="500" />
                     </label>
@@ -110,6 +157,83 @@
     private DateOnly _examDate = Labels.Today();
     private bool _examPassed = true;
     private string? _examNotes;
+    private List<SheetRow> _sheet = [];
+    private ExamSection _newSection = ExamSection.Kihon;
+    private string? _newItem;
+
+    [Parameter] public IReadOnlyDictionary<string, string> KataNames { get; set; } = new Dictionary<string, string>();
+
+    /// <summary>Linha da ficha em edição. Score nulo = não avaliado (não é salvo).</summary>
+    private sealed class SheetRow(ExamSection section, string item, string? hint = null)
+    {
+        public ExamSection Section { get; } = section;
+
+        public string Item { get; } = item.Length > 200 ? item[..200] : item;
+
+        public string? Hint { get; } = hint;
+
+        public ExamScore? Score { get; set; }
+
+        public string? Comment { get; set; }
+    }
+
+    private (bool Passed, string Reason)? Suggestion
+    {
+        get
+        {
+            var scored = _sheet.Where(r => r.Score is not null).Select(r => r.Score!.Value).ToList();
+            if (ExamEvaluation.SuggestedResult(scored) is not { } passed)
+            {
+                return null;
+            }
+
+            var weak = scored.Count(s => s == ExamScore.Insufficient);
+            return (passed, passed
+                ? $"nenhum dos {scored.Count} itens avaliados ficou insuficiente"
+                : $"{weak} {(weak == 1 ? "item ficou insuficiente" : "itens ficaram insuficientes")}");
+        }
+    }
+
+    private void BuildSheet()
+    {
+        var rank = Org.Ranks.FirstOrDefault(r => r.Id == _examRank);
+        _sheet = rank is null ? [] :
+        [
+            .. rank.Kihon.Select(k => new SheetRow(ExamSection.Kihon, k)),
+            .. rank.Katas.Select(k => new SheetRow(ExamSection.Kata, KataNames.GetValueOrDefault(k, k))),
+            .. KumiteRows(rank.Kumite),
+            .. rank.Theory.Select(t => new SheetRow(ExamSection.Theory, t)),
+        ];
+    }
+
+    /// <summary>O kumite do programa é um texto livre: o item leva a primeira frase e o texto inteiro vira dica.</summary>
+    private static IEnumerable<SheetRow> KumiteRows(string? kumite)
+    {
+        if (string.IsNullOrWhiteSpace(kumite))
+        {
+            yield break;
+        }
+
+        var name = kumite.Split('.', 2)[0].Trim();
+        yield return new SheetRow(ExamSection.Kumite, name.Length > 0 ? name : "Kumite", kumite);
+    }
+
+    private void SuggestResult()
+    {
+        if (Suggestion is { } suggestion)
+        {
+            _examPassed = suggestion.Passed;
+        }
+    }
+
+    private void AddSheetItem()
+    {
+        if (!string.IsNullOrWhiteSpace(_newItem))
+        {
+            _sheet.Add(new SheetRow(_newSection, _newItem.Trim()));
+            _newItem = null;
+        }
+    }
 
     private async Task Run(IOrganizationCommand command, string success)
     {
@@ -140,11 +264,13 @@
         _examDate = Labels.Today();
         _examPassed = true;
         _examNotes = null;
+        BuildSheet();
     }
 
     private async Task RecordAsync(MemberDto member)
     {
-        if (await OnCommand((new RecordExamCommand(Org.Slug, member.Id, _examRank, _examDate, _examPassed, _examNotes), $"Exame de {member.DisplayName} registrado.")))
+        if (await OnCommand((new RecordExamCommand(Org.Slug, member.Id, _examRank, _examDate, _examPassed, _examNotes,
+            [.. _sheet.Where(r => r.Score is not null).Select(r => new ExamItemData(r.Section, r.Item, r.Score!.Value, r.Comment))]), $"Exame de {member.DisplayName} registrado.")))
         {
             _examFor = null;
         }
