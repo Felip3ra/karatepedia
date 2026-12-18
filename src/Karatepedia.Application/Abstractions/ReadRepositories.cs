@@ -19,9 +19,17 @@ namespace Karatepedia.Application.Abstractions;
 
 public interface IKataReadRepository
 {
-    Task<IReadOnlyList<KataSummaryDto>> ListAsync(KataGroup? group, CancellationToken cancellationToken);
+    /// <param name="style">Slug do estilo; nulo traz as katas de todos os estilos.</param>
+    Task<IReadOnlyList<KataSummaryDto>> ListAsync(KataGroup? group, string? style, CancellationToken cancellationToken);
 
     Task<KataDetailsDto?> GetDetailsAsync(Slug slug, CancellationToken cancellationToken);
+}
+
+public interface IStyleReadRepository
+{
+    Task<IReadOnlyList<Features.Styles.StyleSummaryDto>> ListAsync(CancellationToken cancellationToken);
+
+    Task<Features.Styles.StyleDetailsDto?> GetDetailsAsync(Slug slug, CancellationToken cancellationToken);
 }
 
 public interface ITechniqueReadRepository

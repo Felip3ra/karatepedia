@@ -13,7 +13,9 @@ public sealed record KataSummaryDto(
     int LearningOrder,
     int MovementCount,
     bool HasStepByStep,
-    ReviewStatus ReviewStatus);
+    ReviewStatus ReviewStatus,
+    string StyleSlug,
+    string StyleName);
 
 public sealed record KataMovementDto(
     int Number,
@@ -42,7 +44,8 @@ public sealed record KataDetailsDto(
     IReadOnlyList<KataMovementDto> Movements,
     IReadOnlyList<CitationDto> Citations,
     KataNavDto? Previous,
-    KataNavDto? Next)
+    KataNavDto? Next,
+    string StyleSlug)
 {
     public int KiaiCount => Movements.Count(m => m.IsKiai);
 }

@@ -5,9 +5,10 @@ using Mediator;
 
 namespace Karatepedia.Application.Features.Katas;
 
-public sealed record ListKatasQuery(KataGroup? Group = null) : IQuery<Result<IReadOnlyList<KataSummaryDto>>>, ICacheableQuery
+/// <param name="Style">Slug do estilo; nulo traz todos os estilos.</param>
+public sealed record ListKatasQuery(KataGroup? Group = null, string? Style = null) : IQuery<Result<IReadOnlyList<KataSummaryDto>>>, ICacheableQuery
 {
-    public string CacheKey => $"katas:list:{Group?.ToString() ?? "all"}";
+    public string CacheKey => $"katas:list:{Group?.ToString() ?? "all"}:{Style ?? "all"}";
 }
 
 internal sealed class ListKatasHandler(IKataReadRepository repository)
@@ -15,7 +16,7 @@ internal sealed class ListKatasHandler(IKataReadRepository repository)
 {
     public async ValueTask<Result<IReadOnlyList<KataSummaryDto>>> Handle(ListKatasQuery query, CancellationToken cancellationToken)
     {
-        var katas = await repository.ListAsync(query.Group, cancellationToken);
+        var katas = await repository.ListAsync(query.Group, query.Style, cancellationToken);
         return Result.Success(katas);
     }
 }

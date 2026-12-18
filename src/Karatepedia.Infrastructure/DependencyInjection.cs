@@ -20,6 +20,7 @@ public static class DependencyInjection
 
         services.AddSingleton<IRandomProvider, RandomProvider>();
         services.AddScoped<IKataReadRepository, KataReadRepository>();
+        services.AddScoped<IStyleReadRepository, StyleReadRepository>();
         services.AddScoped<ITechniqueReadRepository, TechniqueReadRepository>();
         services.AddScoped<IKihonReadRepository, KihonReadRepository>();
         services.AddScoped<ISourceReadRepository, SourceReadRepository>();

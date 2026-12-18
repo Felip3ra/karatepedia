@@ -36,6 +36,8 @@ internal sealed class DrawKataHandler(
     IRandomProvider random)
     : IQueryHandler<DrawKataQuery, Result<KataDrawResultDto>>
 {
+    private const string ShotokanSlug = "shotokan";
+
     public async ValueTask<Result<KataDrawResultDto>> Handle(DrawKataQuery query, CancellationToken cancellationToken)
     {
         var strategy = strategies.FirstOrDefault(s => s.Mode == query.Mode);
@@ -44,7 +46,8 @@ internal sealed class DrawKataHandler(
             return Error.Validation("Roulette.UnknownMode", "Modo de sorteio desconhecido.");
         }
 
-        var all = await repository.ListAsync(null, cancellationToken);
+        // A roleta sorteia as katas do Shotokan, as únicas com os grupos e o passo a passo usados aqui.
+        var all = await repository.ListAsync(null, ShotokanSlug, cancellationToken);
         var pool = all
             .Where(k => query.Groups.Contains(k.Group))
             .Where(k => query.OnlySlugs is not { Count: > 0 } || query.OnlySlugs.Contains(k.Slug))
