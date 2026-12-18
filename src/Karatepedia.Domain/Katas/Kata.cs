@@ -27,7 +27,7 @@ public sealed class Kata : CitedContent
     {
         ArgumentNullException.ThrowIfNull(slug);
         ArgumentNullException.ThrowIfNull(name);
-        ArgumentOutOfRangeException.ThrowIfLessThan(movementCount, 1);
+        ArgumentOutOfRangeException.ThrowIfNegative(movementCount);
 
         Id = id;
         StyleId = styleId;
@@ -50,8 +50,13 @@ public sealed class Kata : CitedContent
 
     public int LearningOrder { get; private set; }
 
-    /// <summary>Número oficial de movimentos (pode existir antes do passo a passo estar cadastrado).</summary>
+    /// <summary>
+    /// Número oficial de movimentos (pode existir antes do passo a passo estar cadastrado).
+    /// Zero quando a contagem não é informada: em vários estilos ela muda de uma linhagem para outra.
+    /// </summary>
     public int MovementCount { get; private set; }
+
+    public bool HasMovementCount => MovementCount > 0;
 
     public string Description { get; private set; }
 

@@ -25,6 +25,12 @@ internal sealed class StyleConfiguration : IEntityTypeConfiguration<Style>
     {
         builder.HasSlug(s => s.Slug);
         builder.HasJapaneseTerm(s => s.Name);
+        builder.Property(s => s.Lineage).HasConversion<string>().HasMaxLength(20);
+        builder.Property(s => s.Origin).HasMaxLength(200);
+        builder.Property(s => s.FounderSlug).HasMaxLength(80);
+        builder.Property(s => s.KataNote).HasMaxLength(500);
+        builder.Ignore(s => s.Traits);
+        builder.HasStringList("_traits", "Traits");
         builder.HasCitedContent("StyleCitations");
     }
 }
