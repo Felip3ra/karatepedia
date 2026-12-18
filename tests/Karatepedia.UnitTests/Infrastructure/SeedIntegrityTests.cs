@@ -49,6 +49,23 @@ public sealed class SeedIntegrityTests
         Assert.Contains(kata.Movements, m => m.Notes is not null && m.Notes.StartsWith("A conferir", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("bassai-sho")]
+    [InlineData("wankan")]
+    [InlineData("unsu")]
+    [InlineData("sochin")]
+    [InlineData("gojushiho-dai")]
+    [InlineData("gojushiho-sho")]
+    [InlineData("chinte")]
+    [InlineData("jiin")]
+    [InlineData("nijushiho")]
+    public void Katas_whose_count_diverges_between_sources_are_flagged(string slug)
+    {
+        var kata = Katas.Single(k => k.Slug.Value == slug);
+
+        Assert.Contains("Conferir a contagem", kata.Description, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void Every_movement_references_existing_techniques()
     {
