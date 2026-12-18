@@ -1,0 +1,166 @@
+@using Karatepedia.Application.Features.Organizations
+@using Karatepedia.Domain.Organizations
+
+@* Chamada do treino: o responsável marca quem veio. Um treino por dia; salvar de novo a mesma data substitui a lista. *@
+<section class="card mt-8 p-6" aria-label="Chamada do treino">
+    <h2 class="text-lg font-semibold">@(_editing is null ? "Chamada do treino" : $"Corrigindo o treino de {OrgLabels.Date(_date)}")</h2>
+    <div class="mt-4 flex flex-wrap items-end gap-3">
+        <label class="text-sm font-medium">Data
+            <input class="input mt-1" type="date" @bind="_date" @bind:after="LoadDate" />
+        </label>
+        <button type="button" class="chip" @onclick="() => SetAll(true)">Marcar todos</button>
+        <button type="button" class="chip" @onclick="() => SetAll(false)">Limpar</button>
+    </div>
+
+    @if (Students.Count == 0)
+    {
+        <p class="mt-4 text-sm text-sumi-400">Ainda não há alunos. Convide pela aba Alunos.</p>
+    }
+    else
+    {
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (var student in Students)
+            {
+                var rank = Org.Rank(student.CurrentRankId);
+                <li>
+                    <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-washi-200 px-3 py-2 text-sm dark:border-sumi-800 @(_present.Contains(student.Id) ? "bg-emerald-50 dark:bg-emerald-500/10" : "")">
+                        <input type="checkbox" checked="@_present.Contains(student.Id)" @onchange="e => Toggle(student.Id, e.Value is true)" />
+                        @if (rank is not null)
+                        {
+                            <BeltMark Color="@rank.BeltColor" />
+                        }
+                        <span>@student.DisplayName</span>
+                    </label>
+                </li>
+            }
+        </ul>
+    }
+
+    <label class="mt-4 block text-sm font-medium">Observações (opcional)
+        <input class="input mt-1 w-full" @bind="_notes" maxlength="300" placeholder="Ex.: treino de kata para o exame" />
+    </label>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+        <button type="button" class="btn-primary" @onclick="SaveAsync">Salvar presença (@_present.Count)</button>
+        @if (_editing is not null)
+        {
+            <button type="button" class="btn-ghost" @onclick="NewToday">Novo treino</button>
+        }
+    </div>
+</section>
+
+<section class="card mt-6 p-6">
+    <h2 class="text-lg font-semibold">Treinos registrados</h2>
+    @if (Org.Trainings.Count == 0)
+    {
+        <p class="mt-3 text-sm text-sumi-400">Nenhum treino registrado ainda.</p>
+    }
+    else
+    {
+        <ol class="mt-4 space-y-2 text-sm">
+            @foreach (var training in Org.Trainings.Take(_shown))
+            {
+                <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="w-24 text-sumi-400">@OrgLabels.Date(training.Date)</span>
+                    <span class="badge">@training.Attendees.Count de @Students.Count</span>
+                    @if (training.Notes is not null)
+                    {
+                        <span class="text-sumi-500 dark:text-sumi-300">@training.Notes</span>
+                    }
+                    <span class="ml-auto flex gap-2 text-xs">
+                        <button type="button" class="chip" @onclick="() => Open(training)">Corrigir</button>
+                        @if (_confirmRemove == training.Id)
+                        {
+                            <button type="button" class="chip chip-active" @onclick="() => RemoveAsync(training)">Confirmar: apagar treino</button>
+                            <button type="button" class="chip" @onclick="() => _confirmRemove = null">Não</button>
+                        }
+                        else
+                        {
+                            <button type="button" class="chip" @onclick="() => _confirmRemove = training.Id">Apagar</button>
+                        }
+                    </span>
+                </li>
+            }
+        </ol>
+        @if (Org.Trainings.Count > _shown)
+        {
+            <button type="button" class="chip mt-4" @onclick="() => _shown += 20">Ver mais</button>
+        }
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
+
+    [Parameter, EditorRequired] public Func<(IOrganizationCommand, string), Task<bool>> OnCommand { get; set; } = null!;
+
+    private DateOnly _date = Labels.Today();
+    private HashSet<Guid> _present = [];
+    private string? _notes;
+    private Guid? _editing;
+    private Guid? _confirmRemove;
+    private int _shown = 20;
+
+    private IReadOnlyList<MemberDto> Students =>
+        [.. Org.Members.Where(m => m.Role == OrganizationRole.Member)];
+
+    private bool _reload;
+
+    protected override void OnInitialized() => LoadDate();
+
+    /// <summary>Depois de salvar, a organização chega recarregada: relê a chamada da data com os ids novos.</summary>
+    protected override void OnParametersSet()
+    {
+        if (_reload)
+        {
+            _reload = false;
+            LoadDate();
+        }
+    }
+
+    /// <summary>Ao escolher uma data que já tem treino, carrega a chamada dela para corrigir.</summary>
+    private void LoadDate()
+    {
+        var existing = Org.Trainings.FirstOrDefault(t => t.Date == _date);
+        _editing = existing?.Id;
+        _present = existing is null ? [] : [.. existing.Attendees];
+        _notes = existing?.Notes;
+    }
+
+    private void Open(TrainingDto training)
+    {
+        _date = training.Date;
+        LoadDate();
+    }
+
+    private void NewToday()
+    {
+        _date = Labels.Today();
+        LoadDate();
+    }
+
+    private void Toggle(Guid memberId, bool present)
+    {
+        if (present)
+        {
+            _present.Add(memberId);
+        }
+        else
+        {
+            _present.Remove(memberId);
+        }
+    }
+
+    private void SetAll(bool present) => _present = present ? [.. Students.Select(s => s.Id)] : [];
+
+    private async Task SaveAsync()
+    {
+        var command = new RecordTrainingCommand(Org.Slug, _date, [.. _present], _notes);
+        _reload = await OnCommand((command, $"Presença do treino de {OrgLabels.Date(_date)} salva: {_present.Count} {(_present.Count == 1 ? "aluno" : "alunos")}."));
+    }
+
+    private async Task RemoveAsync(TrainingDto training)
+    {
+        _confirmRemove = null;
+        _reload = await OnCommand((new RemoveTrainingCommand(Org.Slug, training.Id), $"Treino de {OrgLabels.Date(training.Date)} apagado."));
+    }
+}

@@ -247,6 +247,40 @@ internal sealed class RemoveExamHandler(OrganizationAccess access, IOrganization
         context.Organization.RemoveExam(command.MemberId, command.ExamId);
 }
 
+// ---------- Presença nos treinos ----------
+
+public sealed record RecordTrainingCommand(string Slug, DateOnly Date, IReadOnlyList<Guid> PresentMemberIds, string? Notes = null)
+    : IOrganizationCommand;
+
+internal sealed class RecordTrainingValidator : AbstractValidator<RecordTrainingCommand>
+{
+    public RecordTrainingValidator()
+    {
+        RuleFor(c => c.Notes).MaximumLength(300);
+        RuleFor(c => c.PresentMemberIds.Count).LessThanOrEqualTo(1000).WithMessage("Alunos demais em um treino.");
+    }
+}
+
+internal sealed class RecordTrainingHandler(OrganizationAccess access, IOrganizationRepository organizations, TimeProvider clock)
+    : ResponsibleCommandHandler<RecordTrainingCommand>(access, organizations)
+{
+    protected override Result Apply(RecordTrainingCommand command, OrganizationContext context)
+    {
+        var recorded = context.Organization.RecordTraining(command.Date, command.PresentMemberIds, command.Notes, context.User.Name,
+            DateOnly.FromDateTime(clock.GetLocalNow().DateTime));
+        return recorded.IsSuccess ? Result.Success() : Result.Failure(recorded.Error);
+    }
+}
+
+public sealed record RemoveTrainingCommand(string Slug, Guid TrainingId) : IOrganizationCommand;
+
+internal sealed class RemoveTrainingHandler(OrganizationAccess access, IOrganizationRepository organizations)
+    : ResponsibleCommandHandler<RemoveTrainingCommand>(access, organizations)
+{
+    protected override Result Apply(RemoveTrainingCommand command, OrganizationContext context) =>
+        context.Organization.RemoveTraining(command.TrainingId);
+}
+
 public sealed record SetMemberRankCommand(string Slug, Guid MemberId, Guid? RankId) : IOrganizationCommand;
 
 internal sealed class SetMemberRankHandler(OrganizationAccess access, IOrganizationRepository organizations)
