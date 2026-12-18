@@ -14,6 +14,12 @@ public abstract class CitedContent : Entity
 
     public string? ReviewedBy { get; private set; }
 
+    /// <summary>Foto ou ilustração de licença livre; opcional.</summary>
+    public Picture? Picture { get; private set; }
+
+    /// <summary>Troca (ou remove, com nulo) a foto. Quem edita pelo site chama MarkEdited depois.</summary>
+    public void ShowPicture(Picture? picture) => Picture = picture;
+
     public void Cite(Guid sourceId, string? locator = null)
     {
         if (_citations.Any(c => c.SourceId == sourceId && c.Locator == locator))
