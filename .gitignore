@@ -1,0 +1,24 @@
+# Build
+bin/
+obj/
+artifacts/
+TestResults/
+
+# Front-end
+node_modules/
+# CSS gerado pelo Tailwind a cada build
+src/Karatepedia.Web/wwwroot/css/app.css
+
+# Banco local (recriado a partir do seed)
+*.db
+*.db-shm
+*.db-wal
+
+# IDEs e SO
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

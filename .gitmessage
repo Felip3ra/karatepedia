@@ -1,0 +1,11 @@
+# <tipo>(<escopo>): <descrição no imperativo, até 72 caracteres>
+#
+# Tipos: feat, fix, docs, style, refactor, perf, test, build, ci, chore, content
+# Escopos: domain, application, infrastructure, web, katas, tecnicas, kihon,
+#          mestres, historia, filosofia, graduacao, roleta, loading, seed, deps
+#
+# Corpo (opcional): o quê e por quê, não o como.
+#
+# Rodapé (opcional):
+#   BREAKING CHANGE: <descrição>
+#   Refs: #123
