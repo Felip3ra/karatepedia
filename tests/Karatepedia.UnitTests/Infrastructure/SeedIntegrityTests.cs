@@ -22,6 +22,7 @@ public sealed class SeedIntegrityTests
     [InlineData("tekki-nidan", 24)]
     [InlineData("tekki-sandan", 36)]
     [InlineData("bassai-dai", 42)]
+    [InlineData("kanku-dai", 65)]
     public void Katas_with_step_by_step_are_complete_with_two_kiai(string slug, int movements)
     {
         var kata = Katas.Single(k => k.Slug.Value == slug);
@@ -36,6 +37,15 @@ public sealed class SeedIntegrityTests
         var kata = Katas.Single(k => k.Slug.Value == "bassai-dai");
 
         Assert.Equal([19, 42], kata.Movements.Where(m => m.IsKiai).Select(m => m.Number));
+        Assert.Contains(kata.Movements, m => m.Notes is not null && m.Notes.StartsWith("A conferir", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Kanku_dai_has_kiai_on_15_and_65_and_flags_the_proposed_directions()
+    {
+        var kata = Katas.Single(k => k.Slug.Value == "kanku-dai");
+
+        Assert.Equal([15, 65], kata.Movements.Where(m => m.IsKiai).Select(m => m.Number));
         Assert.Contains(kata.Movements, m => m.Notes is not null && m.Notes.StartsWith("A conferir", StringComparison.Ordinal));
     }
 
