@@ -1,0 +1,62 @@
+# Karatepedia 空手道百科
+
+A enciclopédia do karatê: katas movimento a movimento, técnicas, kihon e uma roleta de katas para o treino.
+Todo conteúdo cita fontes confiáveis e passa por revisão técnica.
+
+## Stack
+
+- **.NET** + **Blazor Web App** (SSR com streaming; modo interativo só onde precisa: passo a passo da kata, roleta e configurações)
+- **Tailwind CSS v4** (gerado automaticamente no build a partir de `src/Karatepedia.Web/Styles/app.css`)
+- **Mediator** (martinothamar, source generator) com pipeline de *logging → validação (FluentValidation) → cache*
+- **EF Core** + SQLite (o banco é criado e populado na primeira execução)
+- **xUnit v3** + **NetArchTest** (as regras de camadas são verificadas em testes)
+
+> O alvo é o .NET 11. Enquanto o SDK 11 não estiver instalado, o build usa `net10.0`.
+> Para migrar, troque `KaratepediaTargetFramework` em `Directory.Build.props` e as versões `Microsoft.*` em `Directory.Packages.props`.
+
+## Arquitetura
+
+```
+src/
+  Karatepedia.Domain          entidades, value objects, regras (sem dependências)
+  Karatepedia.Application     queries + handlers (Mediator), DTOs, validadores, behaviors, estratégias da roleta
+  Karatepedia.Infrastructure  EF Core, repositórios de leitura, seed do conteúdo
+  Karatepedia.Web             Blazor: páginas, componentes, design system, loading customizável
+tests/
+  Karatepedia.UnitTests          domínio e estratégias de sorteio
+  Karatepedia.ArchitectureTests  regras de dependência entre camadas
+```
+
+Regras: `Web → Application → Domain` e `Infrastructure → Application`. O domínio não conhece EF Core nem o Mediator.
+
+Regra editorial (no domínio): conteúdo **sem citação não pode ser enviado para revisão nem revisado**.
+
+## Executar
+
+Pré-requisitos: SDK do .NET e Node.js (para o Tailwind).
+
+```powershell
+dotnet run --project src/Karatepedia.Web
+```
+
+```powershell
+dotnet test --solution Karatepedia.sln
+```
+
+Se a pasta do projeto tiver um caminho muito longo no Windows (limite de 260 caracteres), defina uma pasta curta para os `bin/obj`:
+
+```powershell
+$env:KARATEPEDIA_ARTIFACTS = "C:\kp-build"
+```
+
+## Roadmap
+
+- [x] **Fase 0:** fundação, camadas, Mediator e behaviors, Tailwind, testes de arquitetura, CI
+- [x] **Fase 1 (núcleo):** Shotokan, 26 katas, Heian Shodan passo a passo, catálogo de técnicas, kihon, fontes
+- [x] **Extra:** roleta de katas (4 modos) e loading customizável (5 variantes)
+- [x] **Fase 1 (conteúdo):** passo a passo das 5 Heian e 3 Tekki
+- [ ] **Revisão técnica:** conferir pontos divergentes e páginas exatas no Best Karate
+- [x] **Fase 2:** mestres e linhagem (13), linha do tempo (19 marcos), Dōjō Kun e Nijū Kun, programa de exames da JKA
+- [ ] **Fase 3:** busca global, glossário, SEO
+- [ ] **Fase 4:** área administrativa (Identity), fluxo editorial, histórico de revisões
+- [ ] **Fase 5:** quiz, flashcards, diário de treino (roleta ponderada), i18n, PWA
