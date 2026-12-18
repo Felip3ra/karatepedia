@@ -9,12 +9,17 @@ internal static class DataSeeder
     public static async Task SeedAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
     {
         await db.Database.EnsureCreatedAsync(cancellationToken);
-        await SchemaUpgrader.AddMissingTablesAsync(db, cancellationToken);
-        if (await db.Styles.AnyAsync(cancellationToken))
+        await SchemaUpgrader.UpgradeAsync(db, cancellationToken);
+        if (!await db.Styles.AnyAsync(cancellationToken))
         {
-            return;
+            await SeedShotokanAsync(db, cancellationToken);
         }
 
+        await AddOtherStylesAsync(db, cancellationToken);
+    }
+
+    private static async Task SeedShotokanAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
         db.Sources.AddRange(SeedSources.All());
         SeedHeritage(db);
 
@@ -39,6 +44,34 @@ internal static class DataSeeder
 
         db.Katas.AddRange(SeedKatas.All(shotokan.Id));
         db.KihonDrills.AddRange(SeedKihon.All());
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Outros estilos, com fontes e fundadores. Roda a cada inicialização e só acrescenta o que falta,
+    /// para que um banco já existente receba o conteúdo novo sem perder nada.
+    /// </summary>
+    private static async Task AddOtherStylesAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        var sourceIds = await db.Sources.Select(s => s.Id).ToListAsync(cancellationToken);
+        db.Sources.AddRange(SeedStyles.Sources().Where(s => !sourceIds.Contains(s.Id)));
+
+        var masterIds = await db.Masters.Select(m => m.Id).ToListAsync(cancellationToken);
+        db.Masters.AddRange(SeedStyles.Masters().Where(m => !masterIds.Contains(m.Id)));
+
+        var shotokan = await db.Styles.FirstOrDefaultAsync(s => s.Id == SeedIds.For("style:shotokan"), cancellationToken);
+        if (shotokan is { Order: 0 })
+        {
+            SeedStyles.DescribeShotokan(shotokan);
+        }
+
+        var styleIds = await db.Styles.Select(s => s.Id).ToListAsync(cancellationToken);
+        foreach (var (style, katas) in SeedStyles.All().Where(s => !styleIds.Contains(s.Style.Id)))
+        {
+            db.Styles.Add(style);
+            db.Katas.AddRange(katas);
+        }
 
         await db.SaveChangesAsync(cancellationToken);
     }
