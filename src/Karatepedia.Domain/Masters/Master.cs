@@ -16,6 +16,9 @@ public enum MasterEra
 
     /// <summary>Instrutores que levaram o Shotokan ao mundo.</summary>
     International,
+
+    /// <summary>Fundadores dos outros estilos de karatê.</summary>
+    StyleFounders,
 }
 
 /// <summary>Mestre da linhagem do Shotokan.</summary>

@@ -7,6 +7,12 @@ public enum KataGroup
     Tekki = 2,
     Intermediate = 3,
     Advanced = 4,
+
+    /// <summary>Katas básicas de outros estilos (ex.: Pinan, Gekisai, Taikyoku, Naihanchi).</summary>
+    Fundamental = 5,
+
+    /// <summary>Demais katas do currículo de outros estilos.</summary>
+    Classical = 6,
 }
 
 /// <summary>Direção para onde o praticante olha. "N" é a frente (shomen) no início da kata.</summary>

@@ -2,9 +2,27 @@ using Karatepedia.Domain.Common;
 
 namespace Karatepedia.Domain.Styles;
 
-/// <summary>Estilo (ryuha) de karatê, ex.: Shotokan.</summary>
+/// <summary>Raiz de Okinawa de onde o estilo descende.</summary>
+public enum StyleLineage
+{
+    /// <summary>Shuri-te (e Tomari-te): movimentos rápidos e lineares.</summary>
+    ShuriTe = 1,
+
+    /// <summary>Naha-te: respiração, curta distância e influência do sul da China.</summary>
+    NahaTe = 2,
+
+    /// <summary>Une as duas raízes.</summary>
+    Both = 3,
+
+    /// <summary>Influência direta do kenpō chinês, fora das duas linhas clássicas.</summary>
+    Chinese = 4,
+}
+
+/// <summary>Estilo (ryūha) de karatê, ex.: Shotokan.</summary>
 public sealed class Style : CitedContent
 {
+    private readonly List<string> _traits = [];
+
     private Style()
     {
         Slug = null!;
@@ -32,4 +50,32 @@ public sealed class Style : CitedContent
     public string Founder { get; private set; }
 
     public string Description { get; private set; }
+
+    /// <summary>Posição na lista de estilos.</summary>
+    public int Order { get; private set; }
+
+    public StyleLineage? Lineage { get; private set; }
+
+    /// <summary>Quando e onde o estilo surgiu ou recebeu o nome (ex.: "Okinawa, 1930").</summary>
+    public string? Origin { get; private set; }
+
+    /// <summary>Slug do fundador na página de mestres, quando houver verbete.</summary>
+    public string? FounderSlug { get; private set; }
+
+    /// <summary>Observação sobre a lista de katas (ex.: variações entre linhagens).</summary>
+    public string? KataNote { get; private set; }
+
+    public IReadOnlyList<string> Traits => _traits.AsReadOnly();
+
+    public Style Describe(int order, StyleLineage lineage, string origin, string? founderSlug, string? kataNote, params string[] traits)
+    {
+        Order = order;
+        Lineage = lineage;
+        Origin = origin;
+        FounderSlug = founderSlug;
+        KataNote = kataNote;
+        _traits.Clear();
+        _traits.AddRange(traits.Where(t => !string.IsNullOrWhiteSpace(t)));
+        return this;
+    }
 }
