@@ -1,0 +1,27 @@
+@using Karatepedia.Application.Features.Organizations
+<ol class="mt-4 space-y-3 text-sm">
+    @foreach (var exam in Exams)
+    {
+        var rank = Org.Rank(exam.RankId);
+        <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="w-24 text-sumi-400">@exam.Date.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+            @if (rank is not null)
+            {
+                <BeltMark Color="@rank.BeltColor" />
+                <span class="font-medium">@rank.Name (@rank.Grade)</span>
+            }
+            <span class="badge @(exam.Passed ? "text-emerald-700 dark:text-emerald-300" : "text-shu-600 dark:text-shu-300")">@(exam.Passed ? "Aprovado" : "Não aprovado")</span>
+            <span class="text-xs text-sumi-400">por @exam.RecordedBy</span>
+            @if (exam.Notes is not null)
+            {
+                <span class="w-full pl-0 text-sumi-500 sm:pl-[6.75rem] dark:text-sumi-300">@exam.Notes</span>
+            }
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
+
+    [Parameter, EditorRequired] public IReadOnlyList<ExamDto> Exams { get; set; } = [];
+}

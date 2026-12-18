@@ -1,0 +1,48 @@
+@using Karatepedia.Application.Features.Organizations
+@{
+    var me = Org.Me;
+    var current = Org.Rank(me.CurrentRankId);
+    var next = current is null ? Org.Ranks.FirstOrDefault() : Org.Ranks.FirstOrDefault(r => r.Order > current.Order);
+}
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section class="card p-6">
+        <p class="eyebrow">Faixa atual</p>
+        @if (current is null)
+        {
+            <p class="mt-3 text-sm text-sumi-500 dark:text-sumi-300">Seu sensei ainda não registrou sua faixa.</p>
+        }
+        else
+        {
+            <div class="mt-3"><RankDetails Rank="current" KataNames="KataNames" /></div>
+        }
+    </section>
+    <section class="card p-6">
+        <p class="eyebrow">Próximo exame</p>
+        @if (next is null)
+        {
+            <p class="mt-3 text-sm text-sumi-500 dark:text-sumi-300">Você chegou à última faixa do programa. Oss!</p>
+        }
+        else
+        {
+            <div class="mt-3"><RankDetails Rank="next" KataNames="KataNames" /></div>
+        }
+    </section>
+</div>
+
+<section class="card mt-6 p-6">
+    <h2 class="text-xl font-semibold">Histórico de exames</h2>
+    @if (me.Exams.Count == 0)
+    {
+        <p class="mt-3 text-sm text-sumi-500 dark:text-sumi-300">Nenhum exame registrado.</p>
+    }
+    else
+    {
+        <ExamHistory Org="Org" Exams="me.Exams" />
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
+
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> KataNames { get; set; } = new Dictionary<string, string>();
+}

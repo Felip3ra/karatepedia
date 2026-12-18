@@ -1,0 +1,152 @@
+@using Karatepedia.Application.Features.Organizations
+@using Karatepedia.Domain.Organizations
+
+<section class="card mt-8 p-6">
+    <h2 class="text-lg font-semibold">Adicionar pessoa</h2>
+    <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">A pessoa precisa já ter criado a conta na Karatepedia com este e-mail.</p>
+    <div class="mt-4 flex flex-wrap items-end gap-3">
+        <label class="min-w-64 flex-1 text-sm font-medium">E-mail
+            <input class="input mt-1 w-full" type="email" @bind="_email" />
+        </label>
+        <label class="text-sm font-medium">Papel
+            <select class="input mt-1" @bind="_role">
+                <option value="@OrganizationRole.Member">Aluno</option>
+                <option value="@OrganizationRole.Responsible">Responsável</option>
+            </select>
+        </label>
+        <button type="button" class="btn-primary" @onclick="AddAsync">Adicionar</button>
+    </div>
+</section>
+
+<ul class="mt-6 space-y-4">
+    @foreach (var member in Org.Members)
+    {
+        var rank = Org.Rank(member.CurrentRankId);
+        var isMe = member.Id == Org.MyMemberId;
+        <li class="card p-5">
+            <div class="flex flex-wrap items-center gap-3">
+                <strong>@member.DisplayName</strong>
+                <span class="badge">@OrgLabels.Role(member.Role)</span>
+                @if (rank is not null)
+                {
+                    <span class="flex items-center gap-2 text-sm"><BeltMark Color="@rank.BeltColor" /> @rank.Name (@rank.Grade)</span>
+                }
+                <span class="text-xs text-sumi-400">desde @member.JoinedOn.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+                <div class="ml-auto flex flex-wrap gap-2 text-xs">
+                    <button type="button" class="chip @(_examFor == member.Id ? "chip-active" : "")" @onclick="() => OpenExam(member)">Registrar exame</button>
+                    <button type="button" class="chip" @onclick="() => _historyFor = _historyFor == member.Id ? null : member.Id">Histórico (@member.Exams.Count)</button>
+                    @if (member.Role == OrganizationRole.Member)
+                    {
+                        <button type="button" class="chip" @onclick="() => SetRole(member, OrganizationRole.Responsible)">Tornar responsável</button>
+                    }
+                    else if (!isMe)
+                    {
+                        <button type="button" class="chip" @onclick="() => SetRole(member, OrganizationRole.Member)">Tornar aluno</button>
+                    }
+                    @if (!isMe)
+                    {
+                        @if (_confirmRemove == member.Id)
+                        {
+                            <button type="button" class="chip chip-active" @onclick="() => Remove(member)">Confirmar remoção (apaga o histórico)</button>
+                        }
+                        else
+                        {
+                            <button type="button" class="chip" @onclick="() => _confirmRemove = member.Id">Remover</button>
+                        }
+                    }
+                </div>
+            </div>
+
+            @if (_examFor == member.Id)
+            {
+                <div class="mt-4 grid gap-3 rounded-xl bg-washi-100 p-4 sm:grid-cols-[1fr_10rem_auto] dark:bg-sumi-900">
+                    <label class="text-sm font-medium">Faixa
+                        <select class="input mt-1 w-full" @bind="_examRank">
+                            @foreach (var r in Org.Ranks)
+                            {
+                                <option value="@r.Id">@r.Name (@r.Grade)</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="text-sm font-medium">Data<input class="input mt-1 w-full" type="date" @bind="_examDate" /></label>
+                    <label class="flex items-center gap-2 self-end pb-2 text-sm font-medium"><input type="checkbox" @bind="_examPassed" /> Aprovado</label>
+                    <label class="text-sm font-medium sm:col-span-3">Observações (opcional)
+                        <input class="input mt-1 w-full" @bind="_examNotes" maxlength="500" />
+                    </label>
+                    <div class="flex gap-3 sm:col-span-3">
+                        <button type="button" class="btn-primary" @onclick="() => RecordAsync(member)">Salvar exame</button>
+                        <button type="button" class="btn-ghost" @onclick="() => _examFor = null">Cancelar</button>
+                    </div>
+                    <p class="text-xs text-sumi-400 sm:col-span-3">Exame aprovado muda a faixa atual do aluno. Para quem já chegou graduado, registre o exame anterior com a data aproximada.</p>
+                </div>
+            }
+
+            @if (_historyFor == member.Id)
+            {
+                @if (member.Exams.Count == 0)
+                {
+                    <p class="mt-3 text-sm text-sumi-400">Nenhum exame registrado.</p>
+                }
+                else
+                {
+                    <ExamHistory Org="Org" Exams="member.Exams" />
+                }
+            }
+        </li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
+
+    [Parameter, EditorRequired] public Func<(IOrganizationCommand, string), Task<bool>> OnCommand { get; set; } = null!;
+
+    private string _email = string.Empty;
+    private OrganizationRole _role = OrganizationRole.Member;
+    private Guid? _examFor;
+    private Guid? _historyFor;
+    private Guid? _confirmRemove;
+    private Guid _examRank;
+    private DateOnly _examDate = Labels.Today();
+    private bool _examPassed = true;
+    private string? _examNotes;
+
+    private async Task Run(IOrganizationCommand command, string success)
+    {
+        _confirmRemove = null;
+        await OnCommand((command, success));
+    }
+
+    private Task SetRole(MemberDto member, OrganizationRole role) =>
+        Run(new SetMemberRoleCommand(Org.Slug, member.Id, role), $"{member.DisplayName} agora é {OrgLabels.Role(role).ToLowerInvariant()}.");
+
+    private Task Remove(MemberDto member) =>
+        Run(new RemoveMemberCommand(Org.Slug, member.Id), $"{member.DisplayName} saiu da organização.");
+
+    private async Task AddAsync()
+    {
+        if (await OnCommand((new AddMemberCommand(Org.Slug, _email, _role), $"{_email} adicionado.")))
+        {
+            _email = string.Empty;
+        }
+    }
+
+    private void OpenExam(MemberDto member)
+    {
+        var current = Org.Rank(member.CurrentRankId);
+        var next = current is null ? Org.Ranks.FirstOrDefault() : Org.Ranks.FirstOrDefault(r => r.Order > current.Order) ?? current;
+        _examFor = member.Id;
+        _examRank = next?.Id ?? Guid.Empty;
+        _examDate = Labels.Today();
+        _examPassed = true;
+        _examNotes = null;
+    }
+
+    private async Task RecordAsync(MemberDto member)
+    {
+        if (await OnCommand((new RecordExamCommand(Org.Slug, member.Id, _examRank, _examDate, _examPassed, _examNotes), $"Exame de {member.DisplayName} registrado.")))
+        {
+            _examFor = null;
+        }
+    }
+}

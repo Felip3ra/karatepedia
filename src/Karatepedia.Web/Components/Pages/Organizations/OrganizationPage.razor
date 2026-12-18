@@ -1,0 +1,103 @@
+@page "/organizacoes/{Slug}"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@using Karatepedia.Application.Features.Organizations
+@using Karatepedia.Domain.Organizations
+@inject IMediator Mediator
+
+<SeoHead Title="@(_org?.Name ?? "Organização")" NoIndex />
+
+<div class="container-page py-14">
+    <a href="/organizacoes" class="link text-sm">← Minhas organizações</a>
+
+    @if (_loading)
+    {
+        <PageLoading />
+    }
+    else if (_org is null)
+    {
+        <ErrorState Title="Organização não encontrada" Message="Ela não existe ou você não faz parte dela." />
+    }
+    else
+    {
+        <p class="eyebrow mt-6">@_org.Acronym · @OrgLabels.Role(_org.MyRole)</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">@_org.Name</h1>
+        @if (_org.Description is not null)
+        {
+            <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">@_org.Description</p>
+        }
+
+        <nav class="mt-8 flex flex-wrap gap-2" aria-label="Seções da organização">
+            @foreach (var (tab, label) in Tabs)
+            {
+                <button type="button" class="chip @(_tab == tab ? "chip-active" : "")" aria-pressed="@(_tab == tab ? "true" : "false")"
+                        @onclick="() => _tab = tab">@label</button>
+            }
+        </nav>
+
+        @if (_message is not null)
+        {
+            <p class="mt-6 rounded-lg px-4 py-3 text-sm @(_messageIsError ? "bg-shu-50 text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300")"
+               role="status">@_message</p>
+        }
+
+        @switch (_tab)
+        {
+            case Tab.Progress:
+                <MyProgress Org="_org" KataNames="_kataNames" />
+                break;
+            case Tab.Members:
+                <MemberManager Org="_org" OnCommand="RunAsync" />
+                break;
+            default:
+                <ProgramView Org="_org" KataNames="_kataNames" OnCommand="RunAsync" />
+                break;
+        }
+    }
+</div>
+
+@code {
+    private enum Tab { Program, Progress, Members }
+
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private OrganizationDetailsDto? _org;
+    private IReadOnlyDictionary<string, string> _kataNames = new Dictionary<string, string>();
+    private bool _loading = true;
+    private Tab _tab = Tab.Program;
+    private string? _message;
+    private bool _messageIsError;
+
+    private IEnumerable<(Tab, string)> Tabs => _org!.IsResponsible
+        ? [(Tab.Program, "Programa de faixas"), (Tab.Members, $"Alunos ({_org.Members.Count})")]
+        : [(Tab.Program, "Programa de faixas"), (Tab.Progress, "Meu progresso")];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var katas = await Mediator.Send(new ListKatasQuery());
+        if (katas.IsSuccess)
+        {
+            _kataNames = katas.Value.ToDictionary(k => k.Slug, k => k.Romaji, StringComparer.OrdinalIgnoreCase);
+        }
+
+        await LoadAsync();
+        _loading = false;
+    }
+
+    private async Task LoadAsync()
+    {
+        var result = await Mediator.Send(new GetOrganizationQuery(Slug));
+        _org = result.IsSuccess ? result.Value : null;
+    }
+
+    /// <summary>Envia um comando do responsável, mostra o resultado e recarrega a organização.</summary>
+    private async Task<bool> RunAsync((IOrganizationCommand Command, string Success) action)
+    {
+        var result = await Mediator.Send(action.Command);
+        _messageIsError = result.IsFailure;
+        _message = result.IsFailure ? result.Error.Message : action.Success;
+        await LoadAsync();
+        StateHasChanged();
+        return result.IsSuccess;
+    }
+}
