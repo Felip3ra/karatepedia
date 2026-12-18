@@ -1,0 +1,176 @@
+using Karatepedia.Application.Abstractions;
+using Karatepedia.Application.Common;
+using Karatepedia.Application.Features.Editing;
+using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Editorial;
+using Karatepedia.Domain.Katas;
+using Karatepedia.Domain.Sources;
+using Karatepedia.Infrastructure.Editing;
+using Karatepedia.Infrastructure.Persistence;
+using Karatepedia.Infrastructure.Persistence.Seed;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+namespace Karatepedia.UnitTests.Infrastructure;
+
+/// <summary>Editor de conteúdo gravando de verdade num banco SQLite em memória.</summary>
+public sealed class ContentEditorTests : IAsyncLifetime
+{
+    private readonly SqliteConnection _connection = new("DataSource=:memory:");
+    private IDbContextFactory<KaratepediaDbContext> _factory = null!;
+    private ContentEditor _editor = null!;
+    private readonly FakeUser _user = new(new CurrentUserInfo("1", "Sensei Teste", new HashSet<string> { Roles.Editor }));
+    private readonly FakeCache _cache = new();
+
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    public async ValueTask InitializeAsync()
+    {
+        await _connection.OpenAsync(Ct);
+        _factory = new Factory(new DbContextOptionsBuilder<KaratepediaDbContext>().UseSqlite(_connection).Options);
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        await DataSeeder.SeedAsync(db, Ct);
+        _editor = new ContentEditor(_factory);
+    }
+
+    public async ValueTask DisposeAsync() => await _connection.DisposeAsync();
+
+    [Fact]
+    public async Task Editing_a_kata_saves_the_movements_and_sends_it_back_to_review()
+    {
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("heian-shodan"), Ct)).Value;
+        var movements = form.Movements.ToList();
+        movements[0] = movements[0] with { Notes = "Nota revisada.", X = -0.6 };
+
+        var result = await Save(new SaveKataCommand(
+            form.Slug, form.Name, form.Description, form.EmbusenShape, form.MovementCount, movements, form.Citations,
+            "Ajustei a posição do movimento 1."));
+
+        Assert.True(result.IsSuccess, result.Error.Message);
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        var kata = await db.Katas.SingleAsync(k => k.Slug == Slug.From("heian-shodan"), Ct);
+        Assert.Equal("Nota revisada.", kata.Movements[0].Notes);
+        Assert.Equal(-0.6, kata.Movements[0].X);
+        Assert.Equal(21, kata.Movements.Count);
+        Assert.Equal(ReviewStatus.PendingReview, kata.ReviewStatus);
+
+        var history = await db.EditorialEvents.Where(e => e.ContentId == kata.Id).ToListAsync(Ct);
+        var edited = Assert.Single(history);
+        Assert.Equal(EditorialAction.Edited, edited.Action);
+        Assert.Equal("Sensei Teste", edited.UserName);
+        Assert.Equal("Ajustei a posição do movimento 1.", edited.Comment);
+        Assert.True(_cache.Invalidated);
+    }
+
+    [Fact]
+    public async Task Restarting_the_site_keeps_what_was_edited()
+    {
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("heian-godan"), Ct)).Value;
+        var movements = form.Movements.ToList();
+        movements[12] = movements[12] with { Notes = "Corrigido pelo revisor." };
+        var saved = await Save(new SaveKataCommand(form.Slug, form.Name, form.Description, form.EmbusenShape, form.MovementCount, movements, form.Citations, "Nota do 13."));
+        Assert.True(saved.IsSuccess, saved.Error.Message);
+
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            await DataSeeder.SeedAsync(db, Ct);
+        }
+
+        var reloaded = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("heian-godan"), Ct)).Value;
+        Assert.Equal("Corrigido pelo revisor.", reloaded.Movements[12].Notes);
+    }
+
+    [Fact]
+    public async Task A_kata_without_step_by_step_can_receive_one()
+    {
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("bassai-dai"), Ct)).Value;
+        Assert.Empty(form.Movements);
+
+        MovementInput[] movements =
+        [
+            new("uchi-uke", "kosa-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 1, false, null),
+            new("uchi-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 1, false, null),
+        ];
+        var result = await Save(new SaveKataCommand(form.Slug, form.Name, form.Description, form.EmbusenShape, 2, movements, form.Citations, "Início do passo a passo."));
+
+        Assert.True(result.IsSuccess, result.Error.Message);
+        var reloaded = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("bassai-dai"), Ct)).Value;
+        Assert.Equal(2, reloaded.Movements.Count);
+        Assert.Equal(2, reloaded.MovementCount);
+    }
+
+    [Fact]
+    public async Task A_stance_field_only_accepts_a_dachi()
+    {
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("heian-shodan"), Ct)).Value;
+        var movements = form.Movements.ToList();
+        movements[2] = movements[2] with { Stance = "oi-zuki" };
+
+        var result = await Save(new SaveKataCommand(form.Slug, form.Name, form.Description, form.EmbusenShape, form.MovementCount, movements, form.Citations, "Teste."));
+
+        Assert.True(result.IsFailure);
+        Assert.Equal("Editing.NotAStance", result.Error.Code);
+    }
+
+    [Fact]
+    public async Task Citations_must_point_to_existing_sources()
+    {
+        var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("heian-shodan"), Ct)).Value;
+
+        var result = await Save(new SaveKataCommand(form.Slug, form.Name, form.Description, form.EmbusenShape, form.MovementCount,
+            form.Movements, [new CitationInput(Guid.NewGuid(), "p. 1")], "Teste."));
+
+        Assert.Equal("Editing.UnknownSource", result.Error.Code);
+    }
+
+    [Fact]
+    public async Task A_new_source_can_be_created_and_cited()
+    {
+        var created = await new SaveSourceHandler(_editor, _user, _cache).Handle(new SaveSourceCommand(
+            null, "Karate-dō Kyōhan", "Gichin Funakoshi", SourceKind.Book, SourceReliability.Primary, 1973, "Kodansha", null, null), Ct);
+        Assert.True(created.IsSuccess, created.Error.Message);
+
+        var form = (await new GetTechniqueForEditHandler(_editor).Handle(new GetTechniqueForEditQuery("oi-zuki"), Ct)).Value;
+        Assert.Contains(form.Sources, s => s.Id == created.Value);
+
+        var saved = await new SaveTechniqueHandler(_editor, _user, _cache, TimeProvider.System).Handle(new SaveTechniqueCommand(
+            form.Slug, form.Name, form.Category, form.Summary, form.ExecutionSteps, form.CommonErrors, form.ContactSurface, form.StyleNote,
+            [.. form.Citations, new CitationInput(created.Value, "p. 30")], "Citei o Kyōhan."), Ct);
+        Assert.True(saved.IsSuccess, saved.Error.Message);
+
+        var reloaded = (await new GetTechniqueForEditHandler(_editor).Handle(new GetTechniqueForEditQuery("oi-zuki"), Ct)).Value;
+        Assert.Contains(reloaded.Citations, c => c.SourceId == created.Value && c.Locator == "p. 30");
+    }
+
+    [Fact]
+    public async Task Editing_a_style_checks_the_founder_link()
+    {
+        var form = (await new GetStyleForEditHandler(_editor).Handle(new GetStyleForEditQuery("goju-ryu"), Ct)).Value;
+
+        var result = await new SaveStyleHandler(_editor, _user, _cache, TimeProvider.System).Handle(new SaveStyleCommand(
+            form.Slug, form.Name, form.Founder, form.Description, form.Order, form.Lineage, form.Origin, "nao-existe",
+            form.KataNote, form.Traits, form.Citations, "Teste."), Ct);
+
+        Assert.True(result.IsFailure);
+    }
+
+    private ValueTask<Result> Save(SaveKataCommand command) =>
+        new SaveKataHandler(_editor, _user, _cache, TimeProvider.System).Handle(command, Ct);
+
+    private sealed class FakeUser(CurrentUserInfo? user) : ICurrentUser
+    {
+        public Task<CurrentUserInfo?> GetAsync(CancellationToken cancellationToken) => Task.FromResult(user);
+    }
+
+    private sealed class FakeCache : IContentCache
+    {
+        public bool Invalidated { get; private set; }
+
+        public void InvalidateAll() => Invalidated = true;
+    }
+
+    private sealed class Factory(DbContextOptions<KaratepediaDbContext> options) : IDbContextFactory<KaratepediaDbContext>
+    {
+        public KaratepediaDbContext CreateDbContext() => new(options);
+    }
+}

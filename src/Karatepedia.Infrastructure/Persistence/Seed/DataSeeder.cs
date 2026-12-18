@@ -21,11 +21,18 @@ internal static class DataSeeder
 
     /// <summary>
     /// Leva ao banco as correções do passo a passo (posição no embusen, direção, notas).
-    /// Só reescreve a kata cujo passo a passo mudou no código.
+    /// Só reescreve a kata cujo passo a passo mudou no código e que nunca foi editada pelo editor do site:
+    /// depois da primeira edição, quem manda é o banco.
     /// </summary>
     private static async Task RefreshStepByStepAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
     {
-        foreach (var (kataId, movements) in SeedKatas.StepByStepMovements())
+        var edited = await db.EditorialEvents
+            .Where(e => e.ContentType == Domain.Editorial.ContentType.Kata && e.Action == Domain.Editorial.EditorialAction.Edited)
+            .Select(e => e.ContentId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        foreach (var (kataId, movements) in SeedKatas.StepByStepMovements().Where(s => !edited.Contains(s.KataId)))
         {
             var kata = await db.Katas.FirstOrDefaultAsync(k => k.Id == kataId, cancellationToken);
             if (kata is null || Same(kata.Movements, movements))

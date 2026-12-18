@@ -23,7 +23,7 @@ internal sealed class EditorialStore(IDbContextFactory<KaratepediaDbContext> fac
         Describe(ContentType.Precept, db => db.Precepts, PreceptTitle, p => $"/filosofia#{p.Set.ToString().ToLowerInvariant()}"),
         Describe(ContentType.Grading, db => db.GradingRanks, g => $"{g.Rank} ({g.Organization})", _ => "/graduacao"),
         Describe(ContentType.Glossary, db => db.GlossaryTerms, g => g.Term.Romaji, g => $"/glossario#{g.Slug}"),
-        Describe(ContentType.Style, db => db.Styles, s => s.Name.Romaji, _ => "/katas"),
+        Describe(ContentType.Style, db => db.Styles, s => s.Name.Romaji, s => $"/estilos/{s.Slug}"),
     }.ToDictionary(d => d.Type);
 
     public async Task<EditableContent?> FindAsync(ContentType type, Guid id, CancellationToken cancellationToken)
