@@ -8,12 +8,13 @@
 }
 else if (_kata is null)
 {
-    <PageTitle>Kata não encontrada · Karatepedia</PageTitle>
+    <SeoHead Title="Kata não encontrada" NoIndex />
     <ErrorState Kanji="型" Title="Kata não encontrada" Message="Não encontramos essa kata. Veja a lista completa das katas do Shotokan." BackHref="/katas" BackLabel="Ver todas as katas" />
 }
 else
 {
-    <PageTitle>@_kata.Name.Romaji (@_kata.Name.Kanji) · Karatepedia</PageTitle>
+    <SeoHead Title="@($"{_kata.Name.Romaji} ({_kata.Name.Kanji})")" Path="@($"/katas/{_kata.Slug}")" Type="article"
+             Description="@($"{_kata.Name.Romaji}, \"{_kata.Name.Translation}\": {_kata.MovementCount} movimentos. {_kata.Description}")" />
 
     <section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
         <div class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-serif text-[14rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">@_kata.Name.Kanji</div>

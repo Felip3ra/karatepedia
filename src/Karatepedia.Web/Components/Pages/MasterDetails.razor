@@ -8,12 +8,13 @@
 }
 else if (_master is null)
 {
-    <PageTitle>Mestre não encontrado · Karatepedia</PageTitle>
+    <SeoHead Title="Mestre não encontrado" NoIndex />
     <ErrorState Kanji="師" Title="Mestre não encontrado" Message="Não encontramos esse mestre. Veja a linhagem completa do Shotokan." BackHref="/mestres" BackLabel="Ver todos os mestres" />
 }
 else
 {
-    <PageTitle>@_master.Name.Romaji (@_master.Name.Kanji) · Karatepedia</PageTitle>
+    <SeoHead Title="@($"{_master.Name.Romaji} ({_master.Name.Kanji})")" Path="@($"/mestres/{_master.Slug}")" Type="profile"
+             Description="@($"{_master.Name.Romaji} ({Labels.Lifespan(_master.BirthYear, _master.DeathYear)}), {_master.Role}. {_master.Summary}")" />
 
     <section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
         <div class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-serif text-[12rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">@_master.Name.Kanji</div>

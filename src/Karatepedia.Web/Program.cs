@@ -1,5 +1,6 @@
 using Karatepedia.Application;
 using Karatepedia.Infrastructure;
+using Karatepedia.Web;
 using Karatepedia.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,7 @@ app.UseStatusCodePagesWithReExecute("/nao-encontrado");
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapSeoEndpoints();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
