@@ -16,7 +16,46 @@ internal static class DataSeeder
         }
 
         await AddOtherStylesAsync(db, cancellationToken);
+        await RefreshStepByStepAsync(db, cancellationToken);
     }
+
+    /// <summary>
+    /// Leva ao banco as correções do passo a passo (posição no embusen, direção, notas).
+    /// Só reescreve a kata cujo passo a passo mudou no código.
+    /// </summary>
+    private static async Task RefreshStepByStepAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        foreach (var (kataId, movements) in SeedKatas.StepByStepMovements())
+        {
+            var kata = await db.Katas.FirstOrDefaultAsync(k => k.Id == kataId, cancellationToken);
+            if (kata is null || Same(kata.Movements, movements))
+            {
+                continue;
+            }
+
+            var result = kata.DefineMovements(movements);
+            if (result.IsFailure)
+            {
+                throw new InvalidOperationException(result.Error.Message);
+            }
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static bool Same(IReadOnlyList<Domain.Katas.KataMovement> current, List<Domain.Katas.KataMovement> seed) =>
+        current.Count == seed.Count &&
+        current.OrderBy(m => m.Number).Zip(seed.OrderBy(m => m.Number)).All(pair =>
+            pair.First.Number == pair.Second.Number &&
+            pair.First.TechniqueId == pair.Second.TechniqueId &&
+            pair.First.StanceId == pair.Second.StanceId &&
+            pair.First.Side == pair.Second.Side &&
+            pair.First.Level == pair.Second.Level &&
+            pair.First.Facing == pair.Second.Facing &&
+            pair.First.X.Equals(pair.Second.X) &&
+            pair.First.Y.Equals(pair.Second.Y) &&
+            pair.First.IsKiai == pair.Second.IsKiai &&
+            pair.First.Notes == pair.Second.Notes);
 
     private static async Task SeedShotokanAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
     {

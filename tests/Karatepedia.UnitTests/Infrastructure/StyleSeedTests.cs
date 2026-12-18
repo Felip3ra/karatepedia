@@ -107,6 +107,37 @@ public sealed class StyleSeedTests : IAsyncLifetime
         Assert.NotNull(styles.Single(s => s.Slug == "shotokan").Lineage);
     }
 
+    [Fact]
+    public async Task Every_heian_ends_close_to_where_it_started()
+    {
+        // As Heian começam e terminam praticamente no mesmo ponto do embusen.
+        var repo = new KataReadRepository(_factory);
+        foreach (var slug in new[] { "heian-shodan", "heian-nidan", "heian-sandan", "heian-yondan", "heian-godan" })
+        {
+            var kata = (await repo.GetDetailsAsync(Karatepedia.Domain.Common.Slug.From(slug), Ct))!;
+            var last = kata.Movements[^1];
+            Assert.True(Math.Sqrt((last.X * last.X) + (last.Y * last.Y)) <= 2, $"{slug} termina em ({last.X}, {last.Y}).");
+        }
+    }
+
+    [Fact]
+    public async Task An_old_step_by_step_is_replaced_by_the_corrected_one()
+    {
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            await db.Database.ExecuteSqlRawAsync("UPDATE \"KataMovements\" SET \"X\" = 9, \"Y\" = 9", Ct);
+        }
+
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            await DataSeeder.SeedAsync(db, Ct);
+        }
+
+        var godan = (await new KataReadRepository(_factory).GetDetailsAsync(Karatepedia.Domain.Common.Slug.From("heian-godan"), Ct))!;
+        Assert.Equal(23, godan.Movements.Count);
+        Assert.DoesNotContain(godan.Movements, m => m.X.Equals(9));
+    }
+
     private sealed class Factory(DbContextOptions<KaratepediaDbContext> options) : IDbContextFactory<KaratepediaDbContext>
     {
         public KaratepediaDbContext CreateDbContext() => new(options);

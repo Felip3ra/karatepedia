@@ -94,6 +94,10 @@ internal static class SeedKatas
         }
     }
 
+    /// <summary>Passo a passo atual de cada kata que o tem, para atualizar bancos já existentes.</summary>
+    public static IEnumerable<(Guid KataId, List<KataMovement> Movements)> StepByStepMovements() =>
+        StepByStep.Select(pair => (SeedIds.For("kata:" + pair.Key), pair.Value()));
+
     /// <summary>Katas com passo a passo cadastrado.</summary>
     private static readonly Dictionary<string, Func<List<KataMovement>>> StepByStep = new()
     {
@@ -112,31 +116,31 @@ internal static class SeedKatas
 
     /// <summary>
     /// Heian Shodan: 21 movimentos, kiai no 9 e no 17. "N" é a frente no início (shomen).
-    /// As coordenadas do embusen são aproximadas, para o desenho; conferir na revisão técnica.
+    /// As coordenadas do embusen marcam o centro da base, em passos; conferir na revisão técnica.
     /// </summary>
     private static List<KataMovement> HeianShodan() =>
     [
-        M(1, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.W, -1, 0, notes: "Vire para a esquerda, avançando o pé esquerdo."),
-        M(2, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -2, 0),
-        M(3, "gedan-barai", "zenkutsu-dachi", BodySide.Right, TargetLevel.Gedan, Direction.E, -1.5, 0, notes: "Giro de 180° pela direita, levando o pé direito."),
-        M(4, "tettsui-uchi", "zenkutsu-dachi", BodySide.Right, TargetLevel.None, Direction.E, -1.5, 0, notes: "Recue meio passo com o pé direito e golpeie em arco, de cima para baixo, avançando de novo."),
-        M(5, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.E, -0.5, 0),
-        M(6, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.N, 0, 0, notes: "Vire 90° para a esquerda, de frente para o shomen."),
-        M(7, "age-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.N, 0, 1, notes: "A mão esquerda abre e sobe antes do age-uke direito."),
-        M(8, "age-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.N, 0, 2),
-        M(9, "age-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.N, 0, 3, kiai: true),
-        M(10, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.E, 1, 3, notes: "Giro de 270° para a esquerda."),
-        M(11, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 2, 3),
-        M(12, "gedan-barai", "zenkutsu-dachi", BodySide.Right, TargetLevel.Gedan, Direction.W, 1.5, 3, notes: "Giro de 180° pela direita."),
-        M(13, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, 0.5, 3),
-        M(14, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.S, 0, 3, notes: "Vire 90° para a esquerda, de volta em direção ao ponto de partida."),
-        M(15, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 2),
-        M(16, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 1),
-        M(17, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 0, kiai: true),
-        M(18, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -1, 0, notes: "Giro de 270° para a esquerda."),
-        M(19, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.NW, -1.7, 0.7, notes: "Passo a 45°, na diagonal."),
-        M(20, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 1, 0, notes: "Giro de 135° pela direita."),
-        M(21, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.NE, 1.7, 0.7, notes: "Passo a 45°, na diagonal. Depois, yame: retorne à posição inicial."),
+        M(1, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.W, -0.5, 0, notes: "Vire para a esquerda, avançando o pé esquerdo."),
+        M(2, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -1.5, 0),
+        M(3, "gedan-barai", "zenkutsu-dachi", BodySide.Right, TargetLevel.Gedan, Direction.E, -0.5, 0, notes: "Giro de 180° pela direita: o pé direito passa para o outro lado do esquerdo."),
+        M(4, "tettsui-uchi", "zenkutsu-dachi", BodySide.Right, TargetLevel.None, Direction.E, -0.5, 0, notes: "Recue meio passo com o pé direito e golpeie em arco, de cima para baixo, avançando de novo."),
+        M(5, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.E, 0.5, 0),
+        M(6, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.N, 0, 0.5, notes: "Vire 90° para a esquerda, levando o pé esquerdo para a linha central, de frente para o shōmen."),
+        M(7, "age-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.N, 0, 1.5, notes: "A mão esquerda abre e sobe antes do age-uke direito."),
+        M(8, "age-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.N, 0, 2.5),
+        M(9, "age-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.N, 0, 3.5, kiai: true),
+        M(10, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.E, 0.5, 4, notes: "Giro de 270° para a esquerda, sobre o pé direito."),
+        M(11, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 1.5, 4),
+        M(12, "gedan-barai", "zenkutsu-dachi", BodySide.Right, TargetLevel.Gedan, Direction.W, 0.5, 4, notes: "Giro de 180° pela direita: o pé direito passa para o outro lado do esquerdo."),
+        M(13, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -0.5, 4),
+        M(14, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.S, 0, 3.5, notes: "Vire 90° para a esquerda, levando o pé esquerdo de volta à linha central, em direção ao ponto de partida."),
+        M(15, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 2.5),
+        M(16, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 1.5),
+        M(17, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 0.5, kiai: true),
+        M(18, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -0.5, 0, notes: "Giro de 270° para a esquerda, sobre o pé direito."),
+        M(19, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.NW, -1.2, 0.7, notes: "Passo a 45°, na diagonal."),
+        M(20, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 0.5, 0, notes: "Giro de 135° pela direita, levando o pé direito para o outro lado."),
+        M(21, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.NE, 1.2, 0.7, notes: "Passo a 45°, na diagonal. Depois, yame: retorne à posição inicial."),
     ];
 
     // As sequências abaixo seguem a contagem da JKA e foram cruzadas entre duas descrições públicas.
@@ -145,32 +149,32 @@ internal static class SeedKatas
     /// <summary>Heian Nidan: 26 movimentos, kiai no 11 e no 26.</summary>
     private static List<KataMovement> HeianNidan() =>
     [
-        M(1, "haiwan-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.W, -1, 0, notes: "Vire 90° para a esquerda. O antebraço direito fica à frente da testa (hitai-gamae)."),
-        M(2, "tettsui-uchi", "kokutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.W, -1, 0, notes: "No lugar: a mão esquerda desvia (nagashi-uke) enquanto o punho direito golpeia em arco. Conferir: uma das fontes descreve como ura-zuki."),
-        M(3, "yoko-zuki", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -1, 0, notes: "Soco lateral com a esquerda (sokumen-zuki); a direita volta ao quadril."),
-        M(4, "haiwan-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.E, 1, 0, notes: "Giro de 180° pela direita."),
-        M(5, "tettsui-uchi", "kokutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.E, 1, 0, notes: "Espelho do movimento 2."),
-        M(6, "yoko-zuki", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 1, 0),
-        M(7, "yoko-geri-keage", "kata-ashi-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 1, 0, notes: "Punhos no quadril esquerdo (koshi-gamae); depois chute lateral com a direita e uraken direito ao mesmo tempo."),
-        M(8, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 1, notes: "Após o chute, vire 90° para a esquerda, de frente para o shōmen."),
-        M(9, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 2),
-        M(10, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 3),
-        M(11, "nukite", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 4, kiai: true, notes: "Shihon-nukite com a direita; a mão esquerda pressiona para baixo (osae-uke)."),
-        M(12, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.E, 1, 4, notes: "Giro de 270° para a esquerda."),
-        M(13, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.SE, 1.7, 3.3, notes: "Passo a 45°, na diagonal."),
-        M(14, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -1, 4, notes: "Giro de 135° pela direita."),
-        M(15, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.SW, -1.7, 3.3, notes: "Passo a 45°, na diagonal."),
-        M(16, "uchi-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 3, notes: "Vire em direção ao ponto de partida. Defesa com o braço oposto à perna da frente (gyaku-hanmi)."),
-        M(17, "mae-geri", "kata-ashi-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 3),
-        M(18, "gyaku-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 2, notes: "Assente o pé direito à frente e soque com a esquerda."),
-        M(19, "uchi-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 2, notes: "No lugar, girando o quadril (gyaku-hanmi)."),
-        M(20, "mae-geri", "kata-ashi-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 2),
-        M(21, "gyaku-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 1, notes: "Assente o pé esquerdo à frente e soque com a direita."),
-        M(22, "morote-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 0, notes: "Avance o pé direito; o punho esquerdo apoia o cotovelo direito."),
-        M(23, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.W, -1, 0, notes: "Giro para a esquerda. Conferir o ângulo: uma das fontes descreve 90°."),
-        M(24, "age-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.NW, -1.7, 0.7, notes: "Passo a 45°. Conferir: uma das fontes descreve antes um age-uke com a mão esquerda aberta."),
-        M(25, "gedan-barai", "zenkutsu-dachi", BodySide.Right, TargetLevel.Gedan, Direction.E, 1, 0, notes: "Giro de 135° pela direita."),
-        M(26, "age-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.NE, 1.7, 0.7, kiai: true, notes: "Passo a 45°. Depois, yame."),
+        M(1, "haiwan-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.W, -0.5, 0, notes: "Vire 90° para a esquerda. O antebraço direito fica à frente da testa (hitai-gamae)."),
+        M(2, "tettsui-uchi", "kokutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.W, -0.5, 0, notes: "No lugar: a mão esquerda desvia (nagashi-uke) enquanto o punho direito golpeia em arco. Conferir: uma das fontes descreve como ura-zuki."),
+        M(3, "yoko-zuki", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -0.5, 0, notes: "Soco lateral com a esquerda (sokumen-zuki); a direita volta ao quadril."),
+        M(4, "haiwan-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.E, 0.5, 0, notes: "Giro de 180° pela direita."),
+        M(5, "tettsui-uchi", "kokutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.E, 0.5, 0, notes: "Espelho do movimento 2."),
+        M(6, "yoko-zuki", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 0.5, 0),
+        M(7, "yoko-geri-keage", "kata-ashi-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 0.5, 0, notes: "Punhos no quadril esquerdo (koshi-gamae); depois chute lateral com a direita e uraken direito ao mesmo tempo."),
+        M(8, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 0.5, notes: "Após o chute, vire 90° para a esquerda, de frente para o shōmen."),
+        M(9, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 1.5),
+        M(10, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 2.5),
+        M(11, "nukite", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 3.5, kiai: true, notes: "Shihon-nukite com a direita; a mão esquerda pressiona para baixo (osae-uke)."),
+        M(12, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.E, 0.5, 4, notes: "Giro de 270° para a esquerda."),
+        M(13, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.SE, 1.2, 3.3, notes: "Passo a 45°, na diagonal."),
+        M(14, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -0.5, 4, notes: "Giro de 135° pela direita."),
+        M(15, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.SW, -1.2, 3.3, notes: "Passo a 45°, na diagonal."),
+        M(16, "uchi-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 3.5, notes: "Vire em direção ao ponto de partida. Defesa com o braço oposto à perna da frente (gyaku-hanmi)."),
+        M(17, "mae-geri", "kata-ashi-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 3.5),
+        M(18, "gyaku-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 2.5, notes: "Assente o pé direito à frente e soque com a esquerda."),
+        M(19, "uchi-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 2.5, notes: "No lugar, girando o quadril (gyaku-hanmi)."),
+        M(20, "mae-geri", "kata-ashi-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 2.5),
+        M(21, "gyaku-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 1.5, notes: "Assente o pé esquerdo à frente e soque com a direita."),
+        M(22, "morote-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 0.5, notes: "Avance o pé direito; o punho esquerdo apoia o cotovelo direito."),
+        M(23, "gedan-barai", "zenkutsu-dachi", BodySide.Left, TargetLevel.Gedan, Direction.W, -0.5, 0, notes: "Giro para a esquerda. Conferir o ângulo: uma das fontes descreve 90°."),
+        M(24, "age-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.NW, -1.2, 0.7, notes: "Passo a 45°. Conferir: uma das fontes descreve antes um age-uke com a mão esquerda aberta."),
+        M(25, "gedan-barai", "zenkutsu-dachi", BodySide.Right, TargetLevel.Gedan, Direction.E, 0.5, 0, notes: "Giro de 135° pela direita."),
+        M(26, "age-uke", "zenkutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.NE, 1.2, 0.7, kiai: true, notes: "Passo a 45°. Depois, yame."),
     ];
 
     /// <summary>Heian Sandan: 20 movimentos, kiai no 10 e no 20.</summary>
@@ -201,10 +205,10 @@ internal static class SeedKatas
     /// <summary>Heian Yondan: 27 movimentos, kiai no 13 e no 25.</summary>
     private static List<KataMovement> HeianYondan() =>
     [
-        M(1, "haiwan-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.W, -1, 0, notes: "Lento. Vire 90° para a esquerda com as mãos abertas; a direita protege a testa. Uma das fontes chama de tate-haishu-uke."),
-        M(2, "haiwan-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.E, 1, 0, notes: "Lento. Giro de 180° pela direita."),
-        M(3, "juji-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Gedan, Direction.N, 0, 1, notes: "Vire para a frente avançando o pé esquerdo: defesa em X para baixo, com os punhos."),
-        M(4, "morote-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 2),
+        M(1, "haiwan-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Jodan, Direction.W, -0.5, 0, notes: "Lento. Vire 90° para a esquerda com as mãos abertas; a direita protege a testa. Uma das fontes chama de tate-haishu-uke."),
+        M(2, "haiwan-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Jodan, Direction.E, -0.5, 0, notes: "Lento. Giro de 180° no lugar, pela direita: os pés só giram."),
+        M(3, "juji-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Gedan, Direction.N, 0, 0.5, notes: "Vire para a frente, avançando o pé esquerdo para a linha central: defesa em X para baixo, com os punhos."),
+        M(4, "morote-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 1.5),
         M(5, "koshi-gamae", "kata-ashi-dachi", BodySide.Both, TargetLevel.None, Direction.W, 0, 2, notes: "Punhos no quadril direito e pé esquerdo junto ao joelho; olhe para a esquerda."),
         M(6, "yoko-geri-keage", "kata-ashi-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, 0, 2, notes: "Chute lateral com uraken esquerdo ao mesmo tempo. Conferir a altura: uma das fontes indica jōdan."),
         M(7, "empi-uchi", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -1, 2, notes: "Assente o pé esquerdo e golpeie com o cotovelo direito na palma da mão esquerda (mae-empi)."),
@@ -222,40 +226,40 @@ internal static class SeedKatas
         M(19, "mae-geri", "kata-ashi-dachi", BodySide.Left, TargetLevel.Jodan, Direction.SE, 0.7, 3.3),
         M(20, "oi-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.SE, 1.4, 2.6),
         M(21, "gyaku-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.SE, 1.4, 2.6),
-        M(22, "morote-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 1.6, notes: "Vire em direção ao ponto de partida."),
-        M(23, "morote-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 0.8),
-        M(24, "morote-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 0),
-        M(25, "hiza-geri", "kata-ashi-dachi", BodySide.Right, TargetLevel.Jodan, Direction.S, 0, -0.8, kiai: true, notes: "Agarre com as duas mãos à altura do rosto e puxe para baixo enquanto sobe o joelho direito."),
-        M(26, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, -0.8, notes: "Assente o pé e gire 180° pela esquerda."),
+        M(22, "morote-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, 1.5, notes: "Vire em direção ao ponto de partida."),
+        M(23, "morote-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.S, 0, 0.5),
+        M(24, "morote-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.S, 0, -0.5),
+        M(25, "hiza-geri", "kata-ashi-dachi", BodySide.Right, TargetLevel.Jodan, Direction.S, 0, -1, kiai: true, notes: "Agarre com as duas mãos à altura do rosto e puxe para baixo enquanto sobe o joelho direito."),
+        M(26, "shuto-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, -1, notes: "Assente o pé e gire 180° pela esquerda."),
         M(27, "shuto-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 0, notes: "Passo à frente. Depois, yame."),
     ];
 
     /// <summary>Heian Godan: 23 movimentos, kiai no 12 e no 19.</summary>
     private static List<KataMovement> HeianGodan() =>
     [
-        M(1, "uchi-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -1, 0, notes: "Vire 90° para a esquerda."),
-        M(2, "gyaku-zuki", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -1, 0),
-        M(3, "kagi-zuki", "heisoku-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, -1, 0, notes: "Lento: una os pés e leve o punho direito à frente do corpo, olhando para a direita. Conferir: uma das fontes descreve como postura (mizu-nagare-no-kamae)."),
-        M(4, "uchi-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 1, 0, notes: "Avance para a direita."),
-        M(5, "gyaku-zuki", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.E, 1, 0),
-        M(6, "kagi-zuki", "heisoku-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 1, 0, notes: "Lento, espelho do movimento 3, olhando para a frente."),
-        M(7, "morote-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 1),
-        M(8, "juji-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Gedan, Direction.N, 0, 2, notes: "Avance o pé esquerdo: defesa em X para baixo, com os punhos."),
-        M(9, "juji-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Jodan, Direction.N, 0, 2, notes: "No lugar: abra as mãos e eleve o X acima da cabeça."),
-        M(10, "osae-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Chudan, Direction.N, 0, 2, notes: "Gire as mãos cruzadas e traga-as ao quadril direito, pressionando."),
-        M(11, "choku-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 2, notes: "Soco esquerdo no lugar (uke-zuki). Conferir: uma das fontes une este movimento ao anterior."),
-        M(12, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 3, kiai: true),
-        M(13, "gedan-barai", "kiba-dachi", BodySide.Right, TargetLevel.Gedan, Direction.E, 0, 3, notes: "Gire pela esquerda para kiba-dachi. Conferir a direção do giro."),
-        M(14, "haishu-uke", "kiba-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, 0, 3, notes: "Lento: defesa com o dorso da mão esquerda para o lado esquerdo. As fontes chamam de kake-uke ou haishu-uke."),
-        M(15, "mikazuki-geri", "kata-ashi-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, 0, 3, notes: "Chute em meia-lua, com a sola acertando a palma esquerda."),
-        M(16, "empi-uchi", "kiba-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -1, 3, notes: "Assente o pé direito em kiba-dachi e golpeie com o cotovelo direito na palma esquerda."),
-        M(17, "morote-uke", "kosa-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, -1, 3, notes: "Olhe para a direita e cruze o pé esquerdo por trás."),
-        M(18, "tsukiage", "renoji-dachi", BodySide.Right, TargetLevel.Jodan, Direction.E, -1, 3, notes: "Soco ascendente com a direita, preparando o salto. Conferir: uma das fontes indica chūdan."),
-        M(19, "juji-uke", "kosa-dachi", BodySide.Both, TargetLevel.Gedan, Direction.E, 0.5, 3, kiai: true, notes: "Salto (tobikomi) à frente, aterrissando em kosa-dachi com defesa em X para baixo. Conferir: uma das fontes põe o kiai no movimento 20."),
-        M(20, "morote-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 1.5, 3, notes: "Avance o pé direito."),
-        M(21, "manji-uke", "kokutsu-dachi", BodySide.Both, TargetLevel.None, Direction.W, 1.5, 3, notes: "Gire: nagashi-uke e shutō-uchikomi, terminando em manji-uke (defesa alta atrás e gedan-barai à frente). As fontes descrevem esta passagem de formas diferentes: conferir."),
-        M(22, "manji-uke", "heisoku-dachi", BodySide.Both, TargetLevel.None, Direction.N, 1.5, 3, notes: "Lento: una os pés mantendo o tronco como está (jōtai sonomama)."),
-        M(23, "manji-uke", "kokutsu-dachi", BodySide.Both, TargetLevel.None, Direction.E, 1.5, 3, notes: "Mesmo movimento do 21, para o outro lado. Depois, yame."),
+        M(1, "uchi-uke", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.W, -0.5, 0, notes: "Vire 90° para a esquerda."),
+        M(2, "gyaku-zuki", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -0.5, 0),
+        M(3, "kagi-zuki", "heisoku-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 0, notes: "Lento: traga o pé esquerdo para junto do direito e leve o punho direito à frente do corpo, olhando para a direita. Conferir: uma das fontes descreve como postura (mizu-nagare-no-kamae)."),
+        M(4, "uchi-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.E, 0.5, 0, notes: "Avance o pé direito para a direita."),
+        M(5, "gyaku-zuki", "kokutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.E, 0.5, 0),
+        M(6, "kagi-zuki", "heisoku-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 0, notes: "Lento: traga o pé direito para junto do esquerdo; espelho do movimento 3."),
+        M(7, "morote-uke", "kokutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 0.5, notes: "Avance o pé direito para a linha central."),
+        M(8, "juji-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Gedan, Direction.N, 0, 1.5, notes: "Avance o pé esquerdo: defesa em X para baixo, com os punhos."),
+        M(9, "juji-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Jodan, Direction.N, 0, 1.5, notes: "No lugar: abra as mãos e eleve o X acima da cabeça."),
+        M(10, "osae-uke", "zenkutsu-dachi", BodySide.Both, TargetLevel.Chudan, Direction.N, 0, 1.5, notes: "Gire as mãos cruzadas e traga-as ao quadril direito, pressionando."),
+        M(11, "choku-zuki", "zenkutsu-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 1.5, notes: "Soco esquerdo no lugar (uke-zuki). Conferir: uma das fontes une este movimento ao anterior."),
+        M(12, "oi-zuki", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 2.5, kiai: true),
+        M(13, "gedan-barai", "kiba-dachi", BodySide.Right, TargetLevel.Gedan, Direction.S, 0, 1.5, notes: "Gire 180° pela esquerda sobre o pé esquerdo e pise com o direito em kiba-dachi: gedan-barai com a direita, olhando para trás, em direção ao ponto de partida."),
+        M(14, "haishu-uke", "kiba-dachi", BodySide.Left, TargetLevel.Chudan, Direction.N, 0, 1.5, notes: "Lento: defesa com o dorso da mão esquerda para o lado esquerdo. As fontes chamam de kake-uke ou haishu-uke."),
+        M(15, "mikazuki-geri", "kata-ashi-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 1.5, notes: "Chute em meia-lua, com a sola acertando a palma esquerda."),
+        M(16, "empi-uchi", "kiba-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 2.5, notes: "Assente o pé direito em kiba-dachi (o corpo fica virado para o outro lado) e golpeie com o cotovelo direito na palma esquerda."),
+        M(17, "morote-uke", "kosa-dachi", BodySide.Right, TargetLevel.Chudan, Direction.N, 0, 2.5, notes: "Cruze o pé esquerdo por trás do direito; defesa reforçada para o lado direito."),
+        M(18, "tsukiage", "renoji-dachi", BodySide.Right, TargetLevel.Jodan, Direction.N, 0, 2.5, notes: "Soco ascendente com a direita, preparando o salto. Conferir: uma das fontes indica chūdan."),
+        M(19, "juji-uke", "kosa-dachi", BodySide.Both, TargetLevel.Gedan, Direction.S, 0, 1, kiai: true, notes: "Gire sobre o pé esquerdo e salte (tobikomi) em direção ao ponto de partida, aterrissando em kosa-dachi com defesa em X para baixo. Conferir: uma das fontes põe o kiai no movimento 20."),
+        M(20, "morote-uke", "zenkutsu-dachi", BodySide.Right, TargetLevel.Chudan, Direction.W, -0.5, 1, notes: "Avance o pé direito para o lado, 90° em relação ao salto."),
+        M(21, "manji-uke", "kokutsu-dachi", BodySide.Both, TargetLevel.None, Direction.E, -0.5, 1, notes: "Gire 180°: nagashi-uke e shutō-uchikomi, terminando em manji-uke (gedan-barai à frente e defesa alta atrás). As fontes descrevem esta passagem de formas diferentes: conferir."),
+        M(22, "manji-uke", "heisoku-dachi", BodySide.Both, TargetLevel.None, Direction.N, -1, 1, notes: "Lento: una os pés mantendo o tronco como está (jōtai sonomama)."),
+        M(23, "manji-uke", "kokutsu-dachi", BodySide.Both, TargetLevel.None, Direction.W, -1.5, 1, notes: "Mesmo movimento do 21, para o outro lado. Depois, yame."),
     ];
 
     // Tekki: a kata inteira acontece numa linha lateral, de frente para o shōmen.
