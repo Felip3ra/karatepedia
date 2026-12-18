@@ -78,4 +78,38 @@ public sealed class EditorialWorkflowTests
     public void Event_needs_a_user() =>
         Assert.Equal(EditorialErrors.MissingUser, EditorialEvent.Record(ContentType.Kata, Guid.NewGuid(), "Heian Shodan",
             EditorialAction.Approved, ReviewStatus.Reviewed, "", DateTimeOffset.UtcNow, null).Error);
+
+    [Fact]
+    public void Editing_approved_content_sends_it_back_to_review()
+    {
+        var term = NewTerm();
+        term.SubmitForReview();
+        term.MarkAsReviewed("Sensei");
+
+        var result = term.MarkEdited();
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(ReviewStatus.PendingReview, term.ReviewStatus);
+        Assert.Null(term.ReviewedBy);
+    }
+
+    [Fact]
+    public void Content_cannot_lose_all_its_sources()
+    {
+        var term = NewTerm();
+
+        var result = term.ReplaceCitations([]);
+
+        Assert.True(result.IsFailure);
+        Assert.NotEmpty(term.Citations);
+    }
+
+    [Fact]
+    public void An_edit_must_say_what_changed()
+    {
+        var recorded = EditorialEvent.Record(ContentType.Kata, Guid.NewGuid(), "Heian Shodan", EditorialAction.Edited,
+            ReviewStatus.PendingReview, "Sensei", DateTimeOffset.UnixEpoch, " ");
+
+        Assert.True(recorded.IsFailure);
+    }
 }

@@ -76,4 +76,30 @@ public sealed class Source : Entity
     public string? Url { get; private set; }
 
     public string? Notes { get; private set; }
+
+    public Result Edit(
+        string title,
+        string author,
+        SourceKind kind,
+        SourceReliability reliability,
+        int? year,
+        string? publisher,
+        string? url,
+        string? notes)
+    {
+        if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(author))
+        {
+            return Result.Failure(Error.Validation("Source.MissingText", "Informe o título e o autor da fonte."));
+        }
+
+        Title = title.Trim();
+        Author = author.Trim();
+        Kind = kind;
+        Reliability = reliability;
+        Year = year;
+        Publisher = string.IsNullOrWhiteSpace(publisher) ? null : publisher.Trim();
+        Url = string.IsNullOrWhiteSpace(url) ? null : url.Trim();
+        Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim();
+        return Result.Success();
+    }
 }

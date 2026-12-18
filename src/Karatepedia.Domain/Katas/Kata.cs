@@ -66,6 +66,30 @@ public sealed class Kata : CitedContent
 
     public bool HasStepByStep => _movements.Count > 0;
 
+    /// <summary>Edita os dados gerais. Com passo a passo cadastrado, a contagem precisa continuar batendo com ele.</summary>
+    public Result Edit(JapaneseTerm name, string description, string? embusenShape, int movementCount)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            return Result.Failure(KataErrors.MissingDescription);
+        }
+
+        if (movementCount < 0)
+        {
+            return Result.Failure(KataErrors.InvalidMovementCount);
+        }
+
+        Name = name;
+        Description = description.Trim();
+        EmbusenShape = string.IsNullOrWhiteSpace(embusenShape) ? null : embusenShape.Trim();
+        MovementCount = movementCount;
+        return Result.Success();
+    }
+
+    /// <summary>Remove o passo a passo (a kata volta a ter só a ficha).</summary>
+    public void ClearMovements() => _movements.Clear();
+
     /// <summary>
     /// Define o passo a passo. A sequência precisa ser contínua (1..N) e bater com o número oficial de movimentos.
     /// </summary>
@@ -92,6 +116,12 @@ public sealed class Kata : CitedContent
 
 public static class KataErrors
 {
+    public static readonly Error MissingDescription =
+        Error.Validation("Kata.MissingDescription", "Escreva a descrição da kata.");
+
+    public static readonly Error InvalidMovementCount =
+        Error.Validation("Kata.InvalidMovementCount", "O número de movimentos não pode ser negativo.");
+
     public static readonly Error NonSequentialMovements =
         Error.Validation("Kata.NonSequentialMovements", "Os movimentos precisam ser numerados em sequência, começando em 1.");
 

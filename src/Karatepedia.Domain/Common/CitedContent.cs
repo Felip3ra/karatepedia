@@ -24,6 +24,39 @@ public abstract class CitedContent : Entity
         _citations.Add(new Citation(sourceId, locator));
     }
 
+    /// <summary>Troca todas as citações. Conteúdo sem fonte não é aceito.</summary>
+    public Result ReplaceCitations(IEnumerable<Citation> citations)
+    {
+        ArgumentNullException.ThrowIfNull(citations);
+        var distinct = citations
+            .GroupBy(c => (c.SourceId, c.Locator))
+            .Select(g => g.First())
+            .ToList();
+        if (distinct.Count == 0)
+        {
+            return Result.Failure(ContentErrors.MissingCitation);
+        }
+
+        _citations.Clear();
+        _citations.AddRange(distinct);
+        return Result.Success();
+    }
+
+    /// <summary>
+    /// Registra que o conteúdo foi editado: volta para a fila de revisão, mesmo se já estava aprovado.
+    /// </summary>
+    public Result MarkEdited()
+    {
+        if (_citations.Count == 0)
+        {
+            return Result.Failure(ContentErrors.MissingCitation);
+        }
+
+        ReviewStatus = ReviewStatus.PendingReview;
+        ReviewedBy = null;
+        return Result.Success();
+    }
+
     public Result SubmitForReview()
     {
         if (_citations.Count == 0)

@@ -67,6 +67,36 @@ public sealed class Style : CitedContent
 
     public IReadOnlyList<string> Traits => _traits.AsReadOnly();
 
+    public Result Edit(
+        JapaneseTerm name,
+        string founder,
+        string description,
+        int order,
+        StyleLineage? lineage,
+        string? origin,
+        string? founderSlug,
+        string? kataNote,
+        IEnumerable<string> traits)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        if (string.IsNullOrWhiteSpace(founder) || string.IsNullOrWhiteSpace(description))
+        {
+            return Result.Failure(Error.Validation("Style.MissingText", "Preencha o fundador e a descrição do estilo."));
+        }
+
+        Name = name;
+        Founder = founder.Trim();
+        Description = description.Trim();
+        Order = order;
+        Lineage = lineage;
+        Origin = string.IsNullOrWhiteSpace(origin) ? null : origin.Trim();
+        FounderSlug = string.IsNullOrWhiteSpace(founderSlug) ? null : founderSlug.Trim();
+        KataNote = string.IsNullOrWhiteSpace(kataNote) ? null : kataNote.Trim();
+        _traits.Clear();
+        _traits.AddRange((traits ?? []).Where(t => !string.IsNullOrWhiteSpace(t)).Select(t => t.Trim()));
+        return Result.Success();
+    }
+
     public Style Describe(int order, StyleLineage lineage, string origin, string? founderSlug, string? kataNote, params string[] traits)
     {
         Order = order;

@@ -79,4 +79,37 @@ public sealed class Technique : CitedContent
     public IReadOnlyList<string> ExecutionSteps => _executionSteps.AsReadOnly();
 
     public IReadOnlyList<string> CommonErrors => _commonErrors.AsReadOnly();
+
+    public Result Edit(
+        JapaneseTerm name,
+        TechniqueCategory category,
+        string summary,
+        IEnumerable<string> executionSteps,
+        IEnumerable<string> commonErrors,
+        string? contactSurface,
+        string? styleNote)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        if (string.IsNullOrWhiteSpace(summary))
+        {
+            return Result.Failure(Error.Validation("Technique.MissingSummary", "Escreva o resumo da técnica."));
+        }
+
+        Name = name;
+        Category = category;
+        Summary = summary.Trim();
+        ContactSurface = Clean(contactSurface);
+        StyleNote = Clean(styleNote);
+        Replace(_executionSteps, executionSteps);
+        Replace(_commonErrors, commonErrors);
+        return Result.Success();
+    }
+
+    private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static void Replace(List<string> target, IEnumerable<string> values)
+    {
+        target.Clear();
+        target.AddRange((values ?? []).Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => v.Trim()));
+    }
 }
