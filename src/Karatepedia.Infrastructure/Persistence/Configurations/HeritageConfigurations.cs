@@ -1,0 +1,61 @@
+using Karatepedia.Domain.Grading;
+using Karatepedia.Domain.History;
+using Karatepedia.Domain.Masters;
+using Karatepedia.Domain.Philosophy;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Karatepedia.Infrastructure.Persistence.Configurations;
+
+internal sealed class MasterConfiguration : IEntityTypeConfiguration<Master>
+{
+    public void Configure(EntityTypeBuilder<Master> builder)
+    {
+        builder.HasSlug(m => m.Slug);
+        builder.HasJapaneseTerm(m => m.Name);
+        builder.Property(m => m.Era).HasConversion<string>().HasMaxLength(20);
+        builder.Property(m => m.Role).HasMaxLength(200);
+        builder.Property(m => m.Birthplace).HasMaxLength(200);
+        builder.Ignore(m => m.Teachers);
+        builder.Ignore(m => m.Highlights);
+        builder.HasStringList("_teachers", "Teachers");
+        builder.HasStringList("_highlights", "Highlights");
+        builder.HasCitedContent("MasterCitations");
+    }
+}
+
+internal sealed class HistoryEventConfiguration : IEntityTypeConfiguration<HistoryEvent>
+{
+    public void Configure(EntityTypeBuilder<HistoryEvent> builder)
+    {
+        builder.Property(e => e.Era).HasConversion<string>().HasMaxLength(20);
+        builder.Property(e => e.Title).HasMaxLength(200).IsRequired();
+        builder.Property(e => e.DateLabel).HasMaxLength(40);
+        builder.Property(e => e.MasterSlug).HasMaxLength(80);
+        builder.HasIndex(e => e.Year);
+        builder.HasCitedContent("HistoryEventCitations");
+    }
+}
+
+internal sealed class PreceptConfiguration : IEntityTypeConfiguration<Precept>
+{
+    public void Configure(EntityTypeBuilder<Precept> builder)
+    {
+        builder.Property(p => p.Set).HasConversion<string>().HasMaxLength(20);
+        builder.HasIndex(p => new { p.Set, p.Number }).IsUnique();
+        builder.HasCitedContent("PreceptCitations");
+    }
+}
+
+internal sealed class GradingRankConfiguration : IEntityTypeConfiguration<GradingRank>
+{
+    public void Configure(EntityTypeBuilder<GradingRank> builder)
+    {
+        builder.Property(g => g.Organization).HasMaxLength(120).IsRequired();
+        builder.Property(g => g.Rank).HasMaxLength(40).IsRequired();
+        builder.HasIndex(g => new { g.Organization, g.Order }).IsUnique();
+        builder.Ignore(g => g.Katas);
+        builder.HasStringList("_katas", "Katas");
+        builder.HasCitedContent("GradingRankCitations");
+    }
+}
