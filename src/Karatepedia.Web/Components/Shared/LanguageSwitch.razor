@@ -1,0 +1,19 @@
+@using System.Globalization
+@using Karatepedia.Web.Localization
+@inject NavigationManager Navigation
+
+@* Troca de idioma: link comum (recarrega a página inteira para o novo idioma valer em tudo). *@
+<div class="flex flex-wrap gap-2 @Class">
+    @foreach (var (lang, name) in LocalizationSetup.Languages)
+    {
+        var active = CultureInfo.CurrentUICulture.Name.StartsWith(lang[..2], StringComparison.OrdinalIgnoreCase);
+        <a href="/idioma/@lang?voltar=@Uri.EscapeDataString(Back)" data-enhance-nav="false" hreflang="@lang" lang="@lang"
+           class="chip @(active ? "chip-active" : "")" aria-current="@(active ? "true" : null)">@name</a>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Class { get; set; }
+
+    private string Back => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+}

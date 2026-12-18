@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Katas" xml:space="preserve">
+    <value>Katas</value>
+  </data>
+  <data name="Técnicas" xml:space="preserve">
+    <value>Techniques</value>
+  </data>
+  <data name="Kihon" xml:space="preserve">
+    <value>Kihon</value>
+  </data>
+  <data name="Mestres" xml:space="preserve">
+    <value>Masters</value>
+  </data>
+  <data name="História" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Filosofia" xml:space="preserve">
+    <value>Philosophy</value>
+  </data>
+  <data name="Graduação" xml:space="preserve">
+    <value>Grading</value>
+  </data>
+  <data name="Treino" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="Fontes" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="Glossário" xml:space="preserve">
+    <value>Glossary</value>
+  </data>
+  <data name="Roleta" xml:space="preserve">
+    <value>Kata wheel</value>
+  </data>
+  <data name="Quiz" xml:space="preserve">
+    <value>Quiz</value>
+  </data>
+  <data name="Flashcards" xml:space="preserve">
+    <value>Flashcards</value>
+  </data>
+  <data name="Diário" xml:space="preserve">
+    <value>Training log</value>
+  </data>
+  <data name="Busca" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Buscar…   /" xml:space="preserve">
+    <value>Search…   /</value>
+  </data>
+  <data name="Buscar (atalho: /)" xml:space="preserve">
+    <value>Search (shortcut: /)</value>
+  </data>
+  <data name="Buscar" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Alternar tema claro/escuro" xml:space="preserve">
+    <value>Toggle light/dark theme</value>
+  </data>
+  <data name="Alternar tema" xml:space="preserve">
+    <value>Toggle theme</value>
+  </data>
+  <data name="Configurações" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Entrar (equipe editorial)" xml:space="preserve">
+    <value>Sign in (editorial team)</value>
+  </data>
+  <data name="Entrar" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Menu da conta" xml:space="preserve">
+    <value>Account menu</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Painel editorial" xml:space="preserve">
+    <value>Editorial dashboard</value>
+  </data>
+  <data name="Minha conta" xml:space="preserve">
+    <value>My account</value>
+  </data>
+  <data name="Sair" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="A enciclopédia do karatê. Todo conteúdo cita suas fontes e passa por revisão técnica." xml:space="preserve">
+    <value>The karate encyclopedia. All content cites its sources and goes through technical review.</value>
+  </data>
+  <data name="Explorar" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="Princípio" xml:space="preserve">
+    <value>Principle</value>
+  </data>
+  <data name="&quot;No karatê não há primeiro ataque&quot;, um dos 20 preceitos (Niju Kun) de Gichin Funakoshi." xml:space="preserve">
+    <value>"There is no first attack in karate", one of Gichin Funakoshi's 20 precepts (Niju Kun).</value>
+  </data>
+  <data name="conteúdo em construção, com fontes citadas e revisão técnica" xml:space="preserve">
+    <value>work in progress, with cited sources and technical review</value>
+  </data>
+  <data name="A interface está traduzida; o conteúdo da enciclopédia é escrito em português, o idioma das fontes revisadas." xml:space="preserve">
+    <value>The interface is translated; the encyclopedia content is written in Portuguese, the language of its reviewed sources.</value>
+  </data>
+  <data name="Ocorreu um erro inesperado." xml:space="preserve">
+    <value>An unexpected error occurred.</value>
+  </data>
+  <data name="Recarregar" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="O caminho das" xml:space="preserve">
+    <value>The way of the</value>
+  </data>
+  <data name="mãos vazias" xml:space="preserve">
+    <value>empty hand</value>
+  </data>
+  <data name=", explicado com fontes." xml:space="preserve">
+    <value>, explained with sources.</value>
+  </data>
+  <data name="Katas movimento a movimento, técnicas com execução e erros comuns, kihon por nível e ferramentas de treino. Tudo com referências e revisão técnica." xml:space="preserve">
+    <value>Katas move by move, techniques with execution and common mistakes, kihon by level and training tools. All with references and technical review.</value>
+  </data>
+  <data name="Explorar as katas" xml:space="preserve">
+    <value>Explore the katas</value>
+  </data>
+  <data name="Girar a roleta" xml:space="preserve">
+    <value>Spin the wheel</value>
+  </data>
+  <data name="Buscar na Karatepedia" xml:space="preserve">
+    <value>Search Karatepedia</value>
+  </data>
+  <data name="Busque uma kata, técnica, termo ou mestre…" xml:space="preserve">
+    <value>Search for a kata, technique, term or master…</value>
+  </data>
+  <data name="Não sabe um termo? Veja" xml:space="preserve">
+    <value>Don't know a term? See</value>
+  </data>
+  <data name="o glossário" xml:space="preserve">
+    <value>the glossary</value>
+  </data>
+</root>
