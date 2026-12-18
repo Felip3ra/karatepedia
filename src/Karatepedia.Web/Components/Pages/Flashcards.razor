@@ -1,0 +1,180 @@
+@page "/flashcards"
+@rendermode InteractiveServer
+@inject IMediator Mediator
+@inject IJSRuntime JS
+
+<SeoHead Title="Flashcards" Path="/flashcards"
+         Description="Flashcards de terminologia do karatê com repetição espaçada: termos do dojo, técnicas, katas e contagem em japonês." />
+
+<div class="container-page max-w-3xl py-14">
+    <p class="eyebrow">暗記 · Anki</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Flashcards</h1>
+    <p class="mt-4 max-w-xl text-sumi-500 dark:text-sumi-300">
+        Repetição espaçada pelo sistema de Leitner: acertou, a carta demora mais a voltar; errou, ela volta hoje.
+        O progresso fica salvo só neste navegador.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+        @foreach (var deck in Enum.GetValues<StudyDeck>())
+        {
+            <button type="button" class="chip @(_deck == deck ? "chip-active" : "")" @onclick="() => SelectDeckAsync(deck)">
+                <span class="kanji mr-1">@Labels.DeckKanji(deck)</span>@Labels.Deck(deck)
+            </button>
+        }
+    </div>
+
+    @if (_cards is null || _progress is null)
+    {
+        <PageLoading />
+    }
+    else if (_session is null)
+    {
+        var boxes = Leitner.BoxCounts(_cards, _progress);
+        var due = Leitner.DueCards(_cards, _progress, Labels.Today(), int.MaxValue).Count;
+        <div class="card mt-8 p-6">
+            <div class="grid grid-cols-6 gap-2 text-center">
+                @for (var b = 0; b <= Leitner.MaxBox; b++)
+                {
+                    <div class="rounded-xl bg-washi-100 p-3 dark:bg-sumi-900">
+                        <p class="font-serif text-2xl font-bold">@boxes[b]</p>
+                        <p class="text-[11px] text-sumi-400">@(b == 0 ? "novas" : $"caixa {b}")</p>
+                    </div>
+                }
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+                <button type="button" class="btn-primary" disabled="@(due == 0)" @onclick="Start">
+                    @(due == 0 ? "Nada para hoje" : $"Estudar {Math.Min(due, SessionSize)} de {due} para hoje")
+                </button>
+                <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" class="h-4 w-4 accent-shu-500" @bind="_reverse" /> Mostrar o significado primeiro
+                </label>
+            </div>
+            @if (due == 0)
+            {
+                <p class="mt-4 text-sm text-sumi-500 dark:text-sumi-300">Tudo em dia neste baralho. Volte amanhã ou escolha outro baralho.</p>
+            }
+            <button type="button" class="mt-6 text-xs text-sumi-400 underline hover:text-shu-600" @onclick="ResetAsync">Zerar o progresso deste baralho</button>
+        </div>
+    }
+    else if (_position < _session.Count)
+    {
+        var card = _session[_position];
+        <p class="mt-8 text-sm text-sumi-500 dark:text-sumi-300">Carta @(_position + 1) de @_session.Count · @_right certas</p>
+        <div class="card mt-3 flex min-h-72 flex-col items-center justify-center p-8 text-center">
+            @if (_reverse)
+            {
+                <p class="text-2xl font-semibold">@card.Meaning</p>
+            }
+            else
+            {
+                <p class="kanji text-6xl">@card.Kanji</p>
+                <p class="mt-3 text-2xl font-semibold">@card.Term</p>
+            }
+
+            @if (_revealed)
+            {
+                <div class="mt-6 w-full border-t border-washi-200 pt-6 dark:border-sumi-800">
+                    @if (_reverse)
+                    {
+                        <p class="kanji text-5xl">@card.Kanji</p>
+                        <p class="mt-2 text-xl font-semibold">@card.Term</p>
+                    }
+                    else
+                    {
+                        <p class="text-xl font-semibold text-shu-600 dark:text-shu-400">@card.Meaning</p>
+                    }
+                    <p class="mx-auto mt-3 max-w-md text-sm text-sumi-500 dark:text-sumi-300">@card.Detail</p>
+                    <a href="@card.Url" target="_blank" class="link mt-2 inline-block text-sm">Ver na enciclopédia ↗</a>
+                </div>
+            }
+        </div>
+
+        <div class="mt-6 flex justify-center gap-3">
+            @if (!_revealed)
+            {
+                <button type="button" class="btn-primary !px-10" @onclick="() => _revealed = true">Mostrar resposta</button>
+            }
+            else
+            {
+                <button type="button" class="btn-ghost !px-8" @onclick="() => AnswerAsync(false)">✗ Errei</button>
+                <button type="button" class="btn-primary !px-8" @onclick="() => AnswerAsync(true)">✓ Acertei</button>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card mt-8 flex flex-col items-center p-10 text-center">
+            <span class="kanji text-6xl text-shu-500">終</span>
+            <h2 class="mt-4 text-2xl font-bold">Sessão concluída: @_right de @_session.Count</h2>
+            <p class="mt-2 text-sumi-500 dark:text-sumi-300">As cartas erradas voltam ainda hoje; as certas, nos próximos dias.</p>
+            <div class="mt-6 flex gap-3">
+                <button type="button" class="btn-primary" @onclick="() => _session = null">Voltar ao baralho</button>
+                <a href="/quiz" class="btn-ghost">Fazer um quiz</a>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const string StorageKey = "kp.flashcards";
+    private const int SessionSize = 20;
+
+    private StudyDeck _deck = StudyDeck.Glossary;
+    private IReadOnlyList<StudyCard>? _cards;
+    private Dictionary<string, CardProgress>? _progress;
+    private IReadOnlyList<StudyCard>? _session;
+    private int _position;
+    private int _right;
+    private bool _revealed;
+    private bool _reverse;
+
+    protected override async Task OnInitializedAsync() => _cards = await Mediator.Send(new ListStudyCardsQuery(_deck));
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _progress = await JS.InvokeAsync<Dictionary<string, CardProgress>?>("karatepedia.store.get", StorageKey) ?? [];
+            StateHasChanged();
+        }
+    }
+
+    private async Task SelectDeckAsync(StudyDeck deck)
+    {
+        _deck = deck;
+        _session = null;
+        _cards = await Mediator.Send(new ListStudyCardsQuery(deck));
+    }
+
+    private void Start()
+    {
+        _session = Leitner.DueCards(_cards!, _progress!, Labels.Today(), SessionSize);
+        _position = 0;
+        _right = 0;
+        _revealed = false;
+    }
+
+    private async Task AnswerAsync(bool correct)
+    {
+        var card = _session![_position];
+        _progress![card.Id] = Leitner.Answer(_progress.GetValueOrDefault(card.Id), correct, Labels.Today());
+        await JS.InvokeVoidAsync("karatepedia.store.set", StorageKey, _progress);
+        if (correct)
+        {
+            _right++;
+        }
+
+        _revealed = false;
+        _position++;
+    }
+
+    private async Task ResetAsync()
+    {
+        foreach (var card in _cards!)
+        {
+            _progress!.Remove(card.Id);
+        }
+
+        await JS.InvokeVoidAsync("karatepedia.store.set", StorageKey, _progress);
+    }
+}

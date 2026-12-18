@@ -1,5 +1,6 @@
 using Karatepedia.Application.Features.Roulette;
 using Karatepedia.Application.Features.Search;
+using Karatepedia.Application.Features.Study;
 using Karatepedia.Domain.Common;
 using Karatepedia.Domain.Editorial;
 using Karatepedia.Domain.Glossary;
@@ -125,6 +126,7 @@ public static class Labels
         DrawMode.NoRepeat => "Sem repetição",
         DrawMode.Sequence => "Sequência",
         DrawMode.Competition => "Competição",
+        DrawMode.Weighted => "Pelo diário",
         _ => mode.ToString(),
     };
 
@@ -134,6 +136,7 @@ public static class Labels
         DrawMode.NoRepeat => "Só repete depois que todas saírem.",
         DrawMode.Sequence => "Várias katas distintas de uma vez.",
         DrawMode.Competition => "Rodadas de torneio: kata apresentada não volta.",
+        DrawMode.Weighted => "Katas menos treinadas no diário saem mais.",
         _ => string.Empty,
     };
 
@@ -294,5 +297,40 @@ public static class Labels
     {
         var zone = TimeZoneInfo.TryFindSystemTimeZoneById("America/Sao_Paulo", out var tz) ? tz : TimeZoneInfo.Local;
         return TimeZoneInfo.ConvertTime(at, zone).ToString("dd/MM/yyyy 'às' HH:mm", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"));
+    }
+
+    public static string Deck(StudyDeck deck) => deck switch
+    {
+        StudyDeck.Glossary => "Glossário",
+        StudyDeck.Techniques => "Técnicas",
+        StudyDeck.Katas => "Katas",
+        StudyDeck.Counting => "Contagem",
+        _ => deck.ToString(),
+    };
+
+    public static string DeckKanji(StudyDeck deck) => deck switch
+    {
+        StudyDeck.Glossary => "語",
+        StudyDeck.Techniques => "技",
+        StudyDeck.Katas => "型",
+        StudyDeck.Counting => "数",
+        _ => string.Empty,
+    };
+
+    public static string Focus(TrainingFocus focus) => focus switch
+    {
+        TrainingFocus.Kihon => "Kihon",
+        TrainingFocus.Kata => "Kata",
+        TrainingFocus.Kumite => "Kumite",
+        TrainingFocus.Physical => "Preparo físico",
+        TrainingFocus.Other => "Outro",
+        _ => focus.ToString(),
+    };
+
+    /// <summary>Hoje no fuso de Brasília (o diário e os flashcards contam dias, não horas).</summary>
+    public static DateOnly Today()
+    {
+        var zone = TimeZoneInfo.TryFindSystemTimeZoneById("America/Sao_Paulo", out var tz) ? tz : TimeZoneInfo.Local;
+        return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, zone).DateTime);
     }
 }

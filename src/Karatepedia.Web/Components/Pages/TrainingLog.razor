@@ -1,0 +1,279 @@
+@page "/diario"
+@rendermode InteractiveServer
+@using System.Text.Json
+@inject IMediator Mediator
+@inject IJSRuntime JS
+
+<SeoHead Title="Diário de treino" Path="/diario"
+         Description="Registre seus treinos de karatê, veja quais katas você anda esquecendo e use a roleta ponderada para treiná-las. Os dados ficam só no seu navegador." />
+
+<div class="container-page py-14">
+    <p class="eyebrow">稽古日誌 · Keiko nisshi</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Diário de treino</h1>
+    <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+        Anote cada treino. O diário mostra o que você anda treinando e o que está esquecendo, e alimenta a
+        <a href="/roleta" class="link">roleta no modo "Pelo diário"</a>. Os dados ficam só neste navegador: exporte de vez em quando para não perder.
+    </p>
+
+    @if (_entries is null || _katas is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        var stats = TrainingDiary.Stats(_entries, Labels.Today());
+        <div class="mt-10 grid gap-4 sm:grid-cols-4">
+            <div class="card p-5"><p class="font-serif text-3xl font-bold">@stats.SessionsLast30Days</p><p class="text-sm text-sumi-500 dark:text-sumi-300">treinos em 30 dias</p></div>
+            <div class="card p-5"><p class="font-serif text-3xl font-bold">@Hours(stats.MinutesLast30Days)</p><p class="text-sm text-sumi-500 dark:text-sumi-300">de treino em 30 dias</p></div>
+            <div class="card p-5"><p class="font-serif text-3xl font-bold">@stats.CurrentWeekStreak</p><p class="text-sm text-sumi-500 dark:text-sumi-300">@(stats.CurrentWeekStreak == 1 ? "semana seguida" : "semanas seguidas")</p></div>
+            <div class="card p-5"><p class="font-serif text-3xl font-bold">@stats.TotalSessions</p><p class="text-sm text-sumi-500 dark:text-sumi-300">treinos no total</p></div>
+        </div>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1fr]">
+            <section class="card p-6">
+                <h2 class="section-title">Novo treino</h2>
+                <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <label class="text-sm font-medium">Data
+                        <input type="date" class="input mt-1 w-full" @bind="_draft.Date" max="@Labels.Today().ToString("yyyy-MM-dd")" />
+                    </label>
+                    <label class="text-sm font-medium">Duração (minutos)
+                        <input type="number" min="5" max="600" step="5" class="input mt-1 w-full" @bind="_draft.Minutes" />
+                    </label>
+                </div>
+
+                <p class="mt-5 text-sm font-medium">Foco</p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                    @foreach (var f in Enum.GetValues<TrainingFocus>())
+                    {
+                        <button type="button" class="chip @(_draft.Focus.Contains(f) ? "chip-active" : "")" @onclick="() => Toggle(_draft.Focus, f)">@Labels.Focus(f)</button>
+                    }
+                </div>
+
+                <p class="mt-5 text-sm font-medium">Katas treinadas</p>
+                <div class="mt-2 flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
+                    @foreach (var k in _katas)
+                    {
+                        <button type="button" class="chip !text-xs @(_draft.Katas.Contains(k.Slug) ? "chip-active" : "")" @onclick="() => Toggle(_draft.Katas, k.Slug)">@k.Romaji</button>
+                    }
+                </div>
+
+                <p class="mt-5 text-sm font-medium">Intensidade</p>
+                <div class="mt-2 flex gap-2">
+                    @for (var i = 1; i <= 5; i++)
+                    {
+                        var level = i;
+                        <button type="button" class="chip @(_draft.Intensity == level ? "chip-active" : "")" @onclick="() => _draft.Intensity = level">@level</button>
+                    }
+                </div>
+
+                <label class="mt-5 block text-sm font-medium">Anotações
+                    <textarea rows="3" maxlength="1000" class="input mt-1 w-full" @bind="_draft.Notes" placeholder="O que o sensei corrigiu, o que melhorar…"></textarea>
+                </label>
+
+                @if (_error is not null)
+                {
+                    <p class="mt-3 text-sm text-shu-600" role="alert">@_error</p>
+                }
+                <button type="button" class="btn-primary mt-5" @onclick="AddAsync">Salvar treino</button>
+            </section>
+
+            <section>
+                <h2 class="section-title">Katas</h2>
+                @{
+                    var practiced = stats.KataPractice.ToDictionary(k => k.Slug);
+                    var forgotten = _katas.Where(k => !practiced.TryGetValue(k.Slug, out var p) || p.LastPracticed < Labels.Today().AddDays(-30)).ToList();
+                }
+                @if (stats.KataPractice.Count == 0)
+                {
+                    <p class="mt-4 text-sm text-sumi-500 dark:text-sumi-300">Registre um treino com katas para ver o que você mais e menos treina.</p>
+                }
+                else
+                {
+                    <ul class="mt-4 space-y-2">
+                        @foreach (var p in stats.KataPractice.Take(8))
+                        {
+                            var name = _katas.FirstOrDefault(k => k.Slug == p.Slug)?.Romaji ?? p.Slug;
+                            <li class="flex items-center gap-3 text-sm">
+                                <a href="/katas/@p.Slug" class="w-32 shrink-0 font-medium hover:text-shu-600">@name</a>
+                                <div class="h-2 flex-1 overflow-hidden rounded-full bg-washi-200 dark:bg-sumi-800">
+                                    <div class="h-full rounded-full bg-shu-500" style="width: @Width(p.Times, stats.KataPractice[0].Times)"></div>
+                                </div>
+                                <span class="w-12 text-right tabular-nums text-sumi-500">@p.Times×</span>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                @if (forgotten.Count > 0)
+                {
+                    <div class="card mt-6 p-5">
+                        <p class="text-sm font-semibold">Sem treino há mais de 30 dias (@forgotten.Count)</p>
+                        <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">@string.Join(", ", forgotten.Take(12).Select(k => k.Romaji))@(forgotten.Count > 12 ? "…" : "")</p>
+                        <a href="/roleta" class="btn-ghost mt-4 inline-flex">Sortear uma delas na roleta</a>
+                    </div>
+                }
+
+                <h2 class="section-title mt-10">Histórico</h2>
+                @if (_entries.Count == 0)
+                {
+                    <p class="mt-4 text-sm text-sumi-500 dark:text-sumi-300">Nenhum treino registrado ainda.</p>
+                }
+                <ul class="mt-4 space-y-3">
+                    @foreach (var e in _entries.OrderByDescending(e => e.Date).Take(_showAll ? int.MaxValue : 10))
+                    {
+                        <li class="card p-4 text-sm">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <p class="font-semibold">@e.Date.ToString("dd/MM/yyyy") · @e.Minutes min · intensidade @e.Intensity</p>
+                                    <p class="mt-1 text-sumi-500 dark:text-sumi-300">
+                                        @string.Join(", ", e.Focus.Select(Labels.Focus))@(e.Katas.Count > 0 ? " · " + string.Join(", ", e.Katas.Select(KataName)) : "")
+                                    </p>
+                                    @if (!string.IsNullOrWhiteSpace(e.Notes))
+                                    {
+                                        <p class="mt-2 text-sumi-600 dark:text-washi-200">@e.Notes</p>
+                                    }
+                                </div>
+                                <button type="button" class="text-xs text-sumi-400 hover:text-shu-600" title="Apagar" @onclick="() => RemoveAsync(e.Id)">✕</button>
+                            </div>
+                        </li>
+                    }
+                </ul>
+                @if (_entries.Count > 10 && !_showAll)
+                {
+                    <button type="button" class="link mt-3 text-sm" @onclick="() => _showAll = true">Ver todos (@_entries.Count)</button>
+                }
+
+                <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
+                    <button type="button" class="btn-ghost" @onclick="ExportAsync" disabled="@(_entries.Count == 0)">Exportar (JSON)</button>
+                    <label class="btn-ghost cursor-pointer">
+                        Importar
+                        <InputFile OnChange="ImportAsync" accept="application/json,.json" class="hidden" />
+                    </label>
+                    @if (_message is not null)
+                    {
+                        <span class="text-sumi-500" role="status">@_message</span>
+                    }
+                </div>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    private const string StorageKey = "kp.diary";
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+
+    private List<TrainingEntry>? _entries;
+    private IReadOnlyList<KataSummaryDto>? _katas;
+    private Draft _draft = Draft.New();
+    private bool _showAll;
+    private string? _error;
+    private string? _message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var katas = await Mediator.Send(new ListKatasQuery());
+        _katas = katas.IsSuccess ? katas.Value : [];
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _entries = await JS.InvokeAsync<List<TrainingEntry>?>("karatepedia.store.get", StorageKey) ?? [];
+            StateHasChanged();
+        }
+    }
+
+    private async Task AddAsync()
+    {
+        _error = _draft switch
+        {
+            { Minutes: < 5 or > 600 } => "Informe de 5 a 600 minutos.",
+            { Focus.Count: 0, Katas.Count: 0 } => "Escolha pelo menos um foco ou uma kata.",
+            { Date: var d } when d > Labels.Today() => "A data não pode estar no futuro.",
+            _ => null,
+        };
+        if (_error is not null)
+        {
+            return;
+        }
+
+        if (_draft.Katas.Count > 0 && !_draft.Focus.Contains(TrainingFocus.Kata))
+        {
+            _draft.Focus.Add(TrainingFocus.Kata);
+        }
+
+        _entries!.Add(new TrainingEntry(Guid.NewGuid().ToString("N"), _draft.Date, _draft.Minutes, [.. _draft.Focus.Order()],
+            [.. _draft.Katas], _draft.Intensity, string.IsNullOrWhiteSpace(_draft.Notes) ? null : _draft.Notes.Trim()));
+        await SaveAsync();
+        _draft = Draft.New();
+        _message = "Treino salvo. Oss!";
+    }
+
+    private async Task RemoveAsync(string id)
+    {
+        _entries!.RemoveAll(e => e.Id == id);
+        await SaveAsync();
+    }
+
+    private async Task ExportAsync() =>
+        await JS.InvokeVoidAsync("karatepedia.download", $"diario-karatepedia-{Labels.Today():yyyy-MM-dd}.json",
+            JsonSerializer.Serialize(_entries, Json));
+
+    private async Task ImportAsync(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            await using var stream = e.File.OpenReadStream(maxAllowedSize: 2 * 1024 * 1024);
+            var imported = await JsonSerializer.DeserializeAsync<List<TrainingEntry>>(stream, Json) ?? [];
+            var known = _entries!.Select(x => x.Id).ToHashSet();
+            // Descarta registros incompletos (arquivo editado à mão ou de outra versão).
+            var added = imported
+                .Where(x => !string.IsNullOrWhiteSpace(x.Id) && x.Focus is not null && x.Katas is not null && x.Minutes is > 0 and <= 600)
+                .Where(x => known.Add(x.Id))
+                .ToList();
+            _entries!.AddRange(added);
+            await SaveAsync();
+            _message = $"{added.Count} {(added.Count == 1 ? "treino importado" : "treinos importados")}.";
+        }
+        catch (Exception ex) when (ex is JsonException or IOException or NotSupportedException)
+        {
+            _message = "Arquivo inválido: use um JSON exportado por este diário.";
+        }
+    }
+
+    private Task SaveAsync() => JS.InvokeVoidAsync("karatepedia.store.set", StorageKey, _entries).AsTask();
+
+    private string KataName(string slug) => _katas?.FirstOrDefault(k => k.Slug == slug)?.Romaji ?? slug;
+
+    private static void Toggle<T>(List<T> list, T value)
+    {
+        if (!list.Remove(value))
+        {
+            list.Add(value);
+        }
+    }
+
+    private static string Hours(int minutes) => minutes < 60 ? $"{minutes} min" : $"{minutes / 60}h{minutes % 60:00}";
+
+    private static string Width(int part, int max) =>
+        (max == 0 ? 0 : 100.0 * part / max).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    private sealed class Draft
+    {
+        public DateOnly Date { get; set; }
+
+        public int Minutes { get; set; } = 60;
+
+        public List<TrainingFocus> Focus { get; } = [];
+
+        public List<string> Katas { get; } = [];
+
+        public int Intensity { get; set; } = 3;
+
+        public string? Notes { get; set; }
+
+        public static Draft New() => new() { Date = Labels.Today() };
+    }
+}

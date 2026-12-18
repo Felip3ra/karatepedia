@@ -12,7 +12,8 @@ public sealed record DrawKataQuery(
     IReadOnlyCollection<KataGroup> Groups,
     IReadOnlyCollection<string>? AlreadyDrawn = null,
     IReadOnlyCollection<string>? OnlySlugs = null,
-    int Count = 1) : IQuery<Result<KataDrawResultDto>>;
+    int Count = 1,
+    IReadOnlyDictionary<string, int>? PracticeCounts = null) : IQuery<Result<KataDrawResultDto>>;
 
 public sealed record KataDrawResultDto(
     IReadOnlyList<Katas.KataSummaryDto> Drawn,
@@ -54,7 +55,8 @@ internal sealed class DrawKataHandler(
             pool,
             new HashSet<string>(query.AlreadyDrawn ?? [], StringComparer.OrdinalIgnoreCase),
             query.Count,
-            random);
+            random,
+            query.PracticeCounts);
 
         var outcome = strategy.Draw(context);
         return outcome.IsFailure
