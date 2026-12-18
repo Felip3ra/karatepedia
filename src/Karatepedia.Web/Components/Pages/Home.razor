@@ -1,6 +1,7 @@
 @page "/"
 @attribute [StreamRendering]
 @inject IMediator Mediator
+@inject IStringLocalizer<SharedResource> L
 
 <SeoHead Title="Karatepedia" Path="/" />
 
@@ -11,22 +12,21 @@
         <div class="animate-fade-up">
             <p class="eyebrow">Shotokan · 松濤館</p>
             <h1 class="mt-4 text-4xl font-bold leading-tight text-sumi-900 sm:text-6xl dark:text-washi-50">
-                O caminho das <span class="text-shu-500">mãos vazias</span>, explicado com fontes.
+                @L["O caminho das"] <span class="text-shu-500">@L["mãos vazias"]</span>@L[", explicado com fontes."]
             </h1>
             <p class="mt-6 max-w-xl text-lg leading-relaxed text-sumi-500 dark:text-sumi-300">
-                Katas movimento a movimento, técnicas com execução e erros comuns, kihon por nível e uma roleta para o treino.
-                Tudo com referências e revisão técnica.
+                @L["Katas movimento a movimento, técnicas com execução e erros comuns, kihon por nível e ferramentas de treino. Tudo com referências e revisão técnica."]
             </p>
             <div class="mt-9 flex flex-wrap gap-3">
-                <a href="/katas" class="btn-primary !px-6 !py-3 text-base">Explorar as katas</a>
-                <a href="/roleta" class="btn-ghost !px-6 !py-3 text-base">🎯 Girar a roleta</a>
+                <a href="/katas" class="btn-primary !px-6 !py-3 text-base">@L["Explorar as katas"]</a>
+                <a href="/roleta" class="btn-ghost !px-6 !py-3 text-base">🎯 @L["Girar a roleta"]</a>
             </div>
             <form action="/busca" method="get" role="search" class="mt-6 flex max-w-md gap-2">
-                <label for="home-q" class="sr-only">Buscar na Karatepedia</label>
-                <input id="home-q" name="q" type="search" autocomplete="off" placeholder="Busque uma kata, técnica, termo ou mestre…" class="input flex-1" />
-                <button type="submit" class="btn-ghost">Buscar</button>
+                <label for="home-q" class="sr-only">@L["Buscar na Karatepedia"]</label>
+                <input id="home-q" name="q" type="search" autocomplete="off" placeholder="@L["Busque uma kata, técnica, termo ou mestre…"]" class="input flex-1" />
+                <button type="submit" class="btn-ghost">@L["Buscar"]</button>
             </form>
-            <p class="mt-2 text-xs text-sumi-400">Não sabe um termo? Veja o <a href="/glossario" class="link">glossário</a>.</p>
+            <p class="mt-2 text-xs text-sumi-400">@L["Não sabe um termo? Veja"] <a href="/glossario" class="link">@L["o glossário"]</a>.</p>
         </div>
         <div class="relative mx-auto hidden aspect-square w-full max-w-sm lg:block">
             <div class="absolute inset-0 rounded-full bg-gradient-to-br from-shu-500/10 to-kin-400/10 blur-2xl"></div>

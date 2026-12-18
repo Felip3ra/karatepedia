@@ -1,3 +1,4 @@
+@inject IStringLocalizer<SharedResource> L
 <header class="sticky top-0 z-40 border-b border-washi-200/80 bg-washi-50/80 backdrop-blur-md dark:border-sumi-800/80 dark:bg-sumi-950/80">
     <div class="container-page flex h-16 items-center gap-3 xl:gap-6">
         <a href="/" class="group flex items-center gap-2.5">
@@ -14,27 +15,27 @@
                 <NavLink href="@item.Href" Match="@(item.Href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)"
                          class="rounded-lg px-2 py-2 text-sm font-medium text-sumi-600 xl:px-2.5 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-200 dark:hover:bg-sumi-900 dark:hover:text-white"
                          ActiveClass="!bg-shu-50 !text-shu-600 dark:!bg-shu-500/10 dark:!text-shu-400">
-                    @item.Label
+                    @L[item.Label]
                 </NavLink>
             }
         </nav>
 
         <div class="ml-auto flex items-center gap-1">
             <form action="/busca" method="get" role="search" class="mr-1 hidden xl:block">
-                <label for="kp-search" class="sr-only">Buscar</label>
-                <input id="kp-search" name="q" type="search" autocomplete="off" placeholder="Buscar…   /"
+                <label for="kp-search" class="sr-only">@L["Buscar"]</label>
+                <input id="kp-search" name="q" type="search" autocomplete="off" placeholder="@L["Buscar…   /"]"
                        class="input !w-40 !rounded-lg !py-1.5 text-sm transition-all focus:!w-56" />
             </form>
-            <a href="/busca" title="Buscar (atalho: /)" aria-label="Buscar"
+            <a href="/busca" title="@L["Buscar (atalho: /)"]" aria-label="@L["Buscar"]"
                class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 xl:hidden dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </a>
-            <button type="button" onclick="karatepedia.theme.toggle()" title="Alternar tema claro/escuro" aria-label="Alternar tema"
+            <button type="button" onclick="karatepedia.theme.toggle()" title="@L["Alternar tema claro/escuro"]" aria-label="@L["Alternar tema"]"
                     class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
                 <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
                 <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
             </button>
-            <a href="/configuracoes" title="Configurações" aria-label="Configurações"
+            <a href="/configuracoes" title="@L["Configurações"]" aria-label="@L["Configurações"]"
                class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
             </a>
@@ -42,25 +43,25 @@
             <AuthorizeView>
                 <Authorized>
                     <details class="relative">
-                        <summary class="grid h-8 w-8 cursor-pointer list-none place-items-center rounded-full bg-shu-500 text-sm font-bold text-white" title="@Name(context.User)" aria-label="Menu da conta">
+                        <summary class="grid h-8 w-8 cursor-pointer list-none place-items-center rounded-full bg-shu-500 text-sm font-bold text-white" title="@Name(context.User)" aria-label="@L["Menu da conta"]">
                             @Name(context.User)[..1].ToUpperInvariant()
                         </summary>
                         <div class="card absolute right-0 mt-2 flex w-56 flex-col p-2 text-sm">
                             <p class="truncate px-3 py-2 font-semibold">@Name(context.User)</p>
                             <AuthorizeView Roles="@Roles.AnyStaff" Context="staff">
-                                <a href="/admin" class="rounded-lg px-3 py-2 hover:bg-washi-100 dark:hover:bg-sumi-800">Painel editorial</a>
+                                <a href="/admin" class="rounded-lg px-3 py-2 hover:bg-washi-100 dark:hover:bg-sumi-800">@L["Painel editorial"]</a>
                             </AuthorizeView>
-                            <a href="/conta" class="rounded-lg px-3 py-2 hover:bg-washi-100 dark:hover:bg-sumi-800">Minha conta</a>
+                            <a href="/conta" class="rounded-lg px-3 py-2 hover:bg-washi-100 dark:hover:bg-sumi-800">@L["Minha conta"]</a>
                             <form method="post" action="/conta/sair">
                                 <AntiforgeryToken />
                                 <input type="hidden" name="returnUrl" value="/" />
-                                <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-shu-600 hover:bg-washi-100 dark:text-shu-400 dark:hover:bg-sumi-800">Sair</button>
+                                <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-shu-600 hover:bg-washi-100 dark:text-shu-400 dark:hover:bg-sumi-800">@L["Sair"]</button>
                             </form>
                         </div>
                     </details>
                 </Authorized>
                 <NotAuthorized>
-                    <a href="/conta/entrar" title="Entrar (equipe editorial)" aria-label="Entrar"
+                    <a href="/conta/entrar" title="@L["Entrar (equipe editorial)"]" aria-label="@L["Entrar"]"
                        class="rounded-lg p-2 text-sumi-500 transition hover:bg-washi-100 hover:text-sumi-900 dark:text-washi-300 dark:hover:bg-sumi-900 dark:hover:text-white">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
                     </a>
@@ -68,13 +69,13 @@
             </AuthorizeView>
 
             <details class="group relative lg:hidden">
-                <summary class="list-none cursor-pointer rounded-lg p-2 text-sumi-600 hover:bg-washi-100 dark:text-washi-200 dark:hover:bg-sumi-900" aria-label="Menu">
+                <summary class="list-none cursor-pointer rounded-lg p-2 text-sumi-600 hover:bg-washi-100 dark:text-washi-200 dark:hover:bg-sumi-900" aria-label="@L["Menu"]">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
                 </summary>
                 <nav class="card absolute right-0 mt-2 flex w-56 flex-col p-2" aria-label="Menu móvel">
                     @foreach (var item in NavItems.All)
                     {
-                        <a href="/@item.Href" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-washi-100 dark:hover:bg-sumi-800">@item.Label</a>
+                        <a href="/@item.Href" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-washi-100 dark:hover:bg-sumi-800">@L[item.Label]</a>
                     }
                 </nav>
             </details>

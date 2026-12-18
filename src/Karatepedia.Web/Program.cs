@@ -2,6 +2,7 @@ using Karatepedia.Application;
 using Karatepedia.Infrastructure;
 using Karatepedia.Web;
 using Karatepedia.Web.Components;
+using Karatepedia.Web.Localization;
 using Karatepedia.Web.Security;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,7 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddApplication();
 builder.Services.AddKaratepediaIdentity();
+builder.Services.AddKaratepediaLocalization();
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("Karatepedia") ?? "Data Source=karatepedia.db");
 
@@ -26,12 +28,14 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
+app.UseRequestLocalization();
 app.UseStatusCodePagesWithReExecute("/nao-encontrado");
 app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapSeoEndpoints();
 app.MapAccountEndpoints();
+app.MapLanguageEndpoint();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

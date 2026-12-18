@@ -1,3 +1,4 @@
+@inject IStringLocalizer<SharedResource> L
 <footer class="mt-24 border-t border-washi-200 dark:border-sumi-800">
     <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
         <div>
@@ -6,25 +7,26 @@
                 <span class="font-serif text-lg font-bold">Karatepedia</span>
             </div>
             <p class="mt-3 max-w-xs text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">
-                A enciclopédia do karatê. Todo conteúdo cita suas fontes e passa por revisão técnica.
+                @L["A enciclopédia do karatê. Todo conteúdo cita suas fontes e passa por revisão técnica."]
             </p>
         </div>
         <div>
-            <p class="eyebrow">Explorar</p>
+            <p class="eyebrow">@L["Explorar"]</p>
             <ul class="mt-3 space-y-2 text-sm">
                 @foreach (var item in NavItems.Footer)
                 {
-                    <li><a href="@item.Href" class="text-sumi-600 hover:text-shu-600 dark:text-washi-200 dark:hover:text-shu-400">@item.Label</a></li>
+                    <li><a href="@item.Href" class="text-sumi-600 hover:text-shu-600 dark:text-washi-200 dark:hover:text-shu-400">@L[item.Label]</a></li>
                 }
             </ul>
         </div>
         <div>
-            <p class="eyebrow">Princípio</p>
+            <p class="eyebrow">@L["Princípio"]</p>
             <p class="kanji mt-3 text-2xl text-sumi-800 dark:text-washi-100">空手に先手なし</p>
-            <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">"No karatê não há primeiro ataque", um dos 20 preceitos (Niju Kun) de Gichin Funakoshi.</p>
+            <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">@L["\"No karatê não há primeiro ataque\", um dos 20 preceitos (Niju Kun) de Gichin Funakoshi."]</p>
         </div>
     </div>
     <div class="border-t border-washi-200 py-5 text-center text-xs text-sumi-400 dark:border-sumi-800">
-        Karatepedia · conteúdo em construção, com fontes citadas e revisão técnica
+        <LanguageSwitch Class="mb-4 justify-center" />
+        Karatepedia · @L["conteúdo em construção, com fontes citadas e revisão técnica"]
     </div>
 </footer>

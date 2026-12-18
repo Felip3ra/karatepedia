@@ -1,7 +1,12 @@
 @inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> L
 
 <div class="flex min-h-screen flex-col">
     <SiteHeader />
+    @if (!System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("pt", StringComparison.Ordinal))
+    {
+        <p class="bg-kin-400/15 px-4 py-2 text-center text-xs text-sumi-700 dark:text-washi-200">@L["A interface está traduzida; o conteúdo da enciclopédia é escrito em português, o idioma das fontes revisadas."]</p>
+    }
     <main class="flex-1">
         @Body
     </main>
@@ -9,7 +14,7 @@
 </div>
 
 <div id="blazor-error-ui" class="fixed inset-x-0 bottom-0 z-50 hidden bg-shu-600 px-4 py-3 text-sm text-white" data-nosnippet>
-    Ocorreu um erro inesperado.
-    <a href="" class="ml-2 underline">Recarregar</a>
+    @L["Ocorreu um erro inesperado."]
+    <a href="" class="ml-2 underline">@L["Recarregar"]</a>
     <span class="dismiss ml-2 cursor-pointer">✕</span>
 </div>
