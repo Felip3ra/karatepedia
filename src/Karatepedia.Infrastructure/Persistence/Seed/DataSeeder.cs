@@ -16,6 +16,7 @@ internal static class DataSeeder
         }
 
         await AddOtherStylesAsync(db, cancellationToken);
+        await AddMissingTechniquesAsync(db, cancellationToken);
         await RefreshStepByStepAsync(db, cancellationToken);
         await SyncPicturesAsync(db, cancellationToken);
     }
@@ -50,6 +51,21 @@ internal static class DataSeeder
         {
             content.ShowPicture(picture);
         }
+    }
+
+    /// <summary>Acrescenta a bancos já existentes as técnicas cadastradas depois (ex.: yama-zuki e sukui-uke da Bassai Dai).</summary>
+    private static async Task AddMissingTechniquesAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        var existing = await db.Techniques.Select(t => t.Id).ToListAsync(cancellationToken);
+        foreach (var technique in SeedTechniques.All().Where(t => !existing.Contains(t.Id)))
+        {
+            technique.Cite(SeedSources.BestKarate2);
+            technique.Cite(SeedSources.DynamicKarate);
+            technique.SubmitForReview();
+            db.Techniques.Add(technique);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
     }
 
     /// <summary>

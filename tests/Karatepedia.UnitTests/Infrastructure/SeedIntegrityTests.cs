@@ -21,12 +21,22 @@ public sealed class SeedIntegrityTests
     [InlineData("tekki-shodan", 29)]
     [InlineData("tekki-nidan", 24)]
     [InlineData("tekki-sandan", 36)]
-    public void Heian_and_tekki_have_complete_step_by_step_with_two_kiai(string slug, int movements)
+    [InlineData("bassai-dai", 42)]
+    public void Katas_with_step_by_step_are_complete_with_two_kiai(string slug, int movements)
     {
         var kata = Katas.Single(k => k.Slug.Value == slug);
 
         Assert.Equal(movements, kata.Movements.Count);
         Assert.Equal(2, kata.Movements.Count(m => m.IsKiai));
+    }
+
+    [Fact]
+    public void Bassai_dai_has_kiai_on_19_and_42_and_flags_the_proposed_directions()
+    {
+        var kata = Katas.Single(k => k.Slug.Value == "bassai-dai");
+
+        Assert.Equal([19, 42], kata.Movements.Where(m => m.IsKiai).Select(m => m.Number));
+        Assert.Contains(kata.Movements, m => m.Notes is not null && m.Notes.StartsWith("A conferir", StringComparison.Ordinal));
     }
 
     [Fact]
