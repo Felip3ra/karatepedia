@@ -1,0 +1,98 @@
+using Karatepedia.Domain.Common;
+
+namespace Karatepedia.Domain.Katas;
+
+/// <summary>Kata de um estilo, com a sequência de movimentos e o embusen.</summary>
+public sealed class Kata : CitedContent
+{
+    private readonly List<KataMovement> _movements = [];
+
+    private Kata()
+    {
+        Slug = null!;
+        Name = null!;
+        Description = string.Empty;
+    }
+
+    public Kata(
+        Guid id,
+        Guid styleId,
+        Slug slug,
+        JapaneseTerm name,
+        KataGroup group,
+        int learningOrder,
+        int movementCount,
+        string description,
+        string? embusenShape = null)
+    {
+        ArgumentNullException.ThrowIfNull(slug);
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentOutOfRangeException.ThrowIfLessThan(movementCount, 1);
+
+        Id = id;
+        StyleId = styleId;
+        Slug = slug;
+        Name = name;
+        Group = group;
+        LearningOrder = learningOrder;
+        MovementCount = movementCount;
+        Description = description;
+        EmbusenShape = embusenShape;
+    }
+
+    public Guid StyleId { get; private set; }
+
+    public Slug Slug { get; private set; }
+
+    public JapaneseTerm Name { get; private set; }
+
+    public KataGroup Group { get; private set; }
+
+    public int LearningOrder { get; private set; }
+
+    /// <summary>Número oficial de movimentos (pode existir antes do passo a passo estar cadastrado).</summary>
+    public int MovementCount { get; private set; }
+
+    public string Description { get; private set; }
+
+    public string? EmbusenShape { get; private set; }
+
+    public IReadOnlyList<KataMovement> Movements => _movements.AsReadOnly();
+
+    public bool HasStepByStep => _movements.Count > 0;
+
+    /// <summary>
+    /// Define o passo a passo. A sequência precisa ser contínua (1..N) e bater com o número oficial de movimentos.
+    /// </summary>
+    public Result DefineMovements(IReadOnlyCollection<KataMovement> movements)
+    {
+        ArgumentNullException.ThrowIfNull(movements);
+
+        if (movements.Count != MovementCount)
+        {
+            return Result.Failure(KataErrors.MovementCountMismatch(MovementCount, movements.Count));
+        }
+
+        var expected = Enumerable.Range(1, MovementCount);
+        if (!movements.Select(m => m.Number).Order().SequenceEqual(expected))
+        {
+            return Result.Failure(KataErrors.NonSequentialMovements);
+        }
+
+        _movements.Clear();
+        _movements.AddRange(movements.OrderBy(m => m.Number));
+        return Result.Success();
+    }
+}
+
+public static class KataErrors
+{
+    public static readonly Error NonSequentialMovements =
+        Error.Validation("Kata.NonSequentialMovements", "Os movimentos precisam ser numerados em sequência, começando em 1.");
+
+    public static Error MovementCountMismatch(int expected, int actual) =>
+        Error.Validation("Kata.MovementCountMismatch", $"A kata tem {expected} movimentos, mas foram informados {actual}.");
+
+    public static Error NotFound(string slug) =>
+        Error.NotFound("Kata.NotFound", $"Kata '{slug}' não encontrada.");
+}

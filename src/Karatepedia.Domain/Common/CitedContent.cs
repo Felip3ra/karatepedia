@@ -1,0 +1,63 @@
+namespace Karatepedia.Domain.Common;
+
+/// <summary>
+/// Conteúdo enciclopédico: toda informação precisa de fonte e passa por revisão.
+/// Regra central da Karatepedia: sem citação, o conteúdo não pode ser revisado.
+/// </summary>
+public abstract class CitedContent : Entity
+{
+    private readonly List<Citation> _citations = [];
+
+    public IReadOnlyCollection<Citation> Citations => _citations.AsReadOnly();
+
+    public ReviewStatus ReviewStatus { get; private set; } = ReviewStatus.Draft;
+
+    public string? ReviewedBy { get; private set; }
+
+    public void Cite(Guid sourceId, string? locator = null)
+    {
+        if (_citations.Any(c => c.SourceId == sourceId && c.Locator == locator))
+        {
+            return;
+        }
+
+        _citations.Add(new Citation(sourceId, locator));
+    }
+
+    public Result SubmitForReview()
+    {
+        if (_citations.Count == 0)
+        {
+            return Result.Failure(ContentErrors.MissingCitation);
+        }
+
+        ReviewStatus = ReviewStatus.PendingReview;
+        return Result.Success();
+    }
+
+    public Result MarkAsReviewed(string reviewer)
+    {
+        if (string.IsNullOrWhiteSpace(reviewer))
+        {
+            return Result.Failure(ContentErrors.MissingReviewer);
+        }
+
+        if (_citations.Count == 0)
+        {
+            return Result.Failure(ContentErrors.MissingCitation);
+        }
+
+        ReviewStatus = ReviewStatus.Reviewed;
+        ReviewedBy = reviewer.Trim();
+        return Result.Success();
+    }
+}
+
+public static class ContentErrors
+{
+    public static readonly Error MissingCitation =
+        Error.Validation("Content.MissingCitation", "Todo conteúdo precisa de pelo menos uma fonte citada.");
+
+    public static readonly Error MissingReviewer =
+        Error.Validation("Content.MissingReviewer", "Informe quem fez a revisão técnica.");
+}
