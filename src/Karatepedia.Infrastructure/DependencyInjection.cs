@@ -1,4 +1,8 @@
 using Karatepedia.Application.Abstractions;
+using Karatepedia.Application.Features.Editorial;
+using Karatepedia.Application.Features.Users;
+using Karatepedia.Infrastructure.Editorial;
+using Karatepedia.Infrastructure.Identity;
 using Karatepedia.Infrastructure.Persistence;
 using Karatepedia.Infrastructure.Persistence.Repositories;
 using Karatepedia.Infrastructure.Persistence.Seed;
@@ -25,6 +29,11 @@ public static class DependencyInjection
         services.AddScoped<IGradingReadRepository, GradingReadRepository>();
         services.AddScoped<IGlossaryReadRepository, GlossaryReadRepository>();
         services.AddScoped<ISearchIndexSource, SearchIndexSource>();
+
+        // Fase 4: fluxo editorial e usuários.
+        services.AddScoped<IEditorialStore, EditorialStore>();
+        services.AddScoped<IUserDirectory, UserDirectory>();
+        services.AddSingleton<IContentCache, ContentCache>();
 
         return services;
     }
