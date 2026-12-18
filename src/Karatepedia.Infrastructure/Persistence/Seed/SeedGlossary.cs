@@ -119,7 +119,74 @@ internal static class SeedGlossary
             "Combate sem técnicas combinadas, com controle dos golpes.", "/graduacao"),
         T("makiwara", "巻藁", "Makiwara", "Poste de impacto", GlossaryCategory.Training,
             "Poste flexível usado para treinar o impacto e o kime dos golpes."),
+
+        // ---------- Armas naturais: mão e braço ----------
+        W("seiken", "正拳", "Seiken", "Punho frontal", GlossaryCategory.HandWeapons,
+            "Punho bem fechado que golpeia com os nós do indicador e do médio. O polegar trava por cima desses dois dedos, e o pulso fica reto. É a superfície dos socos básicos."),
+        W("uraken", "裏拳", "Uraken", "Dorso do punho", GlossaryCategory.HandWeapons,
+            "Os mesmos dois nós do seiken, mas pelo lado de cima do punho. Golpeia como um chicote, usando o cotovelo como eixo, e volta logo após o impacto."),
+        W("tettsui", "鉄槌", "Tettsui", "Martelo de ferro", GlossaryCategory.HandWeapons,
+            "Base do punho fechado, do lado do dedo mínimo. Golpeia de cima para baixo ou de lado, como um martelo. Também é chamado de kentsui."),
+        W("ippon-ken", "一本拳", "Ippon-ken", "Punho de um nó", GlossaryCategory.HandWeapons,
+            "Punho com a segunda articulação do indicador projetada à frente e firmada pelo polegar. Concentra a força num ponto pequeno."),
+        W("nakadaka-ippon-ken", "中高一本拳", "Nakadaka-ippon-ken", "Punho com o nó do médio saliente", GlossaryCategory.HandWeapons,
+            "Como o ippon-ken, mas é a articulação do dedo médio que fica projetada, presa entre os dedos vizinhos."),
+        W("hiraken", "平拳", "Hiraken", "Punho plano", GlossaryCategory.HandWeapons,
+            "Os dedos dobram só até a segunda articulação, e golpeia-se com essa fileira de nós. O polegar fica encostado na lateral da mão."),
+        W("shuto", "手刀", "Shutō", "Mão em faca", GlossaryCategory.HandWeapons,
+            "Mão aberta, com os dedos unidos e o polegar dobrado. Golpeia ou defende com a borda externa, entre a base do dedo mínimo e o pulso."),
+        W("haito", "背刀", "Haitō", "Faca invertida", GlossaryCategory.HandWeapons,
+            "Borda interna da mão aberta, do lado do indicador, com o polegar recolhido para dentro da palma para não ficar no caminho."),
+        W("nukite", "貫手", "Nukite", "Mão em lança", GlossaryCategory.HandWeapons,
+            "Mão aberta e firme que golpeia com a ponta dos dedos. Pode usar quatro dedos (shihon-nukite), dois (nihon-nukite) ou um (ippon-nukite). No de quatro dedos, o médio se dobra um pouco para ficar alinhado aos outros."),
+        W("teisho", "掌底", "Teishō", "Base da palma", GlossaryCategory.HandWeapons,
+            "A parte mais baixa e grossa da palma, junto ao pulso, com a mão dobrada para trás. Serve para golpear e para desviar ataques."),
+        W("haishu", "背手", "Haishu", "Dorso da mão", GlossaryCategory.HandWeapons,
+            "Costas da mão aberta. Pode golpear, mas aparece sobretudo nas defesas, como o haishu-uke."),
+        W("koko", "虎口", "Kokō", "Boca de tigre", GlossaryCategory.HandWeapons,
+            "O arco entre o polegar e o indicador, com a mão aberta e firme. Usado para agarrar e empurrar."),
+        W("kumade", "熊手", "Kumade", "Mão de urso", GlossaryCategory.HandWeapons,
+            "Dedos dobrados nas duas primeiras articulações e bem unidos. Golpeia com a palma e a linha de nós dobrados."),
+        W("washide", "鷲手", "Washide", "Mão de águia", GlossaryCategory.HandWeapons,
+            "Pontas dos cinco dedos reunidas num bico. Golpeia ou agarra com elas."),
+        W("keito", "鶏頭", "Keitō", "Cabeça de galo", GlossaryCategory.HandWeapons,
+            "Base do polegar, com o pulso dobrado para baixo e o polegar apertado contra a lateral da mão."),
+        W("seiryuto", "青竜刀", "Seiryūtō", "Espada do dragão", GlossaryCategory.HandWeapons,
+            "Base da borda externa da mão aberta, perto do pulso, com a mão dobrada para o lado do dedo mínimo."),
+        W("kakuto", "鶴頭", "Kakutō", "Cabeça de grou", GlossaryCategory.HandWeapons,
+            "Dorso do pulso dobrado, com os dedos reunidos apontando para baixo. Usado sobretudo para defender, levantando o braço do adversário por baixo."),
+        W("empi", "猿臂", "Empi / Hiji", "Cotovelo", GlossaryCategory.HandWeapons,
+            "A ponta e as faces do cotovelo dobrado, para golpes a curta distância em todas as direções. Hiji (肘) é o nome comum; empi é o nome usado no Shotokan."),
+        W("ude", "腕", "Ude", "Antebraço", GlossaryCategory.HandWeapons,
+            "A superfície das defesas básicas. Conforme a defesa, entra em contato o lado do dedo mínimo, o lado do polegar, o dorso ou a face interna do antebraço."),
+
+        // ---------- Armas naturais: perna e pé ----------
+        W("koshi", "虎趾", "Koshi / Jōsokutei", "Planta anterior do pé", GlossaryCategory.FootWeapons,
+            "A almofada da sola logo abaixo dos dedos, com os dedos puxados para cima para não se machucarem. É a superfície do mae-geri. Também é chamada de jōsokutei (上足底)."),
+        W("sokuto", "足刀", "Sokutō", "Faca do pé", GlossaryCategory.FootWeapons,
+            "Borda externa do pé, sobretudo a parte perto do calcanhar, com o pé firme e os dedos puxados para cima. É a superfície do yoko-geri."),
+        W("haisoku", "背足", "Haisoku", "Peito do pé", GlossaryCategory.FootWeapons,
+            "Dorso do pé, com o tornozelo estendido e os dedos apontados. Usado no mawashi-geri e em chutes que sobem."),
+        W("kakato", "踵", "Kakato", "Calcanhar", GlossaryCategory.FootWeapons,
+            "A parte de trás e de baixo do calcanhar. É a superfície de chutes para trás e de pisões, como o fumikomi."),
+        W("teisoku", "底足", "Teisoku / Sokutei", "Sola do pé", GlossaryCategory.FootWeapons,
+            "A planta inteira do pé. Usada em defesas e em golpes com a sola, como o mikazuki-geri. Algumas fontes a chamam de sokutei (足底)."),
+        W("tsumasaki", "爪先", "Tsumasaki", "Ponta dos dedos do pé", GlossaryCategory.FootWeapons,
+            "As pontas dos dedos, para chutes em alvos pequenos. Exige muito condicionamento e é pouco usada no treino atual."),
+        W("hiza", "膝", "Hiza", "Joelho", GlossaryCategory.FootWeapons,
+            "O joelho dobrado, para golpes a curta distância, subindo ou de lado, como no hiza-geri."),
     ];
+
+    /// <summary>Arma natural: cita as obras que descrevem as partes do corpo usadas como armas e aponta para a página própria.</summary>
+    private static Func<int, GlossaryTerm> W(string slug, string kanji, string romaji, string translation, GlossaryCategory category, string definition) =>
+        order =>
+        {
+            var term = new GlossaryTerm(SeedIds.For($"glossary:{slug}"), Slug.From(slug), new JapaneseTerm(kanji, romaji, translation), category, order, definition, $"/armas-naturais#{slug}");
+            term.Cite(SeedSources.DynamicKarate);
+            term.Cite(SeedSources.Kyohan);
+            term.SubmitForReview();
+            return term;
+        };
 
     private static Func<int, GlossaryTerm> T(string slug, string kanji, string romaji, string translation, GlossaryCategory category, string definition, string? seeAlso = null) =>
         order =>

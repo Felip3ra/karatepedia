@@ -9,7 +9,8 @@ public sealed record TechniqueSummaryDto(
     JapaneseTermDto Name,
     TechniqueCategory Category,
     string Summary,
-    ReviewStatus ReviewStatus);
+    ReviewStatus ReviewStatus,
+    string? ContactSurface = null);
 
 public sealed record TechniqueUsageDto(string Slug, string Title, int Occurrences);
 

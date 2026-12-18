@@ -17,6 +17,7 @@ internal static class DataSeeder
 
         await AddOtherStylesAsync(db, cancellationToken);
         await AddMissingTechniquesAsync(db, cancellationToken);
+        await AddMissingGlossaryTermsAsync(db, cancellationToken);
         await RefreshStepByStepAsync(db, cancellationToken);
         await SyncPicturesAsync(db, cancellationToken);
     }
@@ -65,6 +66,14 @@ internal static class DataSeeder
             db.Techniques.Add(technique);
         }
 
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>Acrescenta a bancos já existentes os termos cadastrados depois (ex.: as armas naturais).</summary>
+    private static async Task AddMissingGlossaryTermsAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        var existing = (await db.GlossaryTerms.Select(t => t.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.GlossaryTerms.AddRange(SeedGlossary.All().Where(t => !existing.Contains(t.Id)));
         await db.SaveChangesAsync(cancellationToken);
     }
 

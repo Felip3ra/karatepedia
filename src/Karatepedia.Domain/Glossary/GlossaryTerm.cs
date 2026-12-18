@@ -21,6 +21,21 @@ public enum GlossaryCategory
 
     /// <summary>Modalidades de treino.</summary>
     Training,
+
+    /// <summary>Armas naturais: superfícies de mão e braço usadas para golpear e defender.</summary>
+    HandWeapons,
+
+    /// <summary>Armas naturais: superfícies de perna e pé.</summary>
+    FootWeapons,
+}
+
+public static class GlossaryCategories
+{
+    /// <summary>As categorias das armas naturais do corpo, que têm página própria.</summary>
+    public static IReadOnlySet<GlossaryCategory> BodyWeapons { get; } =
+        new HashSet<GlossaryCategory> { GlossaryCategory.HandWeapons, GlossaryCategory.FootWeapons };
+
+    public static bool IsBodyWeapon(this GlossaryCategory category) => BodyWeapons.Contains(category);
 }
 
 /// <summary>Termo do vocabulário do karatê, com escrita japonesa e definição própria.</summary>

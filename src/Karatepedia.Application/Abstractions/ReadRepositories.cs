@@ -9,6 +9,7 @@ using Karatepedia.Application.Features.Search;
 using Karatepedia.Application.Features.Sources;
 using Karatepedia.Application.Features.Techniques;
 using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Katas;
 using Karatepedia.Domain.Philosophy;
 using Karatepedia.Domain.Techniques;
@@ -74,6 +75,9 @@ public interface IGradingReadRepository
 public interface IGlossaryReadRepository
 {
     Task<GlossaryDto> ListAsync(CancellationToken cancellationToken);
+
+    /// <summary>Só os termos das categorias pedidas, com as citações apenas deles.</summary>
+    Task<GlossaryDto> ListAsync(IReadOnlySet<GlossaryCategory> categories, CancellationToken cancellationToken);
 }
 
 /// <summary>Fonte dos documentos indexados pela busca global.</summary>

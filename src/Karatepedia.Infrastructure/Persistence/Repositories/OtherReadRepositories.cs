@@ -23,7 +23,7 @@ internal sealed class TechniqueReadRepository(IDbContextFactory<KaratepediaDbCon
         var techniques = await query.ToListAsync(cancellationToken);
         return techniques
             .OrderBy(t => t.Category).ThenBy(t => t.Name.Romaji)
-            .Select(t => new TechniqueSummaryDto(t.Slug.Value, t.Name.ToDto(), t.Category, t.Summary, t.ReviewStatus))
+            .Select(t => new TechniqueSummaryDto(t.Slug.Value, t.Name.ToDto(), t.Category, t.Summary, t.ReviewStatus, t.ContactSurface))
             .ToList();
     }
 
