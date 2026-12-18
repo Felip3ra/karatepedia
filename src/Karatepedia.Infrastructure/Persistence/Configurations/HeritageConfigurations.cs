@@ -33,7 +33,9 @@ internal sealed class HistoryEventConfiguration : IEntityTypeConfiguration<Histo
         builder.Property(e => e.Title).HasMaxLength(200).IsRequired();
         builder.Property(e => e.DateLabel).HasMaxLength(40);
         builder.Property(e => e.MasterSlug).HasMaxLength(80);
+        builder.Property(e => e.StyleSlug).HasMaxLength(80);
         builder.HasIndex(e => e.Year);
+        builder.HasIndex(e => e.StyleSlug);
         builder.HasCitedContent("HistoryEventCitations");
     }
 }

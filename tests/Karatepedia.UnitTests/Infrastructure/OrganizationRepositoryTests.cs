@@ -213,13 +213,25 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
 #pragma warning restore EF1002
             }
 
-            await SchemaUpgrader.AddMissingTablesAsync(db, Ct);
+            await SchemaUpgrader.UpgradeAsync(db, Ct);
             Assert.True(await db.Styles.AnyAsync(Ct));
         }
 
         await CreateAsync();
         await using var repo = new OrganizationRepository(_factory);
         Assert.NotNull(await repo.FindAsync(Slug.From("abt"), Ct));
+    }
+
+    [Fact]
+    public async Task Upgrader_adds_a_new_indexed_column_before_its_index()
+    {
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        await db.Database.ExecuteSqlRawAsync("DROP INDEX \"IX_HistoryEvents_StyleSlug\"", Ct);
+        await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"HistoryEvents\" DROP COLUMN \"StyleSlug\"", Ct);
+
+        await SchemaUpgrader.UpgradeAsync(db, Ct);
+
+        Assert.False(await db.HistoryEvents.AnyAsync(e => e.StyleSlug != null, Ct));
     }
 
     private async Task CreateAsync(Action<Organization>? setup = null)
