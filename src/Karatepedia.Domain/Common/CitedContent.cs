@@ -31,7 +31,13 @@ public abstract class CitedContent : Entity
             return Result.Failure(ContentErrors.MissingCitation);
         }
 
+        if (ReviewStatus == ReviewStatus.PendingReview)
+        {
+            return Result.Failure(ContentErrors.AlreadyPending);
+        }
+
         ReviewStatus = ReviewStatus.PendingReview;
+        ReviewedBy = null;
         return Result.Success();
     }
 
@@ -47,8 +53,26 @@ public abstract class CitedContent : Entity
             return Result.Failure(ContentErrors.MissingCitation);
         }
 
+        if (ReviewStatus != ReviewStatus.PendingReview)
+        {
+            return Result.Failure(ContentErrors.NotPendingReview);
+        }
+
         ReviewStatus = ReviewStatus.Reviewed;
         ReviewedBy = reviewer.Trim();
+        return Result.Success();
+    }
+
+    /// <summary>Devolve o conteúdo para escrita: a revisão encontrou algo a corrigir.</summary>
+    public Result RequestChanges()
+    {
+        if (ReviewStatus == ReviewStatus.Draft)
+        {
+            return Result.Failure(ContentErrors.AlreadyDraft);
+        }
+
+        ReviewStatus = ReviewStatus.Draft;
+        ReviewedBy = null;
         return Result.Success();
     }
 }
@@ -60,4 +84,13 @@ public static class ContentErrors
 
     public static readonly Error MissingReviewer =
         Error.Validation("Content.MissingReviewer", "Informe quem fez a revisão técnica.");
+
+    public static readonly Error NotPendingReview =
+        Error.Conflict("Content.NotPendingReview", "Só é possível aprovar conteúdo que está aguardando revisão.");
+
+    public static readonly Error AlreadyPending =
+        Error.Conflict("Content.AlreadyPending", "Este conteúdo já está aguardando revisão.");
+
+    public static readonly Error AlreadyDraft =
+        Error.Conflict("Content.AlreadyDraft", "Este conteúdo já está em escrita.");
 }
