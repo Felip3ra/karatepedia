@@ -65,4 +65,8 @@ $env:KARATEPEDIA_ARTIFACTS = "C:\kp-build"
 Em `Development`, a primeira conta criada em `/conta/cadastrar` vira **Admin** (configuração `Identity:FirstUserIsAdmin`). Em produção essa opção fica desligada: ligue-a só para criar o primeiro administrador. Depois, o Admin libera os papéis dos outros usuários em `/admin/usuarios`.
 
 A Fase 4 adicionou tabelas novas. Como o banco ainda é criado com `EnsureCreated`, apague o `karatepedia.db` local para recriá-lo.
-- [ ] **Fase 5:** quiz, flashcards, diário de treino (roleta ponderada), i18n, PWA
+- [x] **Fase 5:** quiz e flashcards (repetição espaçada) gerados a partir do conteúdo, diário de treino com roleta ponderada, interface em português e inglês, PWA instalável com páginas offline
+
+### Dados pessoais
+
+O diário de treino e o progresso dos flashcards ficam só no navegador (localStorage), sem conta e sem envio ao servidor. O diário pode ser exportado e importado em JSON.
