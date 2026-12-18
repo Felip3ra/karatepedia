@@ -54,6 +54,8 @@
             </label>
         </section>
 
+        <PictureEditor Form="_picture" />
+
         <CitationEditor Rows="_citations" Sources="_data.Sources" />
 
         <SaveBar @bind-Summary="_change" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
@@ -73,6 +75,7 @@
     private string? _contactSurface;
     private string? _styleNote;
     private List<CitationRow> _citations = [];
+    private PictureForm _picture = new();
     private ReviewStatus _status;
     private string _change = string.Empty;
     private bool _saving;
@@ -97,6 +100,7 @@
         _contactSurface = _data.ContactSurface;
         _styleNote = _data.StyleNote;
         _citations = CitationRow.From(_data.Citations);
+        _picture = PictureForm.From(_data.Picture);
         _status = _data.Status;
     }
 
@@ -107,7 +111,7 @@
         _error = null;
         var result = await Mediator.Send(new SaveTechniqueCommand(
             Slug, _term.ToDto(), _category, _summaryText, Lines.Split(_steps), Lines.Split(_errors),
-            _contactSurface, _styleNote, CitationRow.ToInputs(_citations), _change));
+            _contactSurface, _styleNote, CitationRow.ToInputs(_citations), _change, _picture.ToDto()));
         _saving = false;
         if (result.IsFailure)
         {

@@ -39,6 +39,11 @@
                         @foreach (var m in group)
                         {
                             <a href="/mestres/@m.Slug" class="card card-hover group relative overflow-hidden p-6">
+                                @if (m.Picture is { } photo)
+                                {
+                                    <img src="@photo.Url" alt="" title="Foto: @photo.Author · @photo.License · Wikimedia Commons" loading="lazy" referrerpolicy="no-referrer"
+                                         class="float-right ml-3 h-16 w-16 rounded-full object-cover object-top ring-2 ring-washi-200 dark:ring-sumi-700" />
+                                }
                                 <p class="font-mono text-xs text-shu-500">@Labels.Lifespan(m.BirthYear, m.DeathYear)</p>
                                 <h3 class="mt-1 text-xl font-semibold group-hover:text-shu-600">@m.Name.Romaji</h3>
                                 <p class="kanji text-sm text-sumi-400">@m.Name.Kanji</p>

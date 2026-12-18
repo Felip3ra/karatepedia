@@ -34,9 +34,13 @@ else
                     <ReviewBadge Status="_t.ReviewStatus" />
                     <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/tecnica/@_t.Slug" class="badge bg-washi-100 text-sumi-700 hover:text-shu-600 dark:bg-sumi-800 dark:text-washi-200">✎ Editar</a></AuthorizeView>
                 </div>
+                @if (_t.Picture is { } heroPicture)
+                {
+                    <PictureFigure Picture="heroPicture" Contain="@IsDrawing(heroPicture)" Class="mt-6 sm:float-right sm:mb-4 sm:ml-6 sm:w-64 lg:hidden" />
+                }
                 <p class="mt-6 text-lg leading-relaxed text-sumi-700 dark:text-washi-200">@_t.Summary</p>
 
-                <section class="mt-10">
+                <section class="mt-10 clear-both">
                     <h2 class="section-title !text-2xl">Como executar</h2>
                     <ol class="mt-5 space-y-4">
                         @for (var i = 0; i < _t.ExecutionSteps.Count; i++)
@@ -77,6 +81,10 @@ else
             </div>
 
             <aside class="space-y-4">
+                @if (_t.Picture is { } picture)
+                {
+                    <PictureFigure Picture="picture" Contain="@IsDrawing(picture)" Class="hidden lg:block" />
+                }
                 @if (_t.ContactSurface is not null)
                 {
                     <div class="card p-5">
@@ -137,4 +145,11 @@ else
         _t = result.IsSuccess ? result.Value : null;
         _loading = false;
     }
+
+    /// <summary>Desenhos e esquemas aparecem inteiros, sem recorte, sobre fundo claro.</summary>
+    private static bool IsDrawing(PictureDto picture) =>
+        picture.Url.EndsWith(".gif", StringComparison.Ordinal)
+        || picture.Url.EndsWith(".png", StringComparison.Ordinal)
+        || picture.Caption.StartsWith("Desenho", StringComparison.Ordinal)
+        || picture.Caption.StartsWith("Ilustração", StringComparison.Ordinal);
 }

@@ -66,6 +66,8 @@
             </label>
         </section>
 
+        <PictureEditor Form="_picture" />
+
         <CitationEditor Rows="_citations" Sources="_data.Sources" />
 
         <SaveBar @bind-Summary="_change" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
@@ -89,6 +91,7 @@
     private string _teachers = string.Empty;
     private string _highlights = string.Empty;
     private List<CitationRow> _citations = [];
+    private PictureForm _picture = new();
     private ReviewStatus _status;
     private string _change = string.Empty;
     private bool _saving;
@@ -117,6 +120,7 @@
         _teachers = Lines.Join(_data.Teachers);
         _highlights = Lines.Join(_data.Highlights);
         _citations = CitationRow.From(_data.Citations);
+        _picture = PictureForm.From(_data.Picture);
         _status = _data.Status;
     }
 
@@ -127,7 +131,7 @@
         _error = null;
         var result = await Mediator.Send(new SaveMasterCommand(
             Slug, _term.ToDto(), _era, _order, _birth, _death, _birthplace, _role, _summaryText, _dateNote,
-            Lines.Split(_teachers), Lines.Split(_highlights), CitationRow.ToInputs(_citations), _change));
+            Lines.Split(_teachers), Lines.Split(_highlights), CitationRow.ToInputs(_citations), _change, _picture.ToDto()));
         _saving = false;
         if (result.IsFailure)
         {

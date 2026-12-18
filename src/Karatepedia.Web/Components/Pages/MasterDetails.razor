@@ -23,6 +23,10 @@ else
                 <a href="/mestres" class="hover:text-shu-600">Mestres</a> <span class="mx-1">/</span>
                 <span>@Labels.Era(_master.Era)</span>
             </nav>
+            @if (_master.Picture is { } heroPicture)
+            {
+                <PictureFigure Picture="heroPicture" Class="float-right mb-4 ml-6 mt-6 w-40 sm:w-56 lg:hidden" />
+            }
             <div class="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
                 <h1 class="text-4xl font-bold sm:text-5xl">@_master.Name.Romaji</h1>
                 <span class="kanji pb-1 text-3xl text-shu-500">@_master.Name.Kanji</span>
@@ -41,6 +45,7 @@ else
                     <strong>Sobre as datas:</strong> @_master.DateNote
                 </p>
             }
+            <div class="clear-both"></div>
         </div>
     </section>
 
@@ -83,7 +88,12 @@ else
             <CitationList Citations="_master.Citations" Status="_master.ReviewStatus" />
         </div>
 
-        <aside class="card h-fit p-6 lg:sticky lg:top-24" aria-label="Linhagem">
+        <div class="h-fit space-y-6 lg:sticky lg:top-24">
+        @if (_master.Picture is { } picture)
+        {
+            <PictureFigure Picture="picture" Class="hidden lg:block" />
+        }
+        <aside class="card p-6" aria-label="Linhagem">
             <h2 class="text-lg font-semibold">Linhagem</h2>
             <p class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-sumi-400">Aprendeu com</p>
             <PersonList People="_master.Teachers" Empty="Sem registro nas fontes consultadas." />
@@ -95,6 +105,7 @@ else
             <p class="text-[11px] font-semibold uppercase tracking-wider text-sumi-400">Ensinou</p>
             <PersonList People="_master.Students" Empty="Nenhum aluno com verbete nesta enciclopédia." />
         </aside>
+        </div>
     </div>
 }
 

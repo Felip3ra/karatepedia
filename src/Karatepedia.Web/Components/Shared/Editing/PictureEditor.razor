@@ -1,0 +1,61 @@
+@* Foto de licença livre: só arquivos da Wikimedia Commons em domínio público, CC0, CC BY ou CC BY-SA. *@
+<section class="card space-y-4 p-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="text-lg font-semibold">Foto</h2>
+        @if (!Form.IsEmpty)
+        {
+            <button type="button" class="text-xs font-medium text-shu-600 hover:underline" @onclick="Remove">Remover foto</button>
+        }
+    </div>
+    <p class="text-sm text-sumi-500 dark:text-sumi-300">
+        Só imagens da <a href="https://commons.wikimedia.org" target="_blank" rel="noopener" class="link">Wikimedia Commons</a>
+        com licença livre (domínio público, CC0, CC BY ou CC BY-SA). Copie autor e licença exatamente como estão na página do arquivo.
+        Fotos de livros e de sites comuns não podem ser usadas.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-[1fr_10rem]">
+        <div class="grid gap-4 sm:grid-cols-2">
+            <label class="text-sm font-medium sm:col-span-2">Endereço da imagem
+                <input class="input mt-1" @bind="Form.Url" @bind:event="oninput" placeholder="https://upload.wikimedia.org/wikipedia/commons/…" maxlength="500" />
+            </label>
+            <label class="text-sm font-medium sm:col-span-2">Página do arquivo na Commons
+                <input class="input mt-1" @bind="Form.SourcePage" placeholder="https://commons.wikimedia.org/wiki/File:…" maxlength="500" />
+            </label>
+            <label class="text-sm font-medium">Autor
+                <input class="input mt-1" @bind="Form.Author" maxlength="200" />
+            </label>
+            <label class="text-sm font-medium">Licença
+                <input class="input mt-1" @bind="Form.License" placeholder="CC BY-SA 4.0" maxlength="60" />
+            </label>
+            <label class="text-sm font-medium sm:col-span-2">Link da licença <span class="font-normal text-sumi-400">(opcional para domínio público)</span>
+                <input class="input mt-1" @bind="Form.LicenseUrl" maxlength="300" />
+            </label>
+            <label class="text-sm font-medium sm:col-span-2">Legenda <span class="font-normal text-sumi-400">(o que a imagem mostra; também é o texto alternativo)</span>
+                <input class="input mt-1" @bind="Form.Caption" maxlength="300" />
+            </label>
+        </div>
+        <div class="grid place-items-center rounded-xl bg-washi-100 p-2 dark:bg-sumi-800">
+            @if (Form.IsEmpty)
+            {
+                <span class="text-center text-xs text-sumi-400">Sem foto</span>
+            }
+            else
+            {
+                <img src="@Form.Url" alt="Prévia" referrerpolicy="no-referrer" class="max-h-48 w-full object-contain" />
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public PictureForm Form { get; set; } = default!;
+
+    private void Remove()
+    {
+        Form.Url = string.Empty;
+        Form.SourcePage = string.Empty;
+        Form.Author = string.Empty;
+        Form.License = string.Empty;
+        Form.LicenseUrl = null;
+        Form.Caption = string.Empty;
+    }
+}
