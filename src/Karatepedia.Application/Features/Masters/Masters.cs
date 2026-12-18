@@ -17,7 +17,8 @@ public sealed record MasterSummaryDto(
     int? DeathYear,
     string Role,
     IReadOnlyList<PersonRefDto> Teachers,
-    ReviewStatus ReviewStatus);
+    ReviewStatus ReviewStatus,
+    PictureDto? Picture = null);
 
 public sealed record MasterDetailsDto(
     string Slug,
@@ -34,7 +35,8 @@ public sealed record MasterDetailsDto(
     IReadOnlyList<PersonRefDto> Students,
     IReadOnlyList<HistoryEventDto> Events,
     ReviewStatus ReviewStatus,
-    IReadOnlyList<CitationDto> Citations);
+    IReadOnlyList<CitationDto> Citations,
+    PictureDto? Picture = null);
 
 public sealed record ListMastersQuery : IQuery<Result<IReadOnlyList<MasterSummaryDto>>>, ICacheableQuery
 {

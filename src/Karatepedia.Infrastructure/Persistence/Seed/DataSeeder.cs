@@ -17,6 +17,39 @@ internal static class DataSeeder
 
         await AddOtherStylesAsync(db, cancellationToken);
         await RefreshStepByStepAsync(db, cancellationToken);
+        await SyncPicturesAsync(db, cancellationToken);
+    }
+
+    /// <summary>
+    /// Mantém as fotos de licença livre de mestres e técnicas iguais à lista do seed (coloca, troca ou tira).
+    /// Conteúdo já editado pelo site fica como está: a foto escolhida pela equipe editorial prevalece.
+    /// </summary>
+    private static async Task SyncPicturesAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        var edited = (await db.EditorialEvents
+            .Where(e => e.Action == Domain.Editorial.EditorialAction.Edited)
+            .Select(e => e.ContentId)
+            .ToListAsync(cancellationToken)).ToHashSet();
+
+        foreach (var master in await db.Masters.Where(m => !edited.Contains(m.Id)).ToListAsync(cancellationToken))
+        {
+            Sync(master, SeedPictures.Masters.GetValueOrDefault(master.Slug.Value));
+        }
+
+        foreach (var technique in await db.Techniques.Where(t => !edited.Contains(t.Id)).ToListAsync(cancellationToken))
+        {
+            Sync(technique, SeedPictures.Techniques.GetValueOrDefault(technique.Slug.Value));
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static void Sync(Domain.Common.CitedContent content, Domain.Common.Picture? picture)
+    {
+        if (content.Picture != picture)
+        {
+            content.ShowPicture(picture);
+        }
     }
 
     /// <summary>

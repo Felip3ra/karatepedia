@@ -237,7 +237,7 @@ internal sealed class GetTechniqueForEditHandler(IContentEditor editor) : IQuery
 
         return new TechniqueEditDto(
             t.Slug.Value, t.Name.ToForm(), t.Category, t.Summary, t.ExecutionSteps, t.CommonErrors, t.ContactSurface, t.StyleNote,
-            t.ReviewStatus, EditFlow.Citations(t), await EditFlow.SourceOptionsAsync(session, cancellationToken));
+            t.ReviewStatus, EditFlow.Citations(t), await EditFlow.SourceOptionsAsync(session, cancellationToken), PictureDto.From(t.Picture));
     }
 }
 
@@ -251,7 +251,8 @@ public sealed record SaveTechniqueCommand(
     string? ContactSurface,
     string? StyleNote,
     IReadOnlyList<CitationInput> Citations,
-    string ChangeSummary) : ICommand<Result>, IRequireRole
+    string ChangeSummary,
+    PictureDto? Picture = null) : ICommand<Result>, IRequireRole
 {
     public IReadOnlyList<string> RequiredRoles => Roles.Staff;
 }
@@ -284,6 +285,7 @@ internal sealed class SaveTechniqueHandler(IContentEditor editor, ICurrentUser c
 
             var edited = technique.Edit(command.Name.ToTerm(), command.Category, command.Summary,
                 command.ExecutionSteps, command.CommonErrors, command.ContactSurface, command.StyleNote);
+            edited = edited.IsFailure ? edited : EditFlow.ApplyPicture(technique, command.Picture);
             return edited.IsFailure
                 ? edited
                 : await EditFlow.FinishAsync(session, context, ContentType.Technique, technique, technique.Name.Romaji, command.Citations, command.ChangeSummary, cancellationToken);
@@ -310,7 +312,8 @@ internal sealed class GetMasterForEditHandler(IContentEditor editor) : IQueryHan
 
         return new MasterEditDto(
             m.Slug.Value, m.Name.ToForm(), m.Era, m.Order, m.BirthYear, m.DeathYear, m.Birthplace, m.Role, m.Summary, m.DateNote,
-            m.Teachers, m.Highlights, m.ReviewStatus, EditFlow.Citations(m), await EditFlow.SourceOptionsAsync(session, cancellationToken));
+            m.Teachers, m.Highlights, m.ReviewStatus, EditFlow.Citations(m), await EditFlow.SourceOptionsAsync(session, cancellationToken),
+            PictureDto.From(m.Picture));
     }
 }
 
@@ -328,7 +331,8 @@ public sealed record SaveMasterCommand(
     IReadOnlyList<string> Teachers,
     IReadOnlyList<string> Highlights,
     IReadOnlyList<CitationInput> Citations,
-    string ChangeSummary) : ICommand<Result>, IRequireRole
+    string ChangeSummary,
+    PictureDto? Picture = null) : ICommand<Result>, IRequireRole
 {
     public IReadOnlyList<string> RequiredRoles => Roles.Staff;
 }
@@ -365,6 +369,7 @@ internal sealed class SaveMasterHandler(IContentEditor editor, ICurrentUser curr
 
             var edited = master.Edit(command.Name.ToTerm(), command.Era, command.Order, command.BirthYear, command.DeathYear,
                 command.Birthplace, command.Role, command.Summary, command.DateNote, command.Teachers, command.Highlights);
+            edited = edited.IsFailure ? edited : EditFlow.ApplyPicture(master, command.Picture);
             return edited.IsFailure
                 ? edited
                 : await EditFlow.FinishAsync(session, context, ContentType.Master, master, master.Name.Romaji, command.Citations, command.ChangeSummary, cancellationToken);
