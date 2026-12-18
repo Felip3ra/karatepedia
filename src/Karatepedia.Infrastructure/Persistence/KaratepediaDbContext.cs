@@ -1,3 +1,4 @@
+using Karatepedia.Domain.Editorial;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Grading;
 using Karatepedia.Domain.History;
@@ -8,11 +9,13 @@ using Karatepedia.Domain.Philosophy;
 using Karatepedia.Domain.Sources;
 using Karatepedia.Domain.Styles;
 using Karatepedia.Domain.Techniques;
+using Karatepedia.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Karatepedia.Infrastructure.Persistence;
 
-public sealed class KaratepediaDbContext(DbContextOptions<KaratepediaDbContext> options) : DbContext(options)
+public sealed class KaratepediaDbContext(DbContextOptions<KaratepediaDbContext> options) : IdentityDbContext<AppUser>(options)
 {
     public DbSet<Style> Styles => Set<Style>();
 
@@ -34,6 +37,12 @@ public sealed class KaratepediaDbContext(DbContextOptions<KaratepediaDbContext> 
 
     public DbSet<GlossaryTerm> GlossaryTerms => Set<GlossaryTerm>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(KaratepediaDbContext).Assembly);
+    public DbSet<EditorialEvent> EditorialEvents => Set<EditorialEvent>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        // Tabelas do ASP.NET Core Identity (usuários, papéis, logins).
+        base.OnModelCreating(builder);
+        builder.ApplyConfigurationsFromAssembly(typeof(KaratepediaDbContext).Assembly);
+    }
 }
