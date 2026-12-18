@@ -1,0 +1,9 @@
+@* Desenho simples de uma faixa na cor do programa. *@
+<span class="inline-block h-3 w-10 shrink-0 rounded-sm ring-1 ring-black/15 dark:ring-white/20 @Class"
+      style="background-color: @Color" aria-hidden="true"></span>
+
+@code {
+    [Parameter, EditorRequired] public string Color { get; set; } = "#d6d3d1";
+
+    [Parameter] public string? Class { get; set; }
+}

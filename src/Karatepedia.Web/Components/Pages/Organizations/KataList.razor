@@ -1,0 +1,22 @@
+@* Lista de katas exigidas: liga para o verbete quando a kata está no catálogo. *@
+<div class="flex flex-wrap gap-2 @Class">
+    @foreach (var kata in Katas)
+    {
+        @if (KataNames.TryGetValue(kata, out var name))
+        {
+            <a href="/katas/@kata" class="chip">@name</a>
+        }
+        else
+        {
+            <span class="chip">@kata</span>
+        }
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Katas { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> KataNames { get; set; } = new Dictionary<string, string>();
+
+    [Parameter] public string? Class { get; set; }
+}

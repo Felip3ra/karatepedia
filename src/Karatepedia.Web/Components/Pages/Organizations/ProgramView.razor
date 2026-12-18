@@ -1,0 +1,162 @@
+@using Karatepedia.Application.Features.Organizations
+@using Karatepedia.Domain.Organizations
+
+@if (Org.IsResponsible)
+{
+    <div class="mt-8 flex flex-wrap gap-3">
+        <button type="button" class="btn-primary" @onclick="() => Edit(null)">+ Nova faixa</button>
+        <button type="button" class="btn-ghost" @onclick="() => _importing = !_importing">Importar programa (JSON)</button>
+    </div>
+
+    @if (_importing)
+    {
+        <section class="card mt-6 p-6">
+            <h2 class="text-lg font-semibold">Importar programa</h2>
+            <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">
+                Substitui todas as faixas pelas do arquivo. Só funciona enquanto nenhum aluno tiver faixa ou exame registrado.
+                Formato: <code>{"ranks": [{"name", "grade", "beltColor", "requirements", "katas": [], "kihon": [], "kumite", "emphasis", "theory": []}]}</code>.
+            </p>
+            <InputFile OnChange="ImportAsync" accept=".json,application/json" class="mt-4 block text-sm" />
+        </section>
+    }
+
+    @if (_form is not null)
+    {
+        <section class="card mt-6 p-6" aria-label="Editar faixa">
+            <h2 class="text-lg font-semibold">@(_form.Id is null ? "Nova faixa" : "Editar faixa")</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-[1fr_10rem_8rem]">
+                <label class="text-sm font-medium">Nome<input class="input mt-1 w-full" @bind="_form.Name" placeholder="Faixa azul" /></label>
+                <label class="text-sm font-medium">Graduação<input class="input mt-1 w-full" @bind="_form.Grade" placeholder="7º kyu" /></label>
+                <label class="text-sm font-medium">Cor<input class="mt-1 h-10 w-full cursor-pointer rounded-lg" type="color" @bind="_form.Color" /></label>
+            </div>
+            <label class="mt-4 block text-sm font-medium">Requisitos (tempo, idade)
+                <input class="input mt-1 w-full" @bind="_form.Requirements" placeholder="Mínimo de 6 meses na faixa anterior" />
+            </label>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium">Katas (uma por linha; use o nome do verbete, ex.: heian-shodan)
+                    <textarea class="input mt-1 w-full" rows="4" @bind="_form.Katas"></textarea>
+                </label>
+                <label class="text-sm font-medium">Kihon (um item por linha)
+                    <textarea class="input mt-1 w-full" rows="4" @bind="_form.Kihon"></textarea>
+                </label>
+                <label class="text-sm font-medium">Kumite
+                    <textarea class="input mt-1 w-full" rows="3" @bind="_form.Kumite"></textarea>
+                </label>
+                <label class="text-sm font-medium">Teoria (uma pergunta por linha)
+                    <textarea class="input mt-1 w-full" rows="3" @bind="_form.Theory"></textarea>
+                </label>
+            </div>
+            <label class="mt-4 block text-sm font-medium">Ênfase do exame
+                <input class="input mt-1 w-full" @bind="_form.Emphasis" />
+            </label>
+            <div class="mt-5 flex gap-3">
+                <button type="button" class="btn-primary" @onclick="SaveAsync">Salvar faixa</button>
+                <button type="button" class="btn-ghost" @onclick="() => _form = null">Cancelar</button>
+            </div>
+        </section>
+    }
+}
+
+@if (Org.Ranks.Count == 0)
+{
+    <div class="card mt-8 p-6 text-sm text-sumi-500 dark:text-sumi-300">
+        @(Org.IsResponsible ? "O programa está vazio. Cadastre as faixas ou importe o programa." : "O programa de faixas ainda não foi cadastrado.")
+    </div>
+}
+else
+{
+    <ol class="mt-8 space-y-4">
+        @foreach (var rank in Org.Ranks)
+        {
+            <li class="card p-6" style="border-left: 6px solid @rank.BeltColor">
+                <RankDetails Rank="rank" KataNames="KataNames" />
+                @if (Org.IsResponsible)
+                {
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <button type="button" class="chip" @onclick="() => Edit(rank)">Editar</button>
+                        <button type="button" class="chip" aria-label="Subir @rank.Name" @onclick="() => Run(new MoveRankCommand(Org.Slug, rank.Id, -1), null)">↑</button>
+                        <button type="button" class="chip" aria-label="Descer @rank.Name" @onclick="() => Run(new MoveRankCommand(Org.Slug, rank.Id, 1), null)">↓</button>
+                        <button type="button" class="chip" @onclick="() => Remove(rank)">Remover</button>
+                    </div>
+                }
+            </li>
+        }
+    </ol>
+}
+
+@code {
+    [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
+
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> KataNames { get; set; } = new Dictionary<string, string>();
+
+    [Parameter, EditorRequired] public Func<(IOrganizationCommand, string), Task<bool>> OnCommand { get; set; } = null!;
+
+    private RankForm? _form;
+    private bool _importing;
+
+    private void Edit(RankDto? rank) => _form = rank is null ? new RankForm() : RankForm.From(rank);
+
+    private async Task Run(IOrganizationCommand command, string? success) => await OnCommand((command, success ?? "Ordem atualizada."));
+
+    private Task Remove(RankDto rank) => Run(new RemoveRankCommand(Org.Slug, rank.Id), $"{rank.Name} removida do programa.");
+
+    private async Task SaveAsync()
+    {
+        var form = _form!;
+        var data = new RankData(form.Name, form.Grade, form.Color, form.Requirements, OrgLabels.Split(form.Katas),
+            OrgLabels.Split(form.Kihon), form.Kumite, form.Emphasis, OrgLabels.Split(form.Theory));
+        if (await OnCommand((new SaveRankCommand(Org.Slug, form.Id, data), $"{form.Name} salva.")))
+        {
+            _form = null;
+        }
+    }
+
+    private async Task ImportAsync(InputFileChangeEventArgs e)
+    {
+        string json;
+        try
+        {
+            using var reader = new StreamReader(e.File.OpenReadStream(maxAllowedSize: 500_000));
+            json = await reader.ReadToEndAsync();
+        }
+        catch (IOException)
+        {
+            json = string.Empty;
+        }
+
+        if (await OnCommand((new ImportProgramCommand(Org.Slug, json), "Programa importado.")))
+        {
+            _importing = false;
+        }
+    }
+
+    private sealed class RankForm
+    {
+        public Guid? Id { get; init; }
+
+        public string Name { get; set; } = string.Empty;
+
+        public string Grade { get; set; } = string.Empty;
+
+        public string Color { get; set; } = "#f5f5f4";
+
+        public string? Requirements { get; set; }
+
+        public string? Katas { get; set; }
+
+        public string? Kihon { get; set; }
+
+        public string? Kumite { get; set; }
+
+        public string? Emphasis { get; set; }
+
+        public string? Theory { get; set; }
+
+        public static RankForm From(RankDto r) => new()
+        {
+            Id = r.Id, Name = r.Name, Grade = r.Grade, Color = r.BeltColor, Requirements = r.Requirements,
+            Katas = OrgLabels.Lines(r.Katas), Kihon = OrgLabels.Lines(r.Kihon), Kumite = r.Kumite,
+            Emphasis = r.Emphasis, Theory = OrgLabels.Lines(r.Theory),
+        };
+    }
+}
