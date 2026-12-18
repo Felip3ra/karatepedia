@@ -18,6 +18,18 @@
     </div>
 </section>
 
+@{
+    var today = Labels.Today();
+    var ready = Org.Members.Where(m => m.NextExam?.IsEligibleOn(today) == true).ToList();
+}
+@if (ready.Count > 0)
+{
+    <p class="mt-6 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">
+        @(ready.Count == 1 ? "1 aluno já cumpre" : $"{ready.Count} alunos já cumprem") o tempo para o próximo exame:
+        @string.Join(", ", ready.Select(m => m.DisplayName)).
+    </p>
+}
+
 <ul class="mt-6 space-y-4">
     @foreach (var member in Org.Members)
     {
@@ -31,7 +43,18 @@
                 {
                     <span class="flex items-center gap-2 text-sm"><BeltMark Color="@rank.BeltColor" /> @rank.Name (@rank.Grade)</span>
                 }
-                <span class="text-xs text-sumi-400">desde @member.JoinedOn.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+                <span class="text-xs text-sumi-400">desde @OrgLabels.Date(member.JoinedOn)</span>
+                @if (member.NextExam is { } nextExam && Org.Rank(nextExam.NextRankId) is { } nextRank)
+                {
+                    @if (nextExam.IsEligibleOn(today))
+                    {
+                        <span class="badge text-emerald-700 dark:text-emerald-300">Pode prestar exame para @nextRank.Name</span>
+                    }
+                    else if (nextExam.EligibleFrom is { } from)
+                    {
+                        <span class="badge">@nextRank.Name a partir de @OrgLabels.Date(from)</span>
+                    }
+                }
                 <div class="ml-auto flex flex-wrap gap-2 text-xs">
                     <button type="button" class="chip @(_examFor == member.Id ? "chip-active" : "")" @onclick="() => OpenExam(member)">Registrar exame</button>
                     <button type="button" class="chip" @onclick="() => _historyFor = _historyFor == member.Id ? null : member.Id">Histórico (@member.Exams.Count)</button>

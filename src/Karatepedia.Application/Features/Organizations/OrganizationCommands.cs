@@ -267,6 +267,7 @@ internal sealed class SaveRankValidator : AbstractValidator<SaveRankCommand>
         RuleFor(c => c.Data.Name).NotEmpty().WithMessage("Informe o nome da faixa.").MaximumLength(60);
         RuleFor(c => c.Data.Grade).NotEmpty().WithMessage("Informe a graduação (ex.: 7º kyu).").MaximumLength(30);
         RuleFor(c => c.Data.Requirements).MaximumLength(300);
+        RuleFor(c => c.Data.MinMonths).InclusiveBetween(0, 240).WithMessage("Tempo mínimo entre 0 e 240 meses.");
         RuleFor(c => c.Data.Kumite).MaximumLength(500);
         RuleFor(c => c.Data.Emphasis).MaximumLength(300);
         RuleFor(c => c.Data.Katas.Count + c.Data.Kihon.Count + c.Data.Theory.Count).LessThanOrEqualTo(200)
@@ -310,7 +311,7 @@ internal sealed class ImportProgramValidator : AbstractValidator<ImportProgramCo
     public ImportProgramValidator() => RuleFor(c => c.Json).NotEmpty().MaximumLength(500_000).WithMessage("Arquivo vazio ou grande demais.");
 }
 
-internal sealed class ImportProgramHandler(OrganizationAccess access, IOrganizationRepository organizations)
+internal sealed partial class ImportProgramHandler(OrganizationAccess access, IOrganizationRepository organizations)
     : ResponsibleCommandHandler<ImportProgramCommand>(access, organizations)
 {
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
@@ -319,7 +320,7 @@ internal sealed class ImportProgramHandler(OrganizationAccess access, IOrganizat
 
     private sealed record RankFile(
         string? Name, string? Grade, string? BeltColor, string? Requirements, List<string>? Katas, List<string>? Kihon,
-        string? Kumite, string? Emphasis, List<string>? Theory);
+        string? Kumite, string? Emphasis, List<string>? Theory, int? MinMonths);
 
     protected override Result Apply(ImportProgramCommand command, OrganizationContext context)
     {
@@ -340,6 +341,25 @@ internal sealed class ImportProgramHandler(OrganizationAccess access, IOrganizat
 
         return context.Organization.ReplaceProgram([.. ranks.Select(r => new RankData(
             r.Name ?? string.Empty, r.Grade ?? string.Empty, r.BeltColor ?? string.Empty, r.Requirements,
-            r.Katas ?? [], r.Kihon ?? [], r.Kumite, r.Emphasis, r.Theory ?? []))]);
+            r.Katas ?? [], r.Kihon ?? [], r.Kumite, r.Emphasis, r.Theory ?? [], r.MinMonths ?? MinMonthsFrom(r.Requirements)))]);
     }
+
+    /// <summary>
+    /// Arquivos antigos não têm "minMonths": aproveita o primeiro prazo escrito nos requisitos
+    /// ("Mínimo de 3 meses de treino", "1 ano na faixa anterior"). O responsável pode ajustar depois.
+    /// </summary>
+    internal static int? MinMonthsFrom(string? requirements)
+    {
+        var match = MinimumTime().Match(requirements ?? string.Empty);
+        if (!match.Success)
+        {
+            return null;
+        }
+
+        var amount = int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+        return match.Groups[2].Value.StartsWith("ano", StringComparison.OrdinalIgnoreCase) ? amount * 12 : amount;
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"(\d{1,3})\s*(m[eê]s|meses|anos?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex MinimumTime();
 }

@@ -29,9 +29,15 @@
                 <label class="text-sm font-medium">Graduação<input class="input mt-1 w-full" @bind="_form.Grade" placeholder="7º kyu" /></label>
                 <label class="text-sm font-medium">Cor<input class="mt-1 h-10 w-full cursor-pointer rounded-lg" type="color" @bind="_form.Color" /></label>
             </div>
-            <label class="mt-4 block text-sm font-medium">Requisitos (tempo, idade)
-                <input class="input mt-1 w-full" @bind="_form.Requirements" placeholder="Mínimo de 6 meses na faixa anterior" />
-            </label>
+            <div class="mt-4 grid gap-4 sm:grid-cols-[1fr_14rem]">
+                <label class="text-sm font-medium">Requisitos (tempo, idade)
+                    <input class="input mt-1 w-full" @bind="_form.Requirements" placeholder="Mínimo de 6 meses na faixa anterior" />
+                </label>
+                <label class="text-sm font-medium">Tempo mínimo (meses)
+                    <input class="input mt-1 w-full" type="number" min="0" max="240" @bind="_form.MinMonths" placeholder="Sem mínimo" />
+                    <span class="mt-1 block text-xs font-normal text-sumi-400">Na faixa anterior. Usado no aviso de quem pode prestar exame.</span>
+                </label>
+            </div>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
                 <label class="text-sm font-medium">Katas (uma por linha; use o nome do verbete, ex.: heian-shodan)
                     <textarea class="input mt-1 w-full" rows="4" @bind="_form.Katas"></textarea>
@@ -104,7 +110,7 @@ else
     {
         var form = _form!;
         var data = new RankData(form.Name, form.Grade, form.Color, form.Requirements, OrgLabels.Split(form.Katas),
-            OrgLabels.Split(form.Kihon), form.Kumite, form.Emphasis, OrgLabels.Split(form.Theory));
+            OrgLabels.Split(form.Kihon), form.Kumite, form.Emphasis, OrgLabels.Split(form.Theory), form.MinMonths);
         if (await OnCommand((new SaveRankCommand(Org.Slug, form.Id, data), $"{form.Name} salva.")))
         {
             _form = null;
@@ -142,6 +148,8 @@ else
 
         public string? Requirements { get; set; }
 
+        public int? MinMonths { get; set; }
+
         public string? Katas { get; set; }
 
         public string? Kihon { get; set; }
@@ -154,7 +162,7 @@ else
 
         public static RankForm From(RankDto r) => new()
         {
-            Id = r.Id, Name = r.Name, Grade = r.Grade, Color = r.BeltColor, Requirements = r.Requirements,
+            Id = r.Id, Name = r.Name, Grade = r.Grade, Color = r.BeltColor, Requirements = r.Requirements, MinMonths = r.MinMonths,
             Katas = OrgLabels.Lines(r.Katas), Kihon = OrgLabels.Lines(r.Kihon), Kumite = r.Kumite,
             Emphasis = r.Emphasis, Theory = OrgLabels.Lines(r.Theory),
         };
