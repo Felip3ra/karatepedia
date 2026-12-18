@@ -70,3 +70,35 @@ public static class Lines
     public static IReadOnlyList<string> Split(string? text) =>
         [.. (text ?? string.Empty).Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0)];
 }
+
+/// <summary>Campos da foto de licença livre (Wikimedia Commons). Endereço vazio = sem foto.</summary>
+public sealed class PictureForm
+{
+    public string Url { get; set; } = string.Empty;
+
+    public string SourcePage { get; set; } = string.Empty;
+
+    public string Author { get; set; } = string.Empty;
+
+    public string License { get; set; } = string.Empty;
+
+    public string? LicenseUrl { get; set; }
+
+    public string Caption { get; set; } = string.Empty;
+
+    public bool IsEmpty => string.IsNullOrWhiteSpace(Url);
+
+    public static PictureForm From(PictureDto? dto) => dto is null
+        ? new PictureForm()
+        : new PictureForm
+        {
+            Url = dto.Url,
+            SourcePage = dto.SourcePage,
+            Author = dto.Author,
+            License = dto.License,
+            LicenseUrl = dto.LicenseUrl,
+            Caption = dto.Caption,
+        };
+
+    public PictureDto? ToDto() => IsEmpty ? null : new PictureDto(Url, SourcePage, Author, License, LicenseUrl, Caption);
+}

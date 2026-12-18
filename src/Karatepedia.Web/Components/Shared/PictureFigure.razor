@@ -1,0 +1,31 @@
+@* Foto de licença livre da Wikimedia Commons, com o crédito que a licença pede: autor, licença e link. *@
+<figure class="card overflow-hidden @Class">
+    <a href="@Picture.SourcePage" target="_blank" rel="noopener" class="block bg-washi-100 dark:bg-sumi-800">
+        <img src="@Picture.Url" alt="@Picture.Caption" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+             class="mx-auto max-h-96 w-full @(Contain ? "object-contain p-3 dark:bg-washi-50" : "object-cover object-top")" />
+    </a>
+    <figcaption class="space-y-1 p-4 text-xs text-sumi-500 dark:text-sumi-300">
+        <p class="text-sm text-sumi-700 dark:text-washi-200">@Picture.Caption</p>
+        <p>
+            @(Picture.Author) ·
+            @if (Picture.LicenseUrl is not null)
+            {
+                <a href="@Picture.LicenseUrl" target="_blank" rel="noopener license" class="link">@Picture.License</a>
+            }
+            else
+            {
+                <span>@Picture.License</span>
+            }
+            · <a href="@Picture.SourcePage" target="_blank" rel="noopener" class="link">Wikimedia Commons ↗</a>
+        </p>
+    </figcaption>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public PictureDto Picture { get; set; } = default!;
+
+    /// <summary>Mostra a imagem inteira, sem recorte, sobre fundo claro (bom para desenhos e esquemas).</summary>
+    [Parameter] public bool Contain { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+}
