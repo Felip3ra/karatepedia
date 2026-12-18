@@ -1,0 +1,81 @@
+@page "/glossario"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Glossário de termos do karatê" Path="/glossario"
+         Description="Vocabulário do dojo de Shotokan: etiqueta, comandos, contagem em japonês, direções, conceitos e modalidades de treino, com escrita japonesa." />
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">用語</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">用語 · Yōgo</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Glossário</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            O vocabulário do dojo: o que o sensei diz, como se conta em japonês e o que significam os conceitos do treino.
+        </p>
+        @if (_glossary is { Terms.Count: > 0 })
+        {
+            <nav class="mt-8 flex flex-wrap gap-2" aria-label="Categorias">
+                @foreach (var c in _glossary.Terms.Select(t => t.Category).Distinct())
+                {
+                    <a href="/glossario#@CategoryAnchor(c)" class="chip"><span class="kanji mr-1.5 text-shu-500">@Labels.CategoryKanji(c)</span>@Labels.Category(c)</a>
+                }
+            </nav>
+        }
+    </div>
+</section>
+
+<div class="container-page space-y-14 py-12">
+    @if (_glossary is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        @foreach (var group in _glossary.Terms.GroupBy(t => t.Category))
+        {
+            <section id="@CategoryAnchor(group.Key)" class="scroll-mt-24">
+                <div class="mb-6 flex items-center gap-3">
+                    <span class="kanji grid h-11 min-w-11 place-items-center rounded-xl bg-shu-500 px-2 text-base text-white">@Labels.CategoryKanji(group.Key)</span>
+                    <h2 class="section-title">@Labels.Category(group.Key)</h2>
+                </div>
+                <dl class="grid gap-4 @(group.Key == GlossaryCategory.Counting ? "sm:grid-cols-2 lg:grid-cols-5" : "md:grid-cols-2 lg:grid-cols-3")">
+                    @foreach (var t in group)
+                    {
+                        <div id="@t.Slug" class="card scroll-mt-24 p-5 target:ring-2 target:ring-shu-400">
+                            <dt>
+                                <span class="kanji text-2xl text-sumi-800 dark:text-washi-100">@t.Term.Kanji</span>
+                                <span class="mt-1 block text-lg font-semibold">@t.Term.Romaji</span>
+                                <span class="text-sm italic text-shu-600 dark:text-shu-400">@t.Term.Translation</span>
+                            </dt>
+                            <dd class="mt-2 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">
+                                @t.Definition
+                                @if (t.SeeAlso is not null)
+                                {
+                                    <a href="@t.SeeAlso" class="link mt-2 block text-xs font-medium">Ver mais →</a>
+                                }
+                            </dd>
+                        </div>
+                    }
+                </dl>
+            </section>
+        }
+
+        @if (_glossary.Terms.Count > 0)
+        {
+            <CitationList Citations="_glossary.Citations" Status="_glossary.Terms.Min(t => t.ReviewStatus)" />
+        }
+    }
+</div>
+
+@code {
+    private GlossaryDto? _glossary;
+
+    private static string CategoryAnchor(GlossaryCategory category) => category.ToString().ToLowerInvariant();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListGlossaryQuery());
+        _glossary = result.IsSuccess ? result.Value : new GlossaryDto([], []);
+    }
+}

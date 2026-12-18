@@ -1,0 +1,133 @@
+using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Glossary;
+
+namespace Karatepedia.Infrastructure.Persistence.Seed;
+
+/// <summary>Vocabulário do dojo. Definições escritas com palavras próprias a partir das obras de referência.</summary>
+internal static class SeedGlossary
+{
+    public static IEnumerable<GlossaryTerm> All() => Terms().Select((t, i) => t(i + 1));
+
+    private static IEnumerable<Func<int, GlossaryTerm>> Terms() =>
+    [
+        // ---------- Dojo e etiqueta ----------
+        T("karate-do", "空手道", "Karate-dō", "Caminho das mãos vazias", GlossaryCategory.Dojo,
+            "Nome completo da arte. \"Kara\" (vazio) e \"te\" (mão) indicam a luta sem armas; \"dō\" (caminho) indica que a prática é também um meio de formação pessoal.", "/historia"),
+        T("dojo", "道場", "Dōjō", "Lugar do caminho", GlossaryCategory.Dojo,
+            "Local de treino. É tratado com respeito: cumprimenta-se ao entrar e ao sair."),
+        T("sensei", "先生", "Sensei", "Professor", GlossaryCategory.Dojo,
+            "Literalmente, \"quem nasceu antes\". Forma de tratamento do professor do dojo."),
+        T("senpai", "先輩", "Senpai", "Veterano", GlossaryCategory.Dojo,
+            "Aluno mais antigo ou mais graduado, que ajuda a orientar os mais novos."),
+        T("kohai", "後輩", "Kōhai", "Aluno mais novo", GlossaryCategory.Dojo,
+            "Aluno mais novo na prática ou de graduação menor, em relação a um senpai."),
+        T("shihan", "師範", "Shihan", "Mestre instrutor", GlossaryCategory.Dojo,
+            "Título dado a instrutores muito graduados, reconhecidos como referência pela sua organização.", "/mestres"),
+        T("karategi", "空手着", "Karategi", "Uniforme de karatê", GlossaryCategory.Dojo,
+            "Roupa de treino, formada por paletó, calça e faixa. Também chamada simplesmente de gi."),
+        T("obi", "帯", "Obi", "Faixa", GlossaryCategory.Dojo,
+            "Faixa amarrada na cintura. A cor indica a graduação, e as cores variam de uma organização para outra.", "/graduacao"),
+        T("rei", "礼", "Rei", "Saudação, cortesia", GlossaryCategory.Dojo,
+            "Cumprimento com inclinação do tronco, feito no início e no fim do treino, das katas e do kumite. Representa respeito.", "/filosofia"),
+        T("seiza", "正座", "Seiza", "Sentar corretamente", GlossaryCategory.Dojo,
+            "Posição sentada sobre os calcanhares, com os joelhos dobrados, usada nas cerimônias de abertura e encerramento."),
+        T("shomen", "正面", "Shōmen", "Frente", GlossaryCategory.Dojo,
+            "A parede de honra do dojo. Nas katas, é também a direção inicial, para onde o praticante olha no começo."),
+        T("kyu", "級", "Kyū", "Grau", GlossaryCategory.Dojo,
+            "Graduações abaixo da faixa preta, contadas em ordem decrescente: do 10º ao 1º kyū.", "/graduacao"),
+        T("dan", "段", "Dan", "Grau de faixa preta", GlossaryCategory.Dojo,
+            "Graduações da faixa preta, contadas em ordem crescente a partir do 1º dan.", "/graduacao"),
+        T("dojo-kun", "道場訓", "Dōjō Kun", "Preceitos do dojo", GlossaryCategory.Dojo,
+            "Os cinco preceitos recitados ao fim do treino em dojos de Shotokan.", "/filosofia"),
+
+        // ---------- Comandos ----------
+        T("yoi", "用意", "Yōi", "Preparar", GlossaryCategory.Commands,
+            "Posição de prontidão antes de começar uma técnica, uma kata ou um combate."),
+        T("hajime", "始め", "Hajime", "Começar", GlossaryCategory.Commands,
+            "Comando para iniciar o exercício ou o combate."),
+        T("yame", "止め", "Yame", "Parar", GlossaryCategory.Commands,
+            "Comando para interromper imediatamente e voltar à posição indicada."),
+        T("naore", "直れ", "Naore", "Retornar", GlossaryCategory.Commands,
+            "Comando para voltar à posição natural, relaxando a guarda."),
+        T("mokuso", "黙想", "Mokusō", "Meditação", GlossaryCategory.Commands,
+            "Breve meditação em seiza, de olhos fechados, para concentrar a mente no início e no fim do treino."),
+        T("kiritsu", "起立", "Kiritsu", "Levantar", GlossaryCategory.Commands,
+            "Comando para se levantar, geralmente após a cerimônia em seiza."),
+        T("mawatte", "回って", "Mawatte", "Virar", GlossaryCategory.Commands,
+            "Comando para girar e mudar de direção durante o kihon em deslocamento."),
+
+        // ---------- Contagem ----------
+        T("ichi", "一", "Ichi", "Um", GlossaryCategory.Counting, "Número 1. Usado na contagem das técnicas e dos movimentos das katas."),
+        T("ni", "二", "Ni", "Dois", GlossaryCategory.Counting, "Número 2."),
+        T("san", "三", "San", "Três", GlossaryCategory.Counting, "Número 3."),
+        T("shi", "四", "Shi (yon)", "Quatro", GlossaryCategory.Counting, "Número 4. Na contagem do dojo costuma-se usar \"shi\"."),
+        T("go", "五", "Go", "Cinco", GlossaryCategory.Counting, "Número 5."),
+        T("roku", "六", "Roku", "Seis", GlossaryCategory.Counting, "Número 6."),
+        T("shichi", "七", "Shichi (nana)", "Sete", GlossaryCategory.Counting, "Número 7."),
+        T("hachi", "八", "Hachi", "Oito", GlossaryCategory.Counting, "Número 8."),
+        T("ku", "九", "Ku (kyū)", "Nove", GlossaryCategory.Counting, "Número 9."),
+        T("ju", "十", "Jū", "Dez", GlossaryCategory.Counting, "Número 10. A partir daqui os números se formam por combinação: jū-ichi (11), ni-jū (20)."),
+
+        // ---------- Direções e níveis ----------
+        T("hidari", "左", "Hidari", "Esquerda", GlossaryCategory.Directions, "Lado esquerdo."),
+        T("migi", "右", "Migi", "Direita", GlossaryCategory.Directions, "Lado direito."),
+        T("mae", "前", "Mae", "Frente", GlossaryCategory.Directions, "Para a frente. Aparece em nomes de técnicas como mae-geri.", "/tecnicas/mae-geri"),
+        T("ushiro", "後ろ", "Ushiro", "Trás", GlossaryCategory.Directions, "Para trás. Aparece em nomes como ushiro-geri.", "/tecnicas/ushiro-geri"),
+        T("yoko", "横", "Yoko", "Lado", GlossaryCategory.Directions, "Para o lado. Aparece em nomes como yoko-geri.", "/tecnicas/yoko-geri-kekomi"),
+        T("jodan", "上段", "Jōdan", "Nível alto", GlossaryCategory.Directions, "Altura da cabeça e do pescoço."),
+        T("chudan", "中段", "Chūdan", "Nível médio", GlossaryCategory.Directions, "Altura do tronco, entre o pescoço e a faixa."),
+        T("gedan", "下段", "Gedan", "Nível baixo", GlossaryCategory.Directions, "Abaixo da faixa.", "/tecnicas/gedan-barai"),
+
+        // ---------- Conceitos ----------
+        T("kiai", "気合", "Kiai", "Grito de concentração", GlossaryCategory.Concepts,
+            "Grito curto que une respiração, contração do corpo e espírito no momento decisivo. Cada kata tem pontos de kiai definidos.", "/katas"),
+        T("kime", "極め", "Kime", "Decisão, foco", GlossaryCategory.Concepts,
+            "Concentração máxima de força no instante do impacto, seguida de relaxamento."),
+        T("zanshin", "残心", "Zanshin", "Mente que permanece", GlossaryCategory.Concepts,
+            "Estado de alerta mantido depois da técnica, pronto para reagir a uma nova ação."),
+        T("hikite", "引き手", "Hikite", "Mão que puxa", GlossaryCategory.Concepts,
+            "Recolhimento da mão oposta ao quadril durante uma técnica. Ajuda a gerar força e equilíbrio."),
+        T("ma-ai", "間合い", "Ma-ai", "Distância", GlossaryCategory.Concepts,
+            "Distância entre os oponentes, que define o que cada um consegue alcançar."),
+        T("kamae", "構え", "Kamae", "Guarda, postura", GlossaryCategory.Concepts,
+            "Postura de prontidão, com a guarda posicionada para defender e atacar.", "/tecnicas?categoria=kamae"),
+        T("hanmi", "半身", "Hanmi", "Meio corpo", GlossaryCategory.Concepts,
+            "Posição com o quadril e os ombros em diagonal, cerca de 45°, comum em defesas e na kōkutsu-dachi."),
+        T("shizentai", "自然体", "Shizentai", "Postura natural", GlossaryCategory.Concepts,
+            "Postura de pé, natural e relaxada, com os pés afastados na largura dos quadris."),
+        T("kokyu", "呼吸", "Kokyū", "Respiração", GlossaryCategory.Concepts,
+            "Controle da respiração, coordenado com o ritmo e a contração das técnicas."),
+
+        // ---------- Modalidades de treino ----------
+        T("kihon", "基本", "Kihon", "Fundamentos", GlossaryCategory.Training,
+            "Treino repetitivo das técnicas básicas, parado ou em deslocamento.", "/kihon"),
+        T("kata", "型", "Kata", "Forma", GlossaryCategory.Training,
+            "Sequência fixa de técnicas contra adversários imaginários, que preserva os princípios do estilo.", "/katas"),
+        T("kumite", "組手", "Kumite", "Combate", GlossaryCategory.Training,
+            "Treino com um parceiro, do combinado ao livre."),
+        T("bunkai", "分解", "Bunkai", "Análise", GlossaryCategory.Training,
+            "Estudo das aplicações dos movimentos de uma kata."),
+        T("embusen", "演武線", "Embusen", "Linha de execução", GlossaryCategory.Training,
+            "O desenho que os deslocamentos de uma kata formam no chão.", "/katas/heian-shodan"),
+        T("gohon-kumite", "五本組手", "Gohon kumite", "Combate de cinco passos", GlossaryCategory.Training,
+            "Exercício combinado em que o atacante avança cinco vezes e o defensor recua defendendo, contra-atacando no final.", "/graduacao"),
+        T("kihon-ippon-kumite", "基本一本組手", "Kihon ippon kumite", "Combate básico de um passo", GlossaryCategory.Training,
+            "Exercício combinado com um único ataque anunciado, uma defesa e um contra-ataque.", "/graduacao"),
+        T("jiyu-ippon-kumite", "自由一本組手", "Jiyū ippon kumite", "Combate semilivre de um passo", GlossaryCategory.Training,
+            "Um ataque anunciado, mas com os dois em movimento livre, buscando a distância e o momento certos.", "/graduacao"),
+        T("jiyu-kumite", "自由組手", "Jiyū kumite", "Combate livre", GlossaryCategory.Training,
+            "Combate sem técnicas combinadas, com controle dos golpes.", "/graduacao"),
+        T("makiwara", "巻藁", "Makiwara", "Poste de impacto", GlossaryCategory.Training,
+            "Poste flexível usado para treinar o impacto e o kime dos golpes."),
+    ];
+
+    private static Func<int, GlossaryTerm> T(string slug, string kanji, string romaji, string translation, GlossaryCategory category, string definition, string? seeAlso = null) =>
+        order =>
+        {
+            var term = new GlossaryTerm(SeedIds.For($"glossary:{slug}"), Slug.From(slug), new JapaneseTerm(kanji, romaji, translation), category, order, definition, seeAlso);
+            term.Cite(SeedSources.BestKarate2);
+            term.Cite(SeedSources.Kyohan);
+            term.SubmitForReview();
+            return term;
+        };
+}

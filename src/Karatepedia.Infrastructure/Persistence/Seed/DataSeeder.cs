@@ -49,5 +49,6 @@ internal static class DataSeeder
         db.HistoryEvents.AddRange(SeedHistory.All());
         db.Precepts.AddRange(SeedPhilosophy.All());
         db.GradingRanks.AddRange(SeedGrading.All());
+        db.GlossaryTerms.AddRange(SeedGlossary.All());
     }
 }
