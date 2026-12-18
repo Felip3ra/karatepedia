@@ -1,5 +1,8 @@
 @using Karatepedia.Application.Features.Organizations
 @using Karatepedia.Domain.Organizations
+@inject IMediator Mediator
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <section class="card mt-8 p-6">
     <h2 class="text-lg font-semibold">Adicionar pessoa</h2>
@@ -16,6 +19,55 @@
         </label>
         <button type="button" class="btn-primary" @onclick="AddAsync">Adicionar</button>
     </div>
+</section>
+
+<section class="card mt-6 p-6" aria-label="Convidar por link">
+    <h2 class="text-lg font-semibold">Convidar por link</h2>
+    <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">
+        Mande o link no grupo do dojo: quem abrir cria a conta (se ainda não tiver) e entra como aluno.
+        O mesmo link serve para várias pessoas até vencer ou ser revogado.
+    </p>
+    <div class="mt-4 flex flex-wrap items-end gap-3">
+        <label class="text-sm font-medium">Validade
+            <select class="input mt-1" @bind="_inviteDays">
+                <option value="7">7 dias</option>
+                <option value="14">14 dias</option>
+                <option value="30">30 dias</option>
+                <option value="60">60 dias</option>
+            </select>
+        </label>
+        <button type="button" class="btn-primary" disabled="@_busy" @onclick="CreateInviteAsync">Gerar link</button>
+    </div>
+    @if (_inviteLink is not null)
+    {
+        <div class="mt-4 rounded-lg bg-emerald-50 p-4 text-sm dark:bg-emerald-500/10" role="status">
+            <p class="font-medium text-emerald-800 dark:text-emerald-300">Link criado. Copie agora: por segurança, ele não aparece de novo.</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+                <input class="input min-w-64 flex-1 font-mono text-xs" readonly value="@_inviteLink" aria-label="Link de convite" />
+                <button type="button" class="chip" @onclick="CopyInviteAsync">@(_copied ? "Copiado ✓" : "Copiar")</button>
+            </div>
+        </div>
+    }
+    @if (_inviteError is not null)
+    {
+        <p class="mt-3 text-sm text-shu-600 dark:text-shu-300" role="alert">@_inviteError</p>
+    }
+    @{
+        var activeInvites = Org.Invites.Where(i => i.ExpiresOn >= Labels.Today() && !i.Revoked).ToList();
+    }
+    @if (activeInvites.Count > 0)
+    {
+        <ul class="mt-4 space-y-2 text-sm">
+            @foreach (var invite in activeInvites)
+            {
+                <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>Link de @OrgLabels.Date(invite.CreatedOn), vale até @OrgLabels.Date(invite.ExpiresOn)</span>
+                    <span class="badge">@invite.Uses @(invite.Uses == 1 ? "entrada" : "entradas")</span>
+                    <button type="button" class="chip text-xs" @onclick="() => RevokeInvite(invite)">Revogar</button>
+                </li>
+            }
+        </ul>
+    }
 </section>
 
 @{
@@ -175,6 +227,45 @@
     [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
 
     [Parameter, EditorRequired] public Func<(IOrganizationCommand, string), Task<bool>> OnCommand { get; set; } = null!;
+
+    /// <summary>Recarrega a organização (usado após gerar convite, que não passa por OnCommand).</summary>
+    [Parameter] public Func<Task>? OnReload { get; set; }
+
+    private int _inviteDays = 14;
+    private string? _inviteLink;
+    private string? _inviteError;
+    private bool _copied;
+    private bool _busy;
+
+    private async Task CreateInviteAsync()
+    {
+        _busy = true;
+        var result = await Mediator.Send(new CreateInviteCommand(Org.Slug, _inviteDays));
+        _busy = false;
+        _copied = false;
+        _inviteError = result.IsFailure ? result.Error.Message : null;
+        _inviteLink = result.IsSuccess ? $"{Navigation.BaseUri}convite/{result.Value}" : null;
+        if (OnReload is not null)
+        {
+            await OnReload();
+        }
+    }
+
+    private Task RevokeInvite(InviteDto invite) =>
+        Run(new RevokeInviteCommand(Org.Slug, invite.Id), "Link revogado: ele não funciona mais.");
+
+    private async Task CopyInviteAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", _inviteLink);
+            _copied = true;
+        }
+        catch (JSException)
+        {
+            _inviteError = "Não deu para copiar automaticamente: selecione o link e copie à mão.";
+        }
+    }
 
     private string _email = string.Empty;
     private OrganizationRole _role = OrganizationRole.Member;

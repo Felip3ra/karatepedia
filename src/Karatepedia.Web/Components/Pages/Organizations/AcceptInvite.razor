@@ -1,0 +1,77 @@
+@page "/convite/{Token}"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@using Karatepedia.Application.Features.Organizations
+@inject IMediator Mediator
+@inject NavigationManager Navigation
+
+@* Quem não tem conta passa pelo login, e de lá pelo cadastro, e volta para cá (returnUrl). *@
+<SeoHead Title="Convite" NoIndex />
+
+<div class="container-page py-16">
+    @if (_loading)
+    {
+        <PageLoading />
+    }
+    else if (_invite is null)
+    {
+        <ErrorState Title="Convite inválido" Message="@_error" />
+    }
+    else
+    {
+        <section class="card mx-auto max-w-lg p-8 text-center">
+            <p class="eyebrow">道場 · Convite</p>
+            <h1 class="mt-3 text-3xl font-bold">@_invite.OrganizationName</h1>
+            <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">@_invite.Acronym</p>
+            @if (_invite.AlreadyMember)
+            {
+                <p class="mt-6 text-sm">Você já faz parte desta organização.</p>
+                <a class="btn-primary mt-6 inline-flex" href="/organizacoes/@_invite.OrganizationSlug">Abrir a organização</a>
+            }
+            else
+            {
+                <p class="mt-6 text-sm text-sumi-600 dark:text-sumi-300">
+                    Você foi convidado a entrar como aluno. Seu sensei verá seu nome e poderá registrar sua faixa e seus exames;
+                    você verá o programa de faixas e o próprio progresso.
+                </p>
+                @if (_error is not null)
+                {
+                    <p class="mt-4 text-sm text-shu-600 dark:text-shu-300" role="alert">@_error</p>
+                }
+                <button type="button" class="btn-primary mt-6" disabled="@_busy" @onclick="AcceptAsync">Entrar como aluno</button>
+                <p class="mt-4 text-xs text-sumi-400">Convite válido até @OrgLabels.Date(_invite.ExpiresOn).</p>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public string Token { get; set; } = string.Empty;
+
+    private InvitePreviewDto? _invite;
+    private string? _error;
+    private bool _loading = true;
+    private bool _busy;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var result = await Mediator.Send(new GetInviteQuery(Token));
+        _invite = result.IsSuccess ? result.Value : null;
+        _error = result.IsFailure ? result.Error.Message : null;
+        _loading = false;
+    }
+
+    private async Task AcceptAsync()
+    {
+        _busy = true;
+        var result = await Mediator.Send(new AcceptInviteCommand(Token));
+        _busy = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        Navigation.NavigateTo($"/organizacoes/{result.Value}");
+    }
+}

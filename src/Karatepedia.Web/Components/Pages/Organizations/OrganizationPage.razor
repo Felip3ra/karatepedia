@@ -80,7 +80,7 @@
                 <MyProgress Org="_org" KataNames="_kataNames" />
                 break;
             case Tab.Members:
-                <MemberManager Org="_org" KataNames="_kataNames" OnCommand="RunAsync" />
+                <MemberManager Org="_org" KataNames="_kataNames" OnCommand="RunAsync" OnReload="ReloadAsync" />
                 break;
             default:
                 <ProgramView Org="_org" KataNames="_kataNames" OnCommand="RunAsync" />
@@ -144,6 +144,12 @@
         }
 
         _busy = false;
+    }
+
+    private async Task ReloadAsync()
+    {
+        await LoadAsync();
+        StateHasChanged();
     }
 
     /// <summary>Envia um comando do responsável, mostra o resultado e recarrega a organização.</summary>

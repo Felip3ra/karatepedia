@@ -77,6 +77,7 @@ public sealed class Organization : Entity
 {
     private readonly List<OrganizationMember> _members = [];
     private readonly List<OrganizationRank> _ranks = [];
+    private readonly List<OrganizationInvite> _invites = [];
 
     private Organization()
     {
@@ -105,6 +106,8 @@ public sealed class Organization : Entity
     public IReadOnlyList<OrganizationMember> Members => _members.AsReadOnly();
 
     public IReadOnlyList<OrganizationRank> Ranks => [.. _ranks.OrderBy(r => r.Order)];
+
+    public IReadOnlyList<OrganizationInvite> Invites => [.. _invites.OrderByDescending(i => i.CreatedOn)];
 
     public static Result<Organization> Create(
         string name, string acronym, string? description, string responsibleUserId, string responsibleName, DateOnly today)
@@ -135,6 +138,52 @@ public sealed class Organization : Entity
         Acronym = acronym.Trim().ToUpperInvariant();
         Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
         return Result.Success();
+    }
+
+    /// <summary>
+    /// Cria um link de convite para alunos. Só o hash do código fica guardado: o link aparece uma vez,
+    /// para o responsável copiar. O mesmo link serve para vários alunos até vencer ou ser revogado.
+    /// </summary>
+    public Result<OrganizationInvite> CreateInvite(string tokenHash, string createdBy, DateOnly today, int validDays)
+    {
+        if (string.IsNullOrWhiteSpace(tokenHash) || validDays is < 1 or > OrganizationInvite.MaxValidDays)
+        {
+            return OrganizationErrors.InvalidInvite;
+        }
+
+        var invite = new OrganizationInvite(tokenHash, createdBy, today, today.AddDays(validDays));
+        _invites.Add(invite);
+        return invite;
+    }
+
+    public Result RevokeInvite(Guid inviteId)
+    {
+        var invite = _invites.FirstOrDefault(i => i.Id == inviteId);
+        if (invite is null)
+        {
+            return Result.Failure(OrganizationErrors.InvalidInvite);
+        }
+
+        invite.Revoke();
+        return Result.Success();
+    }
+
+    /// <summary>Entra na organização como aluno pelo link de convite.</summary>
+    public Result<OrganizationMember> AcceptInvite(string tokenHash, string userId, string displayName, DateOnly today)
+    {
+        var invite = _invites.FirstOrDefault(i => i.TokenHash == tokenHash);
+        if (invite is null || !invite.IsActiveOn(today))
+        {
+            return OrganizationErrors.InvalidInvite;
+        }
+
+        var added = AddMember(userId, displayName, OrganizationRole.Member, today);
+        if (added.IsSuccess)
+        {
+            invite.CountUse();
+        }
+
+        return added;
     }
 
     public OrganizationMember? MemberFor(string userId) => _members.FirstOrDefault(m => m.UserId == userId);
@@ -567,6 +616,46 @@ public sealed class ExamRecord : Entity
     public string RecordedBy { get; private set; }
 }
 
+/// <summary>Link de convite para alunos entrarem na organização.</summary>
+public sealed class OrganizationInvite : Entity
+{
+    public const int MaxValidDays = 60;
+
+    private OrganizationInvite()
+    {
+        TokenHash = string.Empty;
+        CreatedBy = string.Empty;
+    }
+
+    internal OrganizationInvite(string tokenHash, string createdBy, DateOnly createdOn, DateOnly expiresOn)
+    {
+        TokenHash = tokenHash;
+        CreatedBy = createdBy;
+        CreatedOn = createdOn;
+        ExpiresOn = expiresOn;
+    }
+
+    /// <summary>Hash SHA-256 do código do link. O código em si não é guardado.</summary>
+    public string TokenHash { get; private set; }
+
+    public string CreatedBy { get; private set; }
+
+    public DateOnly CreatedOn { get; private set; }
+
+    public DateOnly ExpiresOn { get; private set; }
+
+    public bool Revoked { get; private set; }
+
+    /// <summary>Quantas pessoas entraram pelo link.</summary>
+    public int Uses { get; private set; }
+
+    public bool IsActiveOn(DateOnly today) => !Revoked && today <= ExpiresOn;
+
+    internal void Revoke() => Revoked = true;
+
+    internal void CountUse() => Uses++;
+}
+
 /// <summary>Item da ficha de avaliação de um exame.</summary>
 public sealed class ExamItem : Entity
 {
@@ -607,6 +696,7 @@ public static class OrganizationErrors
     public static readonly Error RankNotFound = Error.NotFound("Organization.RankNotFound", "Faixa não encontrada no programa.");
     public static readonly Error RankInUse = Error.Conflict("Organization.RankInUse", "Há alunos com esta faixa ou com exames nela: não é possível removê-la.");
     public static readonly Error ProgramInUse = Error.Conflict("Organization.ProgramInUse", "O programa já está em uso por alunos: altere as faixas uma a uma.");
+    public static readonly Error InvalidInvite = Error.NotFound("Organization.InvalidInvite", "Convite inválido, vencido ou revogado. Peça um link novo ao seu sensei.");
     public static readonly Error ExamNotFound = Error.NotFound("Organization.ExamNotFound", "Exame não encontrado.");
     public static readonly Error InvalidExamItem = Error.Validation("Organization.InvalidExamItem", "A ficha tem um item sem nome ou com conceito inválido.");
     public static readonly Error FutureExam = Error.Validation("Organization.FutureExam", "A data do exame não pode estar no futuro.");

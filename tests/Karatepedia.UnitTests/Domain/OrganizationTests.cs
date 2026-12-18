@@ -190,6 +190,24 @@ public sealed class OrganizationTests
         Assert.Equal(months, Karatepedia.Application.Features.Organizations.ImportProgramHandler.MinMonthsFrom(text));
 
     [Fact]
+    public void An_invite_adds_students_until_it_expires_or_is_revoked()
+    {
+        var org = NewOrganization();
+        var invite = org.CreateInvite("hash", "Sensei", Today, 7).Value;
+
+        Assert.Equal(OrganizationRole.Member, org.AcceptInvite("hash", "a1", "Aluno 1", Today).Value.Role);
+        Assert.Equal(OrganizationErrors.AlreadyMember, org.AcceptInvite("hash", "a1", "Aluno 1", Today).Error);
+        Assert.Equal(OrganizationErrors.InvalidInvite, org.AcceptInvite("outro", "a2", "Aluno 2", Today).Error);
+        Assert.Equal(OrganizationErrors.InvalidInvite, org.AcceptInvite("hash", "a2", "Aluno 2", Today.AddDays(8)).Error);
+        Assert.True(org.AcceptInvite("hash", "a2", "Aluno 2", Today.AddDays(7)).IsSuccess);
+        Assert.Equal(2, invite.Uses);
+
+        org.RevokeInvite(invite.Id);
+        Assert.Equal(OrganizationErrors.InvalidInvite, org.AcceptInvite("hash", "a3", "Aluno 3", Today).Error);
+        Assert.Equal(OrganizationErrors.InvalidInvite, org.CreateInvite("hash2", "Sensei", Today, 0).Error);
+    }
+
+    [Fact]
     public void Ranks_keep_their_order_and_can_be_moved()
     {
         var org = NewOrganization();

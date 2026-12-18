@@ -19,6 +19,20 @@ internal sealed class OrganizationConfiguration : IEntityTypeConfiguration<Organ
         builder.Navigation(o => o.Members).UsePropertyAccessMode(PropertyAccessMode.Field);
         builder.HasMany(o => o.Ranks).WithOne().HasForeignKey("OrganizationId").IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(o => o.Ranks).UsePropertyAccessMode(PropertyAccessMode.Field);
+        builder.HasMany(o => o.Invites).WithOne().HasForeignKey("OrganizationId").IsRequired().OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(o => o.Invites).UsePropertyAccessMode(PropertyAccessMode.Field);
+    }
+}
+
+internal sealed class OrganizationInviteConfiguration : IEntityTypeConfiguration<OrganizationInvite>
+{
+    public void Configure(EntityTypeBuilder<OrganizationInvite> builder)
+    {
+        builder.ToTable("OrganizationInvites");
+        builder.Property(i => i.Id).ValueGeneratedNever();
+        builder.Property(i => i.TokenHash).HasMaxLength(64).IsRequired();
+        builder.HasIndex(i => i.TokenHash).IsUnique();
+        builder.Property(i => i.CreatedBy).HasMaxLength(120).IsRequired();
     }
 }
 

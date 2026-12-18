@@ -21,6 +21,9 @@ public sealed record RankDto(
     IReadOnlyList<string> Theory,
     int? MinMonths);
 
+/// <summary>Convite visto pelo responsável (o código não volta: só aparece ao criar).</summary>
+public sealed record InviteDto(Guid Id, DateOnly CreatedOn, DateOnly ExpiresOn, int Uses, bool Revoked, string CreatedBy);
+
 public sealed record ExamItemDto(ExamSection Section, string Item, ExamScore Score, string? Comment);
 
 public sealed record ExamDto(Guid Id, Guid RankId, DateOnly Date, bool Passed, string? Notes, string RecordedBy, IReadOnlyList<ExamItemDto> Items)
@@ -51,7 +54,8 @@ public sealed record OrganizationDetailsDto(
     OrganizationRole MyRole,
     Guid MyMemberId,
     IReadOnlyList<RankDto> Ranks,
-    IReadOnlyList<MemberDto> Members)
+    IReadOnlyList<MemberDto> Members,
+    IReadOnlyList<InviteDto> Invites)
 {
     public bool IsResponsible => MyRole == OrganizationRole.Responsible;
 
@@ -105,7 +109,10 @@ internal sealed class GetOrganizationHandler(OrganizationAccess access)
             me.Role,
             me.Id,
             [.. organization.Ranks.Select(ToDto)],
-            [.. visibleMembers.OrderByDescending(m => m.Role).ThenBy(m => m.DisplayName, StringComparer.CurrentCulture).Select(m => ToDto(organization, m))]);
+            [.. visibleMembers.OrderByDescending(m => m.Role).ThenBy(m => m.DisplayName, StringComparer.CurrentCulture).Select(m => ToDto(organization, m))],
+            me.Role == OrganizationRole.Responsible
+                ? [.. organization.Invites.Select(i => new InviteDto(i.Id, i.CreatedOn, i.ExpiresOn, i.Uses, i.Revoked, i.CreatedBy))]
+                : []);
     }
 
     internal static RankDto ToDto(OrganizationRank r) =>

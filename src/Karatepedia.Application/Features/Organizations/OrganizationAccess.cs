@@ -14,6 +14,9 @@ public interface IOrganizationRepository
 
     Task<bool> ExistsAsync(Slug slug, CancellationToken cancellationToken);
 
+    /// <summary>Carrega a organização dona do convite (pelo hash do código), pronta para alteração.</summary>
+    Task<Organization?> FindByInviteAsync(string tokenHash, CancellationToken cancellationToken);
+
     void Add(Organization organization);
 
     Task SaveChangesAsync(CancellationToken cancellationToken);

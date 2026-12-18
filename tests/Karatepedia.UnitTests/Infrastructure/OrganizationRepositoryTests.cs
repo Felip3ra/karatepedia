@@ -140,11 +140,54 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_student_joins_by_invite_link_and_only_the_hash_is_stored()
+    {
+        await CreateAsync(org => org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today));
+
+        Result<string> denied, created;
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            denied = await new CreateInviteHandler(new OrganizationAccess(repo, new User("aluno")), repo, TimeProvider.System)
+                .Handle(new CreateInviteCommand("abt"), Ct);
+            created = await new CreateInviteHandler(new OrganizationAccess(repo, new User("sensei")), repo, TimeProvider.System)
+                .Handle(new CreateInviteCommand("abt"), Ct);
+        }
+
+        Assert.Equal(OrganizationErrors.OnlyResponsible, denied.Error);
+        var token = created.Value;
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            var stored = await db.Set<OrganizationInvite>().SingleAsync(Ct);
+            Assert.NotEqual(token, stored.TokenHash);
+            Assert.Equal(64, stored.TokenHash.Length);
+        }
+
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            var preview = await new GetInviteHandler(repo, new User("novo"), TimeProvider.System).Handle(new GetInviteQuery(token), Ct);
+            Assert.Equal(("abt", false), (preview.Value.OrganizationSlug, preview.Value.AlreadyMember));
+            Assert.Equal(OrganizationErrors.InvalidInvite,
+                (await new GetInviteHandler(repo, new User("novo"), TimeProvider.System).Handle(new GetInviteQuery("errado"), Ct)).Error);
+        }
+
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            var joined = await new AcceptInviteHandler(repo, new User("novo"), TimeProvider.System).Handle(new AcceptInviteCommand(token), Ct);
+            Assert.Equal("abt", joined.Value);
+        }
+
+        var members = (await GetAsync("sensei")).Value;
+        Assert.Equal(OrganizationRole.Member, members.Members.Single(m => m.UserId == "novo").Role);
+        Assert.Equal(1, Assert.Single(members.Invites).Uses);
+        Assert.Empty((await GetAsync("novo")).Value.Invites);
+    }
+
+    [Fact]
     public async Task Upgrader_adds_missing_tables_to_an_existing_database()
     {
         await using (var db = await _factory.CreateDbContextAsync(Ct))
         {
-            foreach (var table in new[] { "OrganizationExamItems", "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
+            foreach (var table in new[] { "OrganizationInvites", "OrganizationExamItems", "OrganizationExams", "OrganizationMembers", "OrganizationRanks", "Organizations" })
             {
 #pragma warning disable EF1002
                 await db.Database.ExecuteSqlRawAsync($"DROP TABLE \"{table}\"", Ct);
