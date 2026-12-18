@@ -37,7 +37,7 @@
         </EditForm>
 
         <p class="mt-6 text-center text-sm text-sumi-500 dark:text-sumi-300">
-            Ainda não tem conta? <a href="/conta/cadastrar" class="link">Criar conta</a>
+            Ainda não tem conta? <a href="@WithReturn("/conta/cadastrar")" class="link">Criar conta</a>
         </p>
     </div>
 </div>
@@ -50,6 +50,10 @@
     [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
 
     private string? _error;
+
+    /// <summary>Leva o returnUrl adiante (ex.: quem chegou por um convite volta para ele depois do cadastro).</summary>
+    private string WithReturn(string path) =>
+        string.IsNullOrWhiteSpace(ReturnUrl) ? path : $"{path}?returnUrl={Uri.EscapeDataString(LocalUrl.Sanitize(ReturnUrl, "/"))}";
 
     private async Task SignInAsync()
     {

@@ -25,15 +25,19 @@ internal sealed class OrganizationRepository(IDbContextFactory<KaratepediaDbCont
         return await query.ToListAsync(cancellationToken);
     }
 
-    public async Task<Organization?> FindAsync(Slug slug, CancellationToken cancellationToken)
-    {
-        var db = await RenewAsync(cancellationToken);
-        return await db.Set<Organization>()
+    public async Task<Organization?> FindAsync(Slug slug, CancellationToken cancellationToken) =>
+        await Complete(await RenewAsync(cancellationToken)).FirstOrDefaultAsync(o => o.Slug == slug, cancellationToken);
+
+    public async Task<Organization?> FindByInviteAsync(string tokenHash, CancellationToken cancellationToken) =>
+        await Complete(await RenewAsync(cancellationToken))
+            .FirstOrDefaultAsync(o => o.Invites.Any(i => i.TokenHash == tokenHash), cancellationToken);
+
+    private static IQueryable<Organization> Complete(KaratepediaDbContext db) =>
+        db.Set<Organization>()
             .Include(o => o.Members).ThenInclude(m => m.Exams).ThenInclude(e => e.Items)
             .Include(o => o.Ranks)
-            .AsSplitQuery()
-            .FirstOrDefaultAsync(o => o.Slug == slug, cancellationToken);
-    }
+            .Include(o => o.Invites)
+            .AsSplitQuery();
 
     public async Task<bool> ExistsAsync(Slug slug, CancellationToken cancellationToken) =>
         await (await RenewAsync(cancellationToken)).Set<Organization>().AnyAsync(o => o.Slug == slug, cancellationToken);
