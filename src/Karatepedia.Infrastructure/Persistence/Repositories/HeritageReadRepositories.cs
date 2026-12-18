@@ -1,5 +1,6 @@
 using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Common;
+using Karatepedia.Application.Features.Glossary;
 using Karatepedia.Application.Features.Grading;
 using Karatepedia.Application.Features.History;
 using Karatepedia.Application.Features.Masters;
@@ -164,5 +165,22 @@ internal sealed class GradingReadRepository(IDbContextFactory<KaratepediaDbConte
                 g.Min(r => r.ReviewStatus),
                 g.SelectMany(r => r.Citations).DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources)))
             .ToList();
+    }
+}
+
+internal sealed class GlossaryReadRepository(IDbContextFactory<KaratepediaDbContext> factory) : IGlossaryReadRepository
+{
+    public async Task<GlossaryDto> ListAsync(CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var terms = await db.GlossaryTerms.AsNoTracking().ToListAsync(cancellationToken);
+        var sources = await db.Sources.AsNoTracking().ToDictionaryAsync(s => s.Id, cancellationToken);
+
+        return new GlossaryDto(
+            terms
+                .OrderBy(t => t.Category).ThenBy(t => t.Order)
+                .Select(t => new GlossaryTermDto(t.Slug.Value, t.Term.ToDto(), t.Category, t.Order, t.Definition, t.SeeAlso, t.ReviewStatus))
+                .ToList(),
+            terms.SelectMany(t => t.Citations).DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources));
     }
 }

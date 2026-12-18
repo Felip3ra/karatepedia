@@ -1,3 +1,4 @@
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Grading;
 using Karatepedia.Domain.History;
 using Karatepedia.Domain.Masters;
@@ -57,5 +58,17 @@ internal sealed class GradingRankConfiguration : IEntityTypeConfiguration<Gradin
         builder.Ignore(g => g.Katas);
         builder.HasStringList("_katas", "Katas");
         builder.HasCitedContent("GradingRankCitations");
+    }
+}
+
+internal sealed class GlossaryTermConfiguration : IEntityTypeConfiguration<GlossaryTerm>
+{
+    public void Configure(EntityTypeBuilder<GlossaryTerm> builder)
+    {
+        builder.HasSlug(g => g.Slug);
+        builder.HasJapaneseTerm(g => g.Term);
+        builder.Property(g => g.Category).HasConversion<string>().HasMaxLength(20);
+        builder.Property(g => g.SeeAlso).HasMaxLength(120);
+        builder.HasCitedContent("GlossaryTermCitations");
     }
 }

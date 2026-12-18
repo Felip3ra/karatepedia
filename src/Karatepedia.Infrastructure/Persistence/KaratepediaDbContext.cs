@@ -1,3 +1,4 @@
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Grading;
 using Karatepedia.Domain.History;
 using Karatepedia.Domain.Katas;
@@ -30,6 +31,8 @@ public sealed class KaratepediaDbContext(DbContextOptions<KaratepediaDbContext> 
     public DbSet<Precept> Precepts => Set<Precept>();
 
     public DbSet<GradingRank> GradingRanks => Set<GradingRank>();
+
+    public DbSet<GlossaryTerm> GlossaryTerms => Set<GlossaryTerm>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) =>
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(KaratepediaDbContext).Assembly);
