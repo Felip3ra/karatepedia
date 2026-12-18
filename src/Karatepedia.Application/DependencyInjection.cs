@@ -12,15 +12,17 @@ public static class DependencyInjection
         services.AddMediator(options =>
         {
             options.ServiceLifetime = ServiceLifetime.Scoped;
-            // A ordem importa: log -> validação -> cache -> handler.
+            // A ordem importa: log -> autorização -> validação -> cache -> handler.
             options.PipelineBehaviors =
             [
                 typeof(LoggingBehavior<,>),
+                typeof(AuthorizationBehavior<,>),
                 typeof(ValidationBehavior<,>),
                 typeof(CachingBehavior<,>),
             ];
         });
 
+        services.AddSingleton(TimeProvider.System);
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
 
         // Estratégias de sorteio da roleta (OCP: um modo novo é só uma classe nova).
