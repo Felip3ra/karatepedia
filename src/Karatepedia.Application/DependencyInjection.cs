@@ -29,6 +29,7 @@ public static class DependencyInjection
         services.AddSingleton<IKataDrawStrategy, SimpleDrawStrategy>();
         services.AddSingleton<IKataDrawStrategy, NoRepeatDrawStrategy>();
         services.AddSingleton<IKataDrawStrategy, SequenceDrawStrategy>();
+        services.AddSingleton<IKataDrawStrategy, WeightedDrawStrategy>();
         services.AddSingleton<IKataDrawStrategy, CompetitionDrawStrategy>();
 
         return services;

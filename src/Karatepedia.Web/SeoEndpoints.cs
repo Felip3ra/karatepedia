@@ -15,7 +15,7 @@ internal static class SeoEndpoints
     /// <summary>Páginas fixas indexáveis (configurações, busca e erros ficam de fora).</summary>
     private static readonly string[] StaticPaths =
     [
-        "/", "/katas", "/tecnicas", "/kihon", "/mestres", "/historia", "/filosofia", "/graduacao", "/glossario", "/roleta", "/fontes",
+        "/", "/katas", "/tecnicas", "/kihon", "/mestres", "/historia", "/filosofia", "/graduacao", "/glossario", "/treino", "/roleta", "/quiz", "/flashcards", "/diario", "/fontes",
     ];
 
     public static IEndpointRouteBuilder MapSeoEndpoints(this IEndpointRouteBuilder app)

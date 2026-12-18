@@ -138,6 +138,20 @@
   window.karatepedia = {
     loader: { get: getLoader, set: setLoader, reset: resetLoader, apply: applyLoader, previewSplash },
     theme: { get: getTheme, set: setTheme, toggle: toggleTheme },
+    // Dados pessoais de estudo (diário, flashcards): ficam só neste navegador.
+    store: {
+      get: (key) => read(key, null),
+      set: (key, value) => localStorage.setItem(key, JSON.stringify(value)),
+      remove: (key) => localStorage.removeItem(key),
+    },
+    download: (fileName, text) => {
+      const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: fileName });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
   };
 })();
 

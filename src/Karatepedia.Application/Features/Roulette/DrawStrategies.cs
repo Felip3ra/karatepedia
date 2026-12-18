@@ -17,6 +17,9 @@ public enum DrawMode
 
     /// <summary>Rodadas de torneio: kata apresentada não pode voltar.</summary>
     Competition,
+
+    /// <summary>Pelo diário de treino: quanto menos uma kata foi treinada, mais chance tem de sair.</summary>
+    Weighted,
 }
 
 /// <summary>Contexto passado a uma estratégia de sorteio.</summary>
@@ -24,7 +27,8 @@ public sealed record DrawContext(
     IReadOnlyList<KataSummaryDto> Pool,
     IReadOnlySet<string> AlreadyDrawn,
     int Count,
-    IRandomProvider Random);
+    IRandomProvider Random,
+    IReadOnlyDictionary<string, int>? PracticeCounts = null);
 
 public sealed record DrawOutcome(IReadOnlyList<KataSummaryDto> Drawn, bool PoolWasReset);
 
@@ -112,5 +116,42 @@ internal sealed class CompetitionDrawStrategy : IKataDrawStrategy
         return remaining.Count == 0
             ? AllPerformed
             : new DrawOutcome([remaining[context.Random.Next(remaining.Count)]], false);
+    }
+}
+
+internal sealed class WeightedDrawStrategy : IKataDrawStrategy
+{
+    public DrawMode Mode => DrawMode.Weighted;
+
+    /// <summary>
+    /// Peso = (mais treinada + 1) − vezes treinada. A kata nunca treinada tem o maior peso;
+    /// a mais treinada ainda tem peso 1, então nunca some da roleta.
+    /// </summary>
+    public static IReadOnlyList<int> Weights(IReadOnlyList<KataSummaryDto> pool, IReadOnlyDictionary<string, int>? counts)
+    {
+        int Times(KataSummaryDto k) => counts?.GetValueOrDefault(k.Slug) ?? 0;
+        var max = pool.Count == 0 ? 0 : pool.Max(Times);
+        return [.. pool.Select(k => max + 1 - Times(k))];
+    }
+
+    public Result<DrawOutcome> Draw(DrawContext context)
+    {
+        if (context.Pool.Count == 0)
+        {
+            return DrawHelpers.EmptyPool;
+        }
+
+        var weights = Weights(context.Pool, context.PracticeCounts);
+        var ticket = context.Random.Next(weights.Sum());
+        for (var i = 0; i < weights.Count; i++)
+        {
+            ticket -= weights[i];
+            if (ticket < 0)
+            {
+                return new DrawOutcome([context.Pool[i]], false);
+            }
+        }
+
+        return new DrawOutcome([context.Pool[^1]], false);
     }
 }

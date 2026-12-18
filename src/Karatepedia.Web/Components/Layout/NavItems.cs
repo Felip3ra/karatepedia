@@ -13,7 +13,7 @@ public static class NavItems
         new("historia", "História"),
         new("filosofia", "Filosofia"),
         new("graduacao", "Graduação"),
-        new("roleta", "Roleta"),
+        new("treino", "Treino"),
         new("fontes", "Fontes"),
     ];
 
@@ -22,6 +22,10 @@ public static class NavItems
     [
         .. All,
         new("glossario", "Glossário"),
+        new("roleta", "Roleta"),
+        new("quiz", "Quiz"),
+        new("flashcards", "Flashcards"),
+        new("diario", "Diário"),
         new("busca", "Busca"),
     ];
 }

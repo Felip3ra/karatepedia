@@ -1,5 +1,6 @@
 @page "/roleta"
 @rendermode InteractiveServer
+@inject IJSRuntime JS
 @using System.Globalization
 @inject IMediator Mediator
 
@@ -233,11 +234,19 @@
     private async Task Spin()
     {
         _error = null;
+        IReadOnlyDictionary<string, int>? practice = null;
+        if (_mode == DrawMode.Weighted)
+        {
+            var diary = await JS.InvokeAsync<List<TrainingEntry>?>("karatepedia.store.get", "kp.diary") ?? [];
+            practice = TrainingDiary.PracticeCounts(diary);
+        }
+
         var response = await Mediator.Send(new DrawKataQuery(
             _mode,
             _groups.ToList(),
             AlreadyDrawn: _history,
-            Count: _mode == DrawMode.Sequence ? _count : 1));
+            Count: _mode == DrawMode.Sequence ? _count : 1,
+            PracticeCounts: practice));
 
         if (response.IsFailure)
         {
