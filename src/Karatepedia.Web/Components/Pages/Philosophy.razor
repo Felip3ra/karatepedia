@@ -1,0 +1,72 @@
+@page "/filosofia"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Filosofia · Karatepedia</PageTitle>
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">心</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">心 · Kokoro</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Filosofia</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            O karatê-dō é um caminho (dō) de formação do caráter. Os preceitos abaixo aparecem com o texto original em japonês;
+            as traduções e os comentários são nossos e aguardam revisão.
+        </p>
+    </div>
+</section>
+
+<div class="container-page space-y-16 py-12">
+    @if (_sets is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        @foreach (var set in _sets)
+        {
+            <section id="@set.Set.ToString().ToLowerInvariant()" class="scroll-mt-24">
+                <p class="eyebrow">@(set.Set == PreceptSet.DojoKun ? "道場訓" : "松濤二十訓")</p>
+                <h2 class="section-title mt-2">@Labels.PreceptSetName(set.Set)</h2>
+                <p class="mt-2 max-w-3xl text-sm text-sumi-500 dark:text-sumi-300">
+                    @if (set.Set == PreceptSet.DojoKun)
+                    {
+                        @:Os cinco preceitos recitados ao final do treino. Cada um começa com <em>hitotsu</em> ("primeiro"), sinal de que todos têm a mesma importância.
+                    }
+                    else
+                    {
+                        @:Os vinte princípios deixados por Gichin Funakoshi, que resumem sua visão do karatê como caminho de vida.
+                    }
+                </p>
+
+                <ol class="mt-8 grid gap-4 @(set.Set == PreceptSet.DojoKun ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2")">
+                    @foreach (var p in set.Precepts)
+                    {
+                        <li class="card relative overflow-hidden p-6">
+                            <span class="pointer-events-none absolute -right-1 -top-4 select-none font-serif text-7xl font-bold text-shu-500/10">@p.Number</span>
+                            <p class="kanji text-lg leading-relaxed text-sumi-800 dark:text-washi-100">@p.Japanese</p>
+                            <p class="mt-1 text-xs italic text-sumi-400">@p.Romaji</p>
+                            <p class="mt-3 font-semibold text-sumi-800 dark:text-washi-50">@p.Translation</p>
+                            @if (p.Explanation is not null)
+                            {
+                                <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">@p.Explanation</p>
+                            }
+                        </li>
+                    }
+                </ol>
+
+                <div class="mt-8"><CitationList Citations="set.Citations" Status="set.Precepts.Min(p => p.ReviewStatus)" /></div>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    private IReadOnlyList<PreceptSetDto>? _sets;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListPreceptsQuery());
+        _sets = result.IsSuccess ? result.Value : [];
+    }
+}

@@ -1,0 +1,13 @@
+<span class="badge @Css" title="@Labels.ReliabilityDescription(Level)">Nível @((int)Level) · @Labels.Reliability(Level)</span>
+
+@code {
+    [Parameter, EditorRequired] public SourceReliability Level { get; set; }
+
+    private string Css => Level switch
+    {
+        SourceReliability.Primary => "bg-shu-100 text-shu-700 dark:bg-shu-500/15 dark:text-shu-300",
+        SourceReliability.TechnicalReference => "bg-kin-300/40 text-kin-500 dark:bg-kin-400/15 dark:text-kin-300",
+        SourceReliability.Historical => "bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300",
+        _ => "bg-sumi-50 text-sumi-600 dark:bg-sumi-800 dark:text-sumi-300",
+    };
+}

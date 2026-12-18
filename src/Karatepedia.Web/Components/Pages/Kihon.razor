@@ -1,0 +1,77 @@
+@page "/kihon"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Kihon · Karatepedia</PageTitle>
+
+<div class="container-page py-14">
+    <p class="eyebrow">基本 · Kihon</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Kihon: os fundamentos</h1>
+    <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+        Sequências de treino que combinam as técnicas do catálogo com as bases. Os programas oficiais variam por organização e faixa;
+        siga sempre o programa do seu dojo.
+    </p>
+
+    @if (_drills is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="mt-10 space-y-6">
+            @foreach (var d in _drills)
+            {
+                <article id="@d.Slug" class="card scroll-mt-24 overflow-hidden">
+                    <header class="flex flex-wrap items-start justify-between gap-4 border-b border-washi-200 p-6 dark:border-sumi-800">
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-sm text-shu-500">@d.Order.ToString("00")</span>
+                                <h2 class="text-2xl font-semibold">@d.Title</h2>
+                            </div>
+                            <p class="mt-2 max-w-2xl text-sm text-sumi-500 dark:text-sumi-300">@d.Description</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@d.Level</span>
+                            <ReviewBadge Status="d.ReviewStatus" Compact />
+                        </div>
+                    </header>
+                    <ol class="divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var s in d.Steps)
+                        {
+                            <li class="grid items-center gap-3 px-6 py-4 sm:grid-cols-[2.5rem_1fr_10rem_7rem]">
+                                <span class="grid h-8 w-8 place-items-center rounded-full bg-washi-100 text-sm font-bold text-sumi-600 dark:bg-sumi-800 dark:text-washi-200">@s.Order</span>
+                                <div>
+                                    <a href="/tecnicas/@s.Technique.Slug" class="font-semibold hover:text-shu-600">@s.Technique.Romaji</a>
+                                    <span class="text-sumi-400"> em </span>
+                                    <a href="/tecnicas/@s.Stance.Slug" class="font-medium text-sumi-600 hover:text-shu-600 dark:text-washi-200">@s.Stance.Romaji</a>
+                                    @if (s.Notes is not null)
+                                    {
+                                        <p class="mt-0.5 text-xs text-sumi-400">@s.Notes</p>
+                                    }
+                                </div>
+                                <span class="text-sm text-sumi-500 dark:text-sumi-300">
+                                    @(s.Movement switch { KihonMovement.Advancing => "→", KihonMovement.Retreating => "←", _ => "•" }) @Labels.Movement(s.Movement)
+                                </span>
+                                <span class="text-sm font-semibold text-shu-600 dark:text-shu-400 sm:text-right">@s.Repetitions×</span>
+                            </li>
+                        }
+                    </ol>
+                </article>
+            }
+        </div>
+        @if (_drills.Count > 0)
+        {
+            <div class="mt-10"><CitationList Citations="_drills[0].Citations" Status="_drills[0].ReviewStatus" /></div>
+        }
+    }
+</div>
+
+@code {
+    private IReadOnlyList<KihonDrillDto>? _drills;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListKihonDrillsQuery());
+        _drills = result.IsSuccess ? result.Value : [];
+    }
+}

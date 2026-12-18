@@ -1,0 +1,310 @@
+@page "/roleta"
+@rendermode InteractiveServer
+@using System.Globalization
+@inject IMediator Mediator
+
+<PageTitle>Roleta de katas · Karatepedia</PageTitle>
+
+<div class="@(_fullscreen ? "fixed inset-0 z-50 overflow-y-auto bg-washi-50 dark:bg-sumi-950" : "")">
+    <div class="container-page py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow">運 · Roleta</p>
+                <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Roleta de katas</h1>
+                <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+                    Sorteie a kata do treino, simule a banca de exame ou as rodadas de um torneio. O sorteio é feito no servidor, de forma justa.
+                </p>
+            </div>
+            <button class="btn-ghost" @onclick="() => _fullscreen = !_fullscreen">
+                @(_fullscreen ? "✕ Sair da tela cheia" : "⛶ Modo dojo (tela cheia)")
+            </button>
+        </div>
+
+        @if (_allKatas is null)
+        {
+            <PageLoading />
+        }
+        else
+        {
+            <div class="mt-10 grid gap-8 lg:grid-cols-[22rem_1fr]">
+                @* ---------- Painel de controle ---------- *@
+                <aside class="space-y-5">
+                    <section class="card p-5">
+                        <p class="eyebrow">Grupos</p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            @foreach (var g in Enum.GetValues<KataGroup>())
+                            {
+                                <button type="button" disabled="@_spinning" @onclick="() => ToggleGroup(g)"
+                                        class="chip @(_groups.Contains(g) ? "chip-active" : "")">@Labels.Group(g)</button>
+                            }
+                        </div>
+                        <p class="mt-3 text-xs text-sumi-400">@Pool.Count katas na roleta</p>
+                    </section>
+
+                    <section class="card p-5">
+                        <p class="eyebrow">Modo</p>
+                        <div class="mt-3 space-y-2">
+                            @foreach (var mode in Enum.GetValues<DrawMode>())
+                            {
+                                <button type="button" disabled="@_spinning" @onclick="() => SetMode(mode)"
+                                        class="flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left transition @(_mode == mode ? "border-shu-500 bg-shu-50/60 dark:bg-shu-500/10" : "border-washi-200 hover:border-washi-300 dark:border-sumi-800")">
+                                    <span class="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 @(_mode == mode ? "border-shu-500" : "border-sumi-300")">
+                                        @if (_mode == mode)
+                                        {
+                                            <span class="h-2 w-2 rounded-full bg-shu-500"></span>
+                                        }
+                                    </span>
+                                    <span>
+                                        <span class="block text-sm font-semibold">@Labels.Mode(mode)</span>
+                                        <span class="block text-xs text-sumi-500 dark:text-sumi-300">@Labels.ModeDescription(mode)</span>
+                                    </span>
+                                </button>
+                            }
+                        </div>
+                        @if (_mode == DrawMode.Sequence)
+                        {
+                            <label class="mt-4 block text-sm">
+                                Quantidade: <strong>@_count</strong>
+                                <input type="range" min="2" max="6" class="mt-2 w-full accent-shu-500" @bind="_count" @bind:event="oninput" disabled="@_spinning" />
+                            </label>
+                        }
+                    </section>
+
+                    @if (_history.Count > 0)
+                    {
+                        <section class="card p-5">
+                            <div class="flex items-center justify-between">
+                                <p class="eyebrow">@(_mode == DrawMode.Competition ? "Rodadas" : "Já sorteadas")</p>
+                                <button class="text-xs font-medium text-sumi-400 hover:text-shu-600" @onclick="ResetHistory" disabled="@_spinning">Reiniciar</button>
+                            </div>
+                            <ol class="mt-3 flex flex-wrap gap-1.5">
+                                @for (var i = 0; i < _history.Count; i++)
+                                {
+                                    var kata = _allKatas.FirstOrDefault(k => k.Slug == _history[i]);
+                                    <li class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">
+                                        @if (_mode == DrawMode.Competition)
+                                        {
+                                            <span class="text-shu-500">R@(i + 1)</span>
+                                        }
+                                        @kata?.Romaji
+                                    </li>
+                                }
+                            </ol>
+                            @if (_mode is DrawMode.NoRepeat or DrawMode.Competition)
+                            {
+                                <p class="mt-3 text-xs text-sumi-400">@_history.Distinct().Count(s => Pool.Any(k => k.Slug == s)) de @Pool.Count já saíram</p>
+                            }
+                        </section>
+                    }
+                </aside>
+
+                @* ---------- Roleta ---------- *@
+                <section class="flex flex-col items-center">
+                    <div class="relative w-full max-w-[34rem]">
+                        @* Ponteiro *@
+                        <div class="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1">
+                            <svg width="34" height="40" viewBox="0 0 34 40"><path d="M17 40 2 6a16 16 0 0 1 30 0Z" class="fill-sumi-900 dark:fill-washi-100" /><circle cx="17" cy="13" r="5" class="fill-shu-500" /></svg>
+                        </div>
+
+                        <div class="overflow-hidden rounded-full bg-gradient-to-br from-kin-300 to-kin-500 p-2.5 shadow-2xl shadow-shu-500/10">
+                            @if (Pool.Count == 0)
+                            {
+                                <div class="grid aspect-square place-items-center rounded-full bg-washi-100 text-center text-sm text-sumi-500 dark:bg-sumi-900">Escolha pelo menos um grupo</div>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 400 400" class="kp-wheel block w-full rounded-full" style="transform: rotate(@F(_rotation)deg)">
+                                    @for (var i = 0; i < Pool.Count; i++)
+                                    {
+                                        var kata = Pool[i];
+                                        var (fill, text) = SegmentColors(i == Pool.Count - 1 && Pool.Count % 3 == 1 && Pool.Count > 1 ? 2 : i);
+                                        var highlight = !_spinning && _result?.Drawn.FirstOrDefault()?.Slug == kata.Slug;
+                                        <g>
+                                        <path d="@SegmentPath(i)" fill="@fill" stroke="#fcfaf5" stroke-width="1.5" opacity="@(highlight || _result is null || _spinning ? "1" : "0.55")" />
+                                        <text x="@F(200 + 170)" y="200" text-anchor="end" dominant-baseline="middle" fill="@text"
+                                              font-size="@(Pool.Count > 16 ? 9 : Pool.Count > 8 ? 12 : 15)" font-weight="600" font-family="Inter, sans-serif"
+                                              transform="rotate(@F(SegmentCenter(i) - 90) 200 200)">@kata.Romaji</text>
+                                        </g>
+                                    }
+                                    <circle cx="200" cy="200" r="40" fill="#191612" stroke="#cfa94f" stroke-width="4" />
+                                    <text x="200" y="208" text-anchor="middle" fill="#fcfaf5" font-size="24" font-family="'Noto Serif JP', serif" font-weight="700">型</text>
+                                </svg>
+                            }
+                        </div>
+                    </div>
+
+                    <button class="btn-primary mt-8 !px-10 !py-4 text-lg" @onclick="Spin" disabled="@(_spinning || Pool.Count == 0)">
+                        @if (_spinning)
+                        {
+                            <Loader Size="LoaderSize.Small" Class="!text-white" />
+                            <span>Girando…</span>
+                        }
+                        else
+                        {
+                            <span>🎯 Girar a roleta</span>
+                        }
+                    </button>
+
+                    @if (_error is not null)
+                    {
+                        <p class="mt-6 rounded-xl bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300">@_error</p>
+                    }
+
+                    @if (!_spinning && _result is not null)
+                    {
+                        @if (_result.PoolWasReset)
+                        {
+                            <p class="mt-6 text-sm text-sumi-500">Todas as katas já tinham saído: começando um novo ciclo.</p>
+                        }
+                        <div class="mt-8 grid w-full gap-4 @(_result.Drawn.Count > 1 ? "sm:grid-cols-2" : "max-w-md")">
+                            @for (var i = 0; i < _result.Drawn.Count; i++)
+                            {
+                                var k = _result.Drawn[i];
+                                <article class="card animate-fade-up relative overflow-hidden p-6 text-center" style="animation-delay:@(i * 120)ms">
+                                    @if (_result.Drawn.Count > 1)
+                                    {
+                                        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-shu-500 text-xs font-bold text-white">@(i + 1)</span>
+                                    }
+                                    <p class="kanji text-5xl text-shu-500">@k.Kanji</p>
+                                    <h2 class="mt-3 text-2xl font-semibold">@k.Romaji</h2>
+                                    <p class="text-sm italic text-sumi-500 dark:text-sumi-300">@k.Meaning</p>
+                                    <p class="mt-3 text-xs text-sumi-400">@Labels.Group(k.Group) · @k.MovementCount movimentos</p>
+                                    <a href="/katas/@k.Slug" class="btn-ghost mt-5">Estudar esta kata →</a>
+                                </article>
+                            }
+                        </div>
+                    }
+                </section>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private const double SpinMilliseconds = 4700;
+
+    private IReadOnlyList<KataSummaryDto>? _allKatas;
+    private readonly HashSet<KataGroup> _groups = [KataGroup.Heian, KataGroup.Tekki];
+    private DrawMode _mode = DrawMode.Simple;
+    private int _count = 3;
+    private readonly List<string> _history = [];
+
+    private double _rotation;
+    private bool _spinning;
+    private bool _fullscreen;
+    private KataDrawResultDto? _result;
+    private string? _error;
+
+    private List<KataSummaryDto> Pool =>
+        _allKatas?.Where(k => _groups.Contains(k.Group)).OrderBy(k => k.LearningOrder).ToList() ?? [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListKatasQuery());
+        _allKatas = result.IsSuccess ? result.Value : [];
+    }
+
+    private void ToggleGroup(KataGroup group)
+    {
+        if (!_groups.Remove(group))
+        {
+            _groups.Add(group);
+        }
+
+        _result = null;
+        _error = null;
+    }
+
+    private void SetMode(DrawMode mode)
+    {
+        _mode = mode;
+        _result = null;
+        _error = null;
+        _history.Clear();
+    }
+
+    private void ResetHistory()
+    {
+        _history.Clear();
+        _result = null;
+        _error = null;
+    }
+
+    private async Task Spin()
+    {
+        _error = null;
+        var response = await Mediator.Send(new DrawKataQuery(
+            _mode,
+            _groups.ToList(),
+            AlreadyDrawn: _history,
+            Count: _mode == DrawMode.Sequence ? _count : 1));
+
+        if (response.IsFailure)
+        {
+            _error = response.Error.Message;
+            return;
+        }
+
+        var drawn = response.Value;
+        var index = Pool.FindIndex(k => k.Slug == drawn.Drawn[0].Slug);
+        if (index < 0)
+        {
+            _error = "Não foi possível posicionar a roleta. Tente novamente.";
+            return;
+        }
+
+        // Gira 6 voltas completas e para no centro da fatia sorteada (com uma pequena variação natural).
+        var segment = 360.0 / Pool.Count;
+        var jitter = (Random.Shared.NextDouble() - 0.5) * segment * 0.6;
+        var baseTurns = Math.Ceiling(_rotation / 360) * 360 + (360 * 6);
+        _rotation = baseTurns + (360 - SegmentCenter(index)) + jitter;
+
+        if (drawn.PoolWasReset)
+        {
+            _history.Clear();
+        }
+
+        _result = drawn;
+        _spinning = true;
+        StateHasChanged();
+
+        await Task.Delay(TimeSpan.FromMilliseconds(SpinMilliseconds));
+
+        _history.AddRange(drawn.Drawn.Select(k => k.Slug));
+        _spinning = false;
+    }
+
+    private double SegmentCenter(int index) => (index + 0.5) * 360.0 / Pool.Count;
+
+    private string SegmentPath(int index)
+    {
+        const double cx = 200, cy = 200, r = 196;
+        var segment = 360.0 / Pool.Count;
+        var start = index * segment;
+        var end = start + segment;
+        var (x1, y1) = Polar(cx, cy, r, start);
+        var (x2, y2) = Polar(cx, cy, r, end);
+        var largeArc = segment > 180 ? 1 : 0;
+        if (Pool.Count == 1)
+        {
+            return $"M {F(cx)} {F(cy - r)} A {F(r)} {F(r)} 0 1 1 {F(cx - 0.01)} {F(cy - r)} Z";
+        }
+
+        return $"M {F(cx)} {F(cy)} L {F(x1)} {F(y1)} A {F(r)} {F(r)} 0 {largeArc} 1 {F(x2)} {F(y2)} Z";
+    }
+
+    private static (double X, double Y) Polar(double cx, double cy, double r, double degrees)
+    {
+        var rad = degrees * Math.PI / 180;
+        return (cx + (r * Math.Sin(rad)), cy - (r * Math.Cos(rad)));
+    }
+
+    private static (string Fill, string Text) SegmentColors(int index) => (index % 3) switch
+    {
+        0 => ("#cf4430", "#ffffff"),
+        1 => ("#26221d", "#f7f2e8"),
+        _ => ("#f7f2e8", "#26221d"),
+    };
+
+    private static string F(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+}

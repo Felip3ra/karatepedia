@@ -1,0 +1,115 @@
+@page "/"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Karatepedia · A enciclopédia do karatê</PageTitle>
+
+@* ---------- Hero ---------- *@
+<section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -right-24 -top-16 select-none font-serif text-[22rem] font-bold leading-none text-sumi-900/[0.03] dark:text-white/[0.03]">空手</div>
+    <div class="container-page relative grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:py-28">
+        <div class="animate-fade-up">
+            <p class="eyebrow">Shotokan · 松濤館</p>
+            <h1 class="mt-4 text-4xl font-bold leading-tight text-sumi-900 sm:text-6xl dark:text-washi-50">
+                O caminho das <span class="text-shu-500">mãos vazias</span>, explicado com fontes.
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-sumi-500 dark:text-sumi-300">
+                Katas movimento a movimento, técnicas com execução e erros comuns, kihon por nível e uma roleta para o treino.
+                Tudo com referências e revisão técnica.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-3">
+                <a href="/katas" class="btn-primary !px-6 !py-3 text-base">Explorar as katas</a>
+                <a href="/roleta" class="btn-ghost !px-6 !py-3 text-base">🎯 Girar a roleta</a>
+            </div>
+        </div>
+        <div class="relative mx-auto hidden aspect-square w-full max-w-sm lg:block">
+            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-shu-500/10 to-kin-400/10 blur-2xl"></div>
+            <EnsoMark Class="relative h-full w-full text-shu-500/90 drop-shadow-xl" />
+            <span class="kanji absolute inset-0 grid place-items-center text-7xl text-sumi-800 dark:text-washi-100">道</span>
+        </div>
+    </div>
+</section>
+
+@* ---------- Seções ---------- *@
+<section class="container-page">
+    @if (_stats is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <HomeCard Href="/katas" Kanji="型" Title="Katas" Count="@_stats.Katas" Unit="katas"
+                      Text="As 26 katas do Shotokan, com embusen e passo a passo." />
+            <HomeCard Href="/tecnicas" Kanji="技" Title="Técnicas" Count="@_stats.Techniques" Unit="técnicas"
+                      Text="Bases, socos, golpes, chutes e defesas, com erros comuns." />
+            <HomeCard Href="/kihon" Kanji="基本" Title="Kihon" Count="@_stats.Drills" Unit="sequências"
+                      Text="Os fundamentos organizados em sequências de treino." />
+            <HomeCard Href="/roleta" Kanji="運" Title="Roleta" Count="4" Unit="modos"
+                      Text="Sorteie a kata do dia, simule exame ou torneio." />
+        </div>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <HomeCard Href="/mestres" Kanji="師範" Title="Mestres" Count="@_stats.Masters" Unit="mestres"
+                      Text="A linhagem do Shotokan, de Okinawa à expansão mundial." />
+            <HomeCard Href="/historia" Kanji="歴史" Title="História" Count="@_stats.Events" Unit="marcos"
+                      Text="Uma linha do tempo de Shuri aos Jogos Olímpicos." />
+            <HomeCard Href="/filosofia" Kanji="心" Title="Filosofia" Count="@_stats.Precepts" Unit="preceitos"
+                      Text="O Dōjō Kun e os vinte princípios de Funakoshi." />
+            <HomeCard Href="/graduacao" Kanji="段級" Title="Graduação" Count="@_stats.Ranks" Unit="graduações"
+                      Text="O que cai em cada exame, do 10º kyū ao dan." />
+        </div>
+    }
+</section>
+
+@* ---------- Dojo Kun ---------- *@
+<section class="container-page mt-24">
+    <div class="card relative overflow-hidden p-8 sm:p-12">
+        <div class="pointer-events-none absolute -bottom-10 -right-6 select-none font-serif text-[10rem] font-bold leading-none text-shu-500/5">道場訓</div>
+        <p class="eyebrow">Dōjō Kun · 道場訓</p>
+        <h2 class="section-title mt-3">Os cinco preceitos do dojo</h2>
+        <p class="mt-2 max-w-2xl text-sm text-sumi-500 dark:text-sumi-300">Recitados ao final do treino em dojos de Shotokan. Cada preceito começa com <em>hitotsu</em> ("primeiro"), indicando que todos têm a mesma importância.</p>
+        <ol class="mt-8 grid gap-4 md:grid-cols-2">
+            @foreach (var p in _dojoKun)
+            {
+                <li class="rounded-2xl border border-washi-200 bg-washi-50/60 p-5 dark:border-sumi-800 dark:bg-sumi-950/40">
+                    <p class="kanji text-lg text-sumi-800 dark:text-washi-100">@p.Japanese</p>
+                    <p class="mt-1 text-xs italic text-sumi-400">@p.Romaji</p>
+                    <p class="mt-2 font-medium text-sumi-700 dark:text-washi-200">@p.Translation</p>
+                </li>
+            }
+        </ol>
+        <p class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-sumi-400">
+            <span>Fonte: Japan Karate Association. Traduções livres, aguardando revisão técnica.</span>
+            <a href="/filosofia" class="link font-medium">Ver também os vinte princípios de Funakoshi →</a>
+        </p>
+    </div>
+</section>
+
+@code {
+    private sealed record Stats(int Katas, int Techniques, int Drills, int Masters, int Events, int Precepts, int Ranks);
+
+    private Stats? _stats;
+    private IReadOnlyList<PreceptDto> _dojoKun = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var katas = await Mediator.Send(new ListKatasQuery());
+        var techniques = await Mediator.Send(new ListTechniquesQuery());
+        var drills = await Mediator.Send(new ListKihonDrillsQuery());
+        var masters = await Mediator.Send(new ListMastersQuery());
+        var history = await Mediator.Send(new ListHistoryQuery());
+        var precepts = await Mediator.Send(new ListPreceptsQuery());
+        var grading = await Mediator.Send(new ListGradingSyllabiQuery());
+
+        var sets = precepts.IsSuccess ? precepts.Value : [];
+        _dojoKun = sets.FirstOrDefault(s => s.Set == PreceptSet.DojoKun)?.Precepts ?? [];
+        _stats = new Stats(
+            katas.IsSuccess ? katas.Value.Count : 0,
+            techniques.IsSuccess ? techniques.Value.Count : 0,
+            drills.IsSuccess ? drills.Value.Count : 0,
+            masters.IsSuccess ? masters.Value.Count : 0,
+            history.IsSuccess ? history.Value.Count : 0,
+            sets.Sum(s => s.Precepts.Count),
+            grading.IsSuccess ? grading.Value.Sum(g => g.Ranks.Count) : 0);
+    }
+}

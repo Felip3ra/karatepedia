@@ -1,0 +1,74 @@
+@page "/tecnicas"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Técnicas · Karatepedia</PageTitle>
+
+<div class="container-page py-14">
+    <p class="eyebrow">技 · Waza</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Técnicas</h1>
+    <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+        O catálogo central de técnicas. Cada uma mostra como executar, os erros mais comuns e em quais katas e kihon ela aparece.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+        <a href="/tecnicas" class="chip @(SelectedCategory is null ? "chip-active" : "")">Todas</a>
+        @foreach (var c in Enum.GetValues<TechniqueCategory>())
+        {
+            <a href="/tecnicas?categoria=@c.ToString().ToLowerInvariant()" class="chip @(SelectedCategory == c ? "chip-active" : "")">
+                <span class="kanji">@Labels.CategoryKanji(c)</span> @Labels.Category(c)
+            </a>
+        }
+    </div>
+
+    @if (_techniques is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        @foreach (var group in _techniques.GroupBy(t => t.Category))
+        {
+            <section class="mt-12">
+                <div class="flex items-center gap-3">
+                    <span class="kanji grid h-11 w-11 place-items-center rounded-xl bg-sumi-900 text-lg text-washi-50 dark:bg-washi-100 dark:text-sumi-900">@Labels.CategoryKanji(group.Key)[..1]</span>
+                    <div>
+                        <h2 class="section-title !text-2xl">@Labels.Category(group.Key)</h2>
+                        <p class="text-xs uppercase tracking-widest text-sumi-400">@group.Key</p>
+                    </div>
+                </div>
+                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach (var t in group)
+                    {
+                        <a href="/tecnicas/@t.Slug" class="card card-hover group p-5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold group-hover:text-shu-600">@t.Name.Romaji</h3>
+                                    <p class="text-sm text-sumi-400">@t.Name.Translation</p>
+                                </div>
+                                <span class="kanji text-xl text-sumi-300 group-hover:text-shu-500">@t.Name.Kanji</span>
+                            </div>
+                            <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@t.Summary</p>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "categoria")] public string? Categoria { get; set; }
+
+    private IReadOnlyList<TechniqueSummaryDto>? _techniques;
+
+    private TechniqueCategory? SelectedCategory =>
+        Enum.TryParse<TechniqueCategory>(Categoria, ignoreCase: true, out var c) ? c : null;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _techniques = null;
+        var result = await Mediator.Send(new ListTechniquesQuery(SelectedCategory));
+        _techniques = result.IsSuccess ? result.Value : [];
+    }
+}

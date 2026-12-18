@@ -1,0 +1,211 @@
+using Karatepedia.Application.Features.Roulette;
+using Karatepedia.Domain.History;
+using Karatepedia.Domain.Katas;
+using Karatepedia.Domain.Kihon;
+using Karatepedia.Domain.Masters;
+using Karatepedia.Domain.Philosophy;
+using Karatepedia.Domain.Sources;
+using Karatepedia.Domain.Techniques;
+
+namespace Karatepedia.Web;
+
+/// <summary>Textos de interface (pt-BR) para os enums do domínio.</summary>
+public static class Labels
+{
+    public static string Group(KataGroup group) => group switch
+    {
+        KataGroup.Heian => "Heian",
+        KataGroup.Tekki => "Tekki",
+        KataGroup.Intermediate => "Intermediárias",
+        KataGroup.Advanced => "Superiores",
+        _ => group.ToString(),
+    };
+
+    public static string GroupDescription(KataGroup group) => group switch
+    {
+        KataGroup.Heian => "As cinco katas básicas: o alicerce de todo o Shotokan.",
+        KataGroup.Tekki => "Katas laterais em kiba-dachi, para base e quadril.",
+        KataGroup.Intermediate => "Katas de nível intermediário e avançado, a partir da faixa marrom.",
+        KataGroup.Advanced => "Katas superiores, estudadas geralmente após a faixa preta.",
+        _ => string.Empty,
+    };
+
+    public static string GroupSlug(KataGroup group) => group.ToString().ToLowerInvariant();
+
+    public static string Category(TechniqueCategory category) => category switch
+    {
+        TechniqueCategory.Dachi => "Bases",
+        TechniqueCategory.Tsuki => "Socos",
+        TechniqueCategory.Uchi => "Golpes",
+        TechniqueCategory.Geri => "Chutes",
+        TechniqueCategory.Uke => "Defesas",
+        TechniqueCategory.Kamae => "Posturas",
+        _ => category.ToString(),
+    };
+
+    public static string CategoryKanji(TechniqueCategory category) => category switch
+    {
+        TechniqueCategory.Dachi => "立ち",
+        TechniqueCategory.Tsuki => "突き",
+        TechniqueCategory.Uchi => "打ち",
+        TechniqueCategory.Geri => "蹴り",
+        TechniqueCategory.Uke => "受け",
+        TechniqueCategory.Kamae => "構え",
+        _ => string.Empty,
+    };
+
+    public static string Facing(Direction direction) => direction switch
+    {
+        Direction.N => "Frente",
+        Direction.NE => "Diagonal frente-direita",
+        Direction.E => "Direita",
+        Direction.SE => "Diagonal trás-direita",
+        Direction.S => "Trás",
+        Direction.SW => "Diagonal trás-esquerda",
+        Direction.W => "Esquerda",
+        Direction.NW => "Diagonal frente-esquerda",
+        _ => direction.ToString(),
+    };
+
+    public static string Side(BodySide side) => side switch
+    {
+        BodySide.Left => "Esquerda",
+        BodySide.Right => "Direita",
+        BodySide.Both => "Ambas",
+        _ => "—",
+    };
+
+    public static string Level(TargetLevel level) => level switch
+    {
+        TargetLevel.Jodan => "Jōdan (alto)",
+        TargetLevel.Chudan => "Chūdan (médio)",
+        TargetLevel.Gedan => "Gedan (baixo)",
+        _ => "—",
+    };
+
+    public static string Movement(KihonMovement movement) => movement switch
+    {
+        KihonMovement.Advancing => "Avançando",
+        KihonMovement.Retreating => "Recuando",
+        _ => "No lugar",
+    };
+
+    public static string Reliability(SourceReliability reliability) => reliability switch
+    {
+        SourceReliability.Primary => "Primária",
+        SourceReliability.TechnicalReference => "Referência técnica",
+        SourceReliability.Historical => "Histórica",
+        _ => "Complementar",
+    };
+
+    public static string ReliabilityDescription(SourceReliability reliability) => reliability switch
+    {
+        SourceReliability.Primary => "Os próprios mestres e órgãos oficiais (Funakoshi, JKA, WKF).",
+        SourceReliability.TechnicalReference => "Livros técnicos de mestres reconhecidos, como a série Best Karate de Nakayama.",
+        SourceReliability.Historical => "Pesquisadores da história do karatê.",
+        _ => "Vídeos oficiais, entrevistas e revistas especializadas.",
+    };
+
+    public static string SourceKindLabel(SourceKind kind) => kind switch
+    {
+        SourceKind.Book => "Livro",
+        SourceKind.OfficialDocument => "Documento oficial",
+        SourceKind.Website => "Site oficial",
+        SourceKind.Video => "Vídeo",
+        _ => "Artigo",
+    };
+
+    public static string Mode(DrawMode mode) => mode switch
+    {
+        DrawMode.Simple => "Simples",
+        DrawMode.NoRepeat => "Sem repetição",
+        DrawMode.Sequence => "Sequência",
+        DrawMode.Competition => "Competição",
+        _ => mode.ToString(),
+    };
+
+    public static string ModeDescription(DrawMode mode) => mode switch
+    {
+        DrawMode.Simple => "Sorteio aleatório puro.",
+        DrawMode.NoRepeat => "Só repete depois que todas saírem.",
+        DrawMode.Sequence => "Várias katas distintas de uma vez.",
+        DrawMode.Competition => "Rodadas de torneio: kata apresentada não volta.",
+        _ => string.Empty,
+    };
+
+    private static readonly string[] Units = ["", "ichi", "ni", "san", "shi", "go", "roku", "shichi", "hachi", "ku"];
+
+    /// <summary>Contagem em japonês, como no dojo (1 = ichi, 11 = jū-ichi, 21 = ni-jū-ichi).</summary>
+    public static string JapaneseCount(int n)
+    {
+        if (n is < 1 or > 99)
+        {
+            return n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        var tens = n / 10;
+        var units = n % 10;
+        var parts = new List<string>();
+        if (tens > 0)
+        {
+            parts.Add(tens == 1 ? "jū" : $"{Units[tens]}-jū");
+        }
+
+        if (units > 0)
+        {
+            parts.Add(Units[units]);
+        }
+
+        return string.Join("-", parts);
+    }
+
+    public static string Era(MasterEra era) => era switch
+    {
+        MasterEra.Okinawa => "Os mestres de Okinawa",
+        MasterEra.Foundation => "A fundação do Shotokan",
+        MasterEra.JkaFounders => "Os fundadores da JKA",
+        MasterEra.International => "A expansão pelo mundo",
+        _ => era.ToString(),
+    };
+
+    public static string EraDescription(MasterEra era) => era switch
+    {
+        MasterEra.Okinawa => "Século XIX. A linha de Shuri, de onde vêm as katas e os princípios que Funakoshi levou ao Japão.",
+        MasterEra.Foundation => "Funakoshi leva o karatê a Tóquio e, com o filho Yoshitaka, dá ao Shotokan a forma que conhecemos.",
+        MasterEra.JkaFounders => "Alunos de Funakoshi que organizaram o ensino depois da guerra, cada um à sua maneira.",
+        MasterEra.International => "Instrutores formados no Japão que levaram o Shotokan às Américas, à Europa e à Ásia.",
+        _ => string.Empty,
+    };
+
+    public static string EraKanji(MasterEra era) => era switch
+    {
+        MasterEra.Okinawa => "沖縄",
+        MasterEra.Foundation => "創始",
+        MasterEra.JkaFounders => "協会",
+        MasterEra.International => "世界",
+        _ => string.Empty,
+    };
+
+    public static string Era(HistoryEra era) => era switch
+    {
+        HistoryEra.Okinawa => "Okinawa",
+        HistoryEra.Japan => "Japão",
+        HistoryEra.Modern => "JKA e o mundo",
+        _ => era.ToString(),
+    };
+
+    public static string Lifespan(int? born, int? died) => (born, died) switch
+    {
+        (null, null) => "datas incertas",
+        (int b, null) => $"{b}–?",
+        (null, int d) => $"?–{d}",
+        (int b, int d) => $"{b}–{d}",
+    };
+
+    public static string PreceptSetName(PreceptSet set) => set switch
+    {
+        PreceptSet.DojoKun => "Dōjō Kun",
+        PreceptSet.NijuKun => "Shōtō Nijū Kun",
+        _ => set.ToString(),
+    };
+}

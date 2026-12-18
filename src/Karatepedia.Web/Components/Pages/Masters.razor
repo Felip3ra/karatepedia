@@ -1,0 +1,73 @@
+@page "/mestres"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Mestres e linhagem · Karatepedia</PageTitle>
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">師範</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">師範 · Shihan</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Mestres e linhagem</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            Da Okinawa do século XIX à expansão mundial: quem ensinou quem na história do Shotokan.
+            Cada verbete indica as fontes e registra quando elas discordam sobre datas.
+        </p>
+    </div>
+</section>
+
+<div class="container-page py-12">
+    @if (_masters is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <ol class="relative space-y-14">
+            @foreach (var group in _masters.GroupBy(m => m.Era))
+            {
+                <li class="relative">
+                    <div class="mb-6 flex items-center gap-4">
+                        <span class="kanji grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-shu-500 text-xl text-white shadow-lg shadow-shu-500/20">@Labels.EraKanji(group.Key)</span>
+                        <div>
+                            <h2 class="text-2xl font-semibold">@Labels.Era(group.Key)</h2>
+                            <p class="mt-1 max-w-2xl text-sm text-sumi-500 dark:text-sumi-300">@Labels.EraDescription(group.Key)</p>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-5 border-l-2 border-dashed border-shu-200 pl-6 sm:grid-cols-2 lg:grid-cols-3 dark:border-shu-500/30">
+                        @foreach (var m in group)
+                        {
+                            <a href="/mestres/@m.Slug" class="card card-hover group relative overflow-hidden p-6">
+                                <p class="font-mono text-xs text-shu-500">@Labels.Lifespan(m.BirthYear, m.DeathYear)</p>
+                                <h3 class="mt-1 text-xl font-semibold group-hover:text-shu-600">@m.Name.Romaji</h3>
+                                <p class="kanji text-sm text-sumi-400">@m.Name.Kanji</p>
+                                <p class="mt-3 text-sm font-medium text-sumi-700 dark:text-washi-200">@m.Role</p>
+                                @if (m.Teachers.Count > 0)
+                                {
+                                    <p class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-sumi-400">Aprendeu com</p>
+                                    <div class="mt-1.5 flex flex-wrap gap-1.5">
+                                        @foreach (var t in m.Teachers)
+                                        {
+                                            <span class="chip !py-0.5 text-xs @(t.Slug is null ? "opacity-70" : "")">@t.Name</span>
+                                        }
+                                    </div>
+                                }
+                            </a>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<MasterSummaryDto>? _masters;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListMastersQuery());
+        _masters = result.IsSuccess ? result.Value : [];
+    }
+}

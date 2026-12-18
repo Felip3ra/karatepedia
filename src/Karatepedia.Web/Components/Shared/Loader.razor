@@ -1,0 +1,42 @@
+@* Loading customizável: a variante, a cor, a velocidade e o texto vêm das configurações do usuário (ver /configuracoes). *@
+<div class="kp-loader @SizeClass @Class" role="status" aria-live="polite">
+    <div class="kp-loader__art" aria-hidden="true">
+        <div class="kp-v kp-v-enso">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <filter id="kp-brush"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" /></filter>
+                </defs>
+                <circle cx="50" cy="50" r="40" />
+            </svg>
+        </div>
+        <div class="kp-v kp-v-obi"><span></span></div>
+        <div class="kp-v kp-v-kanji"><span>空手</span></div>
+        <div class="kp-v kp-v-count"><span>一</span><span>二</span><span>三</span></div>
+        <div class="kp-v kp-v-pulse"><span></span><span></span></div>
+    </div>
+    @if (Message is not null)
+    {
+        <p class="text-sm font-medium tracking-wide" style="color: color-mix(in oklab, var(--kp-loader-color) 55%, #6b6257)">@Message</p>
+    }
+    else
+    {
+        <p class="kp-loader__text"></p>
+    }
+    <span class="sr-only">Carregando</span>
+</div>
+
+@code {
+    [Parameter] public LoaderSize Size { get; set; } = LoaderSize.Medium;
+
+    /// <summary>Texto fixo opcional; se omitido, usa o texto configurado pelo usuário.</summary>
+    [Parameter] public string? Message { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+
+    private string SizeClass => Size switch
+    {
+        LoaderSize.Small => "kp-loader--sm",
+        LoaderSize.Large => "kp-loader--lg",
+        _ => "kp-loader--md",
+    };
+}

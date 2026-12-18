@@ -1,0 +1,138 @@
+@page "/tecnicas/{Slug}"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+@if (_loading)
+{
+    <PageLoading />
+}
+else if (_t is null)
+{
+    <PageTitle>Técnica não encontrada · Karatepedia</PageTitle>
+    <ErrorState Kanji="技" Title="Técnica não encontrada" Message="Essa técnica ainda não está no catálogo." BackHref="/tecnicas" BackLabel="Ver todas as técnicas" />
+}
+else
+{
+    <PageTitle>@_t.Name.Romaji (@_t.Name.Kanji) · Karatepedia</PageTitle>
+
+    <div class="container-page py-12">
+        <nav class="text-sm text-sumi-400" aria-label="Trilha">
+            <a href="/tecnicas" class="hover:text-shu-600">Técnicas</a> <span class="mx-1">/</span>
+            <a href="/tecnicas?categoria=@_t.Category.ToString().ToLowerInvariant()" class="hover:text-shu-600">@Labels.Category(_t.Category)</a>
+        </nav>
+
+        <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_20rem]">
+            <div>
+                <div class="flex flex-wrap items-end gap-x-5 gap-y-1">
+                    <h1 class="text-4xl font-bold sm:text-5xl">@_t.Name.Romaji</h1>
+                    <span class="kanji pb-1 text-3xl text-shu-500">@_t.Name.Kanji</span>
+                </div>
+                <p class="mt-2 text-lg italic text-sumi-500 dark:text-sumi-300">@_t.Name.Translation</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@Labels.Category(_t.Category)</span>
+                    <ReviewBadge Status="_t.ReviewStatus" />
+                </div>
+                <p class="mt-6 text-lg leading-relaxed text-sumi-700 dark:text-washi-200">@_t.Summary</p>
+
+                <section class="mt-10">
+                    <h2 class="section-title !text-2xl">Como executar</h2>
+                    <ol class="mt-5 space-y-4">
+                        @for (var i = 0; i < _t.ExecutionSteps.Count; i++)
+                        {
+                            <li class="flex gap-4">
+                                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-shu-500 text-sm font-bold text-white">@(i + 1)</span>
+                                <p class="pt-1 leading-relaxed text-sumi-700 dark:text-washi-200">@_t.ExecutionSteps[i]</p>
+                            </li>
+                        }
+                    </ol>
+                </section>
+
+                @if (_t.CommonErrors.Count > 0)
+                {
+                    <section class="mt-10">
+                        <h2 class="section-title !text-2xl">Erros comuns</h2>
+                        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+                            @foreach (var e in _t.CommonErrors)
+                            {
+                                <li class="flex gap-3 rounded-xl border border-shu-100 bg-shu-50/50 p-4 text-sm dark:border-shu-500/20 dark:bg-shu-500/5">
+                                    <span class="text-shu-500">✕</span>
+                                    <span class="text-sumi-700 dark:text-washi-200">@e</span>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+                }
+
+                @if (_t.StyleNote is not null)
+                {
+                    <aside class="mt-8 rounded-2xl border-l-4 border-kin-400 bg-kin-300/15 p-5 text-sm leading-relaxed text-sumi-700 dark:text-washi-200">
+                        <p class="font-semibold">Nota sobre variações</p>
+                        <p class="mt-1">@_t.StyleNote</p>
+                    </aside>
+                }
+
+                <div class="mt-10"><CitationList Citations="_t.Citations" Status="_t.ReviewStatus" /></div>
+            </div>
+
+            <aside class="space-y-4">
+                @if (_t.ContactSurface is not null)
+                {
+                    <div class="card p-5">
+                        <p class="eyebrow">Superfície de contato</p>
+                        <p class="mt-2 font-medium">@_t.ContactSurface</p>
+                    </div>
+                }
+                <div class="card p-5">
+                    <p class="eyebrow">Aparece nas katas</p>
+                    @if (_t.UsedInKatas.Count == 0)
+                    {
+                        <p class="mt-2 text-sm text-sumi-400">Nenhuma kata com passo a passo cadastrado usa esta técnica ainda.</p>
+                    }
+                    else
+                    {
+                        <ul class="mt-3 space-y-2">
+                            @foreach (var k in _t.UsedInKatas)
+                            {
+                                <li class="flex items-center justify-between text-sm">
+                                    <a href="/katas/@k.Slug" class="link">@k.Title</a>
+                                    <span class="text-xs text-sumi-400">@k.Occurrences×</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+                <div class="card p-5">
+                    <p class="eyebrow">Treine no kihon</p>
+                    @if (_t.UsedInKihon.Count == 0)
+                    {
+                        <p class="mt-2 text-sm text-sumi-400">Ainda não há sequência de kihon com esta técnica.</p>
+                    }
+                    else
+                    {
+                        <ul class="mt-3 space-y-2">
+                            @foreach (var k in _t.UsedInKihon)
+                            {
+                                <li class="text-sm"><a href="/kihon#@k.Slug" class="link">@k.Title</a></li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </aside>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private TechniqueDetailsDto? _t;
+    private bool _loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        var result = await Mediator.Send(new GetTechniqueBySlugQuery(Slug));
+        _t = result.IsSuccess ? result.Value : null;
+        _loading = false;
+    }
+}

@@ -1,0 +1,112 @@
+@page "/mestres/{Slug}"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+@if (_loading)
+{
+    <PageLoading />
+}
+else if (_master is null)
+{
+    <PageTitle>Mestre não encontrado · Karatepedia</PageTitle>
+    <ErrorState Kanji="師" Title="Mestre não encontrado" Message="Não encontramos esse mestre. Veja a linhagem completa do Shotokan." BackHref="/mestres" BackLabel="Ver todos os mestres" />
+}
+else
+{
+    <PageTitle>@_master.Name.Romaji (@_master.Name.Kanji) · Karatepedia</PageTitle>
+
+    <section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+        <div class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-serif text-[12rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">@_master.Name.Kanji</div>
+        <div class="container-page relative py-12">
+            <nav class="text-sm text-sumi-400" aria-label="Trilha">
+                <a href="/mestres" class="hover:text-shu-600">Mestres</a> <span class="mx-1">/</span>
+                <span>@Labels.Era(_master.Era)</span>
+            </nav>
+            <div class="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
+                <h1 class="text-4xl font-bold sm:text-5xl">@_master.Name.Romaji</h1>
+                <span class="kanji pb-1 text-3xl text-shu-500">@_master.Name.Kanji</span>
+            </div>
+            <p class="mt-3 text-lg font-medium text-sumi-600 dark:text-washi-200">@_master.Role</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+                <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">@Labels.Lifespan(_master.BirthYear, _master.DeathYear)</span>
+                <span class="badge bg-washi-100 text-sumi-700 dark:bg-sumi-800 dark:text-washi-200">Nascimento: @_master.Birthplace</span>
+                <ReviewBadge Status="_master.ReviewStatus" />
+            </div>
+            <p class="mt-6 max-w-3xl leading-relaxed text-sumi-600 dark:text-washi-200">@_master.Summary</p>
+            @if (_master.DateNote is not null)
+            {
+                <p class="mt-4 max-w-3xl rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                    <strong>Sobre as datas:</strong> @_master.DateNote
+                </p>
+            }
+        </div>
+    </section>
+
+    <div class="container-page mt-10 grid gap-8 lg:grid-cols-[1fr_20rem]">
+        <div class="space-y-8">
+            @if (_master.Highlights.Count > 0)
+            {
+                <section class="card p-6">
+                    <h2 class="text-lg font-semibold">Contribuições</h2>
+                    <ul class="mt-4 space-y-3">
+                        @foreach (var h in _master.Highlights)
+                        {
+                            <li class="flex gap-3 text-sumi-600 dark:text-washi-200"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-shu-500"></span>@h</li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            @if (_master.Events.Count > 0)
+            {
+                <section class="card p-6">
+                    <div class="flex items-center justify-between gap-4">
+                        <h2 class="text-lg font-semibold">Na linha do tempo</h2>
+                        <a href="/historia" class="text-xs font-medium text-sumi-400 hover:text-shu-600">Ver a história completa →</a>
+                    </div>
+                    <ol class="mt-4 space-y-4 border-l-2 border-shu-200 pl-5 dark:border-shu-500/30">
+                        @foreach (var e in _master.Events)
+                        {
+                            <li class="relative">
+                                <span class="absolute -left-[1.6rem] top-1.5 h-3 w-3 rounded-full border-2 border-shu-500 bg-washi-50 dark:bg-sumi-950"></span>
+                                <p class="font-mono text-xs text-shu-500">@e.DateLabel</p>
+                                <p class="font-semibold">@e.Title</p>
+                                <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">@e.Description</p>
+                            </li>
+                        }
+                    </ol>
+                </section>
+            }
+
+            <CitationList Citations="_master.Citations" Status="_master.ReviewStatus" />
+        </div>
+
+        <aside class="card h-fit p-6 lg:sticky lg:top-24" aria-label="Linhagem">
+            <h2 class="text-lg font-semibold">Linhagem</h2>
+            <p class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-sumi-400">Aprendeu com</p>
+            <PersonList People="_master.Teachers" Empty="Sem registro nas fontes consultadas." />
+            <div class="my-4 flex items-center gap-3">
+                <span class="h-px flex-1 bg-washi-200 dark:bg-sumi-800"></span>
+                <span class="rounded-full bg-shu-500 px-3 py-1 text-sm font-semibold text-white">@_master.Name.Romaji</span>
+                <span class="h-px flex-1 bg-washi-200 dark:bg-sumi-800"></span>
+            </div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sumi-400">Ensinou</p>
+            <PersonList People="_master.Students" Empty="Nenhum aluno com verbete nesta enciclopédia." />
+        </aside>
+    </div>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private MasterDetailsDto? _master;
+    private bool _loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        var result = await Mediator.Send(new GetMasterBySlugQuery(Slug));
+        _master = result.IsSuccess ? result.Value : null;
+        _loading = false;
+    }
+}

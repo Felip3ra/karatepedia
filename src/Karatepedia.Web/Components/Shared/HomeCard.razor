@@ -1,0 +1,18 @@
+<a href="@Href" class="card card-hover group relative flex flex-col overflow-hidden p-6">
+    <span class="kanji pointer-events-none absolute -right-2 -top-3 select-none text-7xl text-sumi-900/[0.04] transition group-hover:text-shu-500/10 dark:text-white/[0.04]">@Kanji</span>
+    <span class="kanji grid h-12 w-12 place-items-center rounded-xl bg-shu-50 text-xl text-shu-600 dark:bg-shu-500/10 dark:text-shu-400">@Kanji[..1]</span>
+    <h3 class="mt-5 text-xl font-semibold">@Title</h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@Text</p>
+    <p class="mt-5 text-sm font-semibold text-shu-600 dark:text-shu-400">
+        @Count @Unit <span class="inline-block transition group-hover:translate-x-1">→</span>
+    </p>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    [Parameter, EditorRequired] public string Kanji { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public object? Count { get; set; }
+    [Parameter] public string Unit { get; set; } = "";
+}

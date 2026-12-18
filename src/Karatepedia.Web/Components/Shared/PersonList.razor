@@ -1,0 +1,29 @@
+@* Lista de pessoas: quem tem verbete vira link, quem não tem aparece só pelo nome. *@
+@if (People.Count == 0)
+{
+    <p class="mt-2 text-sm text-sumi-400">@Empty</p>
+}
+else
+{
+    <ul class="mt-2 space-y-1.5">
+        @foreach (var p in People)
+        {
+            <li>
+                @if (p.Slug is null)
+                {
+                    <span class="text-sm text-sumi-500 dark:text-sumi-300">@p.Name</span>
+                }
+                else
+                {
+                    <a href="/mestres/@p.Slug" class="text-sm font-medium text-sumi-800 hover:text-shu-600 dark:text-washi-100">@p.Name →</a>
+                }
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<PersonRefDto> People { get; set; } = [];
+
+    [Parameter] public string Empty { get; set; } = "—";
+}

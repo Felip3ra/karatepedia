@@ -1,0 +1,74 @@
+@page "/katas"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Katas do Shotokan · Karatepedia</PageTitle>
+
+<div class="container-page py-14">
+    <p class="eyebrow">型 · Kata</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Katas do Shotokan</h1>
+    <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+        As 26 katas da Japan Karate Association, em ordem de aprendizado. Katas com o selo <strong>passo a passo</strong> têm embusen interativo e modo treino.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+        <a href="/katas" class="chip @(SelectedGroup is null ? "chip-active" : "")">Todas</a>
+        @foreach (var g in Enum.GetValues<KataGroup>())
+        {
+            <a href="/katas?grupo=@Labels.GroupSlug(g)" class="chip @(SelectedGroup == g ? "chip-active" : "")">@Labels.Group(g)</a>
+        }
+    </div>
+
+    @if (_katas is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        @foreach (var group in _katas.GroupBy(k => k.Group))
+        {
+            <section class="mt-12">
+                <div class="flex items-baseline gap-3">
+                    <h2 class="section-title">@Labels.Group(group.Key)</h2>
+                    <span class="text-sm text-sumi-400">@group.Count() katas</span>
+                </div>
+                <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">@Labels.GroupDescription(group.Key)</p>
+                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach (var kata in group)
+                    {
+                        <a href="/katas/@kata.Slug" class="card card-hover group relative flex flex-col overflow-hidden p-5">
+                            <span class="absolute right-4 top-4 font-mono text-xs text-sumi-300">@kata.LearningOrder.ToString("00")</span>
+                            <span class="kanji text-3xl text-sumi-800 transition group-hover:text-shu-600 dark:text-washi-100">@kata.Kanji</span>
+                            <h3 class="mt-3 text-lg font-semibold">@kata.Romaji</h3>
+                            <p class="text-sm text-sumi-500 dark:text-sumi-300">@kata.Meaning</p>
+                            <div class="mt-4 flex flex-wrap items-center gap-2">
+                                <span class="badge bg-washi-100 text-sumi-600 dark:bg-sumi-800 dark:text-washi-200">@kata.MovementCount movimentos</span>
+                                @if (kata.HasStepByStep)
+                                {
+                                    <span class="badge bg-shu-500 text-white">▶ passo a passo</span>
+                                }
+                                <ReviewBadge Status="kata.ReviewStatus" Compact />
+                            </div>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "grupo")] public string? Grupo { get; set; }
+
+    private IReadOnlyList<KataSummaryDto>? _katas;
+
+    private KataGroup? SelectedGroup =>
+        Enum.GetValues<KataGroup>().Cast<KataGroup?>().FirstOrDefault(g => Labels.GroupSlug(g!.Value) == Grupo?.ToLowerInvariant());
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _katas = null;
+        var result = await Mediator.Send(new ListKatasQuery(SelectedGroup));
+        _katas = result.IsSuccess ? result.Value : [];
+    }
+}

@@ -1,0 +1,91 @@
+@page "/graduacao"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>Graduação · Karatepedia</PageTitle>
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">段級</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">段級 · Dan-kyū</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Graduação</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            O que é exigido em cada exame, por organização. Os kyū vão do 10º ao 1º (faixas coloridas) e os dan, do 1º ao 10º (faixa preta).
+        </p>
+        <p class="mt-6 max-w-2xl rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+            <strong>E as cores das faixas?</strong> A sede da JKA não define cores para os kyū: elas variam por país, federação e até por dojo.
+            Por isso não as mostramos aqui. Confira a tabela da sua federação e siga sempre o programa do seu dojo.
+        </p>
+    </div>
+</section>
+
+<div class="container-page space-y-14 py-12">
+    @if (_syllabi is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        @foreach (var s in _syllabi)
+        {
+            <section>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="section-title">@s.Organization</h2>
+                    <ReviewBadge Status="s.ReviewStatus" />
+                </div>
+
+                <div class="card mt-6 overflow-hidden">
+                    <div class="hidden grid-cols-[9rem_1fr_12rem] gap-4 border-b border-washi-200 bg-washi-100/60 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-sumi-400 md:grid dark:border-sumi-800 dark:bg-sumi-900/60">
+                        <span>Graduação</span><span>Kata</span><span>Kumite</span>
+                    </div>
+                    <ol class="divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var r in s.Ranks)
+                        {
+                            <li class="grid gap-3 px-6 py-4 md:grid-cols-[9rem_1fr_12rem] md:items-center md:gap-4">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="h-3 w-8 rounded-full @(r.IsDan ? "bg-sumi-900 ring-1 ring-sumi-600 dark:bg-black" : "bg-washi-200 ring-1 ring-washi-300 dark:bg-sumi-700 dark:ring-sumi-600")"></span>
+                                    <span class="font-semibold">@r.Rank</span>
+                                </span>
+                                <div>
+                                    @if (r.Katas.Count > 0)
+                                    {
+                                        <div class="flex flex-wrap gap-1.5">
+                                            @foreach (var k in r.Katas)
+                                            {
+                                                @if (k.Slug is null)
+                                                {
+                                                    <span class="chip !py-0.5 text-xs" title="Ainda sem verbete">@k.Name</span>
+                                                }
+                                                else
+                                                {
+                                                    <a href="/katas/@k.Slug" class="chip !py-0.5 text-xs hover:!border-shu-300 hover:!text-shu-600">@k.Name</a>
+                                                }
+                                            }
+                                        </div>
+                                    }
+                                    @if (r.Notes is not null)
+                                    {
+                                        <p class="@(r.Katas.Count > 0 ? "mt-1.5" : "") text-sm text-sumi-500 dark:text-sumi-300">@r.Notes</p>
+                                    }
+                                </div>
+                                <span class="text-sm text-sumi-600 dark:text-washi-200">@(r.Kumite ?? "—")</span>
+                            </li>
+                        }
+                    </ol>
+                </div>
+
+                <div class="mt-8"><CitationList Citations="s.Citations" Status="s.ReviewStatus" /></div>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    private IReadOnlyList<GradingSyllabusDto>? _syllabi;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListGradingSyllabiQuery());
+        _syllabi = result.IsSuccess ? result.Value : [];
+    }
+}

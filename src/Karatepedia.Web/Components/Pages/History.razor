@@ -1,0 +1,81 @@
+@page "/historia"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<PageTitle>História do Shotokan · Karatepedia</PageTitle>
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">歴史</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">歴史 · Rekishi</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">A história do Shotokan</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            De Shuri a Tóquio, e de Tóquio aos Jogos Olímpicos. Quando as fontes discordam sobre uma data, a divergência aparece no próprio marco.
+        </p>
+        @if (_events is { Count: > 0 })
+        {
+            <nav class="mt-8 flex flex-wrap gap-2" aria-label="Períodos">
+                @foreach (var era in _events.Select(e => e.Era).Distinct())
+                {
+                    <a href="/historia#@era.ToString().ToLowerInvariant()" class="chip">@Labels.Era(era)</a>
+                }
+            </nav>
+        }
+    </div>
+</section>
+
+<div class="container-page py-12">
+    @if (_events is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="mx-auto max-w-3xl">
+            @foreach (var group in _events.GroupBy(e => e.Era))
+            {
+                <section id="@group.Key.ToString().ToLowerInvariant()" class="scroll-mt-24 pb-6">
+                    <h2 class="section-title mb-6">@Labels.Era(group.Key)</h2>
+                    <ol class="relative border-l-2 border-shu-200 dark:border-shu-500/30">
+                        @foreach (var e in group)
+                        {
+                            <li class="relative mb-8 pl-8">
+                                <span class="absolute -left-[0.55rem] top-1.5 h-4 w-4 rounded-full border-[3px] border-shu-500 bg-washi-50 dark:bg-sumi-950"></span>
+                                <p class="font-mono text-sm font-semibold text-shu-600 dark:text-shu-400">@e.DateLabel</p>
+                                <article class="card mt-2 p-5">
+                                    <h3 class="text-lg font-semibold">@e.Title</h3>
+                                    <p class="mt-2 leading-relaxed text-sumi-600 dark:text-washi-200">@e.Description</p>
+                                    @if (e.Note is not null)
+                                    {
+                                        <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">Divergência entre fontes: @e.Note</p>
+                                    }
+                                    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-sumi-400">
+                                        @if (e.Master is { Slug: not null } m)
+                                        {
+                                            <a href="/mestres/@m.Slug" class="font-medium text-sumi-600 hover:text-shu-600 dark:text-washi-200">@m.Name →</a>
+                                        }
+                                        <span>Fontes: @string.Join("; ", e.Citations.Select(c => c.Author))</span>
+                                    </div>
+                                </article>
+                            </li>
+                        }
+                    </ol>
+                </section>
+            }
+
+            <CitationList Citations="_citations" Status="ReviewStatus.PendingReview" />
+        </div>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<HistoryEventDto>? _events;
+    private IReadOnlyList<CitationDto> _citations = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListHistoryQuery());
+        _events = result.IsSuccess ? result.Value : [];
+        _citations = _events.SelectMany(e => e.Citations).DistinctBy(c => c.SourceId).OrderBy(c => c.Reliability).ToList();
+    }
+}

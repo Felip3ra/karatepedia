@@ -1,0 +1,174 @@
+@implements IAsyncDisposable
+@* Estudo interativo da kata: embusen + passo a passo + modo treino com contagem em japonês. *@
+
+<div class="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+    <div class="card relative overflow-hidden p-4">
+        <div class="flex items-center justify-between px-2 pb-2">
+            <p class="eyebrow">Embusen</p>
+            <p class="text-xs text-sumi-400">Clique nos pontos para navegar</p>
+        </div>
+        <div class="aspect-square w-full">
+            <EmbusenDiagram Movements="Kata.Movements" Current="_current" OnSelect="GoTo" />
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+        @* Movimento atual em destaque *@
+        <div class="card relative overflow-hidden p-6">
+            <div class="pointer-events-none absolute -right-4 -top-6 select-none font-serif text-[9rem] font-bold leading-none text-shu-500/5">
+                @(_current == 0 ? "礼" : _current.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            </div>
+            @if (_current == 0)
+            {
+                <p class="eyebrow">Início</p>
+                <h3 class="mt-2 text-3xl font-semibold">Yōi</h3>
+                <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">
+                    Posição de prontidão em hachiji-dachi, de frente para o shōmen. Faça o rei e anuncie a kata: <strong class="text-sumi-800 dark:text-washi-100">@Kata.Name.Romaji</strong>.
+                </p>
+            }
+            else if (CurrentMovement is { } m)
+            {
+                <div class="flex items-center gap-3">
+                    <span class="eyebrow">Movimento @m.Number de @Kata.Movements.Count</span>
+                    <span class="font-serif text-sm italic text-sumi-400">@Labels.JapaneseCount(m.Number)</span>
+                    @if (m.IsKiai)
+                    {
+                        <span class="badge animate-pulse bg-shu-500 text-white">KIAI!</span>
+                    }
+                </div>
+                <h3 class="mt-3 text-3xl font-semibold">
+                    <a href="/tecnicas/@m.Technique.Slug" class="hover:text-shu-600">@m.Technique.Romaji</a>
+                    <span class="kanji ml-2 text-xl text-sumi-400">@m.Technique.Kanji</span>
+                </h3>
+                <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                    <div class="rounded-xl bg-washi-100/70 p-3 dark:bg-sumi-800/60">
+                        <dt class="text-xs text-sumi-400">Base</dt>
+                        <dd class="mt-0.5 font-medium"><a href="/tecnicas/@m.Stance.Slug" class="hover:text-shu-600">@m.Stance.Romaji</a></dd>
+                    </div>
+                    <div class="rounded-xl bg-washi-100/70 p-3 dark:bg-sumi-800/60">
+                        <dt class="text-xs text-sumi-400">Direção</dt>
+                        <dd class="mt-0.5 font-medium">@Labels.Facing(m.Facing)</dd>
+                    </div>
+                    <div class="rounded-xl bg-washi-100/70 p-3 dark:bg-sumi-800/60">
+                        <dt class="text-xs text-sumi-400">Lado</dt>
+                        <dd class="mt-0.5 font-medium">@Labels.Side(m.Side)</dd>
+                    </div>
+                    <div class="rounded-xl bg-washi-100/70 p-3 dark:bg-sumi-800/60">
+                        <dt class="text-xs text-sumi-400">Nível</dt>
+                        <dd class="mt-0.5 font-medium">@Labels.Level(m.Level)</dd>
+                    </div>
+                </dl>
+                @if (!string.IsNullOrWhiteSpace(m.Notes))
+                {
+                    <p class="mt-4 border-l-2 border-shu-400 pl-3 text-sm italic text-sumi-600 dark:text-washi-200">@m.Notes</p>
+                }
+            }
+        </div>
+
+        @* Controles *@
+        <div class="card flex flex-wrap items-center gap-2 p-3">
+            <button class="btn-ghost !px-3" @onclick="() => GoTo(0)" title="Voltar ao início" disabled="@(_current == 0)">⏮</button>
+            <button class="btn-ghost !px-3" @onclick="Previous" title="Anterior" disabled="@(_current == 0)">◀</button>
+            <button class="btn-primary min-w-28" @onclick="TogglePlay">@(_playing ? "❚❚ Pausar" : "▶ Treinar")</button>
+            <button class="btn-ghost !px-3" @onclick="Next" title="Próximo" disabled="@(_current >= Kata.Movements.Count)">▶</button>
+            <label class="ml-auto flex items-center gap-2 text-xs text-sumi-500">
+                Ritmo
+                <select class="input !w-auto !py-1.5" @bind="_intervalMs">
+                    <option value="4000">Lento (4s)</option>
+                    <option value="2500">Normal (2,5s)</option>
+                    <option value="1500">Rápido (1,5s)</option>
+                </select>
+            </label>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-washi-200 dark:bg-sumi-800">
+                <div class="h-full rounded-full bg-shu-500 transition-all duration-500" style="width:@(Progress.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+            </div>
+        </div>
+
+        @* Lista de movimentos *@
+        <ol class="card max-h-80 divide-y divide-washi-200 overflow-y-auto dark:divide-sumi-800">
+            @foreach (var mv in Kata.Movements)
+            {
+                var active = mv.Number == _current;
+                <li>
+                    <button type="button" @onclick="() => GoTo(mv.Number)"
+                            class="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition @(active ? "bg-shu-50 dark:bg-shu-500/10" : "hover:bg-washi-100/60 dark:hover:bg-sumi-800/50")">
+                        <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold @(active ? "bg-shu-500 text-white" : mv.Number < _current ? "bg-shu-100 text-shu-700 dark:bg-shu-500/20 dark:text-shu-300" : "bg-washi-100 text-sumi-500 dark:bg-sumi-800")">@mv.Number</span>
+                        <span class="flex-1">
+                            <span class="font-medium">@mv.Technique.Romaji</span>
+                            <span class="text-sumi-400"> · @mv.Stance.Romaji · @Labels.Facing(mv.Facing)</span>
+                        </span>
+                        @if (mv.IsKiai)
+                        {
+                            <span class="badge bg-shu-100 text-shu-700 dark:bg-shu-500/20 dark:text-shu-300">kiai</span>
+                        }
+                    </button>
+                </li>
+            }
+        </ol>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public KataDetailsDto Kata { get; set; } = default!;
+
+    private int _current;
+    private bool _playing;
+    private int _intervalMs = 2500;
+    private CancellationTokenSource? _cts;
+
+    private KataMovementDto? CurrentMovement => Kata.Movements.FirstOrDefault(m => m.Number == _current);
+
+    private double Progress => Kata.Movements.Count == 0 ? 0 : 100.0 * _current / Kata.Movements.Count;
+
+    private void GoTo(int number) => _current = Math.Clamp(number, 0, Kata.Movements.Count);
+
+    private void Next() => GoTo(_current + 1);
+
+    private void Previous() => GoTo(_current - 1);
+
+    private async Task TogglePlay()
+    {
+        if (_playing)
+        {
+            Stop();
+            return;
+        }
+
+        _playing = true;
+        if (_current >= Kata.Movements.Count)
+        {
+            _current = 0;
+        }
+
+        _cts = new CancellationTokenSource();
+        var token = _cts.Token;
+        try
+        {
+            while (!token.IsCancellationRequested && _current < Kata.Movements.Count)
+            {
+                await Task.Delay(_intervalMs, token);
+                _current++;
+                StateHasChanged();
+            }
+        }
+        catch (TaskCanceledException)
+        {
+        }
+
+        _playing = false;
+        StateHasChanged();
+    }
+
+    private void Stop()
+    {
+        _cts?.Cancel();
+        _playing = false;
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

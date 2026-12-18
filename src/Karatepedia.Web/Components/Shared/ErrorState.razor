@@ -1,0 +1,14 @@
+<div class="container-page py-24 text-center">
+    <p class="kanji text-6xl text-shu-500/80">@Kanji</p>
+    <h1 class="mt-6 text-3xl font-semibold">@Title</h1>
+    <p class="mx-auto mt-3 max-w-md text-sumi-500 dark:text-sumi-300">@Message</p>
+    <a href="@BackHref" class="btn-primary mt-8">@BackLabel</a>
+</div>
+
+@code {
+    [Parameter] public string Kanji { get; set; } = "迷";
+    [Parameter] public string Title { get; set; } = "Página não encontrada";
+    [Parameter] public string Message { get; set; } = "O caminho que você procurou não existe, ou ainda está sendo escrito.";
+    [Parameter] public string BackHref { get; set; } = "/";
+    [Parameter] public string BackLabel { get; set; } = "Voltar ao início";
+}

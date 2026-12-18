@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@source "../Components";
+@source "../wwwroot/js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   Design system Karatepedia
+   Inspiração: papel washi, tinta sumi, laca vermelha (shu) e ouro (kin).
+   ============================================================ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif JP", ui-serif, Georgia, serif;
+
+  --color-washi-50: #fcfaf5;
+  --color-washi-100: #f7f2e8;
+  --color-washi-200: #ede4d1;
+  --color-washi-300: #dfd2b8;
+
+  --color-sumi-50: #f4f2ef;
+  --color-sumi-200: #c9c2b8;
+  --color-sumi-300: #a89f93;
+  --color-sumi-400: #8a8073;
+  --color-sumi-500: #6b6257;
+  --color-sumi-600: #514940;
+  --color-sumi-700: #3a342d;
+  --color-sumi-800: #26221d;
+  --color-sumi-900: #191612;
+  --color-sumi-950: #100e0b;
+
+  --color-shu-50: #fdf1ee;
+  --color-shu-100: #fadcd5;
+  --color-shu-200: #f5b8aa;
+  --color-shu-300: #ec8f7a;
+  --color-shu-400: #e2654c;
+  --color-shu-500: #cf4430;
+  --color-shu-600: #b13424;
+  --color-shu-700: #8e2a1d;
+
+  --color-kin-300: #e3c77d;
+  --color-kin-400: #cfa94f;
+  --color-kin-500: #b38a32;
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer base {
+  html {
+    @apply bg-washi-50 text-sumi-800 antialiased;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    @apply bg-sumi-950 text-washi-100;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden font-sans;
+    /* Textura sutil de papel */
+    background-image:
+      radial-gradient(circle at 15% 10%, rgb(207 68 48 / 0.05), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgb(207 169 79 / 0.06), transparent 35%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    @apply font-serif tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-shu-500 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-shu-500;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-washi-200 bg-white/70 shadow-sm backdrop-blur-sm transition
+      dark:border-sumi-800 dark:bg-sumi-900/70;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-shu-400/50 hover:shadow-lg hover:shadow-shu-500/5
+      dark:hover:border-shu-500/40;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-washi-300 bg-white/60 px-3.5 py-1.5 text-sm font-medium text-sumi-600 transition
+      hover:border-shu-400 hover:text-shu-600
+      dark:border-sumi-700 dark:bg-sumi-900/60 dark:text-washi-200 dark:hover:border-shu-500 dark:hover:text-shu-400;
+  }
+
+  .chip-active {
+    @apply border-shu-500 bg-shu-500 text-white hover:text-white dark:border-shu-500 dark:bg-shu-600 dark:text-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .btn-primary {
+    @apply btn bg-shu-500 text-white shadow-md shadow-shu-500/20 hover:bg-shu-600 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-washi-300 bg-white/60 text-sumi-700 hover:border-sumi-400 hover:bg-white
+      dark:border-sumi-700 dark:bg-sumi-900/60 dark:text-washi-100 dark:hover:border-sumi-500 dark:hover:bg-sumi-800;
+  }
+
+  .kanji {
+    @apply font-serif font-semibold;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold text-sumi-900 sm:text-3xl dark:text-washi-50;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-shu-600 dark:text-shu-400;
+  }
+
+  .prose-kp p {
+    @apply leading-relaxed text-sumi-600 dark:text-washi-200;
+  }
+
+  .link {
+    @apply font-medium text-shu-600 underline decoration-shu-300 underline-offset-4 transition hover:decoration-shu-600
+      dark:text-shu-400 dark:decoration-shu-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-washi-300 bg-white/80 px-3.5 py-2.5 text-sm text-sumi-800 shadow-inner shadow-washi-100 outline-none transition
+      focus:border-shu-400 focus:ring-4 focus:ring-shu-500/10
+      dark:border-sumi-700 dark:bg-sumi-900 dark:text-washi-100 dark:shadow-none;
+  }
+}
+
+/* ============================================================
+   LOADING CUSTOMIZÁVEL
+   Variante, cor, velocidade e texto vêm das configurações do usuário,
+   aplicadas no <html> (data-loader e variáveis CSS) por karatepedia.js.
+   ============================================================ */
+:root {
+  --kp-loader-color: #cf4430;
+  --kp-loader-speed: 1.6s;
+  --kp-loader-text: "Carregando…";
+}
+
+.kp-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: var(--kp-loader-color);
+}
+
+.kp-loader__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--kp-loader-size, 4rem);
+  height: var(--kp-loader-size, 4rem);
+}
+
+.kp-loader--sm { --kp-loader-size: 2.25rem; }
+.kp-loader--md { --kp-loader-size: 4rem; }
+.kp-loader--lg { --kp-loader-size: 7rem; }
+
+.kp-loader__text::before {
+  content: var(--kp-loader-text);
+}
+
+.kp-loader__text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: color-mix(in oklab, var(--kp-loader-color) 55%, #6b6257);
+}
+
+.kp-loader--sm .kp-loader__text { display: none; }
+
+/* Cada variante fica oculta, e só a escolhida aparece */
+.kp-v { display: none; }
+html:not([data-loader]) .kp-v-enso,
+html[data-loader="enso"] .kp-v-enso,
+html[data-loader="obi"] .kp-v-obi,
+html[data-loader="kanji"] .kp-v-kanji,
+html[data-loader="count"] .kp-v-count,
+html[data-loader="pulse"] .kp-v-pulse { display: grid; }
+
+/* --- Variante 1: Ensō (círculo zen pintado a pincel) --- */
+.kp-v-enso { width: 100%; height: 100%; place-items: center; }
+.kp-v-enso svg { width: 100%; height: 100%; overflow: visible; }
+.kp-v-enso circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+  transform-origin: 50% 50%;
+  transform: rotate(-100deg);
+  animation: kp-enso var(--kp-loader-speed) cubic-bezier(.65, 0, .35, 1) infinite;
+  filter: url(#kp-brush);
+}
+@keyframes kp-enso {
+  0% { stroke-dashoffset: 251; opacity: 1; }
+  60% { stroke-dashoffset: 22; opacity: 1; }
+  85% { stroke-dashoffset: 22; opacity: 0; }
+  100% { stroke-dashoffset: 251; opacity: 0; }
+}
+
+/* --- Variante 2: Obi (faixa girando) --- */
+.kp-v-obi { width: 100%; height: 100%; place-items: center; }
+.kp-v-obi span {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: calc(var(--kp-loader-size, 4rem) * 0.12) solid color-mix(in oklab, currentColor 18%, transparent);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  animation: kp-spin calc(var(--kp-loader-speed) * 0.6) linear infinite;
+}
+@keyframes kp-spin { to { transform: rotate(360deg); } }
+
+/* --- Variante 3: Kanji 空手 em tinta --- */
+.kp-v-kanji span {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--kp-loader-size, 4rem) * 0.42);
+  line-height: 1;
+  animation: kp-ink var(--kp-loader-speed) ease-in-out infinite;
+}
+@keyframes kp-ink {
+  0%, 100% { opacity: 0.25; letter-spacing: 0.02em; filter: blur(1.5px); }
+  50% { opacity: 1; letter-spacing: 0.12em; filter: blur(0); }
+}
+
+/* --- Variante 4: Contagem 一 二 三 (ichi, ni, san) --- */
+.kp-v-count { grid-auto-flow: column; gap: calc(var(--kp-loader-size, 4rem) * 0.08); }
+.kp-v-count span {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--kp-loader-size, 4rem) * 0.34);
+  opacity: 0.15;
+  animation: kp-count var(--kp-loader-speed) ease-in-out infinite;
+}
+.kp-v-count span:nth-child(2) { animation-delay: calc(var(--kp-loader-speed) * 0.18); }
+.kp-v-count span:nth-child(3) { animation-delay: calc(var(--kp-loader-speed) * 0.36); }
+@keyframes kp-count {
+  0%, 60%, 100% { opacity: 0.15; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(-18%); }
+}
+
+/* --- Variante 5: Pulso (hinomaru) --- */
+.kp-v-pulse { width: 100%; height: 100%; place-items: center; }
+.kp-v-pulse span {
+  grid-area: 1 / 1;
+  width: 55%;
+  height: 55%;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: kp-pulse var(--kp-loader-speed) ease-out infinite;
+}
+.kp-v-pulse span:nth-child(2) { animation-delay: calc(var(--kp-loader-speed) * 0.5); }
+@keyframes kp-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-loader * { animation-duration: calc(var(--kp-loader-speed) * 3) !important; }
+}
+
+/* Tela de abertura (splash) */
+#kp-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-washi-50);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+html.dark #kp-splash { background: var(--color-sumi-950); }
+#kp-splash { visibility: visible; }
+#kp-splash.is-hidden { opacity: 0; visibility: hidden; }
+/* Enquanto a abertura não entra, esconde a página para não "piscar" */
+html.kp-splashing body { visibility: hidden; }
+
+/* Barra de progresso da navegação */
+#kp-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--kp-loader-color), color-mix(in oklab, var(--kp-loader-color) 40%, #cfa94f));
+  box-shadow: 0 0 10px var(--kp-loader-color);
+  opacity: 0;
+  transition: width 0.4s ease, opacity 0.3s ease;
+}
+#kp-progress.is-active { opacity: 1; width: 75%; transition: width 8s cubic-bezier(.1, .7, .1, 1), opacity 0.2s; }
+#kp-progress.is-done { opacity: 0; width: 100%; transition: width 0.2s ease, opacity 0.4s ease 0.2s; }
+
+/* Modal de reconexão do Blazor, usando o mesmo loader */
+#components-reconnect-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  place-items: center;
+  background: rgb(16 14 11 / 0.55);
+  backdrop-filter: blur(4px);
+}
+#components-reconnect-modal.components-reconnect-show,
+#components-reconnect-modal.components-reconnect-retrying,
+#components-reconnect-modal.components-reconnect-failed,
+#components-reconnect-modal.components-reconnect-rejected { display: grid; }
+#components-reconnect-modal .kp-reconnect-failed { display: none; }
+#components-reconnect-modal.components-reconnect-failed .kp-reconnect-failed,
+#components-reconnect-modal.components-reconnect-rejected .kp-reconnect-failed { display: block; }
+#components-reconnect-modal.components-reconnect-failed .kp-reconnect-trying,
+#components-reconnect-modal.components-reconnect-rejected .kp-reconnect-trying { display: none; }
+
+/* Roleta */
+.kp-wheel {
+  transition: transform 4.6s cubic-bezier(0.12, 0.7, 0.08, 1);
+  transform-origin: 50% 50%;
+}
+
+/* Prévia de uma variante específica (página de configurações) */
+.kp-preview .kp-v { display: none !important; }
+.kp-preview[data-p="enso"] .kp-v-enso,
+.kp-preview[data-p="obi"] .kp-v-obi,
+.kp-preview[data-p="kanji"] .kp-v-kanji,
+.kp-preview[data-p="count"] .kp-v-count,
+.kp-preview[data-p="pulse"] .kp-v-pulse { display: grid !important; }

@@ -1,0 +1,140 @@
+@using System.Globalization
+@* Desenho do embusen (caminho da kata no chão). Movimentos no mesmo ponto são agrupados num só marcador. *@
+<svg viewBox="@ViewBox" class="h-full w-full select-none" role="img" aria-label="Diagrama do embusen">
+    <defs>
+        <marker id="kp-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" fill="currentColor" class="text-shu-500" />
+        </marker>
+    </defs>
+
+    @* Grade sutil *@
+    @for (var gx = Math.Floor(_minX) - 1; gx <= Math.Ceiling(_maxX) + 1; gx++)
+    {
+        <line x1="@F(Sx(gx))" y1="@F(Sy(_maxY + 1))" x2="@F(Sx(gx))" y2="@F(Sy(_minY - 1))" class="stroke-washi-200 dark:stroke-sumi-800" stroke-width="0.6" />
+    }
+    @for (var gy = Math.Floor(_minY) - 1; gy <= Math.Ceiling(_maxY) + 1; gy++)
+    {
+        <line x1="@F(Sx(_minX - 1))" y1="@F(Sy(gy))" x2="@F(Sx(_maxX + 1))" y2="@F(Sy(gy))" class="stroke-washi-200 dark:stroke-sumi-800" stroke-width="0.6" />
+    }
+
+    @* Caminho completo *@
+    <polyline points="@AllPoints" fill="none" class="stroke-sumi-300 dark:stroke-sumi-600" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round" />
+    @* Caminho já percorrido *@
+    @if (Current > 0)
+    {
+        <polyline points="@DonePoints" fill="none" class="stroke-shu-500" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    }
+
+    @* Ponto de partida (yoi) *@
+    <g>
+        <rect x="@F(Sx(0) - 7)" y="@F(Sy(0) + 22)" width="14" height="14" rx="3" class="fill-sumi-800 dark:fill-washi-100" />
+        <text x="@F(Sx(0))" y="@F(Sy(0) + 50)" text-anchor="middle" class="fill-sumi-400 text-[10px] font-semibold uppercase tracking-widest">Yōi</text>
+    </g>
+
+    @foreach (var group in _groups)
+    {
+        var isCurrent = group.Numbers.Contains(Current);
+        var isDone = group.Numbers.Any(n => n <= Current);
+        var cx = Sx(group.X);
+        var cy = Sy(group.Y);
+        <g class="cursor-pointer" @onclick="() => Select(group.Numbers)">
+            <title>Movimento @string.Join(", ", group.Numbers)</title>
+            @if (isCurrent)
+            {
+                <circle cx="@F(cx)" cy="@F(cy)" r="22" class="fill-shu-500/15">
+                    <animate attributeName="r" values="16;24;16" dur="1.6s" repeatCount="indefinite" />
+                </circle>
+            }
+            <circle cx="@F(cx)" cy="@F(cy)" r="@(group.Numbers.Count > 1 ? 15 : 12)"
+                    class="@(isCurrent ? "fill-shu-500 stroke-shu-600" : isDone ? "fill-shu-100 stroke-shu-400 dark:fill-shu-500/25" : "fill-white stroke-sumi-300 dark:fill-sumi-900 dark:stroke-sumi-600")"
+                    stroke-width="2" />
+            <text x="@F(cx)" y="@F(cy + 4)" text-anchor="middle"
+                  class="@(isCurrent ? "fill-white" : "fill-sumi-700 dark:fill-washi-100") text-[10px] font-bold">
+                @Label(group.Numbers)
+            </text>
+        </g>
+    }
+
+    @* Seta da direção do movimento atual *@
+    @if (CurrentMovement is { } m)
+    {
+        var angle = (int)m.Facing * Math.PI / 180;
+        var x1 = Sx(m.X);
+        var y1 = Sy(m.Y);
+        var x2 = x1 + Math.Sin(angle) * 44;
+        var y2 = y1 - Math.Cos(angle) * 44;
+        <line x1="@F(x1 + Math.Sin(angle) * 18)" y1="@F(y1 - Math.Cos(angle) * 18)" x2="@F(x2)" y2="@F(y2)"
+              class="stroke-shu-500 text-shu-500" stroke-width="3" stroke-linecap="round" marker-end="url(#kp-arrow)" />
+    }
+
+    <text x="@F(Sx((_minX + _maxX) / 2))" y="@F(Sy(_maxY + 1) - 8)" text-anchor="middle" class="fill-sumi-400 text-[10px] font-semibold uppercase tracking-[0.3em]">Shōmen ↑</text>
+</svg>
+
+@code {
+    private const double Unit = 70;
+
+    [Parameter, EditorRequired] public IReadOnlyList<KataMovementDto> Movements { get; set; } = [];
+
+    /// <summary>Movimento atual (0 = posição inicial).</summary>
+    [Parameter] public int Current { get; set; }
+
+    [Parameter] public EventCallback<int> OnSelect { get; set; }
+
+    private sealed record PointGroup(double X, double Y, List<int> Numbers);
+
+    private List<PointGroup> _groups = [];
+    private double _minX, _maxX, _minY, _maxY;
+
+    private KataMovementDto? CurrentMovement => Movements.FirstOrDefault(m => m.Number == Current);
+
+    protected override void OnParametersSet()
+    {
+        _groups = Movements
+            .GroupBy(m => (Math.Round(m.X, 1), Math.Round(m.Y, 1)))
+            .Select(g => new PointGroup(g.Key.Item1, g.Key.Item2, g.Select(m => m.Number).Order().ToList()))
+            .ToList();
+
+        var xs = Movements.Select(m => m.X).Append(0).ToList();
+        var ys = Movements.Select(m => m.Y).Append(0).ToList();
+        _minX = xs.Min();
+        _maxX = xs.Max();
+        _minY = ys.Min();
+        _maxY = ys.Max();
+    }
+
+    private string ViewBox
+    {
+        get
+        {
+            var x = Sx(_minX - 1.1);
+            var y = Sy(_maxY + 1.3);
+            var w = (_maxX - _minX + 2.2) * Unit;
+            var h = (_maxY - _minY + 2.6) * Unit;
+            return $"{F(x)} {F(y)} {F(w)} {F(h)}";
+        }
+    }
+
+    private static double Sx(double x) => x * Unit;
+
+    private static double Sy(double y) => -y * Unit;
+
+    private static string F(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+
+    private static string Label(List<int> numbers) =>
+        numbers.Count > 2 ? $"{numbers[0]}…" : string.Join("·", numbers);
+
+    private string AllPoints => Points(Movements);
+
+    private string DonePoints => Points(Movements.Where(m => m.Number <= Current));
+
+    private static string Points(IEnumerable<KataMovementDto> movements) =>
+        string.Join(" ", movements.OrderBy(m => m.Number).Select(m => $"{F(Sx(m.X))},{F(Sy(m.Y))}").Prepend($"{F(Sx(0))},{F(Sy(0))}"));
+
+    private async Task Select(List<int> numbers)
+    {
+        // Clicar de novo num ponto agrupado alterna entre os movimentos daquele ponto.
+        var index = numbers.IndexOf(Current);
+        var next = index >= 0 ? numbers[(index + 1) % numbers.Count] : numbers[0];
+        await OnSelect.InvokeAsync(next);
+    }
+}
