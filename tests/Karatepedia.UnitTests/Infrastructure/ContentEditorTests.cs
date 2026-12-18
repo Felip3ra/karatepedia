@@ -81,6 +81,53 @@ public sealed class ContentEditorTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Seeded_masters_and_techniques_show_free_pictures()
+    {
+        var master = (await new GetMasterForEditHandler(_editor).Handle(new GetMasterForEditQuery("funakoshi-gichin"), Ct)).Value;
+        var technique = (await new GetTechniqueForEditHandler(_editor).Handle(new GetTechniqueForEditQuery("kokutsu-dachi"), Ct)).Value;
+
+        Assert.NotNull(master.Picture);
+        Assert.StartsWith(Picture.ImageHost, master.Picture.Url, StringComparison.Ordinal);
+        Assert.NotNull(technique.Picture);
+        Assert.True(Picture.IsFree(technique.Picture.License));
+    }
+
+    [Fact]
+    public async Task Every_seeded_picture_points_to_existing_content()
+    {
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        var masters = await db.Masters.CountAsync(m => m.Picture != null, Ct);
+        var techniques = await db.Techniques.CountAsync(t => t.Picture != null, Ct);
+
+        Assert.Equal(SeedPictures.Masters.Count, masters);
+        Assert.Equal(SeedPictures.Techniques.Count, techniques);
+    }
+
+    [Fact]
+    public async Task A_picture_can_be_replaced_or_removed_and_stays_removed_after_restart()
+    {
+        var form = (await new GetMasterForEditHandler(_editor).Handle(new GetMasterForEditQuery("miyagi-chojun"), Ct)).Value;
+        var handler = new SaveMasterHandler(_editor, _user, _cache, TimeProvider.System);
+        SaveMasterCommand Command(PictureDto? picture) => new(form.Slug, form.Name, form.Era, form.Order, form.BirthYear, form.DeathYear,
+            form.Birthplace, form.Role, form.Summary, form.DateNote, form.Teachers, form.Highlights, form.Citations, "Foto.", picture);
+
+        var refused = await handler.Handle(Command(form.Picture! with { License = "CC BY-NC 4.0" }), Ct);
+        Assert.Equal(PictureErrors.NotFree, refused.Error);
+
+        var removed = await handler.Handle(Command(null), Ct);
+        Assert.True(removed.IsSuccess, removed.Error.Message);
+
+        await using (var db = await _factory.CreateDbContextAsync(Ct))
+        {
+            await DataSeeder.SeedAsync(db, Ct);
+        }
+
+        var reloaded = (await new GetMasterForEditHandler(_editor).Handle(new GetMasterForEditQuery("miyagi-chojun"), Ct)).Value;
+        Assert.Null(reloaded.Picture);
+        Assert.Equal(ReviewStatus.PendingReview, reloaded.Status);
+    }
+
+    [Fact]
     public async Task A_kata_without_step_by_step_can_receive_one()
     {
         var form = (await new GetKataForEditHandler(_editor).Handle(new GetKataForEditQuery("bassai-dai"), Ct)).Value;

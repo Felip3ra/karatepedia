@@ -25,4 +25,5 @@ public sealed record TechniqueDetailsDto(
     ReviewStatus ReviewStatus,
     IReadOnlyList<CitationDto> Citations,
     IReadOnlyList<TechniqueUsageDto> UsedInKatas,
-    IReadOnlyList<TechniqueUsageDto> UsedInKihon);
+    IReadOnlyList<TechniqueUsageDto> UsedInKihon,
+    PictureDto? Picture = null);

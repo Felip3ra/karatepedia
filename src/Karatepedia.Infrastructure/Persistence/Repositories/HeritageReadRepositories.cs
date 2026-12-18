@@ -53,7 +53,8 @@ internal sealed class MasterReadRepository(IDbContextFactory<KaratepediaDbContex
                 m.DeathYear,
                 m.Role,
                 m.Teachers.Select(t => PersonRefs.Resolve(t, bySlug)).ToList(),
-                m.ReviewStatus))
+                m.ReviewStatus,
+                PictureDto.From(m.Picture)))
             .ToList();
     }
 
@@ -95,7 +96,8 @@ internal sealed class MasterReadRepository(IDbContextFactory<KaratepediaDbContex
             students,
             events.OrderBy(e => e.Year).Select(e => e.ToDto(bySlug, sources)).ToList(),
             master.ReviewStatus,
-            master.Citations.ToDtos(sources));
+            master.Citations.ToDtos(sources),
+            PictureDto.From(master.Picture));
     }
 }
 

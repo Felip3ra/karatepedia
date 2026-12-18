@@ -58,5 +58,14 @@ internal static class ConfigurationExtensions
             citation.Property(c => c.Locator).HasMaxLength(120);
         });
         builder.Navigation(c => c.Citations).UsePropertyAccessMode(PropertyAccessMode.Field);
+        builder.ComplexProperty(c => c.Picture, p =>
+        {
+            p.Property(x => x.Url).HasMaxLength(500).IsRequired();
+            p.Property(x => x.SourcePage).HasMaxLength(500).IsRequired();
+            p.Property(x => x.Author).HasMaxLength(200).IsRequired();
+            p.Property(x => x.License).HasMaxLength(60).IsRequired();
+            p.Property(x => x.LicenseUrl).HasMaxLength(300);
+            p.Property(x => x.Caption).HasMaxLength(300).IsRequired();
+        });
     }
 }

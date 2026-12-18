@@ -89,7 +89,8 @@ public sealed record TechniqueEditDto(
     string? StyleNote,
     ReviewStatus Status,
     IReadOnlyList<CitationInput> Citations,
-    IReadOnlyList<SourceOptionDto> Sources);
+    IReadOnlyList<SourceOptionDto> Sources,
+    PictureDto? Picture = null);
 
 public sealed record MasterEditDto(
     string Slug,
@@ -106,7 +107,8 @@ public sealed record MasterEditDto(
     IReadOnlyList<string> Highlights,
     ReviewStatus Status,
     IReadOnlyList<CitationInput> Citations,
-    IReadOnlyList<SourceOptionDto> Sources);
+    IReadOnlyList<SourceOptionDto> Sources,
+    PictureDto? Picture = null);
 
 public sealed record StyleEditDto(
     string Slug,
@@ -146,6 +148,25 @@ public static class EditingErrors
 
 internal static class EditFlow
 {
+    /// <summary>Troca a foto (nulo remove). Só aceita arquivo da Commons com licença livre e crédito completo.</summary>
+    public static Result ApplyPicture(CitedContent content, PictureDto? input)
+    {
+        if (input is null || string.IsNullOrWhiteSpace(input.Url))
+        {
+            content.ShowPicture(null);
+            return Result.Success();
+        }
+
+        var picture = Picture.Create(input.Url, input.SourcePage, input.Author, input.License, input.LicenseUrl, input.Caption);
+        if (picture.IsFailure)
+        {
+            return Result.Failure(picture.Error);
+        }
+
+        content.ShowPicture(picture.Value);
+        return Result.Success();
+    }
+
     public static IReadOnlyList<CitationInput> Citations(CitedContent content) =>
         content.Citations.Select(c => new CitationInput(c.SourceId, c.Locator)).ToList();
 

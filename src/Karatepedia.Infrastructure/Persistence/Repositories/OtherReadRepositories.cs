@@ -2,6 +2,7 @@ using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Features.Kihon;
 using Karatepedia.Application.Features.Sources;
 using Karatepedia.Application.Features.Techniques;
+using Karatepedia.Application.Common;
 using Karatepedia.Domain.Common;
 using Karatepedia.Domain.Techniques;
 using Microsoft.EntityFrameworkCore;
@@ -67,7 +68,8 @@ internal sealed class TechniqueReadRepository(IDbContextFactory<KaratepediaDbCon
             technique.ReviewStatus,
             technique.Citations.ToDtos(sources),
             usedInKatas,
-            usedInKihon);
+            usedInKihon,
+            PictureDto.From(technique.Picture));
     }
 }
 
