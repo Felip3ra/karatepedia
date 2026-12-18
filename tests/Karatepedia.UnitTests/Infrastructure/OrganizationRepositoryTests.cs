@@ -104,6 +104,42 @@ public sealed class OrganizationRepositoryTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Removed_exams_members_and_ranks_are_deleted_from_the_database()
+    {
+        await CreateAsync(org =>
+        {
+            var blue = org.SaveRank(null, OrganizationTests.Rank("Faixa azul", "7º kyu")).Value;
+            var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+            org.RecordExam(aluno.Id, blue.Id, Today, true, null, "Sensei", Today,
+                [new ExamItemData(ExamSection.Kata, "Heian Shodan", ExamScore.Good)]);
+        });
+
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            var org = (await repo.FindAsync(Slug.From("abt"), Ct))!;
+            var aluno = org.MemberFor("aluno")!;
+            Assert.True(org.RemoveExam(aluno.Id, aluno.Exams.Single().Id).IsSuccess);
+            await repo.SaveChangesAsync(Ct);
+        }
+
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        Assert.Empty(await db.Set<ExamRecord>().ToListAsync(Ct));
+        Assert.Empty(await db.Set<ExamItem>().ToListAsync(Ct));
+        Assert.Null((await db.Set<OrganizationMember>().SingleAsync(m => m.UserId == "aluno", Ct)).CurrentRankId);
+
+        await using (var repo = new OrganizationRepository(_factory))
+        {
+            var org = (await repo.FindAsync(Slug.From("abt"), Ct))!;
+            Assert.True(org.RemoveMember(org.MemberFor("aluno")!.Id).IsSuccess);
+            Assert.True(org.RemoveRank(org.Ranks.Single().Id).IsSuccess);
+            await repo.SaveChangesAsync(Ct);
+        }
+
+        Assert.False(await db.Set<OrganizationMember>().AnyAsync(m => m.UserId == "aluno", Ct));
+        Assert.Empty(await db.Set<OrganizationRank>().ToListAsync(Ct));
+    }
+
+    [Fact]
     public async Task Upgrader_adds_missing_tables_to_an_existing_database()
     {
         await using (var db = await _factory.CreateDbContextAsync(Ct))

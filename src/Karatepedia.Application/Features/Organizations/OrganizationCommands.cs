@@ -185,6 +185,17 @@ public sealed record RecordExamCommand(
     string Slug, Guid MemberId, Guid RankId, DateOnly Date, bool Passed, string? Notes = null, IReadOnlyList<ExamItemData>? Items = null)
     : IOrganizationCommand;
 
+internal sealed class ExamItemValidator : AbstractValidator<ExamItemData>
+{
+    public ExamItemValidator()
+    {
+        RuleFor(i => i.Item).NotEmpty().WithMessage("Todo item da ficha precisa de nome.").MaximumLength(200);
+        RuleFor(i => i.Comment).MaximumLength(300).WithMessage("Comentário de item com no máximo 300 caracteres.");
+        RuleFor(i => i.Section).IsInEnum();
+        RuleFor(i => i.Score).IsInEnum();
+    }
+}
+
 internal sealed class RecordExamValidator : AbstractValidator<RecordExamCommand>
 {
     public RecordExamValidator()
@@ -192,13 +203,7 @@ internal sealed class RecordExamValidator : AbstractValidator<RecordExamCommand>
         RuleFor(c => c.Notes).MaximumLength(500);
         RuleFor(c => c.Items!.Count).LessThanOrEqualTo(ExamEvaluation.MaxItems)
             .WithMessage("Itens demais na ficha.").When(c => c.Items is not null);
-        RuleForEach(c => c.Items).ChildRules(item =>
-        {
-            item.RuleFor(i => i.Item).NotEmpty().WithMessage("Todo item da ficha precisa de nome.").MaximumLength(200);
-            item.RuleFor(i => i.Comment).MaximumLength(300).WithMessage("Comentário de item com no máximo 300 caracteres.");
-            item.RuleFor(i => i.Section).IsInEnum();
-            item.RuleFor(i => i.Score).IsInEnum();
-        });
+        RuleForEach(c => c.Items).SetValidator(new ExamItemValidator());
     }
 }
 
@@ -208,6 +213,38 @@ internal sealed class RecordExamHandler(OrganizationAccess access, IOrganization
     protected override Result Apply(RecordExamCommand command, OrganizationContext context) =>
         context.Organization.RecordExam(command.MemberId, command.RankId, command.Date, command.Passed, command.Notes,
             context.User.Name, DateOnly.FromDateTime(clock.GetLocalNow().DateTime), command.Items);
+}
+
+public sealed record CorrectExamCommand(
+    string Slug, Guid MemberId, Guid ExamId, Guid RankId, DateOnly Date, bool Passed, string? Notes = null,
+    IReadOnlyList<ExamItemData>? Items = null) : IOrganizationCommand;
+
+internal sealed class CorrectExamValidator : AbstractValidator<CorrectExamCommand>
+{
+    public CorrectExamValidator()
+    {
+        RuleFor(c => c.Notes).MaximumLength(500);
+        RuleFor(c => c.Items!.Count).LessThanOrEqualTo(ExamEvaluation.MaxItems)
+            .WithMessage("Itens demais na ficha.").When(c => c.Items is not null);
+        RuleForEach(c => c.Items).SetValidator(new ExamItemValidator());
+    }
+}
+
+internal sealed class CorrectExamHandler(OrganizationAccess access, IOrganizationRepository organizations, TimeProvider clock)
+    : ResponsibleCommandHandler<CorrectExamCommand>(access, organizations)
+{
+    protected override Result Apply(CorrectExamCommand command, OrganizationContext context) =>
+        context.Organization.CorrectExam(command.MemberId, command.ExamId, command.RankId, command.Date, command.Passed, command.Notes,
+            context.User.Name, DateOnly.FromDateTime(clock.GetLocalNow().DateTime), command.Items);
+}
+
+public sealed record RemoveExamCommand(string Slug, Guid MemberId, Guid ExamId) : IOrganizationCommand;
+
+internal sealed class RemoveExamHandler(OrganizationAccess access, IOrganizationRepository organizations)
+    : ResponsibleCommandHandler<RemoveExamCommand>(access, organizations)
+{
+    protected override Result Apply(RemoveExamCommand command, OrganizationContext context) =>
+        context.Organization.RemoveExam(command.MemberId, command.ExamId);
 }
 
 public sealed record SetMemberRankCommand(string Slug, Guid MemberId, Guid? RankId) : IOrganizationCommand;

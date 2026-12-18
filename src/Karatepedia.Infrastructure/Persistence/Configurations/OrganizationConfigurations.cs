@@ -15,9 +15,9 @@ internal sealed class OrganizationConfiguration : IEntityTypeConfiguration<Organ
         builder.Property(o => o.Acronym).HasMaxLength(20).IsRequired();
         builder.Property(o => o.Description).HasMaxLength(500);
 
-        builder.HasMany(o => o.Members).WithOne().HasForeignKey("OrganizationId").OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(o => o.Members).WithOne().HasForeignKey("OrganizationId").IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(o => o.Members).UsePropertyAccessMode(PropertyAccessMode.Field);
-        builder.HasMany(o => o.Ranks).WithOne().HasForeignKey("OrganizationId").OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(o => o.Ranks).WithOne().HasForeignKey("OrganizationId").IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(o => o.Ranks).UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }
@@ -34,7 +34,7 @@ internal sealed class OrganizationMemberConfiguration : IEntityTypeConfiguration
         builder.HasIndex("OrganizationId", nameof(OrganizationMember.UserId)).IsUnique();
         builder.HasIndex(m => m.UserId);
 
-        builder.HasMany(m => m.Exams).WithOne().HasForeignKey("MemberId").OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(m => m.Exams).WithOne().HasForeignKey("MemberId").IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(m => m.Exams).UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }
@@ -69,7 +69,7 @@ internal sealed class ExamRecordConfiguration : IEntityTypeConfiguration<ExamRec
         builder.Property(e => e.Notes).HasMaxLength(500);
         builder.Property(e => e.RecordedBy).HasMaxLength(120).IsRequired();
 
-        builder.HasMany(e => e.Items).WithOne().HasForeignKey("ExamId").OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(e => e.Items).WithOne().HasForeignKey("ExamId").IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(e => e.Items).UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }

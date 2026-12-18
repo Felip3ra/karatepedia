@@ -13,6 +13,21 @@
             }
             <span class="badge @(exam.Passed ? "text-emerald-700 dark:text-emerald-300" : "text-shu-600 dark:text-shu-300")">@(exam.Passed ? "Aprovado" : "Não aprovado")</span>
             <span class="text-xs text-sumi-400">por @exam.RecordedBy</span>
+            @if (OnCorrect.HasDelegate)
+            {
+                <span class="ml-auto flex gap-2 text-xs">
+                    <button type="button" class="chip" @onclick="() => OnCorrect.InvokeAsync(exam)">Corrigir</button>
+                    @if (_confirmRemove == exam.Id)
+                    {
+                        <button type="button" class="chip chip-active" @onclick="() => RemoveAsync(exam)">Confirmar: apagar exame</button>
+                        <button type="button" class="chip" @onclick="() => _confirmRemove = null">Não</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="chip" @onclick="() => _confirmRemove = exam.Id">Apagar</button>
+                    }
+                </span>
+            }
             @if (exam.Notes is not null)
             {
                 <span class="w-full pl-0 text-sumi-500 sm:pl-[6.75rem] dark:text-sumi-300">@exam.Notes</span>
@@ -57,4 +72,17 @@
     [Parameter, EditorRequired] public OrganizationDetailsDto Org { get; set; } = null!;
 
     [Parameter, EditorRequired] public IReadOnlyList<ExamDto> Exams { get; set; } = [];
+
+    /// <summary>Só o responsável recebe estas ações; sem elas, o histórico é somente leitura (visão do aluno).</summary>
+    [Parameter] public EventCallback<ExamDto> OnCorrect { get; set; }
+
+    [Parameter] public EventCallback<ExamDto> OnRemove { get; set; }
+
+    private Guid? _confirmRemove;
+
+    private async Task RemoveAsync(ExamDto exam)
+    {
+        _confirmRemove = null;
+        await OnRemove.InvokeAsync(exam);
+    }
 }
