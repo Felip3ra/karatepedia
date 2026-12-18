@@ -65,9 +65,9 @@ internal sealed class ListStudyCardsHandler(
 
         if (Wants(StudyDeck.Katas))
         {
-            cards.AddRange((await katas.ListAsync(null, cancellationToken)).Select(k => new StudyCard(
+            cards.AddRange((await katas.ListAsync(null, null, cancellationToken)).Select(k => new StudyCard(
                 $"kata:{k.Slug}", StudyDeck.Katas, k.Romaji, k.Kanji, k.Meaning,
-                $"{k.MovementCount} movimentos.", $"/katas/{k.Slug}")));
+                k.MovementCount > 0 ? $"{k.StyleName} · {k.MovementCount} movimentos." : $"{k.StyleName}.", $"/katas/{k.Slug}")));
         }
 
         return cards;

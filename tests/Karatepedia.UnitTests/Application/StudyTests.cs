@@ -152,7 +152,7 @@ public sealed class StudyTests
 
     // ---------- Roleta ponderada ----------
 
-    private static KataSummaryDto Kata(string slug) => new(slug, slug, "", "", KataGroup.Heian, 1, 20, false, ReviewStatus.PendingReview);
+    private static KataSummaryDto Kata(string slug) => new(slug, slug, "", "", KataGroup.Heian, 1, 20, false, ReviewStatus.PendingReview, "shotokan", "Shotokan");
 
     [Fact]
     public void Least_practiced_kata_gets_the_biggest_weight()

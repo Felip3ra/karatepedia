@@ -22,7 +22,7 @@ public sealed class DrawStrategyTests
     ];
 
     private static KataSummaryDto Kata(string slug, int order) =>
-        new(slug, slug, "", "", KataGroup.Heian, order, 20, false, ReviewStatus.PendingReview);
+        new(slug, slug, "", "", KataGroup.Heian, order, 20, false, ReviewStatus.PendingReview, "shotokan", "Shotokan");
 
     private static DrawContext Context(IEnumerable<string>? drawn = null, int count = 1) =>
         new(Pool, new HashSet<string>(drawn ?? []), count, new FirstRandom());

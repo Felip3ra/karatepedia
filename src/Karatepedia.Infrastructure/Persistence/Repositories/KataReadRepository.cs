@@ -6,23 +6,40 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Karatepedia.Infrastructure.Persistence.Repositories;
 
+internal static class KataMapping
+{
+    public static KataSummaryDto ToSummary(this Kata k, Domain.Styles.Style style) =>
+        new(k.Slug.Value, k.Name.Romaji, k.Name.Kanji, k.Name.Translation, k.Group,
+            k.LearningOrder, k.MovementCount, k.HasStepByStep, k.ReviewStatus, style.Slug.Value, style.Name.Romaji);
+}
+
 internal sealed class KataReadRepository(IDbContextFactory<KaratepediaDbContext> factory) : IKataReadRepository
 {
-    public async Task<IReadOnlyList<KataSummaryDto>> ListAsync(KataGroup? group, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<KataSummaryDto>> ListAsync(KataGroup? group, string? style, CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var styles = (await db.Styles.AsNoTracking().ToListAsync(cancellationToken)).ToDictionary(s => s.Id);
         var query = db.Katas.AsNoTracking();
         if (group is not null)
         {
             query = query.Where(k => k.Group == group);
         }
 
+        if (style is not null)
+        {
+            var styleId = styles.Values.FirstOrDefault(s => s.Slug.Value == style)?.Id;
+            if (styleId is null)
+            {
+                return [];
+            }
+
+            query = query.Where(k => k.StyleId == styleId);
+        }
+
         var katas = await query.ToListAsync(cancellationToken);
         return katas
-            .OrderBy(k => k.LearningOrder)
-            .Select(k => new KataSummaryDto(
-                k.Slug.Value, k.Name.Romaji, k.Name.Kanji, k.Name.Translation, k.Group,
-                k.LearningOrder, k.MovementCount, k.HasStepByStep, k.ReviewStatus))
+            .OrderBy(k => styles[k.StyleId].Order).ThenBy(k => k.LearningOrder)
+            .Select(k => k.ToSummary(styles[k.StyleId]))
             .ToList();
     }
 
@@ -79,6 +96,7 @@ internal sealed class KataReadRepository(IDbContextFactory<KaratepediaDbContext>
             movements,
             kata.Citations.ToDtos(sources),
             previous,
-            next);
+            next,
+            style.Slug.Value);
     }
 }
