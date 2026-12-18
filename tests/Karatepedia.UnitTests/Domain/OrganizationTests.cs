@@ -1,0 +1,109 @@
+using Karatepedia.Domain.Organizations;
+
+namespace Karatepedia.UnitTests.Domain;
+
+public sealed class OrganizationTests
+{
+    private static readonly DateOnly Today = new(2026, 12, 18);
+
+    internal static RankData Rank(string name, string grade, params string[] katas) =>
+        new(name, grade, "#2563eb", null, katas, [], null, null, []);
+
+    internal static Organization NewOrganization() =>
+        Organization.Create("Associação Teste", "abt", null, "sensei", "Sensei", Today).Value;
+
+    [Fact]
+    public void Creator_is_the_responsible_and_acronym_is_the_slug()
+    {
+        var org = NewOrganization();
+
+        Assert.Equal("abt", org.Slug.Value);
+        Assert.Equal("ABT", org.Acronym);
+        Assert.Equal(OrganizationRole.Responsible, org.RoleOf("sensei"));
+    }
+
+    [Fact]
+    public void The_last_responsible_cannot_leave_or_be_demoted()
+    {
+        var org = NewOrganization();
+        var sensei = org.MemberFor("sensei")!;
+
+        Assert.Equal(OrganizationErrors.LastResponsible, org.RemoveMember(sensei.Id).Error);
+        Assert.Equal(OrganizationErrors.LastResponsible, org.SetRole(sensei.Id, OrganizationRole.Member).Error);
+
+        var other = org.AddMember("assistente", "Assistente", OrganizationRole.Responsible, Today).Value;
+        Assert.True(org.SetRole(sensei.Id, OrganizationRole.Member).IsSuccess);
+        Assert.Equal(OrganizationErrors.LastResponsible, org.RemoveMember(other.Id).Error);
+    }
+
+    [Fact]
+    public void A_person_joins_only_once()
+    {
+        var org = NewOrganization();
+        org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today);
+
+        Assert.Equal(OrganizationErrors.AlreadyMember, org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Error);
+    }
+
+    [Fact]
+    public void Passing_an_exam_sets_the_current_rank_but_failing_does_not()
+    {
+        var org = NewOrganization();
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu", "heian-shodan")).Value;
+        var yellow = org.SaveRank(null, Rank("Faixa amarela", "6º kyu", "heian-nidan")).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+
+        org.RecordExam(aluno.Id, blue.Id, Today.AddMonths(-6), passed: true, null, "Sensei", Today);
+        org.RecordExam(aluno.Id, yellow.Id, Today, passed: false, "Repetir Heian Nidan", "Sensei", Today);
+
+        Assert.Equal(blue.Id, aluno.CurrentRankId);
+        Assert.Equal(2, aluno.Exams.Count);
+        Assert.Equal(yellow.Id, aluno.Exams[0].RankId);
+    }
+
+    [Fact]
+    public void Exams_must_be_on_a_rank_of_the_program_and_not_in_the_future()
+    {
+        var org = NewOrganization();
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu")).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+
+        Assert.Equal(OrganizationErrors.RankNotFound, org.RecordExam(aluno.Id, Guid.NewGuid(), Today, true, null, "S", Today).Error);
+        Assert.Equal(OrganizationErrors.FutureExam, org.RecordExam(aluno.Id, blue.Id, Today.AddDays(1), true, null, "S", Today).Error);
+    }
+
+    [Fact]
+    public void Ranks_keep_their_order_and_can_be_moved()
+    {
+        var org = NewOrganization();
+        var a = org.SaveRank(null, Rank("Branca", "8º kyu")).Value;
+        var b = org.SaveRank(null, Rank("Azul", "7º kyu")).Value;
+
+        org.MoveRank(b.Id, -1);
+
+        Assert.Equal([b.Id, a.Id], org.Ranks.Select(r => r.Id));
+        Assert.True(org.MoveRank(b.Id, -1).IsSuccess);
+        Assert.Equal(b.Id, org.Ranks[0].Id);
+    }
+
+    [Fact]
+    public void A_rank_in_use_cannot_be_removed_nor_the_program_replaced()
+    {
+        var org = NewOrganization();
+        var blue = org.SaveRank(null, Rank("Faixa azul", "7º kyu")).Value;
+        var aluno = org.AddMember("aluno", "Aluno", OrganizationRole.Member, Today).Value;
+        org.SetCurrentRank(aluno.Id, blue.Id);
+
+        Assert.Equal(OrganizationErrors.RankInUse, org.RemoveRank(blue.Id).Error);
+        Assert.Equal(OrganizationErrors.ProgramInUse, org.ReplaceProgram([Rank("Outra", "1º kyu")]).Error);
+    }
+
+    [Fact]
+    public void Invalid_belt_color_falls_back_to_neutral()
+    {
+        var org = NewOrganization();
+        var rank = org.SaveRank(null, Rank("Faixa", "1º kyu") with { BeltColor = "red" }).Value;
+
+        Assert.Equal("#d6d3d1", rank.BeltColor);
+    }
+}
