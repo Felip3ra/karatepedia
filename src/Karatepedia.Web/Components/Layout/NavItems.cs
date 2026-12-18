@@ -16,4 +16,12 @@ public static class NavItems
         new("roleta", "Roleta"),
         new("fontes", "Fontes"),
     ];
+
+    /// <summary>O rodapé tem espaço para as páginas que não cabem no cabeçalho.</summary>
+    public static readonly IReadOnlyList<NavItem> Footer =
+    [
+        .. All,
+        new("glossario", "Glossário"),
+        new("busca", "Busca"),
+    ];
 }
