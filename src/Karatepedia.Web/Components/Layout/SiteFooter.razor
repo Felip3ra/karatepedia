@@ -12,7 +12,7 @@
         <div>
             <p class="eyebrow">Explorar</p>
             <ul class="mt-3 space-y-2 text-sm">
-                @foreach (var item in NavItems.All.Skip(1))
+                @foreach (var item in NavItems.Footer)
                 {
                     <li><a href="@item.Href" class="text-sumi-600 hover:text-shu-600 dark:text-washi-200 dark:hover:text-shu-400">@item.Label</a></li>
                 }
