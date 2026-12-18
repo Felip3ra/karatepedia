@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x" # trocar para 11.0.x junto com o TargetFramework
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restaurar
+        run: dotnet restore Karatepedia.sln
+
+      - name: Build (warnings como erro)
+        run: dotnet build Karatepedia.sln --no-restore -c Release
+
+      - name: Testes
+        run: dotnet test --solution Karatepedia.sln --no-build -c Release
