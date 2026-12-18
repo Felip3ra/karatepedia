@@ -1,0 +1,62 @@
+using Karatepedia.Application.Features.Grading;
+using Karatepedia.Application.Features.History;
+using Karatepedia.Application.Features.Katas;
+using Karatepedia.Application.Features.Kihon;
+using Karatepedia.Application.Features.Masters;
+using Karatepedia.Application.Features.Philosophy;
+using Karatepedia.Application.Features.Sources;
+using Karatepedia.Application.Features.Techniques;
+using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Katas;
+using Karatepedia.Domain.Philosophy;
+using Karatepedia.Domain.Techniques;
+
+namespace Karatepedia.Application.Abstractions;
+
+// Interfaces pequenas e segregadas (ISP): cada feature depende só do que lê.
+
+public interface IKataReadRepository
+{
+    Task<IReadOnlyList<KataSummaryDto>> ListAsync(KataGroup? group, CancellationToken cancellationToken);
+
+    Task<KataDetailsDto?> GetDetailsAsync(Slug slug, CancellationToken cancellationToken);
+}
+
+public interface ITechniqueReadRepository
+{
+    Task<IReadOnlyList<TechniqueSummaryDto>> ListAsync(TechniqueCategory? category, CancellationToken cancellationToken);
+
+    Task<TechniqueDetailsDto?> GetDetailsAsync(Slug slug, CancellationToken cancellationToken);
+}
+
+public interface IKihonReadRepository
+{
+    Task<IReadOnlyList<KihonDrillDto>> ListAsync(CancellationToken cancellationToken);
+}
+
+public interface ISourceReadRepository
+{
+    Task<IReadOnlyList<SourceDto>> ListAsync(CancellationToken cancellationToken);
+}
+
+public interface IMasterReadRepository
+{
+    Task<IReadOnlyList<MasterSummaryDto>> ListAsync(CancellationToken cancellationToken);
+
+    Task<MasterDetailsDto?> GetDetailsAsync(Slug slug, CancellationToken cancellationToken);
+}
+
+public interface IHistoryReadRepository
+{
+    Task<IReadOnlyList<HistoryEventDto>> ListAsync(CancellationToken cancellationToken);
+}
+
+public interface IPhilosophyReadRepository
+{
+    Task<IReadOnlyList<PreceptSetDto>> ListAsync(PreceptSet? set, CancellationToken cancellationToken);
+}
+
+public interface IGradingReadRepository
+{
+    Task<IReadOnlyList<GradingSyllabusDto>> ListAsync(CancellationToken cancellationToken);
+}
