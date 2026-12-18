@@ -26,6 +26,9 @@ public enum EditorialAction
 
     /// <summary>Devolvido para correção.</summary>
     ChangesRequested,
+
+    /// <summary>Conteúdo editado; volta para a fila de revisão.</summary>
+    Edited,
 }
 
 /// <summary>
@@ -80,7 +83,7 @@ public sealed class EditorialEvent : Entity
             return EditorialErrors.MissingUser;
         }
 
-        if (action == EditorialAction.ChangesRequested && string.IsNullOrWhiteSpace(comment))
+        if (action is EditorialAction.ChangesRequested or EditorialAction.Edited && string.IsNullOrWhiteSpace(comment))
         {
             return EditorialErrors.CommentRequired;
         }

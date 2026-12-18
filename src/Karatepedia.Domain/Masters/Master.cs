@@ -97,6 +97,46 @@ public sealed class Master : CitedContent
 
     public IReadOnlyList<string> Highlights => _highlights.AsReadOnly();
 
+    public Result Edit(
+        JapaneseTerm name,
+        MasterEra era,
+        int order,
+        int? birthYear,
+        int? deathYear,
+        string birthplace,
+        string role,
+        string summary,
+        string? dateNote,
+        IEnumerable<string> teachers,
+        IEnumerable<string> highlights)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        if (string.IsNullOrWhiteSpace(role) || string.IsNullOrWhiteSpace(summary))
+        {
+            return Result.Failure(Error.Validation("Master.MissingText", "Preencha o papel e o resumo do mestre."));
+        }
+
+        if (birthYear is not null && deathYear is not null && deathYear < birthYear)
+        {
+            return Result.Failure(Error.Validation("Master.InvalidYears", "O ano de falecimento não pode ser anterior ao de nascimento."));
+        }
+
+        Name = name;
+        Era = era;
+        Order = order;
+        BirthYear = birthYear;
+        DeathYear = deathYear;
+        Birthplace = (birthplace ?? string.Empty).Trim();
+        Role = role.Trim();
+        Summary = summary.Trim();
+        DateNote = string.IsNullOrWhiteSpace(dateNote) ? null : dateNote.Trim();
+        _teachers.Clear();
+        _highlights.Clear();
+        LearnedFrom([.. (teachers ?? []).Select(t => t.Trim())]);
+        WithHighlights([.. (highlights ?? []).Select(h => h.Trim())]);
+        return Result.Success();
+    }
+
     public Master LearnedFrom(params string[] teachers)
     {
         _teachers.AddRange(teachers.Where(t => !string.IsNullOrWhiteSpace(t)).Except(_teachers));
