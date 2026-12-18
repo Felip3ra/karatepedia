@@ -1,0 +1,167 @@
+@page "/admin/revisao/{Tipo}/{Id:guid}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@inject IMediator Mediator
+
+<SeoHead Title="Revisão" NoIndex />
+<AdminNav Title="Revisão" />
+
+<div class="container-page py-10">
+    <a href="/admin/revisao" class="link text-sm">← Voltar para a fila</a>
+
+    @if (_error is not null && _details is null)
+    {
+        <ErrorState Message="@_error" />
+    }
+    else if (_details is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        var item = _details.Item;
+        <div class="mt-6 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+            <section>
+                <p class="text-xs font-semibold uppercase tracking-wider text-shu-500">@Labels.Content(item.Type)</p>
+                <h2 class="mt-1 font-serif text-3xl font-bold">@item.Title</h2>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <ReviewBadge Status="item.Status" />
+                    <span class="text-sm text-sumi-500 dark:text-sumi-300">@item.CitationCount @(item.CitationCount == 1 ? "fonte citada" : "fontes citadas")</span>
+                    @if (item.ReviewedBy is not null)
+                    {
+                        <span class="text-sm text-sumi-500 dark:text-sumi-300">· revisado por @item.ReviewedBy</span>
+                    }
+                </div>
+                <a href="@item.Url" target="_blank" rel="noopener" class="btn-ghost mt-6 inline-flex">Abrir no site ↗</a>
+
+                @if (_message is not null)
+                {
+                    <p class="mt-6 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">@_message</p>
+                }
+
+                @if (_error is not null)
+                {
+                    <p class="mt-6 rounded-lg bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" role="alert">@_error</p>
+                }
+
+                @if (AvailableDecisions.Count > 0)
+                {
+                    <EditForm Model="Input" FormName="decision" OnSubmit="DecideAsync" class="card mt-6 space-y-4 p-6">
+                        <h3 class="font-semibold">Decisão</h3>
+                        <div>
+                            <label for="comment" class="text-sm font-medium">Comentário</label>
+                            <InputTextArea id="comment" @bind-Value="Input.Comment" rows="4" maxlength="1000" class="input mt-1 w-full"
+                                           placeholder="Obrigatório ao devolver: diga o que corrigir e em qual fonte conferir." />
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach (var decision in AvailableDecisions)
+                            {
+                                <button type="submit" name="Input.Decision" value="@decision" class="@ButtonClass(decision)">@ButtonLabel(decision)</button>
+                            }
+                        </div>
+                        <p class="text-xs text-sumi-400">A decisão fica registrada no histórico com o seu nome. Aprovar exige o papel de Revisor.</p>
+                    </EditForm>
+                }
+            </section>
+
+            <section>
+                <h3 class="section-title">Histórico</h3>
+                <div class="mt-6">
+                    <EditorialTimeline Events="_details.History" Empty="Sem decisões registradas: conteúdo do carregamento inicial." />
+                </div>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Tipo { get; set; } = string.Empty;
+
+    [Parameter] public Guid Id { get; set; }
+
+    [SupplyParameterFromForm(Name = "Input")] private DecisionInput? Form { get; set; }
+
+    private DecisionInput Input => Form ??= new();
+
+    [CascadingParameter] private Task<AuthenticationState> AuthenticationState { get; set; } = default!;
+
+    private ReviewItemDetailsDto? _details;
+    private bool _canReview;
+    private string? _message;
+    private string? _error;
+
+    private IReadOnlyList<ReviewDecision> AvailableDecisions => _details?.Item.Status switch
+    {
+        ReviewStatus.PendingReview when _canReview => [ReviewDecision.Approve, ReviewDecision.RequestChanges],
+        ReviewStatus.Reviewed when _canReview => [ReviewDecision.RequestChanges],
+        ReviewStatus.Draft => [ReviewDecision.Submit],
+        _ => [],
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var user = (await AuthenticationState).User;
+        _canReview = user.IsInRole(Roles.Reviewer) || user.IsInRole(Roles.Admin);
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        if (!Enum.TryParse<ContentType>(Tipo, ignoreCase: true, out var type))
+        {
+            _error = "Tipo de conteúdo desconhecido.";
+            return;
+        }
+
+        var result = await Mediator.Send(new GetReviewItemQuery(type, Id));
+        if (result.IsSuccess)
+        {
+            _details = result.Value;
+        }
+        else
+        {
+            _error = result.Error.Message;
+        }
+    }
+
+    private async Task DecideAsync()
+    {
+        if (_details is null || Input.Decision is not { } decision)
+        {
+            return;
+        }
+
+        var result = await Mediator.Send(new ReviewContentCommand(_details.Item.Type, _details.Item.Id, decision, Input.Comment));
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        _message = decision switch
+        {
+            ReviewDecision.Approve => "Aprovado. O selo \"Revisado\" já aparece no site.",
+            ReviewDecision.RequestChanges => "Devolvido para correção.",
+            _ => "Enviado para revisão.",
+        };
+        _error = null;
+        Form = new DecisionInput();
+        await LoadAsync();
+    }
+
+    private static string ButtonLabel(ReviewDecision decision) => decision switch
+    {
+        ReviewDecision.Approve => "✓ Aprovar",
+        ReviewDecision.RequestChanges => "Devolver para correção",
+        _ => "Enviar para revisão",
+    };
+
+    private static string ButtonClass(ReviewDecision decision) =>
+        decision == ReviewDecision.RequestChanges ? "btn-ghost" : "btn-primary";
+
+    private sealed class DecisionInput
+    {
+        public ReviewDecision? Decision { get; set; }
+
+        public string? Comment { get; set; }
+    }
+}

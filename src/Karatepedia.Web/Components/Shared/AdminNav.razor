@@ -1,0 +1,33 @@
+@* Abas da área editorial. *@
+<div class="border-b border-washi-200 dark:border-sumi-800">
+    <div class="container-page flex flex-wrap items-end justify-between gap-4 pt-10">
+        <div>
+            <p class="eyebrow">編集 · Henshū</p>
+            <h1 class="mt-2 text-3xl font-bold sm:text-4xl">@Title</h1>
+        </div>
+        <nav class="-mb-px flex gap-1 overflow-x-auto" aria-label="Área editorial">
+            @foreach (var (href, label) in Tabs)
+            {
+                <NavLink href="@href" Match="@(href == "admin" ? NavLinkMatch.All : NavLinkMatch.Prefix)"
+                         class="whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-sumi-500 hover:text-sumi-900 dark:text-sumi-300 dark:hover:text-white"
+                         ActiveClass="!border-shu-500 !text-shu-600 dark:!text-shu-400">@label</NavLink>
+            }
+            <AuthorizeView Roles="@Roles.Admin">
+                <NavLink href="admin/usuarios"
+                         class="whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-sumi-500 hover:text-sumi-900 dark:text-sumi-300 dark:hover:text-white"
+                         ActiveClass="!border-shu-500 !text-shu-600 dark:!text-shu-400">Usuários</NavLink>
+            </AuthorizeView>
+        </nav>
+    </div>
+</div>
+
+@code {
+    private static readonly (string Href, string Label)[] Tabs =
+    [
+        ("admin", "Painel"),
+        ("admin/revisao", "Fila de revisão"),
+        ("admin/historico", "Histórico"),
+    ];
+
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+}

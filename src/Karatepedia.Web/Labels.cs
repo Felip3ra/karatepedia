@@ -1,5 +1,7 @@
 using Karatepedia.Application.Features.Roulette;
 using Karatepedia.Application.Features.Search;
+using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Editorial;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.History;
 using Karatepedia.Domain.Katas;
@@ -256,4 +258,41 @@ public static class Labels
         SearchKind.Philosophy => "心",
         _ => string.Empty,
     };
+
+    public static string Content(ContentType type) => type switch
+    {
+        ContentType.Kata => "Kata",
+        ContentType.Technique => "Técnica",
+        ContentType.Kihon => "Kihon",
+        ContentType.Master => "Mestre",
+        ContentType.History => "História",
+        ContentType.Precept => "Preceito",
+        ContentType.Grading => "Graduação",
+        ContentType.Glossary => "Glossário",
+        ContentType.Style => "Estilo",
+        _ => type.ToString(),
+    };
+
+    public static string Action(EditorialAction action) => action switch
+    {
+        EditorialAction.Submitted => "enviou para revisão",
+        EditorialAction.Approved => "aprovou",
+        EditorialAction.ChangesRequested => "devolveu para correção",
+        _ => action.ToString(),
+    };
+
+    public static string Status(ReviewStatus status) => status switch
+    {
+        ReviewStatus.Draft => "Rascunho",
+        ReviewStatus.PendingReview => "Aguardando revisão",
+        ReviewStatus.Reviewed => "Revisado",
+        _ => status.ToString(),
+    };
+
+    /// <summary>Data e hora no fuso de Brasília, para o histórico editorial.</summary>
+    public static string When(DateTimeOffset at)
+    {
+        var zone = TimeZoneInfo.TryFindSystemTimeZoneById("America/Sao_Paulo", out var tz) ? tz : TimeZoneInfo.Local;
+        return TimeZoneInfo.ConvertTime(at, zone).ToString("dd/MM/yyyy 'às' HH:mm", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"));
+    }
 }

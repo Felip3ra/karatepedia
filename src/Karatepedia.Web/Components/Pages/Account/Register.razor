@@ -1,0 +1,104 @@
+@page "/conta/cadastrar"
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Identity
+@using Karatepedia.Infrastructure.Identity
+@inject UserManager<AppUser> UserManager
+@inject RoleManager<IdentityRole> RoleManager
+@inject SignInManager<AppUser> SignInManager
+@inject NavigationManager Navigation
+@inject IConfiguration Configuration
+
+<SeoHead Title="Criar conta" NoIndex />
+
+<div class="container-page flex justify-center py-16">
+    <div class="card w-full max-w-md p-8">
+        <p class="eyebrow">入門 · Nyūmon</p>
+        <h1 class="mt-2 text-3xl font-bold">Criar conta</h1>
+        <p class="mt-2 text-sm text-sumi-500 dark:text-sumi-300">
+            A conta nasce sem permissões. Um administrador libera o papel de editor ou de revisor.
+        </p>
+
+        @if (_errors.Count > 0)
+        {
+            <ul class="mt-5 space-y-1 rounded-lg bg-shu-50 px-4 py-3 text-sm text-shu-700 dark:bg-shu-500/10 dark:text-shu-300" role="alert">
+                @foreach (var e in _errors)
+                {
+                    <li>@e</li>
+                }
+            </ul>
+        }
+
+        <EditForm Model="Input" FormName="register" OnValidSubmit="RegisterAsync" class="mt-6 space-y-4">
+            <DataAnnotationsValidator />
+            <div>
+                <label for="name" class="text-sm font-medium">Nome de exibição</label>
+                <InputText id="name" @bind-Value="Input.DisplayName" autocomplete="name" placeholder="Ex.: Sensei Fulano, 3º dan" class="input mt-1 w-full" />
+                <p class="mt-1 text-xs text-sumi-400">Aparece no histórico de revisões.</p>
+                <ValidationMessage For="() => Input.DisplayName" class="mt-1 text-xs text-shu-600" />
+            </div>
+            <div>
+                <label for="email" class="text-sm font-medium">E-mail</label>
+                <InputText id="email" type="email" @bind-Value="Input.Email" autocomplete="username" class="input mt-1 w-full" />
+                <ValidationMessage For="() => Input.Email" class="mt-1 text-xs text-shu-600" />
+            </div>
+            <div>
+                <label for="password" class="text-sm font-medium">Senha</label>
+                <InputText id="password" type="password" @bind-Value="Input.Password" autocomplete="new-password" class="input mt-1 w-full" />
+                <p class="mt-1 text-xs text-sumi-400">Pelo menos 10 caracteres, com maiúscula, minúscula e número.</p>
+                <ValidationMessage For="() => Input.Password" class="mt-1 text-xs text-shu-600" />
+            </div>
+            <div>
+                <label for="confirm" class="text-sm font-medium">Confirme a senha</label>
+                <InputText id="confirm" type="password" @bind-Value="Input.ConfirmPassword" autocomplete="new-password" class="input mt-1 w-full" />
+                <ValidationMessage For="() => Input.ConfirmPassword" class="mt-1 text-xs text-shu-600" />
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center">Criar conta</button>
+        </EditForm>
+
+        <p class="mt-6 text-center text-sm text-sumi-500 dark:text-sumi-300">
+            Já tem conta? <a href="/conta/entrar" class="link">Entrar</a>
+        </p>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromForm(Name = "Input")] private RegisterInput? Form { get; set; }
+
+    private RegisterInput Input => Form ??= new();
+
+    private List<string> _errors = [];
+
+    private async Task RegisterAsync()
+    {
+        var user = new AppUser { UserName = Input.Email, Email = Input.Email, DisplayName = Input.DisplayName.Trim() };
+        var created = await UserManager.CreateAsync(user, Input.Password);
+        if (!created.Succeeded)
+        {
+            _errors = [.. created.Errors.Select(e => e.Description).Distinct()];
+            return;
+        }
+
+        if (Configuration.GetValue<bool>("Identity:FirstUserIsAdmin"))
+        {
+            await AdminBootstrap.PromoteIfNoAdminAsync(UserManager, RoleManager, user);
+        }
+
+        await SignInManager.SignInAsync(user, isPersistent: false);
+        Navigation.NavigateTo("/conta");
+    }
+
+    private sealed class RegisterInput
+    {
+        [Required(ErrorMessage = "Informe um nome."), StringLength(80, MinimumLength = 3, ErrorMessage = "Use de 3 a 80 caracteres.")]
+        public string DisplayName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Informe o e-mail."), EmailAddress(ErrorMessage = "E-mail inválido.")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Informe uma senha.")]
+        public string Password { get; set; } = string.Empty;
+
+        [Compare(nameof(Password), ErrorMessage = "As senhas não conferem.")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+}

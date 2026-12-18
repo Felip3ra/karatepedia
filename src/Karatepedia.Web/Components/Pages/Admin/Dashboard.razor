@@ -1,0 +1,108 @@
+@page "/admin"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@inject IMediator Mediator
+
+<SeoHead Title="Painel editorial" NoIndex />
+<AdminNav Title="Painel editorial" />
+
+<div class="container-page py-10">
+    @if (_overview is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="grid gap-4 sm:grid-cols-3">
+            @foreach (var status in Statuses)
+            {
+                var count = _overview.Counts.Where(c => c.Status == status).Sum(c => c.Count);
+                <a href="/admin/revisao?status=@StatusParam(status)" class="card card-hover p-6">
+                    <ReviewBadge Status="status" Compact />
+                    <p class="mt-4 font-serif text-4xl font-bold">@count</p>
+                    <p class="mt-1 text-sm text-sumi-500 dark:text-sumi-300">@Labels.Status(status).ToLowerInvariant() · @Percent(count)% do conteúdo</p>
+                </a>
+            }
+        </div>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+            <section>
+                <h2 class="section-title">Por tipo de conteúdo</h2>
+                <div class="card mt-4 overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="text-left text-xs uppercase tracking-wider text-sumi-400">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold">Tipo</th>
+                                <th class="px-4 py-3 text-right font-semibold">Rascunho</th>
+                                <th class="px-4 py-3 text-right font-semibold">Aguardando</th>
+                                <th class="px-4 py-3 text-right font-semibold">Revisado</th>
+                                <th class="w-1/3 px-4 py-3 font-semibold">Progresso</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-washi-200 dark:divide-sumi-800">
+                            @foreach (var type in _overview.Counts.Select(c => c.Type).Distinct().OrderBy(t => t))
+                            {
+                                var total = Count(type, null);
+                                var reviewed = Count(type, ReviewStatus.Reviewed);
+                                <tr>
+                                    <td class="px-4 py-3 font-medium">
+                                        <a href="/admin/revisao?tipo=@type.ToString().ToLowerInvariant()&status=todos" class="hover:text-shu-600">@Labels.Content(type)</a>
+                                    </td>
+                                    <td class="px-4 py-3 text-right tabular-nums">@Count(type, ReviewStatus.Draft)</td>
+                                    <td class="px-4 py-3 text-right tabular-nums">@Count(type, ReviewStatus.PendingReview)</td>
+                                    <td class="px-4 py-3 text-right tabular-nums">@reviewed</td>
+                                    <td class="px-4 py-3">
+                                        <div class="h-2 overflow-hidden rounded-full bg-washi-200 dark:bg-sumi-800" title="@reviewed de @total revisados">
+                                            <div class="h-full rounded-full bg-emerald-500" style="width: @Width(reviewed, total)"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <div class="flex items-baseline justify-between">
+                    <h2 class="section-title">Últimas decisões</h2>
+                    <a href="/admin/historico" class="link text-sm">Ver tudo</a>
+                </div>
+                <div class="mt-6">
+                    <EditorialTimeline Events="_overview.RecentEvents" ShowContent
+                                       Empty="Nenhuma decisão ainda. Comece pela fila de revisão." />
+                </div>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    private static readonly ReviewStatus[] Statuses = [ReviewStatus.PendingReview, ReviewStatus.Reviewed, ReviewStatus.Draft];
+
+    private EditorialOverviewDto? _overview;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new GetEditorialOverviewQuery());
+        _overview = result.IsSuccess ? result.Value : new EditorialOverviewDto([], []);
+    }
+
+    private int Count(ContentType type, ReviewStatus? status) =>
+        _overview!.Counts.Where(c => c.Type == type && (status is null || c.Status == status)).Sum(c => c.Count);
+
+    private int Percent(int count)
+    {
+        var total = _overview!.Counts.Sum(c => c.Count);
+        return total == 0 ? 0 : (int)Math.Round(100.0 * count / total);
+    }
+
+    private static string Width(int part, int total) =>
+        (total == 0 ? 0 : 100.0 * part / total).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    internal static string StatusParam(ReviewStatus status) => status switch
+    {
+        ReviewStatus.Draft => "rascunho",
+        ReviewStatus.Reviewed => "revisado",
+        _ => "aguardando",
+    };
+}
