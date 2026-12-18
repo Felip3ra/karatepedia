@@ -168,6 +168,9 @@ internal static class DataSeeder
             db.Katas.AddRange(katas);
         }
 
+        var eventIds = await db.HistoryEvents.Select(e => e.Id).ToListAsync(cancellationToken);
+        db.HistoryEvents.AddRange(SeedStyleHistory.All().Where(e => !eventIds.Contains(e.Id)));
+
         await db.SaveChangesAsync(cancellationToken);
     }
 

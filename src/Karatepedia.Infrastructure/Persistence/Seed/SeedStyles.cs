@@ -24,6 +24,7 @@ internal static class SeedStyles
     public static readonly Guid MattsonUechi = SeedIds.Source("mattson-uechi-ryu");
     public static readonly Guid BishopOkinawan = SeedIds.Source("bishop-okinawan-karate");
     public static readonly Guid WikipediaStyles = SeedIds.Source("wikipedia-styles");
+    public static readonly Guid WikfAbout = SeedIds.Source("wikf-about");
 
     public static IEnumerable<Source> Sources() =>
     [
@@ -47,6 +48,8 @@ internal static class SeedStyles
             notes: "Panorama dos estilos e mestres de Okinawa, com entrevistas feitas na ilha."),
         new(WikipediaStyles, "Wikipédia: verbetes dos estilos de karatê", "Wikipédia (en)", SourceKind.Website, SourceReliability.Complementary,
             url: "https://en.wikipedia.org/wiki/Comparison_of_karate_styles", notes: "Usada só para cruzar datas e nomes de katas com as outras fontes."),
+        new(WikfAbout, "About: Hironori Ohtsuka", "Wado International Karate-do Federation (WIKF)", SourceKind.Website, SourceReliability.Primary,
+            url: "https://wikf.com/cms/about/", notes: "Biografia de Hironori Ōtsuka pela federação dirigida pelo filho. Dá três datas para o registro do Wadō-ryū: maio de 1934, 1938 e 1939."),
     ];
 
     // ---------- Fundadores ----------

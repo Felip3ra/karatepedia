@@ -14,7 +14,7 @@ public enum HistoryEra
     Modern,
 }
 
-/// <summary>Marco da linha do tempo do karatê Shotokan.</summary>
+/// <summary>Marco da linha do tempo do karatê: do Shotokan ou, com <see cref="StyleSlug"/>, de outro estilo.</summary>
 public sealed class HistoryEvent : CitedContent
 {
     private HistoryEvent()
@@ -23,7 +23,7 @@ public sealed class HistoryEvent : CitedContent
         Description = string.Empty;
     }
 
-    public HistoryEvent(Guid id, int year, HistoryEra era, string title, string description, string? dateLabel = null, string? masterSlug = null, string? note = null)
+    public HistoryEvent(Guid id, int year, HistoryEra era, string title, string description, string? dateLabel = null, string? masterSlug = null, string? note = null, string? styleSlug = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
         ArgumentException.ThrowIfNullOrWhiteSpace(description);
@@ -37,6 +37,7 @@ public sealed class HistoryEvent : CitedContent
         DateLabel = dateLabel;
         MasterSlug = masterSlug;
         Note = note;
+        StyleSlug = styleSlug;
     }
 
     /// <summary>Ano usado para ordenar a linha do tempo.</summary>
@@ -56,4 +57,7 @@ public sealed class HistoryEvent : CitedContent
 
     /// <summary>Divergência entre fontes, quando houver.</summary>
     public string? Note { get; private set; }
+
+    /// <summary>Estilo a que o marco pertence; nulo para a linha do tempo do Shotokan.</summary>
+    public string? StyleSlug { get; private set; }
 }

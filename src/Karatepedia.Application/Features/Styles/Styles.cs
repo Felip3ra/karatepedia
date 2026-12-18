@@ -1,6 +1,7 @@
 using FluentValidation;
 using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Common;
+using Karatepedia.Application.Features.History;
 using Karatepedia.Application.Features.Katas;
 using Karatepedia.Domain.Common;
 using Karatepedia.Domain.Styles;
@@ -29,7 +30,8 @@ public sealed record StyleDetailsDto(
     IReadOnlyList<string> Traits,
     IReadOnlyList<KataSummaryDto> Katas,
     IReadOnlyList<CitationDto> Citations,
-    ReviewStatus ReviewStatus);
+    ReviewStatus ReviewStatus,
+    IReadOnlyList<HistoryEventDto> History);
 
 public sealed record ListStylesQuery : IQuery<Result<IReadOnlyList<StyleSummaryDto>>>, ICacheableQuery
 {

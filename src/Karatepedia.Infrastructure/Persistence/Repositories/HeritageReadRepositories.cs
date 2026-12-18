@@ -106,7 +106,7 @@ internal sealed class HistoryReadRepository(IDbContextFactory<KaratepediaDbConte
     public async Task<IReadOnlyList<HistoryEventDto>> ListAsync(CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        var events = await db.HistoryEvents.AsNoTracking().ToListAsync(cancellationToken);
+        var events = await db.HistoryEvents.AsNoTracking().Where(e => e.StyleSlug == null).ToListAsync(cancellationToken);
         var masters = await db.Masters.AsNoTracking().ToDictionaryAsync(m => m.Slug.Value, cancellationToken);
         var sources = await db.Sources.AsNoTracking().ToDictionaryAsync(s => s.Id, cancellationToken);
 
