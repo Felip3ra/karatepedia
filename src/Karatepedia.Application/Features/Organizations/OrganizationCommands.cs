@@ -96,6 +96,28 @@ public interface IOrganizationCommand : ICommand<Result>
     string Slug { get; }
 }
 
+// ---------- Dados da organização ----------
+
+public sealed record UpdateOrganizationCommand(string Slug, string Name, string Acronym, string? Description) : IOrganizationCommand;
+
+internal sealed class UpdateOrganizationValidator : AbstractValidator<UpdateOrganizationCommand>
+{
+    public UpdateOrganizationValidator()
+    {
+        RuleFor(c => c.Name).NotEmpty().WithMessage("Informe o nome.").MaximumLength(120);
+        RuleFor(c => c.Acronym).NotEmpty().WithMessage("Informe a sigla.").MaximumLength(20)
+            .Matches("^[A-Za-z0-9-]+$").WithMessage("A sigla usa só letras, números e hífen.");
+        RuleFor(c => c.Description).MaximumLength(500);
+    }
+}
+
+internal sealed class UpdateOrganizationHandler(OrganizationAccess access, IOrganizationRepository organizations)
+    : ResponsibleCommandHandler<UpdateOrganizationCommand>(access, organizations)
+{
+    protected override Result Apply(UpdateOrganizationCommand command, OrganizationContext context) =>
+        context.Organization.UpdateDetails(command.Name, command.Acronym, command.Description);
+}
+
 // ---------- Membros ----------
 
 public sealed record AddMemberCommand(string Slug, string Email, OrganizationRole Role = OrganizationRole.Member) : IOrganizationCommand;

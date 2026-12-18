@@ -75,6 +75,23 @@ public sealed class Organization : Entity
         return added.IsFailure ? added.Error : organization;
     }
 
+    /// <summary>
+    /// Altera nome, sigla e descrição. O slug (endereço da página) continua o mesmo,
+    /// para não quebrar links já compartilhados com os alunos.
+    /// </summary>
+    public Result UpdateDetails(string name, string acronym, string? description)
+    {
+        if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(acronym))
+        {
+            return Result.Failure(OrganizationErrors.NameRequired);
+        }
+
+        Name = name.Trim();
+        Acronym = acronym.Trim().ToUpperInvariant();
+        Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+        return Result.Success();
+    }
+
     public OrganizationMember? MemberFor(string userId) => _members.FirstOrDefault(m => m.UserId == userId);
 
     public OrganizationRole? RoleOf(string userId) => MemberFor(userId)?.Role;

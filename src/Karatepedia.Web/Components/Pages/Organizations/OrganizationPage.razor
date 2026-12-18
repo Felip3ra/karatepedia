@@ -21,10 +21,43 @@
     else
     {
         <p class="eyebrow mt-6">@_org.Acronym · @OrgLabels.Role(_org.MyRole)</p>
-        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">@_org.Name</h1>
-        @if (_org.Description is not null)
+        @if (_editing)
         {
-            <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">@_org.Description</p>
+            <section class="card mt-4 max-w-2xl p-6" aria-label="Editar dados da organização">
+                <h1 class="text-xl font-semibold">Dados da organização</h1>
+                <div class="mt-5 grid gap-4 sm:grid-cols-[1fr_8rem]">
+                    <label class="text-sm font-medium">Nome completo
+                        <input class="input mt-1 w-full" @bind="_name" maxlength="120" />
+                    </label>
+                    <label class="text-sm font-medium">Sigla
+                        <input class="input mt-1 w-full" @bind="_acronym" maxlength="20" />
+                    </label>
+                </div>
+                <label class="mt-4 block text-sm font-medium">Descrição (opcional)
+                    <input class="input mt-1 w-full" @bind="_description" maxlength="500" />
+                </label>
+                <p class="mt-3 text-xs text-sumi-500 dark:text-sumi-300">
+                    O endereço da página (/organizacoes/@_org.Slug) continua o mesmo, para não quebrar links já enviados aos alunos.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                    <button type="button" class="btn-primary" disabled="@_busy" @onclick="SaveDetailsAsync">Salvar</button>
+                    <button type="button" class="btn-ghost" disabled="@_busy" @onclick="() => _editing = false">Cancelar</button>
+                </div>
+            </section>
+        }
+        else
+        {
+            <div class="mt-3 flex flex-wrap items-start gap-4">
+                <h1 class="text-4xl font-bold sm:text-5xl">@_org.Name</h1>
+                @if (_org.IsResponsible)
+                {
+                    <button type="button" class="btn-ghost mt-1 text-sm" @onclick="StartEditing">✎ Editar dados</button>
+                }
+            </div>
+            @if (_org.Description is not null)
+            {
+                <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">@_org.Description</p>
+            }
         }
 
         <nav class="mt-8 flex flex-wrap gap-2" aria-label="Seções da organização">
@@ -67,6 +100,11 @@
     private Tab _tab = Tab.Program;
     private string? _message;
     private bool _messageIsError;
+    private bool _editing;
+    private bool _busy;
+    private string _name = string.Empty;
+    private string _acronym = string.Empty;
+    private string? _description;
 
     private IEnumerable<(Tab, string)> Tabs => _org!.IsResponsible
         ? [(Tab.Program, "Programa de faixas"), (Tab.Members, $"Alunos ({_org.Members.Count})")]
@@ -88,6 +126,24 @@
     {
         var result = await Mediator.Send(new GetOrganizationQuery(Slug));
         _org = result.IsSuccess ? result.Value : null;
+    }
+
+    private void StartEditing()
+    {
+        (_name, _acronym, _description) = (_org!.Name, _org.Acronym, _org.Description);
+        _message = null;
+        _editing = true;
+    }
+
+    private async Task SaveDetailsAsync()
+    {
+        _busy = true;
+        if (await RunAsync((new UpdateOrganizationCommand(Slug, _name, _acronym, _description), "Dados da organização atualizados.")))
+        {
+            _editing = false;
+        }
+
+        _busy = false;
     }
 
     /// <summary>Envia um comando do responsável, mostra o resultado e recarrega a organização.</summary>
