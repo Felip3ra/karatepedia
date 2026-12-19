@@ -101,8 +101,15 @@ internal static class SeedKatas
 
     private const string JkaChannel = "Japan Karate Association 公益社団法人日本空手協会";
 
+    /// <summary>Canal oficial da Federação Japonesa de Karatê (JKF), ligado a partir de jkf.ne.jp.</summary>
+    private const string JkfChannel = "全日本空手道連盟 [Japan Karatedo Federation] 公式チャンネル";
+
+    /// <summary>Canal oficial da World Karate Federation (selo de verificado no YouTube).</summary>
+    private const string WkfChannel = "World Karate Federation";
+
     /// <summary>
-    /// Vídeos do canal oficial da JKA no YouTube (youtube.com/@japankarateassociation2049), só onde a kata aparece inteira.
+    /// Vídeos de canais oficiais no YouTube, só onde a kata aparece inteira: JKA (youtube.com/@japankarateassociation2049),
+    /// JKF (youtube.com/@JKFOFFICIALCHANNEL, série "空手道形教範", demonstração de frente) e WKF (youtube.com/@WKFKarateWorldChamps).
     /// São demonstrações em campeonato, não aulas: a JKA vende o material de ensino em DVD.
     /// </summary>
     private static readonly Dictionary<string, KataVideo> Videos = new()
@@ -112,6 +119,16 @@ internal static class SeedKatas
         ["sochin"] = new("Bu91GfKvGKE", JkaChannel, "Sōchin de um finalista masculino (4º a 8º lugar) num campeonato da JKA.", isVertical: true),
         ["meikyo"] = new("T3dqKFnhIQ8", JkaChannel, "Meikyō da equipe masculina da República Tcheca, 2º lugar por equipes num campeonato da JKA.", isVertical: true),
         ["bassai-sho"] = new("uKN4HX482cU", JkaChannel, "Bassai Shō em demonstração da JKA.", isVertical: true),
+        ["heian-shodan"] = new("_TKccmdk-wc", JkfChannel, "Heian Shodan no manual de katas da Federação Japonesa de Karatê (JKF).", isVertical: false),
+        ["heian-nidan"] = new("Ol2a-k-jaPQ", JkfChannel, "Heian Nidan no manual de katas da Federação Japonesa de Karatê (JKF).", isVertical: false),
+        ["heian-sandan"] = new("6J5aPAWWHZg", JkfChannel, "Heian Sandan no manual de katas da Federação Japonesa de Karatê (JKF).", isVertical: false),
+        ["heian-yondan"] = new("JHmsIaJP7RI", JkfChannel, "Heian Yondan no manual de katas da Federação Japonesa de Karatê (JKF).", isVertical: false),
+        ["heian-godan"] = new("h1XeDIABQNc", JkfChannel, "Heian Godan no manual de katas da Federação Japonesa de Karatê (JKF).", isVertical: false),
+        ["kanku-dai"] = new("q4CirEcx5bc", JkfChannel, "Kankū Dai no manual de katas designadas da JKF.", isVertical: false),
+        ["kanku-sho"] = new("h5Gg8gXzjpk", JkfChannel, "Kankū Shō no manual de katas designadas da JKF.", isVertical: false),
+        ["empi"] = new("6E020F9wPBM", JkfChannel, "Enpi no manual de katas designadas da JKF.", isVertical: false),
+        ["jion"] = new("R_fH5ABmi84", JkfChannel, "Jion no manual de katas designadas da JKF.", isVertical: false),
+        ["gankaku"] = new("GkSSK3r8Kzo", WkfChannel, "Gankaku de Jasmin Bleul (Alemanha) no Campeonato Europeu de 2015.", isVertical: false),
     };
 
     /// <summary>Vídeo cadastrado no código para cada kata, para atualizar bancos já existentes.</summary>
