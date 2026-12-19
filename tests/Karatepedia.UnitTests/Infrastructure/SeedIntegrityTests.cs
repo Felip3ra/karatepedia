@@ -67,15 +67,22 @@ public sealed class SeedIntegrityTests
     }
 
     [Fact]
-    public void Seed_videos_are_valid_youtube_ids_from_the_official_jka_channel()
+    public void Seed_videos_are_valid_youtube_ids_from_official_channels()
     {
         var withVideo = Katas.Where(k => k.Video is not null).ToList();
 
-        Assert.Equal(["bassai-sho", "gojushiho-sho", "meikyo", "sochin", "unsu"], withVideo.Select(k => k.Slug.Value).Order());
+        Assert.Equal(
+            ["bassai-sho", "empi", "gankaku", "gojushiho-sho", "heian-godan", "heian-nidan", "heian-sandan", "heian-shodan", "heian-yondan",
+             "jion", "kanku-dai", "kanku-sho", "meikyo", "sochin", "unsu"],
+            withVideo.Select(k => k.Slug.Value).Order(StringComparer.Ordinal));
         Assert.All(withVideo, k =>
         {
             Assert.Equal(k.Video!.YouTubeId, KataVideo.ParseId(k.Video.WatchUrl));
-            Assert.StartsWith("Japan Karate Association", k.Video.Channel, StringComparison.Ordinal);
+            Assert.True(
+                k.Video.Channel.StartsWith("Japan Karate Association", StringComparison.Ordinal)
+                || k.Video.Channel.Contains("Japan Karatedo Federation", StringComparison.Ordinal)
+                || k.Video.Channel == "World Karate Federation",
+                k.Video.Channel);
         });
     }
 
