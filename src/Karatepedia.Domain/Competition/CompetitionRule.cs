@@ -83,6 +83,27 @@ public sealed class CompetitionRule : CitedContent
 
     /// <summary>Aviso de divergência entre fontes ou de mudança recente na regra ("Conferir").</summary>
     public string? Note { get; private set; }
+
+    /// <summary>Corrige o texto. Apagar o aviso é como a revisão marca que a dúvida foi resolvida.</summary>
+    public Result Edit(string title, string summary, IEnumerable<string> points, string? note)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            return Result.Failure(Error.Validation("CompetitionRule.MissingTitle", "Escreva o título da regra."));
+        }
+
+        if (string.IsNullOrWhiteSpace(summary))
+        {
+            return Result.Failure(Error.Validation("CompetitionRule.MissingSummary", "Escreva o resumo da regra."));
+        }
+
+        Title = title.Trim();
+        Summary = summary.Trim();
+        Note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
+        _points.Clear();
+        _points.AddRange((points ?? []).Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p.Trim()));
+        return Result.Success();
+    }
 }
 
 /// <summary>Uma linha do quadro comparativo WKF × JKA.</summary>

@@ -14,6 +14,7 @@ public enum ContentType
     Grading,
     Glossary,
     Style,
+    Competition,
 }
 
 public enum EditorialAction

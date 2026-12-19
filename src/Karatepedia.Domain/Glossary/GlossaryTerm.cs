@@ -76,4 +76,24 @@ public sealed class GlossaryTerm : CitedContent
 
     /// <summary>Caminho interno relacionado (ex.: "/kihon", "/tecnicas/oi-zuki").</summary>
     public string? SeeAlso { get; private set; }
+
+    /// <summary>Corrige o termo e a definição. A categoria e a ordem não mudam pelo editor.</summary>
+    public Result Edit(JapaneseTerm term, string definition, string? seeAlso)
+    {
+        ArgumentNullException.ThrowIfNull(term);
+        if (string.IsNullOrWhiteSpace(definition))
+        {
+            return Result.Failure(Error.Validation("Glossary.MissingDefinition", "Escreva a definição do termo."));
+        }
+
+        if (!string.IsNullOrWhiteSpace(seeAlso) && !seeAlso.Trim().StartsWith('/'))
+        {
+            return Result.Failure(Error.Validation("Glossary.ExternalLink", "O \"ver mais\" precisa ser um endereço do próprio site, começando com /."));
+        }
+
+        Term = term;
+        Definition = definition.Trim();
+        SeeAlso = string.IsNullOrWhiteSpace(seeAlso) ? null : seeAlso.Trim();
+        return Result.Success();
+    }
 }

@@ -35,6 +35,7 @@ public static class DependencyInjection
 
         // Fase 4: fluxo editorial e usuários.
         services.AddScoped<IEditorialStore, EditorialStore>();
+        services.AddScoped<IPendingCheckReader, PendingCheckReader>();
         services.AddScoped<IUserDirectory, UserDirectory>();
         services.AddScoped<Application.Features.Organizations.IOrganizationRepository, OrganizationRepository>();
         services.AddSingleton<IContentCache, ContentCache>();

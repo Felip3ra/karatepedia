@@ -1,7 +1,9 @@
 using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Common;
 using Karatepedia.Domain.Common;
+using Karatepedia.Domain.Competition;
 using Karatepedia.Domain.Editorial;
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Katas;
 using Karatepedia.Domain.Masters;
 using Karatepedia.Domain.Sources;
@@ -31,6 +33,10 @@ public interface IContentEditSession : IAsyncDisposable
     Task<Style?> FindStyleAsync(Slug slug, CancellationToken cancellationToken);
 
     Task<Source?> FindSourceAsync(Guid id, CancellationToken cancellationToken);
+
+    Task<GlossaryTerm?> FindGlossaryTermAsync(Slug slug, CancellationToken cancellationToken);
+
+    Task<CompetitionRule?> FindCompetitionRuleAsync(Slug slug, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Technique>> TechniquesAsync(CancellationToken cancellationToken);
 
