@@ -1,0 +1,199 @@
+[
+  {
+    "id": "9ee4a564-ade8-7953-fffa-2aab75f50e6e",
+    "order": 1,
+    "level": "10º e 9º kyū",
+    "formSlug": "nenhum",
+    "note": null,
+    "attacks": [
+      "Sem kumite: o exame é só de kihon."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ee8283c8-42ae-664d-faf3-14ab350dc2a6",
+    "order": 2,
+    "level": "8º e 7º kyū",
+    "formSlug": "gohon-kumite",
+    "note": null,
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "b41c5abf-ba0e-b6fa-93c5-0e565cb2c4aa",
+    "order": 3,
+    "level": "6º kyū",
+    "formSlug": "kihon-ippon-kumite",
+    "note": "Os dois lados.",
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f9bf9bac-303f-7509-8653-356206b77f0a",
+    "order": 4,
+    "level": "5º kyū",
+    "formSlug": "kihon-ippon-kumite",
+    "note": "Os dois lados. O programa cita o mae-geri junto com gedan kakiwake; ler isso como a defesa indicada é interpretação nossa.",
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan",
+      "Mae-geri chudan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "156ae8aa-14f3-6c0a-d61b-17ca7f7fcdcd",
+    "order": 5,
+    "level": "4º kyū",
+    "formSlug": "kihon-ippon-kumite",
+    "note": "Os dois lados.",
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan",
+      "Mae-geri chudan",
+      "Yoko-geri kekomi chudan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "0dd12f3e-2bb6-0de8-f7f4-bdd5783154fa",
+    "order": 6,
+    "level": "3º kyū",
+    "formSlug": "jiyu-ippon-kumite",
+    "note": "Os dois lados.",
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan",
+      "Mae-geri chudan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "34e6d55a-e1a0-69b7-3895-2e8fce6c7019",
+    "order": 7,
+    "level": "2º e 1º kyū",
+    "formSlug": "jiyu-ippon-kumite",
+    "note": "Os dois lados.",
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan",
+      "Mae-geri chudan",
+      "Yoko-geri kekomi chudan",
+      "Mawashi-geri (anunciar jodan ou chudan)"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6a0b657c-25af-3fa2-7d0c-dd01831451f0",
+    "order": 8,
+    "level": "1º dan",
+    "formSlug": "jiyu-ippon-kumite",
+    "note": "Os dois lados. O programa lista o mawashi-geri como jodan, mas repete a nota de anunciar jodan ou chudan.",
+    "attacks": [
+      "Oi-zuki jodan",
+      "Oi-zuki chudan",
+      "Mae-geri chudan",
+      "Yoko-geri kekomi chudan",
+      "Mawashi-geri jodan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8e926e90-0692-a9b8-bba3-db20bd6a9eed",
+    "order": 9,
+    "level": "2º ao 7º dan",
+    "formSlug": "jiyu-kumite",
+    "note": "A partir dos 60 anos, o candidato pode fazer jiyū ippon kumite no lugar do jiyū kumite.",
+    "attacks": [
+      "Combate livre."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a8795f87-7f9a-b58a-231f-e6539455c8c3",
+    "order": 10,
+    "level": "8º ao 10º dan",
+    "formSlug": "nenhum",
+    "note": null,
+    "attacks": [
+      "Sem exame técnico: por indicação do conselho de mestres (Shihankai)."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  }
+]

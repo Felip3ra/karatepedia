@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { GLOSSARY_CATEGORIES } from "@/domain/glossary/glossary-term";
+import { DIRECTIONS, KATA_GROUPS } from "@/domain/katas/kata";
+import { REVIEW_STATUSES } from "@/domain/shared/review-status";
+import { TECHNIQUE_CATEGORIES } from "@/domain/techniques/technique";
+import { content } from "./content";
+
+const unique = (values: string[]) => new Set(values).size === values.length;
+
+describe("integridade do conteúdo", () => {
+  const sourceIds = new Set(content.sources.map((s) => s.id));
+  const techniqueIds = new Set(content.techniques.map((t) => t.id));
+  const cited = [...content.styles, ...content.techniques, ...content.katas, ...content.glossary];
+
+  it("todo conteúdo cita pelo menos uma fonte, e só fontes cadastradas", () => {
+    for (const item of cited) {
+      expect(item.citations.length, item.id).toBeGreaterThan(0);
+      for (const c of item.citations) expect(sourceIds.has(c.sourceId), `${item.id} → ${c.sourceId}`).toBe(true);
+    }
+  });
+
+  it("os slugs são únicos em cada tipo de conteúdo", () => {
+    expect(unique(content.katas.map((k) => k.slug))).toBe(true);
+    expect(unique(content.techniques.map((t) => t.slug))).toBe(true);
+    expect(unique(content.glossary.map((t) => t.slug))).toBe(true);
+  });
+
+  it("os valores batem com os do domínio", () => {
+    for (const k of content.katas) expect(KATA_GROUPS).toContain(k.group);
+    for (const t of content.techniques) expect(TECHNIQUE_CATEGORIES).toContain(t.category);
+    for (const g of content.glossary) expect(GLOSSARY_CATEGORIES).toContain(g.category);
+    for (const item of cited) expect(REVIEW_STATUSES).toContain(item.reviewStatus);
+  });
+
+  it("cada movimento do passo a passo aponta para técnicas existentes e uma direção válida", () => {
+    for (const kata of content.katas) {
+      kata.movements.forEach((m, i) => {
+        expect(m.number, kata.slug).toBe(i + 1);
+        expect(techniqueIds.has(m.techniqueId), `${kata.slug} nº ${m.number}`).toBe(true);
+        expect(techniqueIds.has(m.stanceId), `${kata.slug} nº ${m.number}`).toBe(true);
+        expect(DIRECTIONS).toContain(m.facing);
+      });
+    }
+  });
+
+  it("a contagem de movimentos bate com o passo a passo, quando ele existe", () => {
+    for (const kata of content.katas.filter((k) => k.movements.length > 0)) {
+      expect(kata.movements.length, kata.slug).toBe(kata.movementCount);
+    }
+  });
+
+  it("os vídeos são do YouTube, com crédito do canal", () => {
+    for (const kata of content.katas.filter((k) => k.video)) {
+      expect(kata.video!.youTubeId).toMatch(/^[\w-]{11}$/);
+      expect(kata.video!.channel.length).toBeGreaterThan(0);
+    }
+  });
+});

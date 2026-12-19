@@ -1,0 +1,171 @@
+[
+  {
+    "id": "69b7d811-1a6e-73d7-6c0f-b169c528611f",
+    "slug": "gohon-kumite",
+    "order": 1,
+    "summary": "O primeiro kumite do iniciante. O atacante avança repetindo o mesmo ataque, e o defensor recua defendendo. É uma sequência fixa: o objetivo é aprender as defesas e os ataques básicos com o deslocamento certo.",
+    "note": "Na prática dos dojos, o atacante costuma começar recuando com gedan-barai, anunciar o alvo e dar o kiai no último ataque, e o defensor contra-ataca depois do quinto. Isso não está escrito no material oficial consultado.",
+    "points": [
+      "O foco é o trabalho de pés: avançar e recuar mantendo a base e a distância.",
+      "Para quem já tem experiência, o exercício passa a cobrar velocidade, mudança rápida de corpo e defesa firme.",
+      "No programa da JKA aparece no 8º e no 7º kyū, com oi-zuki (junzuki) jodan e chudan."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "五本組手",
+      "romaji": "Gohon kumite",
+      "translation": "Combate de cinco passos"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c0cdca6-e0f2-c3d8-7d23-a45d82b8eeb3",
+        "locator": "Seções 12 e 13"
+      },
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ddb00c2c-eba0-ae86-4510-670b129e0562",
+    "slug": "sanbon-kumite",
+    "order": 2,
+    "summary": "Variação mais curta do gohon kumite, com três ataques. Treina a mesma ligação entre deslocamento, defesa e ataque, com ritmo mais rápido.",
+    "note": null,
+    "points": [
+      "O manual da JKA o descreve junto com o gohon kumite, como forma de treino.",
+      "Não é exigido em nenhum nível do programa de exames da JKA (nem no de 2017, nem no de 2022)."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "三本組手",
+      "romaji": "Sanbon kumite",
+      "translation": "Combate de três passos"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c0cdca6-e0f2-c3d8-7d23-a45d82b8eeb3",
+        "locator": "Seções 12 e 13"
+      }
+    ]
+  },
+  {
+    "id": "87651ae9-2835-1e88-f21e-3c99c1288d9a",
+    "slug": "kihon-ippon-kumite",
+    "order": 3,
+    "summary": "Um único ataque anunciado, uma defesa e um contra-ataque forte. Cada defesa e cada contra-ataque têm a sua distância certa (ma-ai).",
+    "note": null,
+    "points": [
+      "O contra-ataque é escolhido pela distância e pela posição do corpo depois da defesa.",
+      "A defesa começa no último instante possível, depois de observar o adversário, e é rápida.",
+      "Vale treinar a defesa a partir de bases diferentes.",
+      "No programa da JKA vai do 6º ao 4º kyū, somando ataques a cada nível."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "基本一本組手",
+      "romaji": "Kihon ippon kumite",
+      "translation": "Combate básico de um passo"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c0cdca6-e0f2-c3d8-7d23-a45d82b8eeb3",
+        "locator": "Seções 12 e 13"
+      },
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "72d5b0c2-cc97-d018-e2d0-35d1ad598161",
+    "slug": "jiyu-ippon-kumite",
+    "order": 4,
+    "summary": "A ponte para o combate livre. Os dois se movem livremente, sem distância fixa; há uma única chance de atacar e de defender.",
+    "note": null,
+    "points": [
+      "Defesa e contra-ataque saem num só fôlego.",
+      "Trabalho de pés, mudança de corpo e troca de técnica entram no treino.",
+      "No programa da JKA vai do 3º kyū ao 1º dan. O mawashi-geri precisa ser anunciado como jodan ou chudan."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "自由一本組手",
+      "romaji": "Jiyū ippon kumite",
+      "translation": "Combate semilivre de um passo"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c0cdca6-e0f2-c3d8-7d23-a45d82b8eeb3",
+        "locator": "Seções 12 e 13"
+      },
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "5ae80c1a-a003-13e9-4df1-11cf3941bc1f",
+    "slug": "jiyu-kumite",
+    "order": 5,
+    "summary": "Combate sem técnicas combinadas, com controle dos golpes. É o kumite do exame a partir do 2º dan.",
+    "note": null,
+    "points": [
+      "Controlar a distância e atrair o adversário.",
+      "Aproveitar a oportunidade, encadear combinações e transformar a defesa em ataque.",
+      "Saber quando tomar a iniciativa e quando responder."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "自由組手",
+      "romaji": "Jiyū kumite",
+      "translation": "Combate livre"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c0cdca6-e0f2-c3d8-7d23-a45d82b8eeb3",
+        "locator": "Seções 12 e 13"
+      },
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "b37f3021-c312-6490-b7f8-bbe4cf904b49",
+    "slug": "avaliacao",
+    "order": 6,
+    "summary": "O que o manual da JKA manda o examinador observar no kihon ippon e no jiyū ippon kumite.",
+    "note": null,
+    "points": [
+      "Atitude: cortesia, espírito, olhar no adversário e atenção constante.",
+      "Distância e ângulo do ataque.",
+      "Momento da defesa, tirando o corpo da linha do soco ou do chute.",
+      "Contra-ataque adequado à distância criada pela defesa, num só fôlego.",
+      "Nada de movimento a mais na perna de apoio; força do corpo inteiro, com o quadril nivelado.",
+      "Kiai forte, com corpo e mente concentrados."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "審査",
+      "romaji": "Shinsa",
+      "translation": "O que o exame observa"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c0cdca6-e0f2-c3d8-7d23-a45d82b8eeb3",
+        "locator": "Seções 12 e 13"
+      }
+    ]
+  }
+]

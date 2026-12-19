@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   Karatepedia: papel washi, tinta sumi, laca vermelha (shu) e ouro (kin).
+   Os tokens do shadcn/ui apontam para essa paleta.
+   ============================================================ */
+@theme {
+  --color-washi-50: #fcfaf5;
+  --color-washi-100: #f7f2e8;
+  --color-washi-200: #ede4d1;
+  --color-washi-300: #dfd2b8;
+
+  --color-sumi-50: #f4f2ef;
+  --color-sumi-200: #c9c2b8;
+  --color-sumi-300: #a89f93;
+  --color-sumi-400: #8a8073;
+  --color-sumi-500: #6b6257;
+  --color-sumi-600: #514940;
+  --color-sumi-700: #3a342d;
+  --color-sumi-800: #26221d;
+  --color-sumi-900: #191612;
+  --color-sumi-950: #100e0b;
+
+  --color-shu-50: #fdf1ee;
+  --color-shu-100: #fadcd5;
+  --color-shu-200: #f5b8aa;
+  --color-shu-300: #ec8f7a;
+  --color-shu-400: #e2654c;
+  --color-shu-500: #cf4430;
+  --color-shu-600: #b13424;
+  --color-shu-700: #8e2a1d;
+
+  --color-kin-300: #e3c77d;
+  --color-kin-400: #cfa94f;
+  --color-kin-500: #b38a32;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-brush: brush 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes brush {
+    0% { stroke-dashoffset: 280; }
+    60% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -280; }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-noto-serif-jp);
+  --font-heading: var(--font-noto-serif-jp);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: var(--color-washi-50);
+  --foreground: var(--color-sumi-800);
+  --card: rgb(255 255 255 / 0.72);
+  --card-foreground: var(--color-sumi-800);
+  --popover: #fffdf8;
+  --popover-foreground: var(--color-sumi-800);
+  --primary: var(--color-shu-500);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-washi-100);
+  --secondary-foreground: var(--color-sumi-700);
+  --muted: var(--color-washi-100);
+  --muted-foreground: var(--color-sumi-500);
+  --accent: var(--color-shu-50);
+  --accent-foreground: var(--color-shu-700);
+  --destructive: #c0392b;
+  --border: var(--color-washi-200);
+  --input: var(--color-washi-300);
+  --ring: var(--color-shu-400);
+}
+
+.dark {
+  --background: var(--color-sumi-950);
+  --foreground: var(--color-washi-100);
+  --card: rgb(25 22 18 / 0.72);
+  --card-foreground: var(--color-washi-100);
+  --popover: var(--color-sumi-900);
+  --popover-foreground: var(--color-washi-100);
+  --primary: var(--color-shu-500);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-sumi-800);
+  --secondary-foreground: var(--color-washi-100);
+  --muted: var(--color-sumi-800);
+  --muted-foreground: var(--color-sumi-300);
+  --accent: rgb(207 68 48 / 0.14);
+  --accent-foreground: var(--color-shu-300);
+  --destructive: #e2654c;
+  --border: var(--color-sumi-800);
+  --input: var(--color-sumi-700);
+  --ring: var(--color-shu-500);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden bg-background text-foreground;
+    /* Textura sutil de papel */
+    background-image:
+      radial-gradient(circle at 15% 10%, rgb(207 68 48 / 0.05), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgb(207 169 79 / 0.06), transparent 35%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-shu-500 text-white;
+  }
+
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.2em] text-shu-600 dark:text-shu-400;
+}
+
+@utility section-title {
+  @apply font-serif text-2xl font-semibold text-sumi-900 sm:text-3xl dark:text-washi-50;
+}
+
+@utility kanji {
+  @apply font-serif font-semibold;
+}
+
+@utility glass {
+  @apply border bg-card backdrop-blur-sm;
+}
+
+@utility lift {
+  @apply transition duration-300 hover:-translate-y-0.5 hover:border-shu-400/50 hover:shadow-lg hover:shadow-shu-500/5 dark:hover:border-shu-500/40;
+}

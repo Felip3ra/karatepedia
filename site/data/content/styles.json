@@ -1,0 +1,282 @@
+[
+  {
+    "id": "1f7cdda9-de13-3846-f534-8423fb9518f5",
+    "slug": "shotokan",
+    "founder": "Gichin Funakoshi (1868–1957)",
+    "description": "Estilo desenvolvido a partir do karatê de Okinawa levado ao Japão por Gichin Funakoshi. Caracteriza-se por bases longas e baixas, técnicas lineares e potentes e ênfase no kihon, nas katas e no kumite.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "funakoshi-gichin",
+    "kataNote": "As 26 katas da Japan Karate Association (JKA).",
+    "lineage": "shuriTe",
+    "order": 1,
+    "origin": "Tóquio, Japão; Shōtōkan era o nome do dojo de Funakoshi, inaugurado em 1939",
+    "traits": [
+      "Bases longas e baixas.",
+      "Técnicas lineares e potentes, com ênfase no kime.",
+      "Treino organizado em kihon, kata e kumite.",
+      "Raiz em Shuri-te, pelos mestres Itosu e Asato."
+    ],
+    "name": {
+      "kanji": "松濤館",
+      "romaji": "Shōtōkan",
+      "translation": "Casa de Shōtō (pseudônimo de Funakoshi: \"ondas de pinheiro\")"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ca6bc5a8-6ff8-859d-4ce8-81354ce6eaa4",
+    "slug": "goju-ryu",
+    "founder": "Chōjun Miyagi (1888–1953)",
+    "description": "Estilo de Naha-te organizado por Chōjun Miyagi a partir do que aprendeu com Kanryō Higaonna, que estudou artes marciais em Fuzhou, na China. O nome, \"duro e suave\", vem de um verso do Bubishi e resume a ideia de alternar tensão e relaxamento.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "miyagi-chojun",
+    "kataNote": "A IOGKF fala em 12 katas centrais. A grafia e a ordem de ensino mudam um pouco entre as associações.",
+    "lineage": "nahaTe",
+    "order": 2,
+    "origin": "Naha, Okinawa; nome adotado por volta de 1930",
+    "traits": [
+      "Sanchin como base: postura, respiração e tensão muscular controlada.",
+      "Tenshō como contraponto suave: mãos abertas, movimentos circulares e respiração.",
+      "Técnicas de curta distância, com agarrões, cotovelos e mãos abertas.",
+      "Condicionamento tradicional (hojo undō), com jarras, pedras e makiwara."
+    ],
+    "name": {
+      "kanji": "剛柔流",
+      "romaji": "Gōjū-ryū",
+      "translation": "Estilo duro e suave"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      },
+      {
+        "sourceId": "f58300ce-8e77-e013-429f-70df4feb4e46",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f849284a-6117-e887-69a1-5f69cd341985",
+    "slug": "shito-ryu",
+    "founder": "Kenwa Mabuni (1889–1952)",
+    "description": "Criado por Kenwa Mabuni, que estudou com Ankō Itosu (Shuri-te) e com Kanryō Higaonna (Naha-te). O nome junta o primeiro caractere do nome de cada mestre: 糸 (Ito) e 東 (Higa). Por unir as duas raízes, é o estilo com o maior repertório de katas.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "mabuni-kenwa",
+    "kataNote": "O Shitokai lista mais de 50 katas, agrupadas pela linhagem de origem (Itosu, Higaonna, Matsumura, Aragaki e outras). Aqui estão as principais.",
+    "lineage": "both",
+    "order": 3,
+    "origin": "Osaka, Japão; o Shitokai dá 1931 como início e 1934 para o nome",
+    "traits": [
+      "Une Shuri-te e Naha-te: tem tanto Pinan e Bassai quanto Sanchin e Seienchin.",
+      "As katas são a base do treino e se ligam ao kumite pelo bunkai kumite.",
+      "Cinco princípios de defesa (uke no go gensoku): rakka, ryūsui, kusshin, ten'i e hangeki.",
+      "Defesa que já é ataque: a defesa prepara ou faz o contragolpe."
+    ],
+    "name": {
+      "kanji": "糸東流",
+      "romaji": "Shitō-ryū",
+      "translation": "Estilo de Itosu e Higaonna"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "107da89e-5184-0d09-f796-3650ba0eec8a",
+        "locator": null
+      },
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "732d6238-4fc5-e346-1607-c1dcdd065a76",
+    "slug": "wado-ryu",
+    "founder": "Hironori Ōtsuka (1892–1982)",
+    "description": "Criado por Hironori Ōtsuka, mestre de Shindō Yōshin-ryū jūjutsu que treinou karatê com Gichin Funakoshi e com outros mestres de Okinawa. Une os princípios do jūjutsu, como sair da linha do ataque em vez de bloquear com força, às técnicas do karatê.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "otsuka-hironori",
+    "kataNote": "Ōtsuka definiu 9 katas oficiais: as cinco Pinan, Kūshankū, Naihanchi, Seishan e Chintō. As outras foram acrescentadas depois e variam entre associações.",
+    "lineage": "shuriTe",
+    "order": 4,
+    "origin": "Japão, década de 1930",
+    "traits": [
+      "Tai sabaki: tirar o corpo da linha do ataque, em vez de bloquear com força.",
+      "Defesa e contra-ataque ao mesmo tempo.",
+      "Bases mais altas e curtas que as do Shotokan, para se mover com rapidez.",
+      "Técnicas de jūjutsu, como torções e projeções, nos kumite combinados."
+    ],
+    "name": {
+      "kanji": "和道流",
+      "romaji": "Wadō-ryū",
+      "translation": "Estilo do caminho da harmonia"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "03dfb32e-fb2e-753a-680c-f7081fa57dfa",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f6ad4149-0761-6273-a363-f95aee1a1041",
+    "slug": "kyokushin",
+    "founder": "Masutatsu Ōyama (1923–1994)",
+    "description": "Criado por Masutatsu Ōyama, que estudou com Gichin Funakoshi (Shotokan) e com Gōgen Yamaguchi (Gōjū-ryū). Ficou conhecido pelo kumite de contato pleno (knockdown), apresentado no 1º Campeonato Aberto do Japão, em 1969.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "oyama-masutatsu",
+    "kataNote": "O site oficial do IKO não publica a lista de katas: ela segue os livros de Ōyama. Os grupos que se separaram depois de 1994 usam listas parecidas, com pequenas diferenças.",
+    "lineage": "both",
+    "order": 5,
+    "origin": "Tóquio, Japão; IKO fundado em 1964",
+    "traits": [
+      "Kumite de contato pleno (knockdown): golpes reais ao corpo e chutes à cabeça, sem socos no rosto.",
+      "Treino físico intenso e condicionamento do corpo.",
+      "Katas de duas origens: do Shotokan (Taikyoku, Pinan, Kankū) e do Gōjū-ryū (Sanchin, Tenshō, Gekisai, Saiha, Seienchin, Seipai).",
+      "Tameshiwari (quebramento) como prova de técnica e de espírito."
+    ],
+    "name": {
+      "kanji": "極真",
+      "romaji": "Kyokushin",
+      "translation": "A verdade absoluta"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      },
+      {
+        "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "fcf7e7ca-0f26-5561-d78c-0bbfe1b1c89f",
+    "slug": "uechi-ryu",
+    "founder": "Kanbun Uechi (1877–1948)",
+    "description": "Criado por Kanbun Uechi, que passou cerca de 13 anos em Fuzhou, na China, estudando o estilo Pangai-noon com Shū Shiwa (Zhou Zihe). Ensinou primeiro em Wakayama, no Japão, onde o estilo recebeu o nome atual. Seu filho, Kanei Uechi, levou o estilo de volta a Okinawa.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "uechi-kanbun",
+    "kataNote": "Kanbun Uechi ensinava três katas: Sanchin, Seisan e Sanseiryū. As outras cinco foram criadas depois, por Kanei Uechi e seus alunos, para preparar o caminho entre elas.",
+    "lineage": "chinese",
+    "order": 6,
+    "origin": "Wakayama, Japão; nome Uechi-ryū adotado em 1940",
+    "traits": [
+      "Sanchin no centro do treino, com testes de condicionamento (shime).",
+      "Golpes com a ponta dos dedos (nukite), com a falange do polegar e com a ponta do pé.",
+      "Movimentos circulares e curtos, de influência do sul da China.",
+      "Base sanchin-dachi, estreita e firme."
+    ],
+    "name": {
+      "kanji": "上地流",
+      "romaji": "Uechi-ryū",
+      "translation": "Estilo de Uechi"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "c15c1a8d-3693-39ea-8f56-e57e41ae0e49",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "271c3ba2-cb7d-0d7c-a536-cb7ae2fcfe7c",
+    "slug": "shorin-ryu",
+    "founder": "Chōshin Chibana (1885–1969), no ramo Kobayashi-ryū",
+    "description": "Nome usado por várias escolas de Okinawa que descendem de Shuri-te e Tomari-te. Chōshin Chibana, aluno de Ankō Itosu, adotou o nome Kobayashi-ryū (小林流) em 1933. Outros ramos, como o Matsubayashi-ryū de Shōshin Nagamine e o Shōbayashi-ryū, também se chamam Shōrin-ryū.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "chibana-choshin",
+    "kataNote": "A lista é a do ramo Kobayashi-ryū. O Matsubayashi-ryū e outros ramos têm listas próprias.",
+    "lineage": "shuriTe",
+    "order": 7,
+    "origin": "Shuri, Okinawa; nome Kobayashi-ryū adotado em 1933",
+    "traits": [
+      "Bases naturais e mais altas, com deslocamentos rápidos.",
+      "Movimentos lineares e diretos, herança de Shuri-te.",
+      "Muitas katas em comum com o Shotokan, que tem a mesma raiz: Naihanchi/Tekki, Pinan/Heian, Passai/Bassai.",
+      "Uso do quadril e do relaxamento para gerar velocidade."
+    ],
+    "name": {
+      "kanji": "小林流",
+      "romaji": "Shōrin-ryū",
+      "translation": "Estilo da floresta jovem"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "c1f229c9-01eb-771b-2288-067221185f47",
+    "slug": "isshin-ryu",
+    "founder": "Tatsuo Shimabuku (1908–1975)",
+    "description": "Criado por Tatsuo Shimabuku, que estudou Shōrin-ryū com Chōtoku Kyan e Gōjū-ryū com Chōjun Miyagi. Ficou muito conhecido nos Estados Unidos, levado por fuzileiros navais americanos que treinaram com ele em Okinawa.",
+    "reviewStatus": "pendingReview",
+    "founderSlug": "shimabuku-tatsuo",
+    "kataNote": "São 8 katas de mãos vazias. O estilo também tem katas de kobudō (bō, sai e tonfa), que não estão nesta lista.",
+    "lineage": "both",
+    "order": 8,
+    "origin": "Okinawa; nome adotado em 15 de janeiro de 1956",
+    "traits": [
+      "Soco vertical, com o polegar por cima do punho.",
+      "Defesas com a parte musculosa do antebraço, não com o osso.",
+      "Bases naturais e curtas, com chutes baixos.",
+      "Mistura de Shōrin-ryū e Gōjū-ryū, com kobudō no currículo."
+    ],
+    "name": {
+      "kanji": "一心流",
+      "romaji": "Isshin-ryū",
+      "translation": "Estilo de um só coração"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  }
+]

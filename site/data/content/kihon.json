@@ -1,0 +1,248 @@
+[
+  {
+    "id": "7db29fb8-dc4c-9cd5-6845-7aa26f8ab7a1",
+    "slug": "socos-basicos",
+    "title": "Socos básicos",
+    "description": "Do soco parado ao soco com deslocamento: a base de toda a mecânica de quadril do Shotokan.",
+    "level": "iniciante",
+    "order": 1,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
+        "locator": null
+      },
+      {
+        "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
+        "locator": null
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "techniqueId": "6382ab49-dc30-873f-389e-b569f2acabba",
+        "stanceId": "0ae55745-751b-b22c-649d-08ecd22862f1",
+        "movement": "stationary",
+        "repetitions": 10,
+        "notes": "Alternando as mãos, contando em japonês."
+      },
+      {
+        "order": 2,
+        "techniqueId": "040846f7-f7ff-575b-8ae9-e4716738d8f9",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": "Chudan (altura do plexo solar)."
+      },
+      {
+        "order": 3,
+        "techniqueId": "322a9520-77c1-4106-c69a-c5ec48a9bf95",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "retreating",
+        "repetitions": 5,
+        "notes": null
+      }
+    ]
+  },
+  {
+    "id": "7fd3a8b7-bb20-6003-bc66-d3ae3dd9e62b",
+    "slug": "defesas-basicas",
+    "title": "Defesas básicas",
+    "description": "As quatro defesas fundamentais em zenkutsu-dachi.",
+    "level": "iniciante",
+    "order": 2,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
+        "locator": null
+      },
+      {
+        "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
+        "locator": null
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "techniqueId": "03555682-fa3c-3336-ac30-e92144313fa0",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "retreating",
+        "repetitions": 5,
+        "notes": null
+      },
+      {
+        "order": 2,
+        "techniqueId": "f9661d0c-2610-aec8-02f0-725aa5dc86f2",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": null
+      },
+      {
+        "order": 3,
+        "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "retreating",
+        "repetitions": 5,
+        "notes": null
+      },
+      {
+        "order": 4,
+        "techniqueId": "3a25393f-9363-1220-50b6-c003d94bd74b",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": null
+      }
+    ]
+  },
+  {
+    "id": "802f0771-b43c-9a32-7d53-5cd20fd019c9",
+    "slug": "shuto-uke-kokutsu-dachi",
+    "title": "Shutō-uke em kokutsu-dachi",
+    "description": "Trabalho da base recuada com a defesa em faca, como nas Heian.",
+    "level": "iniciante",
+    "order": 3,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
+        "locator": null
+      },
+      {
+        "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
+        "locator": null
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "techniqueId": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
+        "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
+        "movement": "retreating",
+        "repetitions": 5,
+        "notes": null
+      },
+      {
+        "order": 2,
+        "techniqueId": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
+        "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": null
+      }
+    ]
+  },
+  {
+    "id": "72808b2d-f6ae-b81e-22ae-83346f20694d",
+    "slug": "chutes-basicos",
+    "title": "Chutes básicos",
+    "description": "Os chutes fundamentais, avançando em zenkutsu-dachi e lateralmente em kiba-dachi.",
+    "level": "Intermediário",
+    "order": 4,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
+        "locator": null
+      },
+      {
+        "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
+        "locator": null
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "techniqueId": "032b55d8-63c7-8ef5-d0e4-5bc164a525df",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": "Chudan. Recolha a perna antes de assentar o pé."
+      },
+      {
+        "order": 2,
+        "techniqueId": "657419bd-a5d8-014f-6a4f-be8812592c86",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": null
+      },
+      {
+        "order": 3,
+        "techniqueId": "efcd1984-305d-007b-f003-6afa3ba1f4d9",
+        "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": "Deslocamento lateral, cruzando os pés."
+      },
+      {
+        "order": 4,
+        "techniqueId": "ab5b7099-ed7e-1092-e933-ed217fe7eb22",
+        "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": "Deslocamento lateral, cruzando os pés."
+      }
+    ]
+  },
+  {
+    "id": "038a0b7b-eb1a-03e3-9275-b284e99f2e6d",
+    "slug": "combinacoes-basicas",
+    "title": "Combinações (renzoku-waza)",
+    "description": "Defesa seguida de contra-ataque, ligando as técnicas sem perder a base.",
+    "level": "Intermediário",
+    "order": 5,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
+        "locator": null
+      },
+      {
+        "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
+        "locator": null
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "techniqueId": "03555682-fa3c-3336-ac30-e92144313fa0",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "retreating",
+        "repetitions": 5,
+        "notes": "Seguido de gyaku-zuki no mesmo lugar."
+      },
+      {
+        "order": 2,
+        "techniqueId": "322a9520-77c1-4106-c69a-c5ec48a9bf95",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "stationary",
+        "repetitions": 5,
+        "notes": "Contra-ataque logo após a defesa."
+      },
+      {
+        "order": 3,
+        "techniqueId": "032b55d8-63c7-8ef5-d0e4-5bc164a525df",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": "Assente o pé à frente e emende um oi-zuki."
+      },
+      {
+        "order": 4,
+        "techniqueId": "040846f7-f7ff-575b-8ae9-e4716738d8f9",
+        "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
+        "movement": "advancing",
+        "repetitions": 5,
+        "notes": null
+      }
+    ]
+  }
+]

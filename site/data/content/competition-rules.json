@@ -1,0 +1,531 @@
+[
+  {
+    "id": "c19aa2a0-7e60-4d12-23c7-20287d43d5d2",
+    "slug": "jka-area-e-tempo",
+    "book": "jka",
+    "topic": "general",
+    "order": 15,
+    "title": "Área, tempo e arbitragem",
+    "summary": "A quadra tem o mesmo tamanho da WKF, mas a luta é mais curta, e cada quadra tem um juiz-chefe além do árbitro.",
+    "note": null,
+    "points": [
+      "Quadra de 8 × 8 m, com 2 m de área de segurança.",
+      "Luta de 2 minutos; a final masculina adulta dos campeonatos mundiais e nacionais tem 5 minutos.",
+      "Por quadra: um árbitro, um juiz-chefe e quatro juízes."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Itens 17, 30 e 31"
+      }
+    ]
+  },
+  {
+    "id": "b6da41eb-f170-ea86-d36c-e251570a64d5",
+    "slug": "jka-kata-bandeiras",
+    "book": "jka",
+    "topic": "kata",
+    "order": 19,
+    "title": "Kata por bandeiras",
+    "summary": "Os dois atletas fazem ao mesmo tempo a mesma kata, escolhida na hora pelo juiz-chefe, e os juízes votam com bandeiras.",
+    "note": null,
+    "points": [
+      "Juiz-chefe e quatro juízes.",
+      "Kata shitei (designadas): Heian Nidan a Godan e Tekki Shodan.",
+      "Kata sentei (escolhidas): Bassai Dai, Kankū Dai, Enpi e Jion."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Itens 34 a 36"
+      }
+    ]
+  },
+  {
+    "id": "35560246-a406-31ba-5cb8-ee062dfbf749",
+    "slug": "jka-kata-pontos",
+    "book": "jka",
+    "topic": "kata",
+    "order": 20,
+    "title": "Kata por pontos",
+    "summary": "Um atleta de cada vez, com notas: a maior e a menor são descartadas e as outras, somadas.",
+    "note": null,
+    "points": [
+      "Nota máxima 10.",
+      "Juiz-chefe e seis ou quatro juízes.",
+      "A kata livre (tokui) sai das 26 katas do Shotokan.",
+      "A kata por equipes, com três atletas, é sempre por pontos."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Itens 34 a 36"
+      }
+    ]
+  },
+  {
+    "id": "4b0d929d-0a8f-bb8f-40fc-3f786208b535",
+    "slug": "jka-shobu-ippon",
+    "book": "jka",
+    "topic": "kumite",
+    "order": 16,
+    "title": "Shobu ippon",
+    "summary": "A competição tradicional do Shotokan imita a ideia de um combate real: um único golpe decisivo encerra a luta.",
+    "note": "O texto da JKA descreve o shobu sanbon de um jeito que não bate com o nome (\"três pontos\"): falta conferir.",
+    "points": [
+      "Vence quem marca primeiro um ippon, ou dois waza-ari.",
+      "É permitido um toque leve.",
+      "O regulamento prevê também o shobu sanbon, uma luta mais longa por pontos."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Item 19"
+      }
+    ]
+  },
+  {
+    "id": "89ca8735-aa3d-c2e8-a211-559dbc1f5217",
+    "slug": "jka-pontuacao",
+    "book": "jka",
+    "topic": "kumite",
+    "order": 17,
+    "title": "Ippon e waza-ari",
+    "summary": "Não importa se é soco ou chute: o que decide é a qualidade da técnica.",
+    "note": null,
+    "points": [
+      "Alvos: jodan (cabeça e pescoço) e chudan (abdômen, lados e costas).",
+      "Critérios: execução e potência, distância e momento, postura e atitude, espírito concentrado e alvo correto.",
+      "Ippon: técnica que cumpre todos os critérios, ou casos especiais, como o contra-ataque no instante do ataque (deai), atacar depois de desequilibrar o adversário, uma combinação toda certeira ou o adversário sem defesa.",
+      "Waza-ari: técnica boa, mas aquém do ippon. Dois waza-ari valem um ippon.",
+      "Ataques simultâneos (aiuchi) não pontuam."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Item 21"
+      }
+    ]
+  },
+  {
+    "id": "b6e431d5-e0a9-2ee9-2103-6a21f8a6f1ec",
+    "slug": "jka-sem-decisao",
+    "book": "jka",
+    "topic": "kumite",
+    "order": 18,
+    "title": "Luta sem decisão",
+    "summary": "Se ninguém marca o ippon no tempo, os juízes decidem; havendo empate, a luta se repete.",
+    "note": null,
+    "points": [
+      "Decisão dos juízes (hantei).",
+      "Empate leva a uma nova luta (sai-shiai) e, se preciso, a outra (sai-sai-shiai), que pode ser de morte súbita.",
+      "Nas finais, a luta continua até haver um vencedor."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Itens 22 e 23"
+      }
+    ]
+  },
+  {
+    "id": "7f588588-6431-019b-af19-a6bd6dafb025",
+    "slug": "jka-faltas",
+    "book": "jka",
+    "topic": "penalties",
+    "order": 21,
+    "title": "Faltas",
+    "summary": "As faltas da JKA têm os mesmos nomes da WKF, mas o regulamento é mais curto.",
+    "note": null,
+    "points": [
+      "Hansoku: contato excessivo, projeções perigosas, cabeçada ou nukite nos olhos, por exemplo.",
+      "Jogai: sair da área.",
+      "Mubobi: atacar sem cuidar da própria defesa.",
+      "Shikkaku: desclassificação; kiken: desistência."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": "Itens 24 a 28"
+      }
+    ]
+  },
+  {
+    "id": "4de28491-89e2-2dd5-ab32-1e0cbe4d5230",
+    "slug": "wkf-area-e-tempo",
+    "book": "wkf",
+    "topic": "general",
+    "order": 1,
+    "title": "Área e tempo de luta",
+    "summary": "Kumite e kata usam o mesmo quadrado de tatame. O tempo de luta é contado só enquanto a luta corre: o relógio para a cada interrupção.",
+    "note": null,
+    "points": [
+      "Tatame de 8 × 8 m, com uma faixa externa de 1 m de outra cor, e mais 2 m de área de segurança em volta.",
+      "Sênior e Sub-21: 3 minutos. Júnior e Cadete: 2 minutos. Sub-14: 1 minuto e meio.",
+      "Em torneios abertos, as lutas eliminatórias podem ser encurtadas em um degrau (de 3 para 2 minutos, de 2 para 1 e meio)."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 1 e 5"
+      }
+    ]
+  },
+  {
+    "id": "0c87b970-e108-d914-d379-575dffce85c4",
+    "slug": "wkf-arbitragem",
+    "book": "wkf",
+    "topic": "general",
+    "order": 2,
+    "title": "Arbitragem e vídeo",
+    "summary": "Cada luta tem um árbitro central e quatro juízes nos cantos, acompanhados por um supervisor. Um ponto só vale com a sinalização de pelo menos dois juízes, ou do juiz de vídeo.",
+    "note": null,
+    "points": [
+      "Árbitro (shushin), quatro juízes (fukushin), supervisor da luta (kansa) e supervisor do placar.",
+      "Nos grandes eventos há revisão por vídeo: o técnico pede, e o juiz de vídeo revê os últimos segundos do lance.",
+      "Desde 2026, o técnico indica no pedido se reclama 1, 2 ou 3 pontos, e a revisão procura só essa pontuação."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 4, 8 e 14"
+      },
+      {
+        "sourceId": "3a3ee67a-3e4d-16f3-9d23-8bc87ee28caf",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9ee0097b-c764-56f2-230b-d9aec7f5f34c",
+    "slug": "wkf-categorias",
+    "book": "wkf",
+    "topic": "general",
+    "order": 3,
+    "title": "Categorias",
+    "summary": "Há kata individual e por equipes e kumite individual, dividido por peso, e por equipes, em cada faixa etária.",
+    "note": null,
+    "points": [
+      "Kumite sênior masculino: -60, -67, -75, -84 e +84 kg.",
+      "Kumite sênior feminino: -50, -55, -61, -68 e +68 kg.",
+      "Nas equipes de kumite, o masculino disputa 5 lutas e o feminino, 3.",
+      "Faixas etárias: Sênior, Sub-21, Júnior, Cadete e Sub-14."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 3 e Apêndice 3"
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": "Apêndice 2"
+      }
+    ]
+  },
+  {
+    "id": "2d58659f-cb9c-bd53-0a4b-a69fef25a42c",
+    "slug": "wkf-kata-julgamento",
+    "book": "wkf",
+    "topic": "kata",
+    "order": 9,
+    "title": "Como a kata é julgada",
+    "summary": "Os atletas se apresentam um de cada vez, em duelo. Cada juiz dá uma nota de 5,0 a 10,0 aos dois, e quem recebe a nota maior leva o voto daquele juiz. Vence quem tem a maioria dos votos, como 4 a 3.",
+    "note": "O sistema mudou muito: bandeiras até 2018, notas somadas a partir de 2020, descarte da maior e da menor nota em 2024 e voto da maioria em 2026. A tradução consultada cita cinco juízes nas eliminatórias num ponto e sete em outros: falta conferir no original em inglês.",
+    "points": [
+      "Sete juízes, sorteados por computador.",
+      "As notas não são somadas: cada juiz é um voto.",
+      "Sem o equipamento eletrônico, o julgamento é com bandeiras e cinco juízes."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": "Art. 4 e 5"
+      },
+      {
+        "sourceId": "3a3ee67a-3e4d-16f3-9d23-8bc87ee28caf",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6b9795b9-1f5c-510c-6526-febc17e65285",
+    "slug": "wkf-kata-criterios",
+    "book": "wkf",
+    "topic": "kata",
+    "order": 10,
+    "title": "O que os juízes observam",
+    "summary": "A nota pesa a técnica e o desempenho atlético, comparando a execução com o estilo de origem da kata.",
+    "note": null,
+    "points": [
+      "Bases, técnicas, transições, ritmo e sincronia, respiração e kime.",
+      "Fidelidade ao kihon do estilo, força, velocidade e equilíbrio.",
+      "Desde 2026, teatralidade (bater o pé, bater no peito ou no gi, respiração exagerada) é falta grave, e a repetição desclassifica.",
+      "O kiai é obrigatório, e o nome da kata deve ser anunciado com clareza depois do cumprimento."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": "Art. 5"
+      },
+      {
+        "sourceId": "3a3ee67a-3e4d-16f3-9d23-8bc87ee28caf",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "32567242-5b92-de0d-e5ed-19b24ddcdc99",
+    "slug": "wkf-kata-lista",
+    "book": "wkf",
+    "topic": "kata",
+    "order": 11,
+    "title": "Lista oficial e repetição",
+    "summary": "Só valem as katas da lista oficial da WKF, que reúne 102 katas de vários estilos, entre elas as do Shotokan.",
+    "note": null,
+    "points": [
+      "Exemplos da lista: Heian Shodan a Godan, Tekki Shodan, Bassai Dai, Kankū Dai, Enpi, Jion, Unsu e Gojūshiho Shō, ao lado de katas do Gōjū, Shitō e Wadō.",
+      "Para chegar à disputa de medalha são precisos até 5 katas diferentes (4 no Sub-14).",
+      "A mesma kata não pode ser feita em duas rodadas seguidas, nem mais de duas vezes no torneio."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": "Art. 5 e Apêndice 1"
+      }
+    ]
+  },
+  {
+    "id": "c1efcd96-be1e-1478-bca9-ec73c8ce466f",
+    "slug": "wkf-kata-equipes",
+    "book": "wkf",
+    "topic": "kata",
+    "order": 12,
+    "title": "Kata por equipes e bunkai",
+    "summary": "Três atletas fazem a kata juntos, em sincronia. Nas disputas de medalha, a equipe emenda a kata com a demonstração do bunkai.",
+    "note": null,
+    "points": [
+      "Equipe de 3 ou 4 atletas, com 3 em cada rodada.",
+      "Kata e bunkai somados têm até 5 minutos, sem cumprimento entre os dois.",
+      "No bunkai é proibida a tesoura no pescoço (kani basami)."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": "Art. 3"
+      }
+    ]
+  },
+  {
+    "id": "3b9ddfe7-19e5-adde-3eba-61454bc461c6",
+    "slug": "wkf-pontuacao",
+    "book": "wkf",
+    "topic": "kumite",
+    "order": 4,
+    "title": "Yuko, waza-ari e ippon",
+    "summary": "O kumite da WKF é por pontos acumulados, e o valor depende da técnica e da altura do golpe.",
+    "note": null,
+    "points": [
+      "Yuko, 1 ponto: soco (tsuki) ou golpe de mão (uchi) numa área válida.",
+      "Waza-ari, 2 pontos: chute no tronco (chudan).",
+      "Ippon, 3 pontos: chute na cabeça ou no pescoço (jodan), ou técnica de mão no adversário que está no chão.",
+      "Áreas válidas: chudan, o tronco da pelve até a clavícula (sem o ombro), e jodan, acima da clavícula."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 8"
+      }
+    ]
+  },
+  {
+    "id": "4bcc412c-f811-d97e-0367-c4b2a608ce07",
+    "slug": "wkf-criterios",
+    "book": "wkf",
+    "topic": "kumite",
+    "order": 5,
+    "title": "Os seis critérios de um ponto",
+    "summary": "Acertar não basta: a técnica precisa cumprir todos os critérios ao mesmo tempo para ser marcada.",
+    "note": "Desde 2026 a regra deixa claro que virar de costas ou cair depois da técnica é falta de zanshin, e o ponto não vale.",
+    "points": [
+      "Boa forma.",
+      "Atitude esportiva.",
+      "Aplicação vigorosa.",
+      "Zanshin, a atenção mantida depois do golpe.",
+      "Momento certo.",
+      "Distância correta."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 8"
+      },
+      {
+        "sourceId": "3a3ee67a-3e4d-16f3-9d23-8bc87ee28caf",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "94bdc607-8427-0c40-a314-6527d277b56f",
+    "slug": "wkf-contato",
+    "book": "wkf",
+    "topic": "kumite",
+    "order": 6,
+    "title": "Contato controlado",
+    "summary": "O golpe tem que chegar com controle. No rosto, ele para perto do alvo; contato forte é falta.",
+    "note": null,
+    "points": [
+      "Adultos: o chute no jodan para a até 5 cm e o golpe de mão a até 2 cm.",
+      "Cadetes e Sub-14: até 10 cm no chute e 5 cm na mão.",
+      "Desde 2026, o toque leve na pele é aceito em todas as categorias, e o capacete é obrigatório no Sub-14.",
+      "Na garganta não pode haver contato nenhum."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 8"
+      },
+      {
+        "sourceId": "3a3ee67a-3e4d-16f3-9d23-8bc87ee28caf",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2ec4fb5d-a341-8779-71a1-8ac9ef709f8a",
+    "slug": "wkf-vencedor",
+    "book": "wkf",
+    "topic": "kumite",
+    "order": 7,
+    "title": "Como se vence",
+    "summary": "A luta acaba antes do tempo com 8 pontos de diferença. Se o tempo acabar, ganha quem tem mais pontos, e os desempates seguem uma ordem fixa.",
+    "note": null,
+    "points": [
+      "Diferença de 8 pontos encerra a luta.",
+      "No fim do tempo, vence quem tem mais pontos.",
+      "Empatados: vence quem tem o senshu; depois, quem marcou mais ippons; depois, mais waza-aris.",
+      "Persistindo o empate, o árbitro e os juízes decidem por maioria (hantei).",
+      "Também vence quem tem o adversário desclassificado (hansoku, shikkaku) ou desistente (kiken). Nas eliminatórias individuais não há empate."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 7 e 12"
+      }
+    ]
+  },
+  {
+    "id": "eb01122a-fdba-d7f8-4687-561d59462c2e",
+    "slug": "wkf-senshu",
+    "book": "wkf",
+    "topic": "kumite",
+    "order": 8,
+    "title": "Senshu, a vantagem do primeiro ponto",
+    "summary": "Quem marca primeiro, sem resposta do adversário, ganha o senshu, que decide a luta empatada.",
+    "note": null,
+    "points": [
+      "Se os dois pontuam no mesmo lance, ninguém recebe o senshu, e ele continua em disputa.",
+      "O senshu é retirado se o atleta for punido por fugir do combate (sair da área, correr, agarrar) nos últimos 15 segundos.",
+      "Também é anulado se o vídeo mostrar que o adversário pontuou no mesmo lance.",
+      "Retirado nos últimos 15 segundos, não volta a ser dado a ninguém."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 12"
+      }
+    ]
+  },
+  {
+    "id": "1867bd25-69b5-2ce2-3996-abd6b1f0d420",
+    "slug": "wkf-penalidades",
+    "book": "wkf",
+    "topic": "penalties",
+    "order": 13,
+    "title": "Escala de penalidades",
+    "summary": "As faltas sobem por uma escala única, do aviso à desclassificação do torneio.",
+    "note": "Até 2020 eram duas escalas separadas, uma para contato e outra para comportamento (chukoku, keikoku, hansoku-chui, hansoku). Em 2024 já era a escala única; o ano exato da mudança falta conferir.",
+    "points": [
+      "Chui: advertência, até três vezes.",
+      "Hansoku-chui: último aviso antes da desclassificação.",
+      "Hansoku: desclassificação da luta.",
+      "Shikkaku: desclassificação do torneio inteiro."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 10"
+      }
+    ]
+  },
+  {
+    "id": "81b36c4d-8655-0d17-7bbc-cc48a2f12644",
+    "slug": "wkf-faltas",
+    "book": "wkf",
+    "topic": "penalties",
+    "order": 14,
+    "title": "Exemplos de faltas",
+    "summary": "Além do contato excessivo, a regra pune o perigo, a simulação e a fuga do combate.",
+    "note": null,
+    "points": [
+      "Contato excessivo, e qualquer contato na garganta.",
+      "Golpes nos braços, pernas, virilha, articulações ou peito do pé; mão aberta no rosto; cabeçada, joelhada e cotovelada.",
+      "Projeções perigosas e, desde 2026, chutar o adversário caído.",
+      "Simular ou exagerar uma lesão.",
+      "Sair da área (jogai) sem ser empurrado; atacar sem se proteger (mubobi).",
+      "Fugir do combate, agarrar ou empurrar sem técnica, e passividade. Fugir nos 15 segundos finais (ato shibaraku) dá no mínimo hansoku-chui e custa o senshu."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "Art. 9 e 10"
+      },
+      {
+        "sourceId": "3a3ee67a-3e4d-16f3-9d23-8bc87ee28caf",
+        "locator": null
+      }
+    ]
+  }
+]
