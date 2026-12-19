@@ -232,6 +232,62 @@ public sealed class ContentEditorTests : IAsyncLifetime
         Assert.True(result.IsFailure);
     }
 
+    [Fact]
+    public async Task Editing_a_competition_rule_clears_its_check_note_and_the_check_list_follows()
+    {
+        var reader = new Karatepedia.Infrastructure.Editorial.PendingCheckReader(_factory);
+        Assert.Contains(await reader.ListAsync(Ct), c => c.PublicUrl == "/regras#wkf-penalidades");
+
+        var form = (await new GetCompetitionRuleForEditHandler(_editor).Handle(new GetCompetitionRuleForEditQuery("wkf-penalidades"), Ct)).Value;
+        Assert.NotNull(form.Note);
+
+        var result = await new SaveCompetitionRuleHandler(_editor, _user, _cache, TimeProvider.System).Handle(new SaveCompetitionRuleCommand(
+            form.Slug, form.Title, form.Summary, [.. form.Points, "Novo ponto."], "  ", form.Citations, "Conferi no original em inglês."), Ct);
+
+        Assert.True(result.IsSuccess, result.Error.Message);
+        await using var db = await _factory.CreateDbContextAsync(Ct);
+        var rule = await db.CompetitionRules.SingleAsync(r => r.Slug == Slug.From("wkf-penalidades"), Ct);
+        Assert.Null(rule.Note);
+        Assert.Equal("Novo ponto.", rule.Points[^1]);
+        Assert.Equal(ReviewStatus.PendingReview, rule.ReviewStatus);
+        var edited = Assert.Single(await db.EditorialEvents.Where(e => e.ContentId == rule.Id).ToListAsync(Ct));
+        Assert.Equal(ContentType.Competition, edited.ContentType);
+        Assert.DoesNotContain(await reader.ListAsync(Ct), c => c.PublicUrl == "/regras#wkf-penalidades");
+    }
+
+    [Fact]
+    public async Task Editing_a_glossary_term_keeps_internal_links_only()
+    {
+        var form = (await new GetGlossaryTermForEditHandler(_editor).Handle(new GetGlossaryTermForEditQuery("kakuto"), Ct)).Value;
+        Assert.Equal(Karatepedia.Domain.Glossary.GlossaryCategory.HandWeapons, form.Category);
+
+        var handler = new SaveGlossaryTermHandler(_editor, _user, _cache, TimeProvider.System);
+        var external = await handler.Handle(new SaveGlossaryTermCommand(
+            form.Slug, form.Term, form.Definition, "https://exemplo.com", form.Citations, "Link externo."), Ct);
+        Assert.True(external.IsFailure);
+
+        var saved = await handler.Handle(new SaveGlossaryTermCommand(
+            form.Slug, form.Term, "Definição revisada.", form.SeeAlso, form.Citations, "Conferi no Kyōhan."), Ct);
+        Assert.True(saved.IsSuccess, saved.Error.Message);
+
+        var reloaded = (await new GetGlossaryTermForEditHandler(_editor).Handle(new GetGlossaryTermForEditQuery("kakuto"), Ct)).Value;
+        Assert.Equal("Definição revisada.", reloaded.Definition);
+        Assert.Equal(ReviewStatus.PendingReview, reloaded.Status);
+    }
+
+    [Fact]
+    public async Task The_check_list_gathers_counts_step_by_step_rules_and_history()
+    {
+        var checks = await new Karatepedia.Infrastructure.Editorial.PendingCheckReader(_factory).ListAsync(Ct);
+
+        var wankan = Assert.Single(checks, c => c.Kind == Karatepedia.Application.Features.Editorial.PendingCheckKind.KataCount && c.PublicUrl == "/katas/wankan");
+        Assert.StartsWith("Conferir a contagem", wankan.Detail, StringComparison.Ordinal);
+        Assert.Equal(9, checks.Count(c => c.Kind == Karatepedia.Application.Features.Editorial.PendingCheckKind.KataCount));
+        Assert.Contains(checks, c => c.Kind == Karatepedia.Application.Features.Editorial.PendingCheckKind.StepByStep && c.PublicUrl == "/katas/heian-nidan");
+        Assert.Contains(checks, c => c.Kind == Karatepedia.Application.Features.Editorial.PendingCheckKind.CompetitionRule);
+        Assert.Contains(checks, c => c.Kind == Karatepedia.Application.Features.Editorial.PendingCheckKind.History && c.PublicUrl == "/estilos/goju-ryu");
+    }
+
     private ValueTask<Result> Save(SaveKataCommand command) =>
         new SaveKataHandler(_editor, _user, _cache, TimeProvider.System).Handle(command, Ct);
 

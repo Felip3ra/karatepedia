@@ -61,7 +61,10 @@
                         @foreach (var r in topic)
                         {
                             <article id="@r.Slug" class="card scroll-mt-24 p-5 target:ring-2 target:ring-shu-400">
-                                <h4 class="font-semibold text-sumi-800 dark:text-washi-50">@r.Title</h4>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-semibold text-sumi-800 dark:text-washi-50">@r.Title</h4>
+                                    <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/regra/@r.Slug" class="shrink-0 text-xs text-sumi-400 hover:text-shu-600">✎ Editar</a></AuthorizeView>
+                                </div>
                                 <p class="mt-2 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@r.Summary</p>
                                 @if (r.Points.Count > 0)
                                 {

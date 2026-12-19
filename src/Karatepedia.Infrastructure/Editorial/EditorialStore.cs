@@ -1,6 +1,7 @@
 using Karatepedia.Application.Features.Editorial;
 using Karatepedia.Domain.Common;
 using Karatepedia.Domain.Editorial;
+using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Philosophy;
 using Karatepedia.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -22,8 +23,9 @@ internal sealed class EditorialStore(IDbContextFactory<KaratepediaDbContext> fac
         Describe(ContentType.History, db => db.HistoryEvents, h => $"{h.Year} · {h.Title}", h => $"/historia#evento-{h.Id:N}"),
         Describe(ContentType.Precept, db => db.Precepts, PreceptTitle, p => $"/filosofia#{p.Set.ToString().ToLowerInvariant()}"),
         Describe(ContentType.Grading, db => db.GradingRanks, g => $"{g.Rank} ({g.Organization})", _ => "/graduacao"),
-        Describe(ContentType.Glossary, db => db.GlossaryTerms, g => g.Term.Romaji, g => $"/glossario#{g.Slug}"),
+        Describe(ContentType.Glossary, db => db.GlossaryTerms, g => g.Term.Romaji, g => g.Category.IsBodyWeapon() ? $"/armas-naturais#{g.Slug}" : $"/glossario#{g.Slug}"),
         Describe(ContentType.Style, db => db.Styles, s => s.Name.Romaji, s => $"/estilos/{s.Slug}"),
+        Describe(ContentType.Competition, db => db.CompetitionRules, r => r.Title, r => $"/regras#{r.Slug}"),
     }.ToDictionary(d => d.Type);
 
     public async Task<EditableContent?> FindAsync(ContentType type, Guid id, CancellationToken cancellationToken)

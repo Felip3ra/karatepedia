@@ -301,6 +301,7 @@ public static class Labels
         ContentType.Grading => "Graduação",
         ContentType.Glossary => "Glossário",
         ContentType.Style => "Estilo",
+        ContentType.Competition => "Regra de competição",
         _ => type.ToString(),
     };
 
@@ -308,8 +309,11 @@ public static class Labels
     public static string? EditorUrl(ContentType type, string publicUrl)
     {
         var slug = publicUrl.TrimEnd('/').Split('/')[^1];
+        var anchor = publicUrl.Contains('#', StringComparison.Ordinal) ? publicUrl[(publicUrl.IndexOf('#', StringComparison.Ordinal) + 1)..] : slug;
         return type switch
         {
+            ContentType.Glossary => $"/admin/editar/termo/{anchor}",
+            ContentType.Competition => $"/admin/editar/regra/{anchor}",
             ContentType.Kata => $"/admin/editar/kata/{slug}",
             ContentType.Technique => $"/admin/editar/tecnica/{slug}",
             ContentType.Master => $"/admin/editar/mestre/{slug}",

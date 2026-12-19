@@ -1,0 +1,88 @@
+@page "/admin/conferir"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Pontos a conferir" NoIndex />
+<AdminNav Title="Pontos a conferir" />
+
+<div class="container-page space-y-8 py-10">
+    <p class="max-w-3xl text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">
+        Tudo que está marcado com <span class="rounded bg-amber-100 px-1.5 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">Conferir</span>
+        no site: contagens que divergem entre fontes, movimentos do passo a passo, regras que mudaram há pouco e datas em disputa.
+        Para resolver, abra o editor, corrija o texto com a fonte em mãos e apague o aviso. A correção volta para a fila de revisão
+        e fica no histórico.
+    </p>
+
+    @if (_checks is null)
+    {
+        <PageLoading />
+    }
+    else if (_checks.Count == 0)
+    {
+        <div class="card p-8 text-center">
+            <p class="text-4xl">✓</p>
+            <p class="mt-2 font-semibold">Nenhum ponto a conferir.</p>
+        </div>
+    }
+    else
+    {
+        <nav class="flex flex-wrap gap-2" aria-label="Tipos">
+            @foreach (var group in _checks.GroupBy(c => c.Kind))
+            {
+                <a href="/admin/conferir#@Anchor(group.Key)" class="chip">@KindName(group.Key) <span class="ml-1.5 font-semibold text-shu-500">@group.Count()</span></a>
+            }
+        </nav>
+
+        @foreach (var group in _checks.GroupBy(c => c.Kind))
+        {
+            <section id="@Anchor(group.Key)" class="card scroll-mt-24 p-6">
+                <h2 class="text-lg font-semibold">@KindName(group.Key) <span class="text-sm font-normal text-sumi-400">@group.Count()</span></h2>
+                <ul class="mt-3 divide-y divide-washi-200 dark:divide-sumi-800">
+                    @foreach (var c in group)
+                    {
+                        var editor = Labels.EditorUrl(c.Type, c.PublicUrl);
+                        <li class="flex flex-wrap items-start gap-x-4 gap-y-1 py-3 text-sm">
+                            <div class="min-w-0 flex-1">
+                                <p class="font-medium text-sumi-800 dark:text-washi-100">@c.Title</p>
+                                <p class="mt-0.5 text-sumi-500 dark:text-sumi-300">@c.Detail</p>
+                            </div>
+                            <div class="flex shrink-0 gap-3 text-xs">
+                                <a href="@c.PublicUrl" target="_blank" class="link">Ver no site ↗</a>
+                                @if (editor is not null)
+                                {
+                                    <a href="@editor" class="link font-semibold">Resolver no editor →</a>
+                                }
+                                else
+                                {
+                                    <span class="text-sumi-400">sem editor ainda</span>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    private IReadOnlyList<PendingCheckDto>? _checks;
+
+    private static string KindName(PendingCheckKind kind) => kind switch
+    {
+        PendingCheckKind.KataCount => "Contagem de movimentos",
+        PendingCheckKind.StepByStep => "Passo a passo",
+        PendingCheckKind.CompetitionRule => "Regras de competição",
+        PendingCheckKind.History => "História",
+        _ => kind.ToString(),
+    };
+
+    private static string Anchor(PendingCheckKind kind) => kind.ToString().ToLowerInvariant();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListPendingChecksQuery());
+        _checks = result.IsSuccess ? result.Value : [];
+    }
+}

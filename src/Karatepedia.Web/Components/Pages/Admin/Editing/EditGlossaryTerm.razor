@@ -1,0 +1,97 @@
+@page "/admin/editar/termo/{Slug}"
+@attribute [Authorize(Roles = Roles.AnyStaff)]
+@rendermode InteractiveServer
+@inject IMediator Mediator
+
+<SeoHead Title="Editar termo" NoIndex />
+<AdminNav Title="Editar termo do glossário" />
+
+<div class="container-page space-y-6 py-10">
+    <a href="/admin/editar#glossario" class="link text-sm">← Voltar para o conteúdo</a>
+
+    @if (_loadError is not null)
+    {
+        <ErrorState Message="@_loadError" />
+    }
+    else if (_data is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-3xl font-bold">@_term.Romaji</h2>
+            <span class="chip text-xs">@Labels.Category(_data.Category)</span>
+            <ReviewBadge Status="_status" />
+            <a href="@PublicUrl" target="_blank" class="link ml-auto text-sm">Ver no site ↗</a>
+        </div>
+
+        <section class="card space-y-4 p-6">
+            <TermFields Term="_term" />
+            <label class="block text-sm font-medium">Definição
+                <textarea class="input mt-1 min-h-32" @bind="_definition" maxlength="2000"></textarea>
+            </label>
+            <label class="block text-sm font-medium">Ver mais <span class="font-normal text-sumi-400">(endereço do site, opcional)</span>
+                <input class="input mt-1" @bind="_seeAlso" maxlength="120" placeholder="/tecnicas/oi-zuki" />
+            </label>
+        </section>
+
+        <CitationEditor Rows="_citations" Sources="_data.Sources" />
+
+        <SaveBar @bind-Summary="_change" Saving="_saving" Message="@_message" Error="@_error" OnSave="SaveAsync" />
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+
+    private GlossaryTermEditDto? _data;
+    private string? _loadError;
+    private TermForm _term = new();
+    private string _definition = string.Empty;
+    private string? _seeAlso;
+    private List<CitationRow> _citations = [];
+    private ReviewStatus _status;
+    private string _change = string.Empty;
+    private bool _saving;
+    private string? _message;
+    private string? _error;
+
+    private string PublicUrl => _data!.Category.IsBodyWeapon() ? $"/armas-naturais#{_data.Slug}" : $"/glossario#{_data.Slug}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var result = await Mediator.Send(new GetGlossaryTermForEditQuery(Slug));
+        if (result.IsFailure)
+        {
+            _loadError = result.Error.Message;
+            return;
+        }
+
+        _data = result.Value;
+        _term = TermForm.From(_data.Term);
+        _definition = _data.Definition;
+        _seeAlso = _data.SeeAlso;
+        _citations = CitationRow.From(_data.Citations);
+        _status = _data.Status;
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        _message = null;
+        _error = null;
+        var result = await Mediator.Send(new SaveGlossaryTermCommand(
+            Slug, _term.ToDto(), _definition, _seeAlso, CitationRow.ToInputs(_citations), _change));
+        _saving = false;
+        if (result.IsFailure)
+        {
+            _error = result.Error.Message;
+            return;
+        }
+
+        _status = ReviewStatus.PendingReview;
+        _change = string.Empty;
+        _message = "Salvo. O termo voltou para a fila de revisão.";
+    }
+}

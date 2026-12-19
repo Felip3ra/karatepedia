@@ -59,6 +59,7 @@
                                 <span class="kanji shrink-0 text-3xl text-sumi-800 dark:text-washi-100" lang="ja">@w.Term.Term.Kanji</span>
                             </div>
                             <p class="mt-3 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@w.Term.Definition</p>
+                            <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/termo/@w.Term.Slug" class="mt-2 text-xs text-sumi-400 hover:text-shu-600">✎ Editar</a></AuthorizeView>
                             @if (w.Techniques.Count > 0)
                             {
                                 <div class="mt-auto pt-4">
