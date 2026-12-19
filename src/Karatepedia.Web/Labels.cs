@@ -249,6 +249,7 @@ public static class Labels
         GlossaryCategory.HandWeapons => "Armas naturais: mão e braço",
         GlossaryCategory.FootWeapons => "Armas naturais: perna e pé",
         GlossaryCategory.Competition => "Competição",
+        GlossaryCategory.VitalPoints => "Kyūsho (pontos vitais)",
         _ => category.ToString(),
     };
 
@@ -263,6 +264,7 @@ public static class Labels
         GlossaryCategory.HandWeapons => "手",
         GlossaryCategory.FootWeapons => "足",
         GlossaryCategory.Competition => "試合",
+        GlossaryCategory.VitalPoints => "急所",
         _ => string.Empty,
     };
 
@@ -358,6 +360,7 @@ public static class Labels
         StudyDeck.Counting => "Contagem",
         StudyDeck.BodyWeapons => "Armas naturais",
         StudyDeck.Competition => "Competição",
+        StudyDeck.VitalPoints => "Kyūsho",
         _ => deck.ToString(),
     };
 
@@ -369,6 +372,7 @@ public static class Labels
         StudyDeck.Counting => "数",
         StudyDeck.BodyWeapons => "拳",
         StudyDeck.Competition => "試合",
+        StudyDeck.VitalPoints => "急",
         _ => string.Empty,
     };
 

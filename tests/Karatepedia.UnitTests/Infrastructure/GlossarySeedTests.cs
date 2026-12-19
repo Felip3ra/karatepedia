@@ -83,4 +83,19 @@ public sealed class GlossarySeedTests
             Assert.All(t.Citations, c => Assert.Contains(c.SourceId, new[] { SeedCompetition.WkfKumite, SeedCompetition.JkaRules }));
         });
     }
+    [Fact]
+    public void Every_vital_point_has_a_body_region_and_cites_the_jka_manual()
+    {
+        var points = Terms.Where(t => t.Category == GlossaryCategory.VitalPoints).ToList();
+
+        Assert.Equal(28, points.Count);
+        Assert.Equal(
+            Karatepedia.Application.Features.Glossary.VitalPointRegions.Known.Order(StringComparer.Ordinal),
+            points.Select(p => p.Slug.Value).Order(StringComparer.Ordinal));
+        Assert.All(points, p =>
+        {
+            Assert.Contains(p.Citations, c => c.SourceId == SeedGlossary.JkaCourseMaterial);
+            Assert.Equal($"/kyusho#{p.Slug.Value}", p.SeeAlso);
+        });
+    }
 }

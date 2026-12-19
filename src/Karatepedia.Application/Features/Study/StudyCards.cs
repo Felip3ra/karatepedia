@@ -15,6 +15,9 @@ public enum StudyDeck
     /// <summary>Armas naturais do corpo.</summary>
     BodyWeapons,
 
+    /// <summary>Kyūsho, os pontos vitais.</summary>
+    VitalPoints,
+
     /// <summary>Vocabulário e pontuação das competições (WKF e JKA).</summary>
     Competition,
 }
@@ -49,7 +52,7 @@ internal sealed class ListStudyCardsHandler(
         var cards = new List<StudyCard>();
         bool Wants(StudyDeck deck) => query.Deck is null || query.Deck == deck;
 
-        if (Wants(StudyDeck.Glossary) || Wants(StudyDeck.Counting) || Wants(StudyDeck.BodyWeapons) || Wants(StudyDeck.Competition))
+        if (Wants(StudyDeck.Glossary) || Wants(StudyDeck.Counting) || Wants(StudyDeck.BodyWeapons) || Wants(StudyDeck.VitalPoints) || Wants(StudyDeck.Competition))
         {
             foreach (var t in (await glossary.ListAsync(cancellationToken)).Terms)
             {
@@ -84,6 +87,7 @@ internal sealed class ListStudyCardsHandler(
         GlossaryCategory.Counting => StudyDeck.Counting,
         GlossaryCategory.HandWeapons or GlossaryCategory.FootWeapons => StudyDeck.BodyWeapons,
         GlossaryCategory.Competition => StudyDeck.Competition,
+        GlossaryCategory.VitalPoints => StudyDeck.VitalPoints,
         _ => StudyDeck.Glossary,
     };
 
@@ -92,14 +96,11 @@ internal sealed class ListStudyCardsHandler(
         StudyDeck.Counting => "contagem",
         StudyDeck.BodyWeapons => "armas",
         StudyDeck.Competition => "competicao",
+        StudyDeck.VitalPoints => "kyusho",
         _ => "glossario",
     };
 
     /// <summary>A carta leva para onde o termo é explicado: armas e regras têm página própria.</summary>
-    private static string UrlOf(Glossary.GlossaryTermDto t) => t.Category switch
-    {
-        GlossaryCategory.HandWeapons or GlossaryCategory.FootWeapons => $"/armas-naturais#{t.Slug}",
-        GlossaryCategory.Competition when t.SeeAlso is not null => t.SeeAlso,
-        _ => $"/glossario#{t.Slug}",
-    };
+    private static string UrlOf(Glossary.GlossaryTermDto t) =>
+        t is { Category: GlossaryCategory.Competition, SeeAlso: not null } ? t.SeeAlso : t.Category.PublicUrl(t.Slug);
 }

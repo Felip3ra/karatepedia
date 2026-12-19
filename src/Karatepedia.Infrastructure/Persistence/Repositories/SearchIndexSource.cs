@@ -41,7 +41,7 @@ internal sealed class SearchIndexSource(IDbContextFactory<KaratepediaDbContext> 
 
         foreach (var g in await db.GlossaryTerms.AsNoTracking().ToListAsync(cancellationToken))
         {
-            documents.Add(new(SearchKind.Glossary, g.Term.Romaji, Join(g.Term.Kanji, g.Term.Translation), g.Category.IsBodyWeapon() ? $"/armas-naturais#{g.Slug}" : $"/glossario#{g.Slug}", g.Definition));
+            documents.Add(new(SearchKind.Glossary, g.Term.Romaji, Join(g.Term.Kanji, g.Term.Translation), g.Category.PublicUrl(g.Slug.Value), g.Definition));
         }
 
         foreach (var m in await db.Masters.AsNoTracking().ToListAsync(cancellationToken))

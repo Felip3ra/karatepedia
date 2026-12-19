@@ -222,7 +222,86 @@ internal static class SeedGlossary
             "Kata obrigatória de uma lista curta. Na JKA: Heian Nidan a Godan e Tekki Shodan.", "jka-kata-bandeiras", wkf: false),
         R("sentei-gata", "選定形", "Sentei-gata", "Kata escolhida de uma lista",
             "Kata escolhida entre poucas opções. Na JKA: Bassai Dai, Kankū Dai, Enpi e Jion.", "jka-kata-bandeiras", wkf: false),
+        // ---------- Kyūsho (pontos vitais) ----------
+        K("tento", "天倒", "Tentō", "Alto da testa",
+            "Entre o alto da cabeça e a testa, sobre o osso frontal."),
+        K("uto", "烏兎", "Uto / Miken", "Entre os olhos",
+            "Entre as sobrancelhas, onde o osso frontal encontra o nasal. O manual da JKA grafa 鳥兎; 烏兎 é a forma clássica."),
+        K("kasumi", "霞", "Kasumi", "Têmpora",
+            "Na têmpora, onde o osso frontal encontra o da maçã do rosto. O nome quer dizer \"névoa\"."),
+        K("seidon", "晴曇", "Seidon", "Em volta dos olhos",
+            "As bordas de cima e de baixo da órbita dos olhos."),
+        K("gansei", "眼星", "Gansei", "Globo ocular",
+            "O próprio olho."),
+        K("jinchu", "人中", "Jinchū", "Entre o nariz e a boca",
+            "O sulco logo abaixo do nariz, acima do lábio superior."),
+        K("mikazuki", "三日月", "Mikazuki", "Queixo e mandíbula",
+            "A ponta do queixo e os dois ângulos da mandíbula, que juntos lembram uma lua crescente."),
+        K("matsukaze", "松風", "Matsukaze", "Lateral do pescoço",
+            "Na lateral do pescoço, na região da artéria carótida. Também é lido shōfū."),
+        K("murasame", "村雨", "Murasame", "Base do pescoço",
+            "Na frente e ao lado do pescoço, logo acima da clavícula."),
+        K("hichu", "秘中", "Hichū", "Frente do pescoço",
+            "O vão entre o osso hioide e o alto do esterno."),
+        K("suigetsu", "水月", "Suigetsu", "Plexo solar",
+            "O vão logo abaixo do esterno. O nome quer dizer \"lua na água\"."),
+        K("wakikage", "脇陰", "Wakikage", "Abaixo da axila",
+            "Embaixo da axila, entre a 4ª e a 5ª costelas."),
+        K("ganka", "雁下", "Ganka", "Abaixo do peito",
+            "Abaixo dos mamilos, na altura da 5ª e da 6ª costelas."),
+        K("denko", "電光", "Denkō", "Lateral do abdômen",
+            "Na frente e ao lado do abdômen, na altura da 7ª e da 8ª costelas. O nome quer dizer \"relâmpago\"."),
+        K("inazuma", "稲妻", "Inazuma", "Costelas flutuantes",
+            "As pontas das costelas flutuantes (11ª e 12ª). O nome também quer dizer \"relâmpago\"."),
+        K("myojo", "明星", "Myōjō", "Abaixo do umbigo",
+            "Cerca de 3 cm abaixo do umbigo."),
+        K("kinteki", "金的", "Kinteki", "Virilha",
+            "Os testículos."),
+        K("nai-shakutaku", "内尺沢", "Nai-shakutaku", "Face interna do pulso",
+            "O lado da palma do pulso."),
+        K("gai-shakutaku", "外尺沢", "Gai-shakutaku", "Dorso do pulso",
+            "O centro das costas do pulso."),
+        K("shuko", "手甲", "Shukō", "Dorso da mão",
+            "As costas da mão, entre o polegar e o indicador."),
+        K("yako", "夜光", "Yakō", "Alto da coxa, por dentro",
+            "Na frente e por dentro da coxa, na parte de cima."),
+        K("fukuto", "伏兎", "Fukuto", "Coxa, por fora",
+            "Na frente e por fora da coxa, na parte de baixo."),
+        K("kokotsu", "向骨", "Kōkotsu", "Canela",
+            "O meio da perna, na canela."),
+        K("kori", "甲利", "Kōri", "Peito do pé",
+            "O dorso do pé, um pouco para o lado de dentro."),
+        K("keichu", "頸中", "Keichū", "Nuca",
+            "O centro da parte de trás do pescoço."),
+        K("kassatsu", "活殺", "Kassatsu", "Meio da coluna",
+            "Na coluna, entre a 5ª e a 6ª vértebras."),
+        K("ko-denko", "後電光", "Kō-denkō", "Lados da coluna, embaixo",
+            "Dos dois lados da coluna, na altura da 9ª à 11ª vértebras. Também chamado de ushiro-denkō."),
+        K("bitei", "尾骶", "Bitei", "Cóccix",
+            "A ponta final da coluna. O manual da JKA grafa 尾胝."),
     ];
+
+    public static readonly Guid JkaCourseMaterial = SeedIds.Source("jka-koshu-kyozai");
+
+    /// <summary>Fontes citadas só pelo glossário (o manual da JKA com os pontos vitais).</summary>
+    public static IEnumerable<Domain.Sources.Source> Sources() =>
+    [
+        new(JkaCourseMaterial, "講習教材 (Material de curso)", "Japan Karate Association (JKA), 技術局", Domain.Sources.SourceKind.OfficialDocument,
+            Domain.Sources.SourceReliability.Primary, 2008,
+            url: "https://www.jka.or.jp/wp/wp-content/uploads/2017/05/84da10ac2cc10256958370143349d4d1.pdf",
+            notes: "Material de curso do departamento técnico da JKA (1ª edição 2005, revista em 2008). A seção 「人体の急所解説」, pp. 26–27, traz os pontos vitais com leitura e localização."),
+    ];
+
+    /// <summary>Ponto vital: cita o manual da JKA e o Kyōhan, e aponta para a página de kyūsho.</summary>
+    private static Func<int, GlossaryTerm> K(string slug, string kanji, string romaji, string translation, string definition) =>
+        order =>
+        {
+            var term = new GlossaryTerm(SeedIds.For($"glossary:{slug}"), Slug.From(slug), new JapaneseTerm(kanji, romaji, translation), GlossaryCategory.VitalPoints, order, definition, $"/kyusho#{slug}");
+            term.Cite(JkaCourseMaterial, "pp. 26–27");
+            term.Cite(SeedSources.Kyohan);
+            term.SubmitForReview();
+            return term;
+        };
 
     /// <summary>Termo de competição: cita os regulamentos da WKF e da JKA e aponta para a página de regras.</summary>
     private static Func<int, GlossaryTerm> R(string slug, string kanji, string romaji, string translation, string definition, string rule, bool wkf = true, bool jka = true) =>

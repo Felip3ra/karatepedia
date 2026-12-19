@@ -57,7 +57,7 @@
     private string? _message;
     private string? _error;
 
-    private string PublicUrl => _data!.Category.IsBodyWeapon() ? $"/armas-naturais#{_data.Slug}" : $"/glossario#{_data.Slug}";
+    private string PublicUrl => _data!.Category.PublicUrl(_data.Slug);
 
     protected override async Task OnParametersSetAsync()
     {

@@ -26,6 +26,7 @@ public static class NavItems
         new("glossario", "Glossário"),
         new("regras", "Regras de competição"),
         new("armas-naturais", "Armas naturais"),
+        new("kyusho", "Kyūsho"),
         new("roleta", "Roleta"),
         new("quiz", "Quiz"),
         new("flashcards", "Flashcards"),
