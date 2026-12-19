@@ -70,4 +70,17 @@ public sealed class GlossarySeedTests
         // Superfícies genéricas, sem nome próprio de arma natural no catálogo.
         Assert.Equal(["Palma", "Ponta dos dedos (shihon)"], unmatched);
     }
+    [Fact]
+    public void Competition_terms_point_to_existing_rules_and_cite_the_rule_books()
+    {
+        var rules = SeedCompetition.Rules().Select(r => $"/regras#{r.Slug.Value}").ToHashSet();
+        var terms = Terms.Where(t => t.Category == GlossaryCategory.Competition).ToList();
+
+        Assert.True(terms.Count >= 20);
+        Assert.All(terms, t =>
+        {
+            Assert.Contains(t.SeeAlso!, rules);
+            Assert.All(t.Citations, c => Assert.Contains(c.SourceId, new[] { SeedCompetition.WkfKumite, SeedCompetition.JkaRules }));
+        });
+    }
 }

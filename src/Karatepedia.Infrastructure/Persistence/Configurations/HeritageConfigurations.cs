@@ -2,6 +2,7 @@ using Karatepedia.Domain.Competition;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Grading;
 using Karatepedia.Domain.History;
+using Karatepedia.Domain.Kumite;
 using Karatepedia.Domain.Masters;
 using Karatepedia.Domain.Philosophy;
 using Microsoft.EntityFrameworkCore;
@@ -100,5 +101,32 @@ internal sealed class RuleComparisonConfiguration : IEntityTypeConfiguration<Rul
         builder.Property(r => r.Wkf).HasMaxLength(600).IsRequired();
         builder.Property(r => r.Jka).HasMaxLength(600).IsRequired();
         builder.HasCitedContent("RuleComparisonCitations");
+    }
+}
+
+internal sealed class KumiteFormConfiguration : IEntityTypeConfiguration<KumiteForm>
+{
+    public void Configure(EntityTypeBuilder<KumiteForm> builder)
+    {
+        builder.HasSlug(f => f.Slug);
+        builder.HasJapaneseTerm(f => f.Name);
+        builder.Property(f => f.Summary).HasMaxLength(2000).IsRequired();
+        builder.Property(f => f.Note).HasMaxLength(1000);
+        builder.Ignore(f => f.Points);
+        builder.HasStringList("_points", "Points");
+        builder.HasCitedContent("KumiteFormCitations");
+    }
+}
+
+internal sealed class KumiteRequirementConfiguration : IEntityTypeConfiguration<KumiteRequirement>
+{
+    public void Configure(EntityTypeBuilder<KumiteRequirement> builder)
+    {
+        builder.Property(r => r.Level).HasMaxLength(60).IsRequired();
+        builder.Property(r => r.FormSlug).HasMaxLength(80).IsRequired();
+        builder.Property(r => r.Note).HasMaxLength(600);
+        builder.Ignore(r => r.Attacks);
+        builder.HasStringList("_attacks", "Attacks");
+        builder.HasCitedContent("KumiteRequirementCitations");
     }
 }

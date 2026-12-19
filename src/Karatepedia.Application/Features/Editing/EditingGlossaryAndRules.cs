@@ -170,3 +170,80 @@ internal sealed class SaveCompetitionRuleHandler(IContentEditor editor, ICurrent
                 : await EditFlow.FinishAsync(session, context, ContentType.Competition, rule, rule.Title, command.Citations, command.ChangeSummary, cancellationToken);
         }, cancellationToken);
 }
+
+// ================= Forma de kumite =================
+
+public sealed record KumiteFormEditDto(
+    string Slug,
+    JapaneseTermDto Name,
+    string Summary,
+    IReadOnlyList<string> Points,
+    string? Note,
+    ReviewStatus Status,
+    IReadOnlyList<CitationInput> Citations,
+    IReadOnlyList<SourceOptionDto> Sources);
+
+public sealed record GetKumiteFormForEditQuery(string Slug) : IQuery<Result<KumiteFormEditDto>>, IRequireRole
+{
+    public IReadOnlyList<string> RequiredRoles => Roles.Staff;
+}
+
+internal sealed class GetKumiteFormForEditHandler(IContentEditor editor)
+    : IQueryHandler<GetKumiteFormForEditQuery, Result<KumiteFormEditDto>>
+{
+    public async ValueTask<Result<KumiteFormEditDto>> Handle(GetKumiteFormForEditQuery query, CancellationToken cancellationToken)
+    {
+        await using var session = await editor.OpenAsync(cancellationToken);
+        var form = await session.FindKumiteFormAsync(Slug.From(query.Slug), cancellationToken);
+        if (form is null)
+        {
+            return EditingErrors.NotFound("Kumite", query.Slug);
+        }
+
+        return new KumiteFormEditDto(
+            form.Slug.Value, form.Name.ToForm(), form.Summary, form.Points, form.Note, form.ReviewStatus,
+            EditFlow.Citations(form), await EditFlow.SourceOptionsAsync(session, cancellationToken));
+    }
+}
+
+public sealed record SaveKumiteFormCommand(
+    string Slug,
+    JapaneseTermDto Name,
+    string Summary,
+    IReadOnlyList<string> Points,
+    string? Note,
+    IReadOnlyList<CitationInput> Citations,
+    string ChangeSummary) : ICommand<Result>, IRequireRole
+{
+    public IReadOnlyList<string> RequiredRoles => Roles.Staff;
+}
+
+internal sealed class SaveKumiteFormValidator : AbstractValidator<SaveKumiteFormCommand>
+{
+    public SaveKumiteFormValidator()
+    {
+        EditRules.Common(this, c => c.Slug, c => c.Name, c => c.Citations, c => c.ChangeSummary);
+        RuleFor(c => c.Summary).NotEmpty().WithMessage("Escreva o resumo da forma de kumite.").MaximumLength(2000);
+        RuleForEach(c => c.Points).MaximumLength(600);
+        RuleFor(c => c.Note).MaximumLength(1000);
+    }
+}
+
+internal sealed class SaveKumiteFormHandler(IContentEditor editor, ICurrentUser currentUser, IContentCache cache, TimeProvider clock)
+    : EditCommandBase(editor, currentUser, cache, clock), ICommandHandler<SaveKumiteFormCommand, Result>
+{
+    public async ValueTask<Result> Handle(SaveKumiteFormCommand command, CancellationToken cancellationToken) =>
+        await RunAsync(async (session, context) =>
+        {
+            var form = await session.FindKumiteFormAsync(Slug.From(command.Slug), cancellationToken);
+            if (form is null)
+            {
+                return Result.Failure(EditingErrors.NotFound("Kumite", command.Slug));
+            }
+
+            var edited = form.Edit(command.Name.ToTerm(), command.Summary, command.Points, command.Note);
+            return edited.IsFailure
+                ? edited
+                : await EditFlow.FinishAsync(session, context, ContentType.Kumite, form, form.Name.Romaji, command.Citations, command.ChangeSummary, cancellationToken);
+        }, cancellationToken);
+}

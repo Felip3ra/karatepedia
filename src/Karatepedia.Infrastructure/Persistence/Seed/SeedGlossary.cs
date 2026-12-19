@@ -175,7 +175,73 @@ internal static class SeedGlossary
             "As pontas dos dedos, para chutes em alvos pequenos. Exige muito condicionamento e é pouco usada no treino atual."),
         W("hiza", "膝", "Hiza", "Joelho", GlossaryCategory.FootWeapons,
             "O joelho dobrado, para golpes a curta distância, subindo ou de lado, como no hiza-geri."),
+        // ---------- Competição ----------
+        R("shiai", "試合", "Shiai", "Competição",
+            "Luta ou apresentação oficial, com árbitros e regulamento, em oposição ao treino do dojo.", "wkf-area-e-tempo"),
+        R("shushin", "主審", "Shushin", "Árbitro central",
+            "O árbitro que conduz a luta dentro da área: dá os comandos e anuncia pontos e penalidades.", "wkf-arbitragem"),
+        R("fukushin", "副審", "Fukushin", "Juiz de canto",
+            "Cada um dos quatro juízes dos cantos da área, que sinalizam pontos e faltas com bandeiras ou aparelho eletrônico.", "wkf-arbitragem"),
+        R("kansa", "監査", "Kansa", "Supervisor da luta",
+            "Acompanha a luta de fora e confere se o regulamento está sendo aplicado corretamente.", "wkf-arbitragem", jka: false),
+        R("yuko", "有効", "Yūkō", "1 ponto na WKF: soco ou golpe de mão",
+            "A pontuação básica do kumite da WKF, dada a um tsuki ou uchi que cumpre os critérios de ponto.", "wkf-pontuacao", jka: false),
+        R("waza-ari", "技あり", "Waza-ari", "2 pontos na WKF; na JKA, dois valem um ippon",
+            "Na WKF, é o chute no tronco. Na JKA, é a técnica boa, mas aquém do ippon; dois waza-ari encerram a luta.", "wkf-pontuacao"),
+        R("ippon", "一本", "Ippon", "3 pontos na WKF; na JKA, encerra a luta",
+            "Na WKF, vale 3 pontos: chute jodan ou golpe de mão no adversário caído. Na JKA, é a técnica decisiva que encerra o shobu ippon.", "wkf-pontuacao"),
+        R("senshu", "先取", "Senshu", "Vantagem do primeiro ponto",
+            "Na WKF, quem marca primeiro sem resposta ganha o senshu, que decide a luta empatada no fim do tempo.", "wkf-senshu", jka: false),
+        R("hantei", "判定", "Hantei", "Decisão dos juízes",
+            "Votação do árbitro e dos juízes quando a luta termina sem vencedor pelos pontos.", "wkf-vencedor"),
+        R("hikiwake", "引き分け", "Hikiwake", "Empate",
+            "Resultado igual no fim do tempo. Na WKF só existe em lutas por equipes e em grupos; nas eliminatórias individuais, alguém tem que vencer.", "wkf-vencedor", jka: false),
+        R("chui", "注意", "Chūi", "Advertência",
+            "O primeiro degrau da escala de penalidades da WKF, que pode ser dado até três vezes.", "wkf-penalidades", jka: false),
+        R("hansoku-chui", "反則注意", "Hansoku-chūi", "Último aviso antes da desclassificação",
+            "Advertência séria: a próxima falta desclassifica o atleta da luta.", "wkf-penalidades", jka: false),
+        R("hansoku", "反則", "Hansoku", "Desclassificação da luta",
+            "Penalidade máxima dentro da luta, por falta grave ou acúmulo de advertências; a vitória vai para o adversário.", "wkf-penalidades"),
+        R("shikkaku", "失格", "Shikkaku", "Desclassificação do torneio",
+            "Exclusão do atleta da competição inteira, por conduta grave ou desobediência ao árbitro.", "wkf-penalidades"),
+        R("kiken", "棄権", "Kiken", "Desistência",
+            "Quando o atleta não se apresenta ou abandona a luta; a vitória vai para o adversário.", "wkf-vencedor"),
+        R("jogai", "場外", "Jōgai", "Saída da área",
+            "Sair da área de luta sem ser empurrado é falta. Na WKF de 2026, não há jōgai se o atleta pontuou antes de sair.", "wkf-faltas"),
+        R("mubobi", "無防備", "Mubōbi", "Atacar sem se proteger",
+            "Falta de quem ataca de forma descuidada, sem atenção à própria defesa, pondo a própria segurança em risco.", "wkf-faltas"),
+        R("aiuchi", "相打ち", "Aiuchi", "Golpes simultâneos",
+            "Quando os dois atacam e acertam ao mesmo tempo. Na JKA, nenhum dos dois pontua.", "jka-pontuacao", wkf: false),
+        R("shobu-ippon", "勝負一本", "Shōbu ippon", "Luta decidida por um único ponto",
+            "O formato tradicional da JKA: vence quem marca primeiro um ippon, ou dois waza-ari.", "jka-shobu-ippon", wkf: false),
+        R("sai-shiai", "再試合", "Sai-shiai", "Nova luta, depois de um empate",
+            "Na JKA, a luta empatada é repetida; se o empate continuar, há outra luta (sai-sai-shiai).", "jka-sem-decisao", wkf: false),
+        R("tokui-gata", "得意形", "Tokui-gata", "Kata favorita, de livre escolha",
+            "A kata que o próprio atleta escolhe apresentar. Na JKA, sai das 26 katas do Shotokan.", "jka-kata-pontos", wkf: false),
+        R("shitei-gata", "指定形", "Shitei-gata", "Kata designada",
+            "Kata obrigatória de uma lista curta. Na JKA: Heian Nidan a Godan e Tekki Shodan.", "jka-kata-bandeiras", wkf: false),
+        R("sentei-gata", "選定形", "Sentei-gata", "Kata escolhida de uma lista",
+            "Kata escolhida entre poucas opções. Na JKA: Bassai Dai, Kankū Dai, Enpi e Jion.", "jka-kata-bandeiras", wkf: false),
     ];
+
+    /// <summary>Termo de competição: cita os regulamentos da WKF e da JKA e aponta para a página de regras.</summary>
+    private static Func<int, GlossaryTerm> R(string slug, string kanji, string romaji, string translation, string definition, string rule, bool wkf = true, bool jka = true) =>
+        order =>
+        {
+            var term = new GlossaryTerm(SeedIds.For($"glossary:{slug}"), Slug.From(slug), new JapaneseTerm(kanji, romaji, translation), GlossaryCategory.Competition, order, definition, $"/regras#{rule}");
+            if (wkf)
+            {
+                term.Cite(SeedCompetition.WkfKumite);
+            }
+
+            if (jka)
+            {
+                term.Cite(SeedCompetition.JkaRules);
+            }
+
+            term.SubmitForReview();
+            return term;
+        };
 
     /// <summary>Arma natural: cita as obras que descrevem as partes do corpo usadas como armas e aponta para a página própria.</summary>
     private static Func<int, GlossaryTerm> W(string slug, string kanji, string romaji, string translation, GlossaryCategory category, string definition) =>

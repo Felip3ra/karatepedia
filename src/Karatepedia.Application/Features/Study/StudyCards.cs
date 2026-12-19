@@ -11,6 +11,12 @@ public enum StudyDeck
     Techniques,
     Katas,
     Counting,
+
+    /// <summary>Armas naturais do corpo.</summary>
+    BodyWeapons,
+
+    /// <summary>Vocabulário e pontuação das competições (WKF e JKA).</summary>
+    Competition,
 }
 
 /// <summary>
@@ -43,15 +49,15 @@ internal sealed class ListStudyCardsHandler(
         var cards = new List<StudyCard>();
         bool Wants(StudyDeck deck) => query.Deck is null || query.Deck == deck;
 
-        if (Wants(StudyDeck.Glossary) || Wants(StudyDeck.Counting))
+        if (Wants(StudyDeck.Glossary) || Wants(StudyDeck.Counting) || Wants(StudyDeck.BodyWeapons) || Wants(StudyDeck.Competition))
         {
             foreach (var t in (await glossary.ListAsync(cancellationToken)).Terms)
             {
-                var deck = t.Category == GlossaryCategory.Counting ? StudyDeck.Counting : StudyDeck.Glossary;
+                var deck = DeckOf(t.Category);
                 if (Wants(deck))
                 {
                     cards.Add(new StudyCard($"{Key(deck)}:{t.Slug}", deck, t.Term.Romaji, t.Term.Kanji, t.Term.Translation,
-                        t.Definition, $"/glossario#{t.Slug}"));
+                        t.Definition, UrlOf(t)));
                 }
             }
         }
@@ -73,5 +79,27 @@ internal sealed class ListStudyCardsHandler(
         return cards;
     }
 
-    private static string Key(StudyDeck deck) => deck == StudyDeck.Counting ? "contagem" : "glossario";
+    private static StudyDeck DeckOf(GlossaryCategory category) => category switch
+    {
+        GlossaryCategory.Counting => StudyDeck.Counting,
+        GlossaryCategory.HandWeapons or GlossaryCategory.FootWeapons => StudyDeck.BodyWeapons,
+        GlossaryCategory.Competition => StudyDeck.Competition,
+        _ => StudyDeck.Glossary,
+    };
+
+    private static string Key(StudyDeck deck) => deck switch
+    {
+        StudyDeck.Counting => "contagem",
+        StudyDeck.BodyWeapons => "armas",
+        StudyDeck.Competition => "competicao",
+        _ => "glossario",
+    };
+
+    /// <summary>A carta leva para onde o termo é explicado: armas e regras têm página própria.</summary>
+    private static string UrlOf(Glossary.GlossaryTermDto t) => t.Category switch
+    {
+        GlossaryCategory.HandWeapons or GlossaryCategory.FootWeapons => $"/armas-naturais#{t.Slug}",
+        GlossaryCategory.Competition when t.SeeAlso is not null => t.SeeAlso,
+        _ => $"/glossario#{t.Slug}",
+    };
 }

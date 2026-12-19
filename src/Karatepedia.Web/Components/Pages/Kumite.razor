@@ -1,0 +1,122 @@
+@page "/kumite"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Kumite combinado: gohon, kihon ippon e jiyū ippon" Path="/kumite"
+         Description="Do gohon kumite ao combate livre: como cada forma de kumite do Shotokan funciona e o que o exame de faixa da JKA pede em cada graduação." />
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">組手</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">約束組手 · Yakusoku kumite</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Kumite</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            No Shotokan, o combate se aprende por etapas: primeiro ataques e defesas combinados, depois um passo só,
+            depois o semilivre e, por fim, o combate livre. Cada etapa prepara a seguinte.
+        </p>
+        <nav class="mt-8 flex flex-wrap gap-2" aria-label="Partes">
+            <a href="/kumite#formas" class="chip"><span class="kanji mr-1.5 text-shu-500">形</span>As formas</a>
+            <a href="/kumite#exame" class="chip"><span class="kanji mr-1.5 text-shu-500">級</span>No exame de faixa</a>
+        </nav>
+    </div>
+</section>
+
+<div class="container-page space-y-16 py-12">
+    @if (_kumite is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <section id="formas" class="scroll-mt-24">
+            <h2 class="section-title">Do combinado ao livre</h2>
+            <ol class="mt-6 grid gap-4 md:grid-cols-2">
+                @foreach (var (f, i) in _kumite.Forms.Select((f, i) => (f, i)))
+                {
+                    <li id="@f.Slug" class="card relative scroll-mt-24 overflow-hidden p-6 target:ring-2 target:ring-shu-400">
+                        <span class="pointer-events-none absolute -right-1 -top-4 select-none font-serif text-7xl font-bold text-shu-500/10">@(i + 1)</span>
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-semibold">@f.Name.Romaji</h3>
+                                <p class="text-sm italic text-shu-600 dark:text-shu-400">@f.Name.Translation</p>
+                            </div>
+                            <span class="kanji shrink-0 text-2xl text-sumi-800 dark:text-washi-100" lang="ja">@f.Name.Kanji</span>
+                        </div>
+                        <p class="mt-3 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@f.Summary</p>
+                        <ul class="mt-3 space-y-1.5 text-sm text-sumi-600 dark:text-sumi-200">
+                            @foreach (var p in f.Points)
+                            {
+                                <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-shu-500"></span><span>@p</span></li>
+                            }
+                        </ul>
+                        @if (f.Note is not null)
+                        {
+                            <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+                                <span class="font-semibold">Conferir:</span> @f.Note
+                            </p>
+                        }
+                        <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/kumite/@f.Slug" class="mt-3 inline-block text-xs text-sumi-400 hover:text-shu-600">✎ Editar</a></AuthorizeView>
+                    </li>
+                }
+            </ol>
+        </section>
+
+        <section id="exame" class="scroll-mt-24">
+            <p class="eyebrow">JKA · programa em vigor desde 1º/4/2022</p>
+            <h2 class="section-title mt-2">O kumite em cada graduação</h2>
+            <p class="mt-2 max-w-3xl text-sm text-sumi-500 dark:text-sumi-300">
+                O que o exame da sede da JKA pede. Cada organização tem o seu programa: confira sempre com o seu dojo.
+                O programa chama o oi-zuki de <em>junzuki</em> e lista os ataques, não a ordem nem os contra-ataques.
+            </p>
+            <div class="card mt-6 overflow-x-auto">
+                <table class="w-full min-w-[40rem] text-left text-sm">
+                    <thead class="border-b border-washi-200 text-xs uppercase tracking-wide text-sumi-400 dark:border-sumi-700">
+                        <tr>
+                            <th scope="col" class="px-4 py-3">Graduação</th>
+                            <th scope="col" class="px-4 py-3">Kumite</th>
+                            <th scope="col" class="px-4 py-3">Ataques</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var r in _kumite.Requirements)
+                        {
+                            var form = _kumite.Forms.FirstOrDefault(f => f.Slug == r.FormSlug);
+                            <tr class="align-top">
+                                <th scope="row" class="whitespace-nowrap px-4 py-3 font-semibold text-sumi-800 dark:text-washi-100">@r.Level</th>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    @if (form is not null)
+                                    {
+                                        <a href="/kumite#@form.Slug" class="link">@form.Name.Romaji</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-sumi-400">—</span>
+                                    }
+                                </td>
+                                <td class="px-4 py-3 text-sumi-500 dark:text-sumi-300">
+                                    @string.Join(" · ", r.Attacks)
+                                    @if (r.Note is not null)
+                                    {
+                                        <span class="mt-1 block text-xs text-sumi-400">@r.Note</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <CitationList Citations="_kumite.Citations" Status="_kumite.ReviewStatus" />
+    }
+</div>
+
+@code {
+    private KumiteDto? _kumite;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new GetKumiteQuery());
+        _kumite = result.IsSuccess ? result.Value : new KumiteDto([], [], [], ReviewStatus.Draft);
+    }
+}

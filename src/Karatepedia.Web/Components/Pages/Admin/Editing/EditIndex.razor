@@ -120,6 +120,27 @@
                 </section>
             }
 
+            @if (_kumite!.Count > 0 || string.IsNullOrWhiteSpace(Q))
+            {
+                <section id="kumite" class="card scroll-mt-24 p-6">
+                    <h2 class="text-lg font-semibold">Kumite <span class="text-sm font-normal text-sumi-400">@_kumite.Count</span></h2>
+                    <ul class="mt-3 divide-y divide-washi-200 dark:divide-sumi-800">
+                        @foreach (var form in _kumite)
+                        {
+                            <li class="flex items-center gap-3 py-2 text-sm">
+                                <a href="/admin/editar/kumite/@form.Slug" class="link">@form.Name.Romaji</a>
+                                <span class="kanji text-sumi-400">@form.Name.Kanji</span>
+                                @if (form.Note is not null)
+                                {
+                                    <span class="rounded bg-amber-100 px-1.5 text-xs text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">Conferir</span>
+                                }
+                                <span class="ml-auto"><ReviewBadge Status="form.ReviewStatus" Compact /></span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
             @if (_glossary!.Count > 0 || string.IsNullOrWhiteSpace(Q))
             {
                 <section id="glossario" class="card scroll-mt-24 p-6">
@@ -161,7 +182,7 @@
                 </section>
             }
 
-            @if (_katas.Count + _styles.Count + _masters.Count + _techniques.Count + _sources.Count + _rules.Count + _glossary.Count == 0)
+            @if (_katas.Count + _styles.Count + _masters.Count + _techniques.Count + _sources.Count + _rules.Count + _glossary.Count + _kumite.Count == 0)
             {
                 <p class="text-sm text-sumi-500 dark:text-sumi-300 lg:col-span-2">Nada encontrado para "@Q".</p>
             }
@@ -179,6 +200,7 @@
     private IReadOnlyList<SourceDto>? _sources;
     private IReadOnlyList<CompetitionRuleDto>? _rules;
     private IReadOnlyList<GlossaryTermDto>? _glossary;
+    private IReadOnlyList<KumiteFormDto>? _kumite;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -189,6 +211,7 @@
         var sources = await Mediator.Send(new ListSourcesQuery());
         var rules = await Mediator.Send(new GetCompetitionRulesQuery());
         var glossary = await Mediator.Send(new ListGlossaryQuery());
+        var kumite = await Mediator.Send(new GetKumiteQuery());
 
         _styles = Filter(styles.IsSuccess ? styles.Value : [], s => [s.Name.Romaji, s.Name.Kanji, s.Name.Translation]);
         _katas = Filter(katas.IsSuccess ? katas.Value : [], k => [k.Romaji, k.Kanji, k.Meaning, k.StyleName]);
@@ -196,6 +219,7 @@
         _techniques = Filter(techniques.IsSuccess ? techniques.Value : [], t => [t.Name.Romaji, t.Name.Kanji, t.Name.Translation]);
         _sources = Filter(sources.IsSuccess ? sources.Value : [], s => [s.Title, s.Author]);
         _rules = Filter(rules.IsSuccess ? rules.Value.Books.SelectMany(b => b.Rules) : [], r => [r.Title, r.Summary]);
+        _kumite = Filter(kumite.IsSuccess ? kumite.Value.Forms : [], f => [f.Name.Romaji, f.Name.Kanji, f.Name.Translation]);
         _glossary = Filter(glossary.IsSuccess ? glossary.Value.Terms : [], t => [t.Term.Romaji, t.Term.Kanji, t.Term.Translation]);
     }
 

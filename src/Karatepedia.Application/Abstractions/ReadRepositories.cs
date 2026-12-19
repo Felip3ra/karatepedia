@@ -4,6 +4,7 @@ using Karatepedia.Application.Features.Grading;
 using Karatepedia.Application.Features.History;
 using Karatepedia.Application.Features.Katas;
 using Karatepedia.Application.Features.Kihon;
+using Karatepedia.Application.Features.Kumite;
 using Karatepedia.Application.Features.Masters;
 using Karatepedia.Application.Features.Philosophy;
 using Karatepedia.Application.Features.Search;
@@ -76,6 +77,11 @@ public interface IGradingReadRepository
 public interface ICompetitionReadRepository
 {
     Task<CompetitionRulesDto> GetAsync(CancellationToken cancellationToken);
+}
+
+public interface IKumiteReadRepository
+{
+    Task<KumiteDto> GetAsync(CancellationToken cancellationToken);
 }
 
 public interface IGlossaryReadRepository

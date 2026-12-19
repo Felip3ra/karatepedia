@@ -26,6 +26,7 @@ internal sealed class EditorialStore(IDbContextFactory<KaratepediaDbContext> fac
         Describe(ContentType.Glossary, db => db.GlossaryTerms, g => g.Term.Romaji, g => g.Category.IsBodyWeapon() ? $"/armas-naturais#{g.Slug}" : $"/glossario#{g.Slug}"),
         Describe(ContentType.Style, db => db.Styles, s => s.Name.Romaji, s => $"/estilos/{s.Slug}"),
         Describe(ContentType.Competition, db => db.CompetitionRules, r => r.Title, r => $"/regras#{r.Slug}"),
+        Describe(ContentType.Kumite, db => db.KumiteForms, f => f.Name.Romaji, f => $"/kumite#{f.Slug}"),
     }.ToDictionary(d => d.Type);
 
     public async Task<EditableContent?> FindAsync(ContentType type, Guid id, CancellationToken cancellationToken)
