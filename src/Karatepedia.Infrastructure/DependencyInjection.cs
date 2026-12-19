@@ -30,6 +30,7 @@ public static class DependencyInjection
         services.AddScoped<IPhilosophyReadRepository, PhilosophyReadRepository>();
         services.AddScoped<IGradingReadRepository, GradingReadRepository>();
         services.AddScoped<IGlossaryReadRepository, GlossaryReadRepository>();
+        services.AddScoped<ICompetitionReadRepository, CompetitionReadRepository>();
         services.AddScoped<ISearchIndexSource, SearchIndexSource>();
 
         // Fase 4: fluxo editorial e usuários.

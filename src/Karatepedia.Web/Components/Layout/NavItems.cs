@@ -23,6 +23,7 @@ public static class NavItems
     [
         .. All,
         new("glossario", "Glossário"),
+        new("regras", "Regras de competição"),
         new("armas-naturais", "Armas naturais"),
         new("roleta", "Roleta"),
         new("quiz", "Quiz"),

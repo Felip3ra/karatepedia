@@ -1,0 +1,149 @@
+@page "/regras"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Regras de competição de karatê: WKF e JKA" Path="/regras"
+         Description="Resumo das regras de kumite e kata da WKF (karatê esportivo) e da JKA (shobu ippon do Shotokan): pontuação, penalidades, arbitragem e as diferenças entre os dois." />
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">試合</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">試合 · Shiai</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Regras de competição</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            Dois regulamentos convivem no karatê: o da WKF, usado no karatê esportivo e nas federações nacionais, e o da JKA,
+            a competição tradicional do Shotokan. Aqui está o essencial de cada um, resumido com palavras nossas.
+        </p>
+        <nav class="mt-8 flex flex-wrap gap-2" aria-label="Regulamentos">
+            <a href="/regras#wkf" class="chip"><span class="mr-1.5 font-semibold text-shu-500">W</span>WKF</a>
+            <a href="/regras#jka" class="chip"><span class="mr-1.5 font-semibold text-shu-500">J</span>JKA</a>
+            <a href="/regras#comparacao" class="chip"><span class="mr-1.5 text-shu-500">⇄</span>WKF × JKA</a>
+        </nav>
+    </div>
+</section>
+
+<div class="container-page space-y-16 py-12">
+    @if (_rules is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <aside class="card border-l-4 border-l-amber-500 p-5 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">
+            <strong class="text-sumi-800 dark:text-washi-100">Resumo para estudo.</strong>
+            Os regulamentos mudam a cada edição, e cada torneio pode ter regras locais. Em competição, vale o texto oficial
+            em vigor, que está nas fontes ao fim de cada parte.
+        </aside>
+
+        @foreach (var book in _rules.Books)
+        {
+            <section id="@book.Book.ToString().ToLowerInvariant()" class="scroll-mt-24">
+                <p class="eyebrow">@(book.Book == RuleBook.Wkf ? "World Karate Federation" : "Japan Karate Association · 日本空手協会")</p>
+                <h2 class="section-title mt-2">@(book.Book == RuleBook.Wkf ? "Regras da WKF" : "Regras da JKA")</h2>
+                <p class="mt-2 max-w-3xl text-sm text-sumi-500 dark:text-sumi-300">
+                    @if (book.Book == RuleBook.Wkf)
+                    {
+                        @:O regulamento do karatê esportivo: kumite por pontos com contato controlado e kata avaliada com notas.
+                    }
+                    else
+                    {
+                        @:A competição tradicional do Shotokan: um golpe decisivo pode encerrar a luta, como num combate real.
+                    }
+                </p>
+
+                @foreach (var topic in book.Rules.GroupBy(r => r.Topic).OrderBy(g => g.Key))
+                {
+                    <h3 class="mt-10 flex items-center gap-2 text-lg font-semibold">
+                        <span class="kanji grid h-8 min-w-8 place-items-center rounded-lg bg-shu-500 px-1.5 text-sm text-white">@TopicKanji(topic.Key)</span>
+                        @TopicName(topic.Key)
+                    </h3>
+                    <div class="mt-4 grid gap-4 md:grid-cols-2">
+                        @foreach (var r in topic)
+                        {
+                            <article id="@r.Slug" class="card scroll-mt-24 p-5 target:ring-2 target:ring-shu-400">
+                                <h4 class="font-semibold text-sumi-800 dark:text-washi-50">@r.Title</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@r.Summary</p>
+                                @if (r.Points.Count > 0)
+                                {
+                                    <ul class="mt-3 space-y-1.5 text-sm text-sumi-600 dark:text-sumi-200">
+                                        @foreach (var p in r.Points)
+                                        {
+                                            <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-shu-500"></span><span>@p</span></li>
+                                        }
+                                    </ul>
+                                }
+                                @if (r.Note is not null)
+                                {
+                                    <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+                                        <span class="font-semibold">Conferir:</span> @r.Note
+                                    </p>
+                                }
+                            </article>
+                        }
+                    </div>
+                }
+
+                <div class="mt-8"><CitationList Citations="book.Citations" Status="book.Rules.Min(r => r.ReviewStatus)" /></div>
+            </section>
+        }
+
+        @if (_rules.Comparison.Count > 0)
+        {
+            <section id="comparacao" class="scroll-mt-24">
+                <p class="eyebrow">比較 · Hikaku</p>
+                <h2 class="section-title mt-2">WKF × JKA</h2>
+                <p class="mt-2 max-w-3xl text-sm text-sumi-500 dark:text-sumi-300">As diferenças que mais aparecem para quem treina Shotokan e compete nos dois circuitos.</p>
+                <div class="card mt-6 overflow-x-auto">
+                    <table class="w-full min-w-[40rem] text-left text-sm">
+                        <thead class="border-b border-washi-200 text-xs uppercase tracking-wide text-sumi-400 dark:border-sumi-700">
+                            <tr>
+                                <th scope="col" class="px-4 py-3">Aspecto</th>
+                                <th scope="col" class="px-4 py-3">WKF</th>
+                                <th scope="col" class="px-4 py-3">JKA</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-washi-200 dark:divide-sumi-800">
+                            @foreach (var c in _rules.Comparison)
+                            {
+                                <tr class="align-top">
+                                    <th scope="row" class="px-4 py-3 font-semibold text-sumi-800 dark:text-washi-100">@c.Aspect</th>
+                                    <td class="px-4 py-3 text-sumi-500 dark:text-sumi-300">@c.Wkf</td>
+                                    <td class="px-4 py-3 text-sumi-500 dark:text-sumi-300">@c.Jka</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-8"><CitationList Citations="_rules.ComparisonCitations" Status="_rules.ReviewStatus" /></div>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    private CompetitionRulesDto? _rules;
+
+    private static string TopicName(RuleTopic topic) => topic switch
+    {
+        RuleTopic.General => "Área, tempo e arbitragem",
+        RuleTopic.Kumite => "Kumite",
+        RuleTopic.Kata => "Kata",
+        RuleTopic.Penalties => "Faltas e penalidades",
+        _ => topic.ToString(),
+    };
+
+    private static string TopicKanji(RuleTopic topic) => topic switch
+    {
+        RuleTopic.General => "審",
+        RuleTopic.Kumite => "組",
+        RuleTopic.Kata => "型",
+        RuleTopic.Penalties => "反",
+        _ => string.Empty,
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new GetCompetitionRulesQuery());
+        _rules = result.IsSuccess ? result.Value : new CompetitionRulesDto([], [], [], ReviewStatus.Draft);
+    }
+}

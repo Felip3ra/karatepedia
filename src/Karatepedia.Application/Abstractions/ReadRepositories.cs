@@ -1,3 +1,4 @@
+using Karatepedia.Application.Features.Competition;
 using Karatepedia.Application.Features.Glossary;
 using Karatepedia.Application.Features.Grading;
 using Karatepedia.Application.Features.History;
@@ -70,6 +71,11 @@ public interface IPhilosophyReadRepository
 public interface IGradingReadRepository
 {
     Task<IReadOnlyList<GradingSyllabusDto>> ListAsync(CancellationToken cancellationToken);
+}
+
+public interface ICompetitionReadRepository
+{
+    Task<CompetitionRulesDto> GetAsync(CancellationToken cancellationToken);
 }
 
 public interface IGlossaryReadRepository

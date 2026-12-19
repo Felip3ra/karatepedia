@@ -273,6 +273,7 @@ public static class Labels
         SearchKind.Kihon => "Kihon",
         SearchKind.History => "História",
         SearchKind.Philosophy => "Filosofia",
+        SearchKind.Competition => "Regras de competição",
         _ => kind.ToString(),
     };
 
@@ -285,6 +286,7 @@ public static class Labels
         SearchKind.Kihon => "基",
         SearchKind.History => "史",
         SearchKind.Philosophy => "心",
+        SearchKind.Competition => "試合",
         _ => string.Empty,
     };
 

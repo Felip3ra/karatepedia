@@ -1,3 +1,4 @@
+using Karatepedia.Domain.Competition;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Grading;
 using Karatepedia.Domain.History;
@@ -72,5 +73,32 @@ internal sealed class GlossaryTermConfiguration : IEntityTypeConfiguration<Gloss
         builder.Property(g => g.Category).HasConversion<string>().HasMaxLength(20);
         builder.Property(g => g.SeeAlso).HasMaxLength(120);
         builder.HasCitedContent("GlossaryTermCitations");
+    }
+}
+
+internal sealed class CompetitionRuleConfiguration : IEntityTypeConfiguration<CompetitionRule>
+{
+    public void Configure(EntityTypeBuilder<CompetitionRule> builder)
+    {
+        builder.HasSlug(r => r.Slug);
+        builder.Property(r => r.Book).HasConversion<string>().HasMaxLength(10);
+        builder.Property(r => r.Topic).HasConversion<string>().HasMaxLength(20);
+        builder.Property(r => r.Title).HasMaxLength(160).IsRequired();
+        builder.Property(r => r.Summary).HasMaxLength(2000).IsRequired();
+        builder.Property(r => r.Note).HasMaxLength(1000);
+        builder.Ignore(r => r.Points);
+        builder.HasStringList("_points", "Points");
+        builder.HasCitedContent("CompetitionRuleCitations");
+    }
+}
+
+internal sealed class RuleComparisonConfiguration : IEntityTypeConfiguration<RuleComparison>
+{
+    public void Configure(EntityTypeBuilder<RuleComparison> builder)
+    {
+        builder.Property(r => r.Aspect).HasMaxLength(120).IsRequired();
+        builder.Property(r => r.Wkf).HasMaxLength(600).IsRequired();
+        builder.Property(r => r.Jka).HasMaxLength(600).IsRequired();
+        builder.HasCitedContent("RuleComparisonCitations");
     }
 }

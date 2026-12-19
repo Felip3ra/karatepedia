@@ -1,5 +1,6 @@
 using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Common;
+using Karatepedia.Application.Features.Competition;
 using Karatepedia.Application.Features.Glossary;
 using Karatepedia.Application.Features.Grading;
 using Karatepedia.Application.Features.History;
@@ -190,5 +191,34 @@ internal sealed class GlossaryReadRepository(IDbContextFactory<KaratepediaDbCont
                 .Select(t => new GlossaryTermDto(t.Slug.Value, t.Term.ToDto(), t.Category, t.Order, t.Definition, t.SeeAlso, t.ReviewStatus))
                 .ToList(),
             terms.SelectMany(t => t.Citations).DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources));
+    }
+}
+
+internal sealed class CompetitionReadRepository(IDbContextFactory<KaratepediaDbContext> factory) : ICompetitionReadRepository
+{
+    public async Task<CompetitionRulesDto> GetAsync(CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rules = await db.CompetitionRules.AsNoTracking().ToListAsync(cancellationToken);
+        var comparison = await db.RuleComparisons.AsNoTracking().OrderBy(c => c.Order).ToListAsync(cancellationToken);
+        var sources = await db.Sources.AsNoTracking().ToDictionaryAsync(s => s.Id, cancellationToken);
+
+        var books = rules
+            .GroupBy(r => r.Book)
+            .OrderBy(g => g.Key)
+            .Select(g => new RuleBookDto(
+                g.Key,
+                g.OrderBy(r => r.Order)
+                    .Select(r => new CompetitionRuleDto(r.Slug.Value, r.Book, r.Topic, r.Title, r.Summary, r.Points, r.Note, r.ReviewStatus))
+                    .ToList(),
+                g.SelectMany(r => r.Citations).DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources)))
+            .ToList();
+
+        var statuses = rules.Select(r => r.ReviewStatus).Concat(comparison.Select(c => c.ReviewStatus)).ToList();
+        return new CompetitionRulesDto(
+            books,
+            comparison.Select(c => new RuleComparisonDto(c.Aspect, c.Wkf, c.Jka)).ToList(),
+            comparison.SelectMany(c => c.Citations).DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources),
+            statuses.Count == 0 ? ReviewStatus.Draft : statuses.Min());
     }
 }

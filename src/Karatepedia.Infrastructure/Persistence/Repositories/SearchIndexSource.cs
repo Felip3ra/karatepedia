@@ -61,6 +61,12 @@ internal sealed class SearchIndexSource(IDbContextFactory<KaratepediaDbContext> 
                 $"/historia#evento-{e.Id:N}", e.Description));
         }
 
+        foreach (var r in await db.CompetitionRules.AsNoTracking().ToListAsync(cancellationToken))
+        {
+            documents.Add(new(SearchKind.Competition, r.Title, r.Book == Domain.Competition.RuleBook.Wkf ? "Regras WKF" : "Regras JKA",
+                $"/regras#{r.Slug}", $"{r.Summary} {string.Join(' ', r.Points)}"));
+        }
+
         foreach (var p in await db.Precepts.AsNoTracking().ToListAsync(cancellationToken))
         {
             documents.Add(new(SearchKind.Philosophy, p.Translation, p.Japanese, $"/filosofia#{p.Set.ToString().ToLowerInvariant()}",
