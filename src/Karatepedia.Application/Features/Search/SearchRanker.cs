@@ -12,6 +12,7 @@ public enum SearchKind
     Kihon,
     History,
     Philosophy,
+    Competition,
 }
 
 /// <summary>Documento indexável: o que a busca enxerga de cada conteúdo.</summary>

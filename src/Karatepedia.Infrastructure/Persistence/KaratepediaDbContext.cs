@@ -1,3 +1,4 @@
+using Karatepedia.Domain.Competition;
 using Karatepedia.Domain.Editorial;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Grading;
@@ -36,6 +37,10 @@ public sealed class KaratepediaDbContext(DbContextOptions<KaratepediaDbContext> 
     public DbSet<GradingRank> GradingRanks => Set<GradingRank>();
 
     public DbSet<GlossaryTerm> GlossaryTerms => Set<GlossaryTerm>();
+
+    public DbSet<CompetitionRule> CompetitionRules => Set<CompetitionRule>();
+
+    public DbSet<RuleComparison> RuleComparisons => Set<RuleComparison>();
 
     public DbSet<EditorialEvent> EditorialEvents => Set<EditorialEvent>();
 

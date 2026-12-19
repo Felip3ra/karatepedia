@@ -18,6 +18,7 @@ internal static class DataSeeder
         await AddOtherStylesAsync(db, cancellationToken);
         await AddMissingTechniquesAsync(db, cancellationToken);
         await AddMissingGlossaryTermsAsync(db, cancellationToken);
+        await AddMissingCompetitionRulesAsync(db, cancellationToken);
         await RefreshStepByStepAsync(db, cancellationToken);
         await SyncPicturesAsync(db, cancellationToken);
     }
@@ -74,6 +75,21 @@ internal static class DataSeeder
     {
         var existing = (await db.GlossaryTerms.Select(t => t.Id).ToListAsync(cancellationToken)).ToHashSet();
         db.GlossaryTerms.AddRange(SeedGlossary.All().Where(t => !existing.Contains(t.Id)));
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>Acrescenta as regras de competição (WKF e JKA) e as fontes delas, pelo Id: o que já existe fica como está.</summary>
+    private static async Task AddMissingCompetitionRulesAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        var sourceIds = (await db.Sources.Select(s => s.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.Sources.AddRange(SeedCompetition.Sources().Where(s => !sourceIds.Contains(s.Id)));
+
+        var ruleIds = (await db.CompetitionRules.Select(r => r.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.CompetitionRules.AddRange(SeedCompetition.Rules().Where(r => !ruleIds.Contains(r.Id)));
+
+        var rowIds = (await db.RuleComparisons.Select(r => r.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.RuleComparisons.AddRange(SeedCompetition.Comparison().Where(r => !rowIds.Contains(r.Id)));
+
         await db.SaveChangesAsync(cancellationToken);
     }
 
