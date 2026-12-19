@@ -1,0 +1,165 @@
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { DetailSkeleton } from "@/components/content/detail-skeleton";
+import { CitationList } from "@/components/content/citation-list";
+import { EmbusenDiagram } from "@/components/content/embusen-diagram";
+import { PageHero } from "@/components/content/page-hero";
+import { ReviewBadge } from "@/components/content/review-badge";
+import { VideoEmbed } from "@/components/content/video-embed";
+import { MovementList } from "@/components/katas/movement-list";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { getKata, getKataCatalog } from "@/lib/content";
+import { kataGroupLabel } from "@/lib/labels";
+
+export async function generateStaticParams() {
+  const catalog = await getKataCatalog();
+  return catalog.groups.flatMap((g) => g.katas.map((k) => ({ slug: k.slug })));
+}
+
+export async function generateMetadata({ params }: PageProps<"/katas/[slug]">): Promise<Metadata> {
+  const kata = await getKata((await params).slug);
+  if (!kata) return {};
+  return {
+    title: `${kata.name.romaji} (${kata.name.kanji})`,
+    description: `${kata.name.romaji}, "${kata.name.translation}": ${kata.movementCount} movimentos. ${kata.description.slice(0, 120)}`,
+  };
+}
+
+export default function KataPage({ params }: PageProps<"/katas/[slug]">) {
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <KataDetailsView params={params} />
+    </Suspense>
+  );
+}
+
+async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }) {
+  const kata = await getKata((await params).slug);
+  if (!kata) notFound();
+
+  return (
+    <>
+      <PageHero
+        eyebrow={`${kataGroupLabel[kata.group].name}${kata.style ? ` · ${kata.style.name}` : ""}`}
+        watermark={kata.name.kanji}
+        title={
+          <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            {kata.name.romaji}
+            <span className="kanji text-3xl text-shu-500 sm:text-4xl" lang="ja">
+              {kata.name.kanji}
+            </span>
+          </span>
+        }
+        description={<span className="italic">“{kata.name.translation}”</span>}
+      >
+        <Breadcrumb className="mb-6">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink render={<Link href="/katas" />}>Katas</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{kata.name.romaji}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+        <dl className="flex flex-wrap gap-3">
+          <Fact label="Movimentos" value={kata.movementCount} />
+          {kata.embusenShape && <Fact label="Embusen" value={kata.embusenShape} />}
+          {kata.kiai.length > 0 && <Fact label="Kiai" value={kata.kiai.map((n) => `nº ${n}`).join(" e ")} />}
+          <div className="flex items-center">
+            <ReviewBadge status={kata.reviewStatus} />
+          </div>
+        </dl>
+      </PageHero>
+
+      <div className="container-page grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="space-y-12">
+          <section aria-labelledby="sobre">
+            <h2 id="sobre" className="section-title">
+              Sobre a kata
+            </h2>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-foreground">
+              {kata.description.split(/\n{2,}/).map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
+            </div>
+          </section>
+
+          {kata.video && (
+            <section aria-labelledby="video">
+              <h2 id="video" className="section-title mb-4">
+                Vídeo
+              </h2>
+              <VideoEmbed video={kata.video} title={`${kata.name.romaji} em vídeo`} />
+            </section>
+          )}
+
+          {kata.movements.length > 0 ? (
+            <section aria-labelledby="passo-a-passo" className="space-y-6">
+              <h2 id="passo-a-passo" className="section-title">
+                Passo a passo
+              </h2>
+              <EmbusenDiagram movements={kata.movements} />
+              <MovementList movements={kata.movements} />
+            </section>
+          ) : (
+            <p className="glass rounded-2xl p-6 text-sm text-muted-foreground">
+              O passo a passo desta kata ainda não foi escrito. Ele só entra no site depois de conferido nas fontes.
+            </p>
+          )}
+
+          <CitationList citations={kata.citations} status={kata.reviewStatus} />
+        </div>
+
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          {kata.techniques.length > 0 && (
+            <div className="glass rounded-2xl p-5">
+              <h2 className="font-serif text-lg font-semibold">Técnicas da kata</h2>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {kata.techniques.map((t) => (
+                  <li key={t.slug} className="flex items-center justify-between gap-2">
+                    <Link href={`/tecnicas/${t.slug}`} className="hover:text-shu-600 hover:underline dark:hover:text-shu-400">
+                      {t.name}
+                    </Link>
+                    <span className="rounded-full bg-muted px-2 text-xs tabular-nums text-muted-foreground">{t.count}×</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <nav aria-label="Ordem de estudo" className="grid gap-3">
+            {kata.previous && (
+              <Link href={`/katas/${kata.previous.slug}`} className="glass lift group rounded-2xl p-4 text-sm">
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <ArrowLeftIcon className="size-3.5" /> Anterior
+                </span>
+                <span className="mt-1 block font-semibold">{kata.previous.name.romaji}</span>
+              </Link>
+            )}
+            {kata.next && (
+              <Link href={`/katas/${kata.next.slug}`} className="glass lift group rounded-2xl p-4 text-right text-sm">
+                <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
+                  Próxima <ArrowRightIcon className="size-3.5" />
+                </span>
+                <span className="mt-1 block font-semibold">{kata.next.name.romaji}</span>
+              </Link>
+            )}
+          </nav>
+        </aside>
+      </div>
+    </>
+  );
+}
+
+function Fact({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="glass rounded-xl px-4 py-2">
+      <dt className="text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">{label}</dt>
+      <dd className="font-semibold">{value}</dd>
+    </div>
+  );
+}

@@ -1,0 +1,311 @@
+[
+  {
+    "id": "3fdbb87f-71ac-24ad-35d9-5c87f960d175",
+    "organization": "JKA (sede, Japão)",
+    "order": 1,
+    "rank": "10º kyū",
+    "isDan": false,
+    "kumite": null,
+    "notes": "Somente kihon, no lugar (hachiji-dachi).",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2c7c2bd3-b376-639f-d2ac-209ff6183caf",
+    "organization": "JKA (sede, Japão)",
+    "order": 2,
+    "rank": "9º kyū",
+    "isDan": false,
+    "kumite": null,
+    "notes": "Somente kihon, no lugar.",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2ca127ff-9e31-76de-84a1-5a355f8cc67e",
+    "organization": "JKA (sede, Japão)",
+    "order": 3,
+    "rank": "8º kyū",
+    "isDan": false,
+    "kumite": "Gohon kumite (jōdan e chūdan)",
+    "notes": "Kihon em deslocamento.",
+    "katas": [
+      "Taikyoku Shodan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8d8869a2-1013-b31f-01b4-d59efe47efdb",
+    "organization": "JKA (sede, Japão)",
+    "order": 4,
+    "rank": "7º kyū",
+    "isDan": false,
+    "kumite": "Gohon kumite (jōdan e chūdan)",
+    "notes": null,
+    "katas": [
+      "heian-shodan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "af0b433a-6b6f-3049-a502-3ae38bfe3b62",
+    "organization": "JKA (sede, Japão)",
+    "order": 5,
+    "rank": "6º kyū",
+    "isDan": false,
+    "kumite": "Kihon ippon kumite",
+    "notes": null,
+    "katas": [
+      "heian-nidan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "63b38ae6-2965-6c63-87df-48fb4684df40",
+    "organization": "JKA (sede, Japão)",
+    "order": 6,
+    "rank": "5º kyū",
+    "isDan": false,
+    "kumite": "Kihon ippon kumite",
+    "notes": null,
+    "katas": [
+      "heian-sandan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "003cf085-9bc2-9008-8fab-9be84ddd69c7",
+    "organization": "JKA (sede, Japão)",
+    "order": 7,
+    "rank": "4º kyū",
+    "isDan": false,
+    "kumite": "Kihon ippon kumite",
+    "notes": null,
+    "katas": [
+      "heian-yondan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6196dcb2-adad-8090-3b98-4757def4995c",
+    "organization": "JKA (sede, Japão)",
+    "order": 8,
+    "rank": "3º kyū",
+    "isDan": false,
+    "kumite": "Jiyū ippon kumite",
+    "notes": null,
+    "katas": [
+      "heian-godan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "bac768c2-9cda-ac11-afa1-b80528dacafe",
+    "organization": "JKA (sede, Japão)",
+    "order": 9,
+    "rank": "2º kyū",
+    "isDan": false,
+    "kumite": "Jiyū ippon kumite",
+    "notes": null,
+    "katas": [
+      "tekki-shodan"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "0b07df21-f1aa-106b-bf7b-a3f02b7497f7",
+    "organization": "JKA (sede, Japão)",
+    "order": 10,
+    "rank": "1º kyū",
+    "isDan": false,
+    "kumite": "Jiyū ippon kumite",
+    "notes": null,
+    "katas": [
+      "bassai-dai"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8420e2b3-1b76-e2dd-df73-2842a0449729",
+    "organization": "JKA (sede, Japão)",
+    "order": 11,
+    "rank": "1º dan",
+    "isDan": true,
+    "kumite": "Jiyū ippon kumite",
+    "notes": "Bassai Dai e Kanku Dai, mais Empi ou Jion à escolha do candidato. Mínimo de 1 ano de treino como kyū.",
+    "katas": [
+      "bassai-dai",
+      "kanku-dai",
+      "empi",
+      "jion"
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "24cca499-13a8-da53-af07-f15e95c95054",
+    "organization": "JKA (sede, Japão)",
+    "order": 12,
+    "rank": "2º a 4º dan",
+    "isDan": true,
+    "kumite": "Jiyū kumite",
+    "notes": "Kata preferida (tokui-gata), com perguntas do examinador sobre ela.",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "1b296327-1c4a-9538-aa51-60c67b908d37",
+    "organization": "JKA (sede, Japão)",
+    "order": 13,
+    "rank": "5º dan",
+    "isDan": true,
+    "kumite": "Jiyū kumite",
+    "notes": "Katas entre Heian Shodan e Tekki Sandan, à escolha do examinador, mais a kata preferida.",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "904527eb-3d7b-7c5e-5748-3da1f81cfc1c",
+    "organization": "JKA (sede, Japão)",
+    "order": 14,
+    "rank": "6º dan",
+    "isDan": true,
+    "kumite": "Jiyū kumite",
+    "notes": "Katas entre Heian Shodan e Tekki Sandan à escolha do examinador; Bassai Dai, Kanku Dai, Empi ou Jion; a kata preferida; e um relatório técnico entregue uma semana antes.",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a89c667e-f235-ee0a-38b9-8d7a56b93fbc",
+    "organization": "JKA (sede, Japão)",
+    "order": 15,
+    "rank": "7º dan",
+    "isDan": true,
+    "kumite": "Jiyū kumite",
+    "notes": "Kata preferida e relatório técnico.",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6e27b4ec-9260-7346-47dc-420e367ad3f1",
+    "organization": "JKA (sede, Japão)",
+    "order": 16,
+    "rank": "8º a 10º dan",
+    "isDan": true,
+    "kumite": null,
+    "notes": "Concedidos por recomendação do Shihankai (conselho de mestres), sem exame.",
+    "katas": [],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
+        "locator": null
+      }
+    ]
+  }
+]

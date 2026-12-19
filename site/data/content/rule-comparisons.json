@@ -1,0 +1,186 @@
+[
+  {
+    "id": "41ceaf89-1bea-ce5f-9286-0be4472f7607",
+    "order": 1,
+    "aspect": "Kumite",
+    "wkf": "Pontos acumulados: yuko (1), waza-ari (2) e ippon (3).",
+    "jka": "Shobu ippon: um ippon ou dois waza-ari encerram a luta.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2859e9c8-ccff-a92b-83a6-2c910fb6c0e4",
+    "order": 2,
+    "aspect": "O que vale mais",
+    "wkf": "A técnica e a altura: chute vale mais que soco, e jodan mais que chudan.",
+    "jka": "A qualidade: um soco perfeito vale tanto quanto um chute.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9ea2effb-4f25-209d-87d4-2b037280528b",
+    "order": 3,
+    "aspect": "Tempo de luta (adulto)",
+    "wkf": "3 minutos.",
+    "jka": "2 minutos; 5 na final masculina dos grandes campeonatos.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "fb09899e-b845-0f35-248c-5e01288e076c",
+    "order": 4,
+    "aspect": "Fim antecipado",
+    "wkf": "8 pontos de diferença.",
+    "jka": "O primeiro ippon.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9eb720c6-8143-67e9-7714-8d012067ace8",
+    "order": 5,
+    "aspect": "Empate",
+    "wkf": "Senshu, depois mais ippons, mais waza-aris e, por fim, decisão (hantei).",
+    "jka": "Decisão dos juízes ou nova luta; a final vai até haver vencedor.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6ff47069-ddea-13dd-cfd8-27c4cedd0059",
+    "order": 6,
+    "aspect": "Julgamento da kata",
+    "wkf": "Duelo com notas de 5 a 10; cada juiz é um voto e vence a maioria.",
+    "jka": "Bandeiras, com os dois fazendo a mesma kata ao mesmo tempo, ou notas somadas.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "88d33056-40c2-89f3-46c4-0d2e16ca9cfc",
+    "order": 7,
+    "aspect": "Repertório de kata",
+    "wkf": "102 katas de vários estilos.",
+    "jka": "Só as katas do Shotokan, com listas designadas (shitei e sentei).",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ea47eb4c-a788-08a8-e02f-75a0df7b6425",
+    "order": 8,
+    "aspect": "Arbitragem",
+    "wkf": "Árbitro, quatro juízes, supervisor e vídeo nos grandes eventos.",
+    "jka": "Árbitro, juiz-chefe e quatro juízes.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": null
+      },
+      {
+        "sourceId": "983a5af3-3a1b-ca2f-c466-a6a53922a55d",
+        "locator": null
+      },
+      {
+        "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
+        "locator": null
+      }
+    ]
+  }
+]

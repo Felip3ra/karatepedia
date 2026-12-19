@@ -1,0 +1,875 @@
+[
+  {
+    "id": "ca9fc6f0-931c-5b3f-e97c-e73088ba42e9",
+    "slug": "funakoshi-gichin",
+    "era": "foundation",
+    "order": 1,
+    "birthYear": 1868,
+    "deathYear": 1957,
+    "birthplace": "Shuri, Okinawa",
+    "role": "Fundador do Shotokan",
+    "summary": "Professor primário em Okinawa, aluno de Asato e Itosu. Em 1922 levou o karatê para Tóquio, onde passou a ensinar em universidades. Shōtō, seu pseudônimo de poeta, deu nome ao dojo e ao estilo. Escreveu o Karate-dō Kyōhan e os vinte princípios (Nijū Kun), e foi presidente de honra da JKA.",
+    "dateNote": "Nasceu em 10/11/1868 e morreu em 26/04/1957, em Tóquio. A JKA informa 89 anos de idade; a Wikipédia, 88.",
+    "highlights": [
+      "Fez em 1922 uma demonstração no Kōdōkan, a convite de Jigorō Kanō, e se mudou para Tóquio.",
+      "Publicou Tō-te Ryūkyū Kenpō (1922) e Karate-dō Kyōhan (1935).",
+      "Deixou os vinte princípios do karatê (Shōtō Nijū Kun).",
+      "Foi presidente de honra da JKA."
+    ],
+    "teachers": [
+      "asato-anko",
+      "itosu-anko"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "船越義珍",
+      "romaji": "Funakoshi Gichin",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Publicada em Rentan Goshin Karate Jutsu (1924)",
+      "caption": "Funakoshi Gichin, foto publicada em 1924.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Funakoshi_Gichin.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Funakoshi_Gichin.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "854532f2-d33b-ef24-9e4d-e47066c76c2f",
+    "slug": "funakoshi-yoshitaka",
+    "era": "foundation",
+    "order": 2,
+    "birthYear": 1906,
+    "deathYear": 1945,
+    "birthplace": "Okinawa",
+    "role": "Arquiteto técnico do Shotokan moderno",
+    "summary": "Terceiro filho de Gichin Funakoshi. Responsável por grande parte da técnica que hoje identifica o Shotokan: bases mais longas e baixas, chutes altos e o treino de kumite livre. Morreu de tuberculose em novembro de 1945, aos 39 anos.",
+    "dateNote": null,
+    "highlights": [
+      "Introduziu bases mais baixas e longas e chutes altos.",
+      "É creditado como criador da kata Taikyoku Shodan.",
+      "Desenvolveu formas de kumite livre."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "Shimoda Takeshi"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "船越義豪",
+      "romaji": "Funakoshi Yoshitaka (Gigō)",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Autor desconhecido (acervo de alunos)",
+      "caption": "Funakoshi Yoshitaka (Gigō) em postura de kata.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gigo_funakoshi.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Gigo_funakoshi.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "c298a206-bda4-7cad-68cd-e0641516ff84",
+    "slug": "nishiyama-hidetaka",
+    "era": "international",
+    "order": 1,
+    "birthYear": 1928,
+    "deathYear": 2008,
+    "birthplace": "Tóquio",
+    "role": "Pioneiro do Shotokan nos Estados Unidos",
+    "summary": "Um dos fundadores da JKA, onde ajudou a conduzir o programa de instrutores. Mudou-se para os Estados Unidos em 1961 e fundou a AAKF. Mais tarde criou a federação que se tornaria a ITKF.",
+    "dateNote": null,
+    "highlights": [
+      "Cofundou a JKA em 1949.",
+      "Levou o Shotokan JKA aos Estados Unidos em 1961.",
+      "Escreveu, com Richard C. Brown, Karate: The Art of Empty Hand Fighting (1960)."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "funakoshi-yoshitaka",
+      "nakayama-masatoshi"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "西山英峻",
+      "romaji": "Nishiyama Hidetaka",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "0109ba85-3289-4d9b-12d5-cb65a4f6c689",
+    "slug": "okazaki-teruyuki",
+    "era": "international",
+    "order": 2,
+    "birthYear": 1931,
+    "deathYear": 2020,
+    "birthplace": "Prefeitura de Fukuoka",
+    "role": "Fundador da ISKF",
+    "summary": "Aluno de Funakoshi e de Nakayama. Esteve à frente do programa de formação de instrutores da JKA e, nos Estados Unidos, fundou a ISKF em 1977. Morreu na Filadélfia em 2020.",
+    "dateNote": "A Wikipédia data sua entrada no programa de instrutores em 1955; a JKA, em 1956.",
+    "highlights": [
+      "Fundou a ISKF (International Shotokan Karate Federation) em 1977."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "nakayama-masatoshi"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "岡崎照幸",
+      "romaji": "Okazaki Teruyuki",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Chrisdmoller",
+      "caption": "Okazaki Teruyuki acompanhando o kihon dos alunos num seminário em Bellevue (EUA), em 2006.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Teruyuki_Okazaki_2006_07_17.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Teruyuki_Okazaki_2006_07_17.gif"
+    },
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a964e887-abf3-561d-13bf-294901e8132b",
+    "slug": "kanazawa-hirokazu",
+    "era": "international",
+    "order": 3,
+    "birthYear": 1931,
+    "deathYear": 2019,
+    "birthplace": "Prefeitura de Iwate",
+    "role": "Fundador da SKIF",
+    "summary": "Formado no programa de instrutores da JKA, venceu o kumite do primeiro Campeonato Japonês da JKA em 1957. Foi enviado ao Havaí em 1961 e depois à Europa. Em 1977 deixou a JKA e fundou a SKIF.",
+    "dateNote": "A Wikipédia dá 08/12/2019 como data de falecimento; outra tabela da mesma enciclopédia dá 09/12/2019.",
+    "highlights": [
+      "Campeão de kumite do primeiro Campeonato Japonês da JKA (1957).",
+      "Fundou a SKIF (Shotokan Karate-do International Federation) em 1977."
+    ],
+    "teachers": [
+      "nakayama-masatoshi",
+      "funakoshi-gichin"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "金澤弘和",
+      "romaji": "Kanazawa Hirokazu",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "81af2407-b022-6884-e77f-59f6bf68e45d",
+    "slug": "kase-taiji",
+    "era": "international",
+    "order": 4,
+    "birthYear": 1929,
+    "deathYear": 2004,
+    "birthplace": "Chiba",
+    "role": "Pioneiro do Shotokan na Europa",
+    "summary": "Aluno de Gichin e Yoshitaka Funakoshi, instrutor da JKA. A partir de 1967 levou o Shotokan para a Europa, com base na França. Em 1989 fundou, com Hiroshi Shirai, a WKSA. Seu estilo pessoal ficou conhecido como Kase-ha.",
+    "dateNote": "Algumas fontes dão 9 de janeiro como data de nascimento; a mais citada é 9 de fevereiro.",
+    "highlights": [
+      "Difundiu o Shotokan na Europa a partir de 1967.",
+      "Cofundou a WKSA com Hiroshi Shirai (1989)."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "funakoshi-yoshitaka",
+      "nakayama-masatoshi"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "加瀬泰治",
+      "romaji": "Kase Taiji",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Marc Master RE",
+      "caption": "Kase Taiji.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sensei_TAIJI_KASE.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Sensei_TAIJI_KASE.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4a1490c8-1725-ed6a-2e36-85cee78d17a7",
+    "slug": "enoeda-keinosuke",
+    "era": "international",
+    "order": 5,
+    "birthYear": 1935,
+    "deathYear": 2003,
+    "birthplace": "Kyūshū",
+    "role": "Instrutor-chefe da KUGB, o \"Tigre\"",
+    "summary": "Instrutor da JKA conhecido pelo apelido de Tora (\"tigre\"). Foi instrutor-chefe da Karate Union of Great Britain e figura central do Shotokan no Reino Unido.",
+    "dateNote": null,
+    "highlights": [
+      "Instrutor-chefe da KUGB (Karate Union of Great Britain).",
+      "9º dan da JKA."
+    ],
+    "teachers": [
+      "nakayama-masatoshi",
+      "kase-taiji"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "榎枝慶之輔",
+      "romaji": "Enoeda Keinosuke",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9f0b1f6b-a51a-6c74-2eac-09127ef8647a",
+    "slug": "asai-tetsuhiko",
+    "era": "international",
+    "order": 6,
+    "birthYear": 1935,
+    "deathYear": 2006,
+    "birthplace": "Prefeitura de Ehime",
+    "role": "Fundador da JKS",
+    "summary": "Campeão da JKA em kumite (1961) e em kata (1963). Levou o karatê a Taiwan. Em 2000 fundou a Japan Karate Shotorenmei (JKS).",
+    "dateNote": null,
+    "highlights": [
+      "Campeão japonês da JKA em kumite (1961) e kata (1963).",
+      "Fundou a JKS em 2000."
+    ],
+    "teachers": [
+      "nakayama-masatoshi"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "浅井哲彦",
+      "romaji": "Asai Tetsuhiko",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Keisersansbamby",
+      "caption": "Asai Tetsuhiko executando a kata Nijūshiho.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Asai_Sensei_Nijushiho.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Asai_Sensei_Nijushiho.jpg/500px-Asai_Sensei_Nijushiho.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d3f11a12-7e48-6edc-b479-e9d60f870b88",
+    "slug": "nakayama-masatoshi",
+    "era": "jkaFounders",
+    "order": 1,
+    "birthYear": 1913,
+    "deathYear": 1987,
+    "birthplace": "Prefeitura de Yamaguchi",
+    "role": "Instrutor-chefe da JKA",
+    "summary": "Aluno de Gichin e Yoshitaka Funakoshi na Universidade Takushoku. Cofundador e instrutor-chefe da JKA, organizou o programa de formação de instrutores, ajudou a estabelecer o kata e o kumite como modalidades de competição e escreveu a série Best Karate.",
+    "dateNote": "A Wikipédia o põe como instrutor-chefe desde 1949; o histórico da JKA registra a nomeação em 1958.",
+    "highlights": [
+      "Cofundou a JKA.",
+      "Criou o programa de formação de instrutores da JKA (1956).",
+      "Escreveu Dynamic Karate e os 11 volumes de Best Karate, base das referências técnicas desta enciclopédia."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "funakoshi-yoshitaka"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "中山正敏",
+      "romaji": "Nakayama Masatoshi",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Csksnakayama",
+      "caption": "Nakayama Masatoshi.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Maestro_Masatoshi_Nakayama.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Maestro_Masatoshi_Nakayama.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2f2018e1-471b-38e6-7d8e-f780f2c00698",
+    "slug": "egami-shigeru",
+    "era": "jkaFounders",
+    "order": 2,
+    "birthYear": 1912,
+    "deathYear": 1981,
+    "birthplace": "Ōmuta, Fukuoka",
+    "role": "Fundador do Shōtōkai",
+    "summary": "Aluno de Gichin e Yoshitaka Funakoshi. Seguiu um caminho diferente da JKA: fundou o Shōtōkai, que rejeita a competição esportiva e privilegia o estudo da técnica e do relaxamento.",
+    "dateNote": "Uma fonte alternativa dá 10/01/1981 como data de falecimento; a mais citada é 08/01/1981.",
+    "highlights": [
+      "Fundou o Shōtōkai.",
+      "Escreveu The Way of Karate (1976)."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "funakoshi-yoshitaka"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "江上茂",
+      "romaji": "Egami Shigeru",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Autor desconhecido",
+      "caption": "Egami Shigeru treinando, na década de 1930.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Egamishigeru.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Egamishigeru.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d15c33a4-e148-4272-9dc7-8a3c24a7bf5d",
+    "slug": "matsumura-sokon",
+    "era": "okinawa",
+    "order": 1,
+    "birthYear": 1809,
+    "deathYear": 1899,
+    "birthplace": "Shuri, Reino de Ryūkyū",
+    "role": "Mestre de artes marciais da corte de Shuri",
+    "summary": "Instrutor de artes marciais e guarda-costas de reis de Ryūkyū. É a raiz da linha de Shuri (Shuri-te), da qual descendem Itosu, Asato e, por meio deles, o Shotokan.",
+    "dateNote": "As fontes divergem bastante: aparecem 1809–1899, 1809–1901, 1798–1890 e outras. Usamos as datas da placa do túmulo da família.",
+    "highlights": [
+      "Serviu como instrutor e guarda-costas de reis de Ryūkyū.",
+      "Transmitiu katas que chegaram ao Shotokan, como as origens de Bassai, Chintō (Gankaku), Gojūshiho e Kūsankū (Kankū)."
+    ],
+    "teachers": [
+      "Sakugawa Kanga"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "松村宗棍",
+      "romaji": "Matsumura Sōkon",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Okinawa Karate Kaikan",
+      "caption": "Retrato desenhado de Matsumura Sōkon, do Okinawa Karate Kaikan. Não há foto conhecida dele.",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:S%C5%8Dkon_Matsumura.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/S%C5%8Dkon_Matsumura.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2abdd92d-9081-e41f-26c2-df1dc5e597ee",
+    "slug": "asato-anko",
+    "era": "okinawa",
+    "order": 2,
+    "birthYear": 1827,
+    "deathYear": 1906,
+    "birthplace": "Reino de Ryūkyū",
+    "role": "Primeiro professor de Funakoshi",
+    "summary": "Nobre de Shuri e aluno de Matsumura. Foi o primeiro professor de Gichin Funakoshi, que o descreve em sua autobiografia como um mestre exigente e muito culto. Quase tudo o que se sabe sobre ele vem dos escritos de Funakoshi.",
+    "dateNote": "Em japonês, o nome também aparece como Azato Yasutsune.",
+    "highlights": [
+      "Ensinou Funakoshi durante anos, junto com Itosu.",
+      "Sua imagem chegou até nós principalmente pela autobiografia de Funakoshi."
+    ],
+    "teachers": [
+      "matsumura-sokon"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "安里安恒",
+      "romaji": "Asato Ankō",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "cf97bb0c-b26e-d31b-f9b7-1ff4cb35de98",
+    "slug": "itosu-anko",
+    "era": "okinawa",
+    "order": 3,
+    "birthYear": 1831,
+    "deathYear": 1915,
+    "birthplace": "Shuri, Reino de Ryūkyū",
+    "role": "Criador das katas Pinan (Heian)",
+    "summary": "Aluno de Matsumura, sistematizou o ensino do karatê para jovens. Criou as cinco katas Pinan, que no Shotokan se chamam Heian, e em 1908 escreveu os dez preceitos do karatê. Foi o segundo grande professor de Funakoshi.",
+    "dateNote": null,
+    "highlights": [
+      "Criou as katas Pinan, chamadas Heian no Shotokan.",
+      "Escreveu em 1908 os dez preceitos do karatê, endereçados às autoridades de educação e do exército.",
+      "A partir de 1905 ensinou karatê numa escola secundária de Okinawa, com um método pensado para estudantes."
+    ],
+    "teachers": [
+      "matsumura-sokon",
+      "Nagahama Chikudun Pechin"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "糸洲安恒",
+      "romaji": "Itosu Ankō",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Okinawa Karate Kaikan",
+      "caption": "Retrato desenhado de Itosu Ankō, do Okinawa Karate Kaikan.",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Anko_Itosu.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Anko_Itosu.jpg/500px-Anko_Itosu.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "e7bff6db-1d15-a9f4-ba3f-e0b719f37eb8",
+    "slug": "higaonna-kanryo",
+    "era": "styleFounders",
+    "order": 1,
+    "birthYear": 1853,
+    "deathYear": 1915,
+    "birthplace": "Naha, Reino de Ryūkyū",
+    "role": "Mestre do Naha-te",
+    "summary": "Estudou artes marciais por mais de uma década em Fuzhou, na China, com o mestre Ryū Ryū Ko. De volta a Naha, ensinou o que viria a ser chamado de Naha-te. Seus alunos Chōjun Miyagi e Kenwa Mabuni fundaram o Gōjū-ryū e o Shitō-ryū.",
+    "dateNote": "As próprias páginas da IOGKF dão 1915 e 1916 para a morte. O nome também aparece como Higashionna.",
+    "highlights": [
+      "Trouxe da China a base do Naha-te, centrada na kata Sanchin.",
+      "Professor dos fundadores do Gōjū-ryū e do Shitō-ryū."
+    ],
+    "teachers": [
+      "Ryū Ryū Ko"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "東恩納寛量",
+      "romaji": "Higaonna Kanryō",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "c44e9081-c493-8c98-f3f2-495352805572",
+    "slug": "miyagi-chojun",
+    "era": "styleFounders",
+    "order": 2,
+    "birthYear": 1888,
+    "deathYear": 1953,
+    "birthplace": "Naha, Okinawa",
+    "role": "Fundador do Gōjū-ryū",
+    "summary": "Aluno de Kanryō Higaonna de 1902 até a morte do mestre. Organizou o ensino do Naha-te, criou as katas Gekisai e Tenshō e deu ao estilo o nome Gōjū-ryū (duro e suave), tirado de um verso do Bubishi.",
+    "dateNote": null,
+    "highlights": [
+      "Deu o nome Gōjū-ryū ao estilo por volta de 1930.",
+      "Criou as katas básicas Gekisai Dai Ichi e Dai Ni e a kata Tenshō."
+    ],
+    "teachers": [
+      "Aragaki Ryūkō",
+      "higaonna-kanryo"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "宮城長順",
+      "romaji": "Miyagi Chōjun",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Nakasone Genwa, Karate-dō Taikan (1938)",
+      "caption": "Miyagi Chōjun, foto publicada em 1938.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Miyagi_Chojun.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Miyagi_Chojun.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9f9cbdcf-d7e9-a644-a494-76b8f437d3d5",
+    "slug": "mabuni-kenwa",
+    "era": "styleFounders",
+    "order": 3,
+    "birthYear": 1889,
+    "deathYear": 1952,
+    "birthplace": "Shuri, Okinawa",
+    "role": "Fundador do Shitō-ryū",
+    "summary": "Estudou com Ankō Itosu (Shuri-te) e com Kanryō Higaonna (Naha-te), além de outros mestres e do kobudō. Levou o karatê para Osaka e juntou as duas raízes no Shitō-ryū, cujo nome vem do primeiro caractere de cada professor.",
+    "dateNote": "O Shitokai registra a morte em 23 de maio de 1952. O ano de nascimento não aparece nas páginas oficiais; 1889 é o mais citado.",
+    "highlights": [
+      "Reuniu katas de várias linhagens de Okinawa: o Shitō-ryū tem o maior repertório entre os estilos.",
+      "Criou katas próprias, como Myōjō, Aoyagi e Jūroku."
+    ],
+    "teachers": [
+      "itosu-anko",
+      "higaonna-kanryo"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "摩文仁賢和",
+      "romaji": "Mabuni Kenwa",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Nakasone Genwa, Karate-dō Taikan (1938)",
+      "caption": "Mabuni Kenwa, foto publicada em 1938.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mabuni_Kenwa.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Mabuni_Kenwa.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      },
+      {
+        "sourceId": "107da89e-5184-0d09-f796-3650ba0eec8a",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "b16fc750-4ad2-f7ff-2ab8-ecdbccc74294",
+    "slug": "uechi-kanbun",
+    "era": "styleFounders",
+    "order": 4,
+    "birthYear": 1877,
+    "deathYear": 1948,
+    "birthplace": "Motobu, Okinawa",
+    "role": "Fundador do Uechi-ryū",
+    "summary": "Viveu cerca de 13 anos em Fuzhou, na China, onde estudou o estilo Pangai-noon com Shū Shiwa (Zhou Zihe). Ensinou em Wakayama, no Japão, onde o estilo passou a se chamar Uechi-ryū.",
+    "dateNote": null,
+    "highlights": [
+      "Ensinava apenas três katas: Sanchin, Seisan e Sanseiryū.",
+      "Seu filho Kanei Uechi levou o estilo de volta a Okinawa e ampliou o currículo."
+    ],
+    "teachers": [
+      "Shū Shiwa"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "上地完文",
+      "romaji": "Uechi Kanbun",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "c15c1a8d-3693-39ea-8f56-e57e41ae0e49",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6d4c8eb7-680f-f931-8ae4-714b1ef5e8da",
+    "slug": "chibana-choshin",
+    "era": "styleFounders",
+    "order": 5,
+    "birthYear": 1885,
+    "deathYear": 1969,
+    "birthplace": "Shuri, Okinawa",
+    "role": "Fundador do Kobayashi-ryū (Shōrin-ryū)",
+    "summary": "Aluno de Ankō Itosu por mais de uma década. Em 1933 deu ao seu karatê o nome Kobayashi-ryū (小林流), uma das escolas que hoje formam o Shōrin-ryū de Okinawa.",
+    "dateNote": null,
+    "highlights": [
+      "Manteve o karatê de Shuri-te próximo do ensinado por Itosu.",
+      "Formou mestres que fundaram as principais associações de Shōrin-ryū."
+    ],
+    "teachers": [
+      "itosu-anko"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "知花朝信",
+      "romaji": "Chibana Chōshin",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Autor desconhecido",
+      "caption": "Retrato de Chibana Chōshin.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chibana.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Chibana.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ea66aec7-c0a6-515a-e7eb-99a81e739363",
+    "slug": "otsuka-hironori",
+    "era": "styleFounders",
+    "order": 6,
+    "birthYear": 1892,
+    "deathYear": 1982,
+    "birthplace": "Shimodate, Ibaraki, Japão",
+    "role": "Fundador do Wadō-ryū",
+    "summary": "Mestre de Shindō Yōshin-ryū jūjutsu, treinou karatê com Gichin Funakoshi a partir de 1922 e também com Chōki Motobu e Kenwa Mabuni. Uniu os princípios do jūjutsu ao karatê no Wadō-ryū, o caminho da harmonia.",
+    "dateNote": null,
+    "highlights": [
+      "Foi um dos primeiros alunos de Funakoshi em Tóquio.",
+      "Definiu nove katas oficiais para o Wadō-ryū."
+    ],
+    "teachers": [
+      "Nakayama Tatsusaburō",
+      "funakoshi-gichin",
+      "Motobu Chōki",
+      "mabuni-kenwa"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "大塚博紀",
+      "romaji": "Ōtsuka Hironori",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "03dfb32e-fb2e-753a-680c-f7081fa57dfa",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "195a9a14-3fff-31ee-51ea-9b9ed6930e37",
+    "slug": "shimabuku-tatsuo",
+    "era": "styleFounders",
+    "order": 7,
+    "birthYear": 1908,
+    "deathYear": 1975,
+    "birthplace": "Okinawa",
+    "role": "Fundador do Isshin-ryū",
+    "summary": "Estudou com Chōtoku Kyan (Shōrin-ryū), Chōjun Miyagi (Gōjū-ryū) e Chōki Motobu. Juntou o que aprendeu no Isshin-ryū, nome adotado em 1956, e ensinou muitos fuzileiros navais americanos, que levaram o estilo aos Estados Unidos.",
+    "dateNote": null,
+    "highlights": [
+      "Adotou o nome Isshin-ryū em 15 de janeiro de 1956.",
+      "Criou a kata Sunsu."
+    ],
+    "teachers": [
+      "Kyan Chōtoku",
+      "miyagi-chojun",
+      "Motobu Chōki"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "島袋龍夫",
+      "romaji": "Shimabuku Tatsuo",
+      "translation": ""
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ca9cedc2-d206-1d90-4953-d469c7d399d1",
+    "slug": "oyama-masutatsu",
+    "era": "styleFounders",
+    "order": 8,
+    "birthYear": 1923,
+    "deathYear": 1994,
+    "birthplace": "Coreia (então sob domínio japonês)",
+    "role": "Fundador do Kyokushin",
+    "summary": "Estudou com Gichin Funakoshi (Shotokan), Gōgen Yamaguchi (Gōjū-ryū) e So Nei-chu. Depois de longos retiros de treino nas montanhas, fundou em 1964 a International Karate Organization Kyokushinkaikan, em Tóquio.",
+    "dateNote": null,
+    "highlights": [
+      "Criou o karatê de contato pleno (knockdown), apresentado no 1º Campeonato Aberto do Japão, em 1969.",
+      "Organizou o 1º Campeonato Mundial Aberto, em 1975."
+    ],
+    "teachers": [
+      "funakoshi-gichin",
+      "Yamaguchi Gōgen",
+      "So Nei-chu"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "大山倍達",
+      "romaji": "Ōyama Masutatsu",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Nihon Sports Shuppansha",
+      "caption": "Ōyama Masutatsu treinando, em 1954.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Masutatsu_Oyama_karate.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Masutatsu_Oyama_karate.jpg/500px-Masutatsu_Oyama_karate.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      },
+      {
+        "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
+        "locator": null
+      }
+    ]
+  }
+]

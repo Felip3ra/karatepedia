@@ -1,0 +1,1296 @@
+[
+  {
+    "id": "63391538-300f-e01e-c535-b00ee55072f7",
+    "year": 1853,
+    "dateLabel": "10 mar. 1853",
+    "era": "okinawa",
+    "title": "Nasce Kanryō Higaonna",
+    "description": "Higaonna nasce em Naha, em 10 de março. Será o mestre que trouxe da China a base do Naha-te.",
+    "masterSlug": "higaonna-kanryo",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6c29337a-e3e4-ee21-6993-ea427da4e64d",
+    "year": 1867,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "Higaonna vai estudar em Fuzhou",
+    "description": "Ainda adolescente, Higaonna parte para Fuzhou, na China, e vira aluno interno do mestre Ryū Ryū Ko. Volta a Naha anos depois com as katas que formam a base do estilo.",
+    "masterSlug": "higaonna-kanryo",
+    "note": "A IOGKF dá 1867 para a ida e 1891 para a volta, mas fala em 14 anos de estudo, o que não fecha com essas datas.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "446e29e3-c9fa-6a4b-6d41-085ee1672ce1",
+    "year": 1868,
+    "dateLabel": "10 nov. 1868",
+    "era": "okinawa",
+    "title": "Nasce Gichin Funakoshi",
+    "description": "Funakoshi nasce em Shuri, Okinawa, em 10 de novembro. Ainda menino, começa a treinar com Asato Ankō e, depois, com Itosu Ankō.",
+    "masterSlug": "funakoshi-gichin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9049c0bd-f6f7-05bd-6fc0-22acd77de91c",
+    "year": 1892,
+    "dateLabel": "1º jun. 1892",
+    "era": "japan",
+    "title": "Nasce Hironori Ōtsuka",
+    "description": "Ōtsuka nasce em 1º de junho em Shimodate, na província de Ibaraki. Começa ainda criança no jūjutsu.",
+    "masterSlug": "otsuka-hironori",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4decf9b6-bbf6-380c-1271-fc991039a2bb",
+    "year": 1897,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "Kanbun Uechi vai para Fuzhou",
+    "description": "Uechi parte para Fuzhou, na China, onde passa cerca de 13 anos estudando o Pangai-noon com Shū Shiwa.",
+    "masterSlug": "uechi-kanbun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "uechi-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "c15c1a8d-3693-39ea-8f56-e57e41ae0e49",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "7b97b8b5-b243-db1d-c311-1fff54dcc233",
+    "year": 1902,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "Chōjun Miyagi começa com Higaonna",
+    "description": "Aos 14 anos, Miyagi passa a treinar com Higaonna, de quem será aluno até a morte do mestre.",
+    "masterSlug": "miyagi-chojun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f526641f-8e28-20ee-ab8a-90e542b2caa7",
+    "year": 1905,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "O karatê entra na escola",
+    "description": "Itosu passa a ensinar karatê numa escola secundária da prefeitura de Okinawa, com um método pensado para estudantes. As katas Pinan (Heian) nascem nesse contexto.",
+    "masterSlug": "itosu-anko",
+    "note": "A data em que o karatê virou parte oficial do currículo escolar não está bem documentada; 1905 é o registro mais próximo encontrado.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "67262453-9593-7204-ec5c-620765fa399c",
+    "year": 1908,
+    "dateLabel": "Out. 1908",
+    "era": "okinawa",
+    "title": "Os dez preceitos de Itosu",
+    "description": "Itosu escreve uma carta às autoridades de educação e do exército com dez preceitos sobre o karatê: seus benefícios para a saúde e o caráter e o modo de ensiná-lo.",
+    "masterSlug": "itosu-anko",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "1198fc98-172d-8f5d-ef0e-bfca6a38b8dc",
+    "year": 1915,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "Morre Higaonna; Miyagi vai à China",
+    "description": "Com a morte do professor, Miyagi viaja a Fuzhou e passa cerca de dois meses pesquisando a origem do que tinha aprendido.",
+    "masterSlug": "miyagi-chojun",
+    "note": "As páginas da IOGKF dão 1915 e 1916 para a morte de Higaonna.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "e533df41-7c89-aad4-4c11-6f39fc3b437d",
+    "year": 1920,
+    "dateLabel": "1º jun. 1920",
+    "era": "japan",
+    "title": "Mestre de Shindō Yōshin-ryū",
+    "description": "Ōtsuka recebe o grau máximo do Shindō Yōshin-ryū jūjutsu, a base que ele levaria para o karatê.",
+    "masterSlug": "otsuka-hironori",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "3fe1aea9-6753-cbd2-53bf-734939965ded",
+    "year": 1922,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Funakoshi leva o karatê a Tóquio",
+    "description": "Funakoshi faz uma demonstração no Kōdōkan, a convite de Jigorō Kanō, criador do judô, acompanhado de Makoto Gima. No mesmo ano se muda para Tóquio e passa a ensinar ali.",
+    "masterSlug": "funakoshi-gichin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6c274b2a-30e9-2148-0a68-7e60e617c695",
+    "year": 1922,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Primeiro livro de Funakoshi",
+    "description": "Publicação de Tō-te Ryūkyū Kenpō (唐手 琉球拳法), primeiro livro de Funakoshi sobre o karatê.",
+    "masterSlug": "funakoshi-gichin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "395fe850-a87e-afcd-1414-160feeaffdd3",
+    "year": 1922,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Ōtsuka encontra o karatê",
+    "description": "Num festival de esportes em Tóquio, Ōtsuka conhece Gichin Funakoshi e passa a treinar com ele. Treina katas também com Kenwa Mabuni.",
+    "masterSlug": "otsuka-hironori",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      },
+      {
+        "sourceId": "03dfb32e-fb2e-753a-680c-f7081fa57dfa",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4c99a0d7-9e5a-3f95-e4af-b63a2b2947d4",
+    "year": 1923,
+    "dateLabel": "4 jun. 1923",
+    "era": "japan",
+    "title": "Nasce Masutatsu Ōyama",
+    "description": "Ōyama nasce em 4 de junho, na Coreia, então sob domínio japonês.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2abaecab-8083-add5-48af-7ed138992cd9",
+    "year": 1924,
+    "dateLabel": "Anos 1920",
+    "era": "japan",
+    "title": "Ensino em Wakayama",
+    "description": "Nos anos 1920, Uechi se muda para Wakayama, no Japão, onde passa a ensinar a trabalhadores vindos de Okinawa.",
+    "masterSlug": "uechi-kanbun",
+    "note": "As fontes não concordam sobre o ano em que ele abriu a primeira escola (meados dos anos 1920).",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "uechi-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "c15c1a8d-3693-39ea-8f56-e57e41ae0e49",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d608d38f-4ffe-55d9-a333-3b5c57cf4a34",
+    "year": 1926,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "Clube de pesquisa de karatê",
+    "description": "Miyagi funda em Okinawa um clube de pesquisa de karatê com Chōmo Hanashiro, Chōyū Motobu e Kenwa Mabuni, reunindo mestres de linhas diferentes.",
+    "masterSlug": "miyagi-chojun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2ae4c253-2f5e-8cc8-d520-42aa847ce7c4",
+    "year": 1930,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "O estilo ganha o nome Gōjū-ryū",
+    "description": "Numa demonstração no Japão, um aluno de Miyagi, Jin'an Shinzato, é perguntado sobre o nome do estilo. Miyagi escolhe então \"Gōjū\" (duro e suave), tirado de um verso do Bubishi.",
+    "masterSlug": "miyagi-chojun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "bcf459e8-0ed5-984b-1889-967c04166857",
+    "year": 1931,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Mabuni cria o Shitō-ryū em Osaka",
+    "description": "Kenwa Mabuni, que se mudara para Osaka, dá ao seu karatê o nome Shitō-ryū, unindo as linhas de Itosu e Higaonna. No mesmo ano funda a Dai Nippon Karatedō-kai.",
+    "masterSlug": "mabuni-kenwa",
+    "note": "O histórico do Shitokai dá 1931; outra página do mesmo site dá 1934 para a adoção do nome.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shito-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "bb596a31-95d2-d883-6ada-02cf63da9e85",
+    "year": 1933,
+    "dateLabel": null,
+    "era": "okinawa",
+    "title": "Chibana dá nome ao seu karatê",
+    "description": "Chōshin Chibana, aluno de Itosu, chama seu karatê de Shōrin-ryū (小林流, \"floresta pequena\"). É a escola conhecida hoje como Kobayashi-ryū.",
+    "masterSlug": "chibana-choshin",
+    "note": "Algumas fontes dão 1929 para o nome.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shorin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "15732a98-2ef3-abcc-7e60-518d7d945f2f",
+    "year": 1934,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Miyagi ensina no Havaí",
+    "description": "Miyagi passa quase um ano ensinando karatê no Havaí, uma das primeiras viagens do estilo para fora do Japão.",
+    "masterSlug": "miyagi-chojun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ca9c5226-f6cc-599d-10b7-90f060389c34",
+    "year": 1934,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "O Wadō-ryū se torna um estilo próprio",
+    "description": "Ōtsuka deixa de ser assistente de Funakoshi e registra seu estilo, que une os princípios do jūjutsu ao karatê.",
+    "masterSlug": "otsuka-hironori",
+    "note": "A própria WIKF dá três datas: maio de 1934 (reconhecimento), 1938 (registro oficial) e 1939 (registro do nome na federação de artes marciais).",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "64cfc300-3d27-5918-1382-da039f5f71a5",
+    "year": 1935,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Karate-dō Kyōhan",
+    "description": "Funakoshi publica o Karate-dō Kyōhan (空手道教範), sua principal obra técnica. O título já usa a escrita 空手, \"mão vazia\".",
+    "masterSlug": "funakoshi-gichin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1bca067-78a7-0ef1-1498-10fd08e4a68f",
+        "locator": null
+      },
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "e6644ff2-a001-4ada-f479-9511fa54f777",
+    "year": 1935,
+    "dateLabel": "Anos 1930",
+    "era": "japan",
+    "title": "De \"mão chinesa\" a \"mão vazia\"",
+    "description": "A escrita de karatê muda de 唐手 (\"mão de Tang\", isto é, da China) para 空手 (\"mão vazia\"). A pronúncia continua a mesma, e o nome ganha um sentido filosófico, ligado ao vazio do budismo zen.",
+    "masterSlug": "funakoshi-gichin",
+    "note": "As fontes não concordam sobre a data exata. Em 1935 a nova escrita já aparece no título do Kyōhan.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      },
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "b7459f5e-11a7-99dc-17fd-bb32cf5ee0b3",
+    "year": 1936,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "O dojo Shōtōkan",
+    "description": "Os alunos de Funakoshi constroem o primeiro dojo dedicado ao karatê em Tóquio, em Mejiro. Ele recebe o nome de Shōtōkan, \"casa de Shōtō\", pseudônimo de poeta de Funakoshi, e o estilo herda o nome.",
+    "masterSlug": "funakoshi-gichin",
+    "note": "Algumas fontes indicam 1939 para a inauguração. Confirmar em Harry Cook.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "1e87220c-cce2-673b-20a2-b11d5d9a8f5d",
+    "year": 1940,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Nascem as katas Gekisai",
+    "description": "Miyagi cria Gekisai Dai Ichi e Gekisai Dai Ni para ensinar os fundamentos a iniciantes.",
+    "masterSlug": "miyagi-chojun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "71a642bb-ffcb-fd6c-dfb4-a46a3aa32d9c",
+    "year": 1940,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "O estilo passa a se chamar Uechi-ryū",
+    "description": "O ensino de Kanbun, até então chamado de Pangai-noon, recebe o nome do fundador.",
+    "masterSlug": "uechi-kanbun",
+    "note": "Há relatos que situam a mudança de nome depois da morte de Kanbun, em 1948.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "uechi-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "c15c1a8d-3693-39ea-8f56-e57e41ae0e49",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "26a054c9-a9ce-595c-c720-51626165d007",
+    "year": 1945,
+    "dateLabel": null,
+    "era": "japan",
+    "title": "Perdas da guerra",
+    "description": "O dojo Shōtōkan é destruído nos bombardeios de Tóquio. Em novembro, Yoshitaka Funakoshi morre de tuberculose, aos 39 anos.",
+    "masterSlug": "funakoshi-yoshitaka",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fb29c189-e75f-8d82-1bc5-01dfd4dd004b",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "fde31c8d-47d1-4683-d394-d3090d96f749",
+    "year": 1947,
+    "dateLabel": "Set. 1947",
+    "era": "japan",
+    "title": "Campeão no pós-guerra",
+    "description": "Ōyama vence em setembro, em Kyoto, o primeiro campeonato japonês de karatê realizado depois da guerra.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2a18ac3b-80eb-32dc-4495-d52ed57a216f",
+    "year": 1948,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Morre Kanbun Uechi",
+    "description": "Com a morte do fundador, o filho Kanei Uechi leva o estilo de volta a Okinawa e amplia o currículo além das três katas originais.",
+    "masterSlug": "uechi-kanbun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "uechi-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "c15c1a8d-3693-39ea-8f56-e57e41ae0e49",
+        "locator": null
+      },
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "e210d5a7-6355-d3cf-69f9-a6f272e088a9",
+    "year": 1948,
+    "dateLabel": "Abr. 1948",
+    "era": "japan",
+    "title": "Treino isolado na montanha",
+    "description": "Em abril, Ōyama se isola por cerca de 18 meses no monte Kiyosumi para treinar sozinho.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "5d326fba-cc5e-cd82-76ef-cac9f0f53ffc",
+    "year": 1949,
+    "dateLabel": "Maio 1949",
+    "era": "modern",
+    "title": "Fundação da JKA",
+    "description": "Alunos de Funakoshi, entre eles Masatoshi Nakayama, Isao Obata e Hidetaka Nishiyama, organizam a Japan Karate Association. Funakoshi é o presidente de honra.",
+    "masterSlug": "nakayama-masatoshi",
+    "note": "O histórico oficial da JKA fala em fundação em novembro de 1948; a Wikipédia dá 27 de maio de 1949.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "aebddce0-177c-bc56-503d-39155544e399",
+    "year": 1952,
+    "dateLabel": "23 maio 1952",
+    "era": "modern",
+    "title": "Morre Kenwa Mabuni",
+    "description": "Mabuni morre em 23 de maio. A associação passa a ser conduzida por seus alunos e por seu filho Ken'ei Mabuni.",
+    "masterSlug": "mabuni-kenwa",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shito-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "faf2193d-fd26-8ea6-248f-0cf0fabc3fb4",
+    "year": 1952,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Viagem aos Estados Unidos",
+    "description": "Ōyama passa 11 meses nos Estados Unidos fazendo demonstrações em 32 cidades.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f0228075-96b0-5e9b-fece-2298e1cc3247",
+    "year": 1953,
+    "dateLabel": "Out. 1953",
+    "era": "modern",
+    "title": "Morre Chōjun Miyagi",
+    "description": "Miyagi morre em outubro, em Okinawa. Na Batalha de Okinawa, anos antes, perdera alunos e as anotações de sua pesquisa na China.",
+    "masterSlug": "miyagi-chojun",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ce8106bb-9229-b468-5bf0-05e0d256d169",
+    "year": 1954,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "O Ōyama Dōjō",
+    "description": "Ōyama abre seu dōjō em Mejiro, Tóquio. Em 1956 as aulas passam para Ikebukuro.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8844557d-8f29-8ac8-75c8-212f627701fd",
+    "year": 1955,
+    "dateLabel": "Anos 1950",
+    "era": "modern",
+    "title": "O estilo chega às Américas",
+    "description": "Nos anos 1950, o Shitō-ryū começa a sair do Japão, primeiro para a América Central e do Sul.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shito-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8a271520-5de1-1782-f24f-a8273ad8a19e",
+    "year": 1955,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Primeiro campeonato japonês do Wadō-ryū",
+    "description": "É realizado o primeiro campeonato nacional do estilo.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "242dd1b3-f685-670b-6ff4-2b3604605ca6",
+    "year": 1956,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Programa de formação de instrutores",
+    "description": "A JKA cria seu programa de formação de instrutores, que preparou a geração que levaria o Shotokan a outros países.",
+    "masterSlug": "nakayama-masatoshi",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a83eb7b4-a969-d6fa-2914-9de2c7aabeef",
+    "year": 1956,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Associação de Shōrin-ryū de Okinawa",
+    "description": "Chibana funda a Associação de Karatê Shōrin-ryū de Okinawa e é o seu primeiro presidente.",
+    "masterSlug": "chibana-choshin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shorin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f03d7183-b71a-18c7-1fa3-514bcb055731",
+    "year": 1956,
+    "dateLabel": "15 jan. 1956",
+    "era": "modern",
+    "title": "Nasce o Isshin-ryū",
+    "description": "Em 15 de janeiro, Tatsuo Shimabuku dá ao seu karatê o nome Isshin-ryū, \"estilo de um só coração\", juntando o que aprendeu no Shōrin-ryū e no Gōjū-ryū.",
+    "masterSlug": "shimabuku-tatsuo",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "isshin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "1e5929d4-3de8-5cb3-1d12-da091cf792e1",
+    "year": 1957,
+    "dateLabel": "26 abr. 1957",
+    "era": "modern",
+    "title": "Morre Gichin Funakoshi",
+    "description": "Funakoshi morre em Tóquio em 26 de abril, cerca de duas semanas após o reconhecimento oficial da JKA.",
+    "masterSlug": "funakoshi-gichin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "34438f11-b1e1-deac-c1dd-dd6369c591cb",
+    "year": 1957,
+    "dateLabel": "Out. 1957",
+    "era": "modern",
+    "title": "Primeiro Campeonato Japonês da JKA",
+    "description": "Em outubro, Tóquio sedia o primeiro Campeonato Japonês da JKA. Hirokazu Kanazawa vence o kumite.",
+    "masterSlug": "kanazawa-hirokazu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d41996ac-436c-efbf-3827-bcc83e467843",
+    "year": 1957,
+    "dateLabel": "10 abr. 1957",
+    "era": "modern",
+    "title": "A JKA é reconhecida oficialmente",
+    "description": "Em 10 de abril, o Ministério da Educação do Japão reconhece a JKA como pessoa jurídica.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "dc8b5a3a-2861-e1ac-6285-18f888543bf2",
+    "year": 1960,
+    "dateLabel": "Anos 1950–60",
+    "era": "modern",
+    "title": "O estilo vai para os Estados Unidos",
+    "description": "Fuzileiros navais americanos que treinaram com Shimabuku em Okinawa abrem as primeiras escolas de Isshin-ryū nos Estados Unidos.",
+    "masterSlug": "shimabuku-tatsuo",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "isshin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8c2fe406-826c-1c71-a2e7-406105bf559d",
+    "year": 1961,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "O Shotokan cruza o oceano",
+    "description": "Instrutores formados pela JKA começam a se estabelecer no exterior: Hidetaka Nishiyama nos Estados Unidos e Hirokazu Kanazawa no Havaí, entre outros.",
+    "masterSlug": "nishiyama-hidetaka",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d703a519-9dd2-da6f-ad6e-f64be8ba2239",
+    "year": 1964,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Nasce o Kyokushinkaikan",
+    "description": "Com a sede de Ikebukuro pronta, Ōyama funda a International Karate Organization Kyokushinkaikan.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d75e9096-6979-9839-ab65-f2f10e84c06e",
+    "year": 1964,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Nasce o Shitōkai",
+    "description": "Em abril, as sedes do leste e do oeste fazem o primeiro campeonato conjunto e a entidade passa a se chamar Shitōkai. Em outubro, entra na recém-criada Federação Japonesa de Karatê (JKF).",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shito-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6cd1e60c-7aef-f1de-7185-260435e6d354",
+    "year": 1966,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Condecoração imperial",
+    "description": "Ōtsuka recebe uma condecoração do imperador do Japão pelo trabalho com o karatê.",
+    "masterSlug": "otsuka-hironori",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "26104595-b61c-0cbd-e79c-d4c2d8f89a7f",
+    "year": 1969,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Morre Chōshin Chibana",
+    "description": "Chibana morre em Okinawa. Seus alunos fundam várias das associações de Shōrin-ryū que existem hoje.",
+    "masterSlug": "chibana-choshin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shorin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8979572e-7483-7f66-04a9-ef298feb1d1e",
+    "year": 1969,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Primeiro All Japan Open",
+    "description": "Acontece o 1º Campeonato Aberto do Japão, que apresenta o karatê de contato pleno (knockdown).",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "5651a4d8-7dab-f9c3-0a5a-e8c3dcfb5304",
+    "year": 1970,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Primeiro Campeonato Mundial",
+    "description": "É fundada a WUKO (World Union of Karate-do Organizations), que realiza em Tóquio o primeiro Campeonato Mundial de Karatê, reunindo vários estilos.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d0ab5d26-be60-7db2-bc4d-e2adfbf0466e",
+    "year": 1972,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Ōtsuka recebe o título de meijin",
+    "description": "A Federação Internacional de Artes Marciais lhe concede o título de meijin (mestre), com o 10º dan.",
+    "masterSlug": "otsuka-hironori",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "01dd2a9a-252a-94c2-e78c-e9d6cd432632",
+    "year": 1975,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Primeiro Mundial Aberto",
+    "description": "Ōyama organiza o 1º Campeonato Mundial Aberto de Karatê.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "326249b1-6725-f4da-aa8d-6f7df74cbaf3",
+    "year": 1975,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Morre Tatsuo Shimabuku",
+    "description": "Shimabuku morre em Okinawa. O estilo segue dividido entre associações em Okinawa e nos Estados Unidos.",
+    "masterSlug": "shimabuku-tatsuo",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "isshin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4504b763-6c45-3605-cfc2-ae742318d2b6",
+    "year": 1979,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Nasce a IOGKF",
+    "description": "Morio Higaonna funda em Poole, na Inglaterra, a International Okinawan Goju-Ryu Karate-do Federation, que leva o Gōjū-ryū de Okinawa a dezenas de países.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0d68f6bc-de20-6cfd-ac9c-7a7ef4ccc377",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "cd7cc1a9-b950-032a-ec0c-c7332b4ba979",
+    "year": 1982,
+    "dateLabel": "19 jan. 1982",
+    "era": "modern",
+    "title": "Morre Hironori Ōtsuka",
+    "description": "Em novembro de 1981, Ōtsuka passa o comando do estilo ao filho, Hironori Ōtsuka II, e morre em 19 de janeiro de 1982. A sucessão divide o Wadō-ryū em organizações diferentes.",
+    "masterSlug": "otsuka-hironori",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "wado-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5d6e4c8b-5ae2-d66e-5618-add4deb8f15f",
+        "locator": null
+      },
+      {
+        "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "aaaa684e-5fc3-2bd2-7fb9-d708f5b0e6b4",
+    "year": 1987,
+    "dateLabel": "15 abr. 1987",
+    "era": "modern",
+    "title": "Morre Masatoshi Nakayama",
+    "description": "Nakayama morre em Tóquio em 15 de abril, deixando a série Best Karate como referência técnica do Shotokan.",
+    "masterSlug": "nakayama-masatoshi",
+    "note": "Algumas fontes indicam 14 de abril.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "92903dbe-b843-2579-e6e2-26b6d86a78f9",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4214afd6-f53b-0811-2162-0d30fea3388d",
+    "year": 1992,
+    "dateLabel": null,
+    "era": "modern",
+    "title": "Nasce a WKF",
+    "description": "A WUKO passa a se chamar World Karate Federation (WKF), entidade reconhecida pelo Comitê Olímpico Internacional.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2a84914e-6b22-8793-6f02-c2ed47562a09",
+    "year": 1993,
+    "dateLabel": "17 mar. 1993",
+    "era": "modern",
+    "title": "Federação mundial do Shitō-ryū",
+    "description": "Em 17 de março é fundada a World Shito-ryu Karatedo Federation, que realiza o primeiro campeonato mundial do estilo dias depois.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shito-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f792ae55-c0b2-dcf6-b72f-2fbd3cf77777",
+    "year": 1994,
+    "dateLabel": "26 abr. 1994",
+    "era": "modern",
+    "title": "Morre Masutatsu Ōyama",
+    "description": "Ōyama morre em 26 de abril, aos 70 anos, de câncer de pulmão.",
+    "masterSlug": "oyama-masutatsu",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "kyokushin",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ef332f36-6ecf-8a5d-bdf0-2e8a9f60f3e3",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f23dd71e-a04e-3cba-2056-bf2dcbc3d1fa",
+    "year": 1997,
+    "dateLabel": "12 abr. 1997",
+    "era": "modern",
+    "title": "Sede própria em Saitama",
+    "description": "O Shitōkai inaugura em 12 de abril seu dōjō central, em Asaka, na província de Saitama.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shito-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8465cfec-962e-d408-bf0e-bb9c74f3db4e",
+    "year": 2021,
+    "dateLabel": "Ago. 2021",
+    "era": "modern",
+    "title": "Estreia olímpica",
+    "description": "O karatê estreia nos Jogos Olímpicos de Tóquio 2020, realizados em 2021 por causa da pandemia, com disputas de kata e kumite no Nippon Budōkan.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": null
+      }
+    ]
+  }
+]
