@@ -14,7 +14,9 @@ builder.Services.AddApplication();
 builder.Services.AddKaratepediaIdentity();
 builder.Services.AddKaratepediaLocalization();
 builder.Services.AddInfrastructure(
-    builder.Configuration.GetConnectionString("Karatepedia") ?? "Data Source=karatepedia.db");
+    builder.Configuration.GetConnectionString("Karatepedia") ?? "Data Source=karatepedia.db",
+    new Karatepedia.Infrastructure.Chat.ChatModelOptions(
+        builder.Configuration["Chat:BaseUrl"], builder.Configuration["Chat:Model"], builder.Configuration["Chat:ApiKey"]));
 
 var app = builder.Build();
 
