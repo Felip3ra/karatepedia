@@ -5,6 +5,7 @@ using Karatepedia.Domain.Competition;
 using Karatepedia.Domain.Editorial;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Katas;
+using Karatepedia.Domain.Kumite;
 using Karatepedia.Domain.Masters;
 using Karatepedia.Domain.Sources;
 using Karatepedia.Domain.Styles;
@@ -37,6 +38,8 @@ public interface IContentEditSession : IAsyncDisposable
     Task<GlossaryTerm?> FindGlossaryTermAsync(Slug slug, CancellationToken cancellationToken);
 
     Task<CompetitionRule?> FindCompetitionRuleAsync(Slug slug, CancellationToken cancellationToken);
+
+    Task<KumiteForm?> FindKumiteFormAsync(Slug slug, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Technique>> TechniquesAsync(CancellationToken cancellationToken);
 

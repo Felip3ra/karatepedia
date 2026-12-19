@@ -248,6 +248,7 @@ public static class Labels
         GlossaryCategory.Training => "Modalidades de treino",
         GlossaryCategory.HandWeapons => "Armas naturais: mão e braço",
         GlossaryCategory.FootWeapons => "Armas naturais: perna e pé",
+        GlossaryCategory.Competition => "Competição",
         _ => category.ToString(),
     };
 
@@ -261,6 +262,7 @@ public static class Labels
         GlossaryCategory.Training => "稽古",
         GlossaryCategory.HandWeapons => "手",
         GlossaryCategory.FootWeapons => "足",
+        GlossaryCategory.Competition => "試合",
         _ => string.Empty,
     };
 
@@ -302,6 +304,7 @@ public static class Labels
         ContentType.Glossary => "Glossário",
         ContentType.Style => "Estilo",
         ContentType.Competition => "Regra de competição",
+        ContentType.Kumite => "Kumite",
         _ => type.ToString(),
     };
 
@@ -314,6 +317,7 @@ public static class Labels
         {
             ContentType.Glossary => $"/admin/editar/termo/{anchor}",
             ContentType.Competition => $"/admin/editar/regra/{anchor}",
+            ContentType.Kumite => $"/admin/editar/kumite/{anchor}",
             ContentType.Kata => $"/admin/editar/kata/{slug}",
             ContentType.Technique => $"/admin/editar/tecnica/{slug}",
             ContentType.Master => $"/admin/editar/mestre/{slug}",
@@ -352,6 +356,8 @@ public static class Labels
         StudyDeck.Techniques => "Técnicas",
         StudyDeck.Katas => "Katas",
         StudyDeck.Counting => "Contagem",
+        StudyDeck.BodyWeapons => "Armas naturais",
+        StudyDeck.Competition => "Competição",
         _ => deck.ToString(),
     };
 
@@ -361,6 +367,8 @@ public static class Labels
         StudyDeck.Techniques => "技",
         StudyDeck.Katas => "型",
         StudyDeck.Counting => "数",
+        StudyDeck.BodyWeapons => "拳",
+        StudyDeck.Competition => "試合",
         _ => string.Empty,
     };
 

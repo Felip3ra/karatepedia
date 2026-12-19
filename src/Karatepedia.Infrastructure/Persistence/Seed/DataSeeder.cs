@@ -17,8 +17,9 @@ internal static class DataSeeder
 
         await AddOtherStylesAsync(db, cancellationToken);
         await AddMissingTechniquesAsync(db, cancellationToken);
-        await AddMissingGlossaryTermsAsync(db, cancellationToken);
         await AddMissingCompetitionRulesAsync(db, cancellationToken);
+        await AddMissingKumiteAsync(db, cancellationToken);
+        await AddMissingGlossaryTermsAsync(db, cancellationToken);
         await RefreshStepByStepAsync(db, cancellationToken);
         await SyncPicturesAsync(db, cancellationToken);
     }
@@ -75,6 +76,21 @@ internal static class DataSeeder
     {
         var existing = (await db.GlossaryTerms.Select(t => t.Id).ToListAsync(cancellationToken)).ToHashSet();
         db.GlossaryTerms.AddRange(SeedGlossary.All().Where(t => !existing.Contains(t.Id)));
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>Acrescenta o kumite combinado e o kumite de cada nível do exame da JKA, pelo Id.</summary>
+    private static async Task AddMissingKumiteAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
+    {
+        var sourceIds = (await db.Sources.Select(s => s.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.Sources.AddRange(SeedKumite.Sources().Where(s => !sourceIds.Contains(s.Id)));
+
+        var formIds = (await db.KumiteForms.Select(f => f.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.KumiteForms.AddRange(SeedKumite.Forms().Where(f => !formIds.Contains(f.Id)));
+
+        var requirementIds = (await db.KumiteRequirements.Select(r => r.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.KumiteRequirements.AddRange(SeedKumite.Requirements().Where(r => !requirementIds.Contains(r.Id)));
+
         await db.SaveChangesAsync(cancellationToken);
     }
 

@@ -44,6 +44,11 @@ internal sealed class PendingCheckReader(IDbContextFactory<KaratepediaDbContext>
             checks.Add(new(PendingCheckKind.CompetitionRule, ContentType.Competition, rule.Title, rule.Note!, $"/regras#{rule.Slug}"));
         }
 
+        foreach (var form in await db.KumiteForms.AsNoTracking().Where(f => f.Note != null).ToListAsync(cancellationToken))
+        {
+            checks.Add(new(PendingCheckKind.Kumite, ContentType.Kumite, form.Name.Romaji, form.Note!, $"/kumite#{form.Slug}"));
+        }
+
         foreach (var e in await db.HistoryEvents.AsNoTracking().Where(h => h.Note != null).ToListAsync(cancellationToken))
         {
             var url = e.StyleSlug is null ? $"/historia#evento-{e.Id:N}" : $"/estilos/{e.StyleSlug}";

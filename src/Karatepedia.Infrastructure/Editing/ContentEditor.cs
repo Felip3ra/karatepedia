@@ -4,6 +4,7 @@ using Karatepedia.Domain.Competition;
 using Karatepedia.Domain.Editorial;
 using Karatepedia.Domain.Glossary;
 using Karatepedia.Domain.Katas;
+using Karatepedia.Domain.Kumite;
 using Karatepedia.Domain.Masters;
 using Karatepedia.Domain.Sources;
 using Karatepedia.Domain.Styles;
@@ -45,6 +46,9 @@ internal sealed class ContentEditSession(KaratepediaDbContext db) : IContentEdit
 
     public Task<CompetitionRule?> FindCompetitionRuleAsync(Slug slug, CancellationToken cancellationToken) =>
         db.CompetitionRules.FirstOrDefaultAsync(r => r.Slug == slug, cancellationToken);
+
+    public Task<KumiteForm?> FindKumiteFormAsync(Slug slug, CancellationToken cancellationToken) =>
+        db.KumiteForms.FirstOrDefaultAsync(f => f.Slug == slug, cancellationToken);
 
     public async Task<IReadOnlyList<Technique>> TechniquesAsync(CancellationToken cancellationToken) =>
         await db.Techniques.AsNoTracking().ToListAsync(cancellationToken);

@@ -15,6 +15,7 @@ public enum ContentType
     Glossary,
     Style,
     Competition,
+    Kumite,
 }
 
 public enum EditorialAction

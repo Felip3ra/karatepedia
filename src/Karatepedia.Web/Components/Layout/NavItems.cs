@@ -10,6 +10,7 @@ public static class NavItems
         new("katas", "Katas"),
         new("tecnicas", "Técnicas"),
         new("kihon", "Kihon"),
+        new("kumite", "Kumite"),
         new("mestres", "Mestres"),
         new("historia", "História"),
         new("filosofia", "Filosofia"),

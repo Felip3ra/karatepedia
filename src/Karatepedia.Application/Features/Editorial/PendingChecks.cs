@@ -11,6 +11,7 @@ public enum PendingCheckKind
     KataCount = 1,
     StepByStep,
     CompetitionRule,
+    Kumite,
     History,
 }
 

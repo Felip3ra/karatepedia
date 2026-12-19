@@ -4,6 +4,7 @@ using Karatepedia.Application.Features.Competition;
 using Karatepedia.Application.Features.Glossary;
 using Karatepedia.Application.Features.Grading;
 using Karatepedia.Application.Features.History;
+using Karatepedia.Application.Features.Kumite;
 using Karatepedia.Application.Features.Masters;
 using Karatepedia.Application.Features.Philosophy;
 using Karatepedia.Domain.Common;
@@ -219,6 +220,27 @@ internal sealed class CompetitionReadRepository(IDbContextFactory<KaratepediaDbC
             books,
             comparison.Select(c => new RuleComparisonDto(c.Aspect, c.Wkf, c.Jka)).ToList(),
             comparison.SelectMany(c => c.Citations).DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources),
+            statuses.Count == 0 ? ReviewStatus.Draft : statuses.Min());
+    }
+}
+
+internal sealed class KumiteReadRepository(IDbContextFactory<KaratepediaDbContext> factory) : IKumiteReadRepository
+{
+    public async Task<KumiteDto> GetAsync(CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var forms = await db.KumiteForms.AsNoTracking().OrderBy(f => f.Order).ToListAsync(cancellationToken);
+        var requirements = await db.KumiteRequirements.AsNoTracking().OrderBy(r => r.Order).ToListAsync(cancellationToken);
+        var sources = await db.Sources.AsNoTracking().ToDictionaryAsync(s => s.Id, cancellationToken);
+
+        var citations = forms.SelectMany(f => f.Citations).Concat(requirements.SelectMany(r => r.Citations))
+            .DistinctBy(c => (c.SourceId, c.Locator)).ToDtos(sources);
+        var statuses = forms.Select(f => f.ReviewStatus).Concat(requirements.Select(r => r.ReviewStatus)).ToList();
+
+        return new KumiteDto(
+            forms.Select(f => new KumiteFormDto(f.Slug.Value, f.Name.ToDto(), f.Summary, f.Points, f.Note, f.ReviewStatus)).ToList(),
+            requirements.Select(r => new KumiteRequirementDto(r.Level, r.FormSlug, r.Attacks, r.Note)).ToList(),
+            citations,
             statuses.Count == 0 ? ReviewStatus.Draft : statuses.Min());
     }
 }

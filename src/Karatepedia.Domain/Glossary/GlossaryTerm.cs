@@ -27,6 +27,9 @@ public enum GlossaryCategory
 
     /// <summary>Armas naturais: superfícies de perna e pé.</summary>
     FootWeapons,
+
+    /// <summary>Vocabulário de competição: pontos, decisões, faltas e arbitragem.</summary>
+    Competition,
 }
 
 public static class GlossaryCategories

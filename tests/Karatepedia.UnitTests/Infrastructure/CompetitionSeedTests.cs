@@ -91,6 +91,30 @@ public sealed class CompetitionSeedTests : IAsyncLifetime
         Assert.Equal(8, await check.RuleComparisons.CountAsync(Ct));
     }
 
+    [Fact]
+    public void Kumite_requirements_point_to_existing_forms_and_follow_the_jka_syllabus()
+    {
+        var forms = SeedKumite.Forms().Select(f => f.Slug.Value).ToHashSet();
+        var requirements = SeedKumite.Requirements().ToList();
+
+        Assert.All(requirements.Where(r => r.FormSlug != "nenhum"), r => Assert.Contains(r.FormSlug, forms));
+        Assert.Equal("gohon-kumite", requirements.Single(r => r.Level == "8º e 7º kyū").FormSlug);
+        Assert.Equal("jiyu-ippon-kumite", requirements.Single(r => r.Level == "3º kyū").FormSlug);
+        Assert.Equal("jiyu-kumite", requirements.Single(r => r.Level == "2º ao 7º dan").FormSlug);
+        Assert.DoesNotContain(requirements, r => r.FormSlug == "sanbon-kumite");
+    }
+
+    [Fact]
+    public async Task The_kumite_page_reads_forms_in_order_with_the_jka_sources()
+    {
+        var kumite = await new KumiteReadRepository(_factory).GetAsync(Ct);
+
+        Assert.Equal(["gohon-kumite", "sanbon-kumite", "kihon-ippon-kumite", "jiyu-ippon-kumite", "jiyu-kumite", "avaliacao"], kumite.Forms.Select(f => f.Slug));
+        Assert.Equal(10, kumite.Requirements.Count);
+        Assert.Contains(kumite.Citations, c => c.SourceId == SeedKumite.JkaInstructorManual);
+        Assert.Contains(kumite.Citations, c => c.SourceId == SeedSources.JkaDanRanking);
+    }
+
     private sealed class Factory(DbContextOptions<KaratepediaDbContext> options) : IDbContextFactory<KaratepediaDbContext>
     {
         public KaratepediaDbContext CreateDbContext() => new(options);
