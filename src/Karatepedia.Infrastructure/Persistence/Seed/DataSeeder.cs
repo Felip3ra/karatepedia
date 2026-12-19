@@ -74,6 +74,9 @@ internal static class DataSeeder
     /// <summary>Acrescenta a bancos já existentes os termos cadastrados depois (ex.: as armas naturais).</summary>
     private static async Task AddMissingGlossaryTermsAsync(KaratepediaDbContext db, CancellationToken cancellationToken)
     {
+        var sourceIds = (await db.Sources.Select(s => s.Id).ToListAsync(cancellationToken)).ToHashSet();
+        db.Sources.AddRange(SeedGlossary.Sources().Where(s => !sourceIds.Contains(s.Id)));
+
         var existing = (await db.GlossaryTerms.Select(t => t.Id).ToListAsync(cancellationToken)).ToHashSet();
         db.GlossaryTerms.AddRange(SeedGlossary.All().Where(t => !existing.Contains(t.Id)));
         await db.SaveChangesAsync(cancellationToken);

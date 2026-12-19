@@ -30,6 +30,9 @@ public enum GlossaryCategory
 
     /// <summary>Vocabulário de competição: pontos, decisões, faltas e arbitragem.</summary>
     Competition,
+
+    /// <summary>Kyūsho: os pontos vitais do corpo humano.</summary>
+    VitalPoints,
 }
 
 public static class GlossaryCategories
@@ -39,6 +42,17 @@ public static class GlossaryCategories
         new HashSet<GlossaryCategory> { GlossaryCategory.HandWeapons, GlossaryCategory.FootWeapons };
 
     public static bool IsBodyWeapon(this GlossaryCategory category) => BodyWeapons.Contains(category);
+
+    /// <summary>A página própria da categoria, quando ela tem uma (armas naturais, kyūsho); nulo fica no glossário.</summary>
+    public static string? OwnPage(this GlossaryCategory category) => category switch
+    {
+        GlossaryCategory.HandWeapons or GlossaryCategory.FootWeapons => "/armas-naturais",
+        GlossaryCategory.VitalPoints => "/kyusho",
+        _ => null,
+    };
+
+    /// <summary>Onde o termo é explicado: na página própria da categoria ou no glossário.</summary>
+    public static string PublicUrl(this GlossaryCategory category, string slug) => $"{category.OwnPage() ?? "/glossario"}#{slug}";
 }
 
 /// <summary>Termo do vocabulário do karatê, com escrita japonesa e definição própria.</summary>

@@ -1,0 +1,101 @@
+@page "/kyusho"
+@attribute [StreamRendering]
+@inject IMediator Mediator
+
+<SeoHead Title="Kyūsho: os pontos vitais no karatê" Path="/kyusho"
+         Description="Os pontos vitais (kyūsho) do corpo humano como a JKA os apresenta: nome, escrita japonesa e localização, da cabeça aos pés." />
+
+<section class="relative overflow-hidden border-b border-washi-200 dark:border-sumi-800">
+    <div class="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 select-none font-serif text-[13rem] font-bold leading-none text-sumi-900/[0.035] dark:text-white/[0.03]">急所</div>
+    <div class="container-page relative py-14">
+        <p class="eyebrow">急所 · Kyūsho</p>
+        <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Pontos vitais</h1>
+        <p class="mt-4 max-w-2xl text-sumi-500 dark:text-sumi-300">
+            Os pontos do corpo mais sensíveis a um golpe. No karatê tradicional, conhecê-los dá sentido ao kime: a técnica é
+            controlada para parar logo antes do ponto vital do parceiro, nunca para atingi-lo no treino.
+        </p>
+        @if (_points is { Groups.Count: > 0 })
+        {
+            <nav class="mt-8 flex flex-wrap gap-2" aria-label="Regiões do corpo">
+                @foreach (var g in _points.Groups)
+                {
+                    <a href="/kyusho#@Anchor(g.Region)" class="chip">@RegionName(g.Region) <span class="ml-1.5 font-semibold text-shu-500">@g.Points.Count</span></a>
+                }
+            </nav>
+        }
+    </div>
+</section>
+
+<div class="container-page space-y-14 py-12">
+    @if (_points is null)
+    {
+        <PageLoading />
+    }
+    else
+    {
+        <aside class="card border-l-4 border-l-amber-500 p-5 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">
+            <strong class="text-sumi-800 dark:text-washi-100">Conteúdo de estudo.</strong>
+            Os nomes e as localizações vêm do material de curso da JKA. Muitos nomes foram herdados do jūjutsu, e as listas
+            variam entre autores; a de Funakoshi, no Kyōhan, tem cerca de 40 pontos. Nas competições, golpes em várias dessas
+            regiões são proibidos, como qualquer contato na garganta.
+        </aside>
+
+        @foreach (var g in _points.Groups)
+        {
+            <section id="@Anchor(g.Region)" class="scroll-mt-24">
+                <h2 class="section-title">@RegionName(g.Region)</h2>
+                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach (var p in g.Points)
+                    {
+                        <article id="@p.Slug" class="card scroll-mt-24 p-5 target:ring-2 target:ring-shu-400">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold">@p.Term.Romaji</h3>
+                                    <p class="text-sm italic text-shu-600 dark:text-shu-400">@p.Term.Translation</p>
+                                </div>
+                                <span class="kanji shrink-0 text-2xl text-sumi-800 dark:text-washi-100" lang="ja">@p.Term.Kanji</span>
+                            </div>
+                            <p class="mt-3 text-sm leading-relaxed text-sumi-500 dark:text-sumi-300">@p.Definition</p>
+                            <AuthorizeView Roles="@Roles.AnyStaff"><a href="/admin/editar/termo/@p.Slug" class="mt-2 inline-block text-xs text-sumi-400 hover:text-shu-600">✎ Editar</a></AuthorizeView>
+                        </article>
+                    }
+                </div>
+            </section>
+        }
+
+        @if (_points.Groups.Count > 0)
+        {
+            <CitationList Citations="_points.Citations" Status="_points.Groups.SelectMany(g => g.Points).Min(p => p.ReviewStatus)" />
+        }
+    }
+</div>
+
+@code {
+    private VitalPointsDto? _points;
+
+    private static string RegionName(BodyRegion region) => region switch
+    {
+        BodyRegion.HeadAndNeck => "Cabeça e pescoço",
+        BodyRegion.Trunk => "Tronco",
+        BodyRegion.Arms => "Braços e mãos",
+        BodyRegion.Legs => "Pernas e pés",
+        BodyRegion.Back => "Costas",
+        _ => "Outros",
+    };
+
+    private static string Anchor(BodyRegion region) => region switch
+    {
+        BodyRegion.HeadAndNeck => "cabeca",
+        BodyRegion.Trunk => "tronco",
+        BodyRegion.Arms => "bracos",
+        BodyRegion.Legs => "pernas",
+        BodyRegion.Back => "costas",
+        _ => "outros",
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Mediator.Send(new ListVitalPointsQuery());
+        _points = result.IsSuccess ? result.Value : new VitalPointsDto([], []);
+    }
+}

@@ -23,7 +23,7 @@ internal sealed class EditorialStore(IDbContextFactory<KaratepediaDbContext> fac
         Describe(ContentType.History, db => db.HistoryEvents, h => $"{h.Year} · {h.Title}", h => $"/historia#evento-{h.Id:N}"),
         Describe(ContentType.Precept, db => db.Precepts, PreceptTitle, p => $"/filosofia#{p.Set.ToString().ToLowerInvariant()}"),
         Describe(ContentType.Grading, db => db.GradingRanks, g => $"{g.Rank} ({g.Organization})", _ => "/graduacao"),
-        Describe(ContentType.Glossary, db => db.GlossaryTerms, g => g.Term.Romaji, g => g.Category.IsBodyWeapon() ? $"/armas-naturais#{g.Slug}" : $"/glossario#{g.Slug}"),
+        Describe(ContentType.Glossary, db => db.GlossaryTerms, g => g.Term.Romaji, g => g.Category.PublicUrl(g.Slug.Value)),
         Describe(ContentType.Style, db => db.Styles, s => s.Name.Romaji, s => $"/estilos/{s.Slug}"),
         Describe(ContentType.Competition, db => db.CompetitionRules, r => r.Title, r => $"/regras#{r.Slug}"),
         Describe(ContentType.Kumite, db => db.KumiteForms, f => f.Name.Romaji, f => $"/kumite#{f.Slug}"),
