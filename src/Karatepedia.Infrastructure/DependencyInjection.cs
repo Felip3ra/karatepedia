@@ -1,3 +1,5 @@
+using Karatepedia.Application.Features.Chat;
+using Karatepedia.Infrastructure.Chat;
 using Karatepedia.Application.Abstractions;
 using Karatepedia.Application.Features.Editorial;
 using Karatepedia.Application.Features.Users;
@@ -13,8 +15,10 @@ namespace Karatepedia.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString, ChatModelOptions? chat = null)
     {
+        services.AddSingleton(chat ?? ChatModelOptions.None);
+        services.AddSingleton<IChatModel, OpenAiCompatibleChatModel>();
         services.AddDbContextFactory<KaratepediaDbContext>(options => options.UseSqlite(connectionString));
         services.AddMemoryCache();
 

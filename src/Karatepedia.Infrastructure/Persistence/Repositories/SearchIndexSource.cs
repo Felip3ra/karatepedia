@@ -61,10 +61,13 @@ internal sealed class SearchIndexSource(IDbContextFactory<KaratepediaDbContext> 
                 $"/historia#evento-{e.Id:N}", e.Description));
         }
 
+        var requirements = await db.KumiteRequirements.AsNoTracking().OrderBy(r => r.Order).ToListAsync(cancellationToken);
         foreach (var f in await db.KumiteForms.AsNoTracking().ToListAsync(cancellationToken))
         {
+            var exam = requirements.Where(r => r.FormSlug == f.Slug.Value)
+                .Select(r => $"No exame de {r.Level} (JKA): {string.Join(", ", r.Attacks)}.");
             documents.Add(new(SearchKind.Kihon, f.Name.Romaji, Join(f.Name.Kanji, f.Name.Translation), $"/kumite#{f.Slug}",
-                $"{f.Summary} {string.Join(' ', f.Points)}"));
+                $"{string.Join(' ', exam)} {f.Summary} {string.Join(' ', f.Points)}"));
         }
 
         foreach (var r in await db.CompetitionRules.AsNoTracking().ToListAsync(cancellationToken))

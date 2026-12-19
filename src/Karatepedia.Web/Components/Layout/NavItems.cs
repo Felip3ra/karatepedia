@@ -27,6 +27,7 @@ public static class NavItems
         new("regras", "Regras de competição"),
         new("armas-naturais", "Armas naturais"),
         new("kyusho", "Kyūsho"),
+        new("pergunte", "Pergunte ao Karatepedia"),
         new("roleta", "Roleta"),
         new("quiz", "Quiz"),
         new("flashcards", "Flashcards"),
