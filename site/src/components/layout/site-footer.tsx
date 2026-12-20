@@ -4,7 +4,7 @@ import { Brand } from "./brand";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border/60 bg-washi-100/50 dark:bg-sumi-900/40">
+    <footer className="mt-24 border-t print:hidden border-border/60 bg-washi-100/50 dark:bg-sumi-900/40">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="space-y-4">
           <Brand />

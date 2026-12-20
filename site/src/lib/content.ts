@@ -158,3 +158,12 @@ export async function getChatDocuments() {
   cacheTag("content");
   return useCases.getChatDocuments.execute();
 }
+
+/** Nome de cada kata pelo slug, para os programas de faixa das organizações. */
+export async function getKataNames(): Promise<Record<string, string>> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  const { groups } = await useCases.listKatas.execute();
+  return Object.fromEntries(groups.flatMap((g) => g.katas.map((k) => [k.slug, k.name.romaji])));
+}

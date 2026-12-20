@@ -1,3 +1,4 @@
+import type { ExamScore, ExamSection, OrganizationRole } from "@/domain/organizations/organization";
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
 import type { PendingCheckKind } from "@/domain/editorial/pending-checks";
@@ -223,3 +224,29 @@ export const pendingCheckKindLabel: Record<PendingCheckKind, string> = {
   kumite: "Kumite",
   history: "Divergência histórica",
 };
+
+export const organizationRoleLabel: Record<OrganizationRole, string> = { member: "Aluno", responsible: "Responsável" };
+
+export const examSectionLabel: Record<ExamSection, string> = {
+  kihon: "Kihon",
+  kata: "Kata",
+  kumite: "Kumite",
+  theory: "Teoria",
+};
+
+export const examScoreLabel: Record<ExamScore, string> = {
+  insufficient: "Insuficiente",
+  fair: "Regular",
+  good: "Bom",
+  excellent: "Ótimo",
+};
+
+export const examScoreClass: Record<ExamScore, string> = {
+  insufficient: "text-shu-600 dark:text-shu-300",
+  fair: "text-amber-700 dark:text-amber-300",
+  good: "text-emerald-700 dark:text-emerald-300",
+  excellent: "text-sky-700 dark:text-sky-300",
+};
+
+/** 2026-12-20 → 20/12/2026. */
+export const formatDay = (day: string) => day.split("-").reverse().join("/");

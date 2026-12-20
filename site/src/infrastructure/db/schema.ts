@@ -1,6 +1,7 @@
 import { boolean, index, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
+import type { Invite, Member, Rank, Training } from "@/domain/organizations/organization";
 import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
 import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/heritage";
@@ -224,3 +225,19 @@ export const editorialEvents = pgTable(
   },
   (t) => [index("editorial_events_content_idx").on(t.contentType, t.contentId), index("editorial_events_at_idx").on(t.at)],
 );
+
+// ---------- Organizações ----------
+
+/** Um agregado por linha: membros (com exames), faixas, convites e treinos ficam em jsonb. */
+export const organizations = pgTable("organizations", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  acronym: text("acronym").notNull(),
+  description: text("description"),
+  members: jsonb("members").$type<Member[]>().notNull().default([]),
+  ranks: jsonb("ranks").$type<Rank[]>().notNull().default([]),
+  invites: jsonb("invites").$type<Invite[]>().notNull().default([]),
+  trainings: jsonb("trainings").$type<Training[]>().notNull().default([]),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

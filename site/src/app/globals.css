@@ -186,3 +186,21 @@
 @utility lift {
   @apply transition duration-300 hover:-translate-y-0.5 hover:border-shu-400/50 hover:shadow-lg hover:shadow-shu-500/5 dark:hover:border-shu-500/40;
 }
+
+/* Impressão (ficha de avaliação): sempre fundo branco, mesmo com o tema escuro ligado. */
+@media print {
+  .dark {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #1c1917;
+    --card: #ffffff;
+    --card-foreground: #1c1917;
+    --muted: #f5f5f4;
+    --muted-foreground: #57534e;
+    --border: #d6d3d1;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+}
