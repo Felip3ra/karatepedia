@@ -39,3 +39,10 @@ export async function getGlossary() {
   cacheTag("content");
   return useCases.getGlossary.execute();
 }
+
+export async function getSearchIndex() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getSearchIndex.execute();
+}

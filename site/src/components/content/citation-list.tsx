@@ -9,10 +9,10 @@ export function CitationList({ citations, status }: { citations: readonly Citati
   if (citations.length === 0) return null;
 
   return (
-    <section aria-labelledby="referencias" className="glass rounded-2xl p-6">
+    <section aria-labelledby="referencias-titulo" id="referencias" className="glass scroll-mt-24 rounded-2xl p-6">
       <div className="flex flex-wrap items-center gap-3">
         <BookOpenIcon className="size-5 text-shu-500" aria-hidden />
-        <h2 id="referencias" className="text-lg font-semibold">
+        <h2 id="referencias-titulo" className="text-lg font-semibold">
           Referências
         </h2>
         <ReviewBadge status={status} />
