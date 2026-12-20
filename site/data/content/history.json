@@ -1837,5 +1837,62 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "c8649939-cbfc-5ffa-8fc4-99de8ead6802",
+    "year": 1977,
+    "dateLabel": "23 abr. 1977",
+    "era": "modern",
+    "title": "Nasce o Conselho Japonês de Budō",
+    "description": "Nasce o Nippon Budō Kyōgikai, que hoje reúne as federações das nove artes do budō, entre elas a de karatê-dō, e o Nippon Budokan, para promover o budō e o seu espírito.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "6c962e2c-d94e-5497-b897-113e86e53dad",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "b750bdaa-0d56-57c8-af39-7f8bd1a50d11",
+    "year": 1987,
+    "dateLabel": "23 abr. 1987",
+    "era": "modern",
+    "title": "A Carta do Budō",
+    "description": "O Conselho Japonês de Budō adota a Carta do Budō (武道憲章), seis artigos sobre objetivo, treino, competição, dojo, ensino e difusão das artes marciais.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "6952042d-bf60-5a0a-8a9c-b1babdff9110",
+        "locator": "武道憲章"
+      }
+    ]
+  },
+  {
+    "id": "5c0686fb-e0e2-5db0-9985-1710137328fc",
+    "year": 2012,
+    "dateLabel": "Ano letivo de 2012",
+    "era": "modern",
+    "title": "Budō obrigatório nas escolas",
+    "description": "Entra em vigor o currículo de 2008, que torna o budō obrigatório no 1º e no 2º ano do ensino fundamental japonês (chūgakkō). O karatê-dō é uma das artes que as escolas podem escolher.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "84c9c9d4-b17d-5e64-9470-059252253147",
+        "locator": null
+      }
+    ]
   }
 ]

@@ -63,8 +63,8 @@ export interface Precept extends CitedContent {
   readonly explanation: string;
 }
 
-/** Temas da página de filosofia: o nome da arte, os conceitos do treino e a etiqueta do dojo. */
-export const PHILOSOPHY_TOPIC_KINDS = ["name", "concept", "etiquette"] as const;
+/** Temas da página de filosofia: o nome da arte, o budō, os conceitos do treino e a etiqueta do dojo. */
+export const PHILOSOPHY_TOPIC_KINDS = ["name", "budo", "concept", "etiquette"] as const;
 export type PhilosophyTopicKind = (typeof PHILOSOPHY_TOPIC_KINDS)[number];
 
 export interface PhilosophyTopic extends CitedContent {

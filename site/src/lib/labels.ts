@@ -265,6 +265,11 @@ export const philosophyTopicKindLabel: Record<PhilosophyTopicKind, { name: strin
     kanji: "空手道",
     description: "Como \u201cmão chinesa\u201d virou \u201cmão vazia\u201d, e o que cada caractere de karatê-dō quer dizer.",
   },
+  budo: {
+    name: "Budō, o caminho marcial",
+    kanji: "武道",
+    description: "O karatê-dō é uma das nove artes do budō japonês. O que o budō é, como as técnicas de guerra viraram caminho e a carta que orienta quem pratica.",
+  },
   concept: {
     name: "Conceitos do caminho",
     kanji: "心構え",
