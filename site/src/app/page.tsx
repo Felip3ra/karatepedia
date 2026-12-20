@@ -1,8 +1,8 @@
 import { ArrowRightIcon, BookMarkedIcon, ShieldCheckIcon, VideoIcon } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { getKataCatalog, getTechniqueCatalog } from "@/lib/content";
-import { kataGroupLabel } from "@/lib/labels";
+import { getGlossary, getKataCatalog, getTechniqueCatalog } from "@/lib/content";
+import { kataGroupLabel, techniqueCategoryLabel } from "@/lib/labels";
 
 const sections = [
   { href: "/katas", kanji: "型", title: "Katas", text: "Cada kata com embusen, passo a passo, vídeo oficial e fontes." },
@@ -17,7 +17,8 @@ const principles = [
 ] as const;
 
 export default async function HomePage() {
-  const [catalog, techniques] = await Promise.all([getKataCatalog(), getTechniqueCatalog()]);
+  const [catalog, techniques, glossary] = await Promise.all([getKataCatalog(), getTechniqueCatalog(), getGlossary()]);
+  const commands = glossary.categories.find((c) => c.category === "commands")?.terms.slice(0, 8) ?? [];
   const heian = catalog.groups.find((g) => g.group === "heian")?.katas ?? [];
   const kataCount = catalog.groups.reduce((n, g) => n + g.katas.length, 0);
   const techniqueCount = techniques.reduce((n, c) => n + c.techniques.length, 0);
@@ -116,6 +117,54 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
+        </section>
+      )}
+
+      <section className="container-page mt-24">
+        <p className="eyebrow">技 · Waza</p>
+        <h2 className="section-title mt-2">Técnicas por categoria</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {techniques.map((c) => (
+            <li key={c.category}>
+              <Link href={`/tecnicas#${c.category}`} className="glass lift group flex flex-col items-center rounded-2xl px-4 py-6 text-center">
+                <span className="kanji text-4xl text-shu-500 transition-transform duration-300 group-hover:scale-110">
+                  {techniqueCategoryLabel[c.category].kanji}
+                </span>
+                <span className="mt-3 font-semibold">{techniqueCategoryLabel[c.category].name}</span>
+                <span className="text-xs text-muted-foreground">{c.techniques.length} técnicas</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {commands.length > 0 && (
+        <section className="container-page mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">号令 · Gōrei</p>
+              <h2 className="section-title mt-2">Vocabulário do dojo</h2>
+              <p className="mt-2 max-w-xl text-muted-foreground">Os comandos que você vai ouvir do sensei desde o primeiro treino.</p>
+            </div>
+            <Link href="/glossario#commands" className="text-sm font-semibold text-shu-600 hover:underline dark:text-shu-400">
+              Abrir o glossário →
+            </Link>
+          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {commands.map((t) => (
+              <li key={t.slug}>
+                <Link href={`/glossario#${t.slug}`} className="glass lift flex items-center gap-4 rounded-2xl p-4">
+                  <span className="kanji text-2xl" lang="ja">
+                    {t.term.kanji}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{t.term.romaji}</span>
+                    <span className="block truncate text-sm italic text-muted-foreground">{t.term.translation}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

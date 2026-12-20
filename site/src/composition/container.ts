@@ -2,6 +2,7 @@ import "server-only";
 import { CitationResolver } from "@/application/citations";
 import { GetGlossary } from "@/application/use-cases/glossary";
 import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
+import { GetSearchIndex } from "@/application/use-cases/search";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { getDatabase } from "@/infrastructure/db/client";
 import {
@@ -29,4 +30,5 @@ export const useCases = {
   listTechniques: new ListTechniques(techniques),
   getTechniqueDetails: new GetTechniqueDetails(techniques, katas, citations),
   getGlossary: new GetGlossary(glossary, citations),
+  getSearchIndex: new GetSearchIndex(katas, techniques, glossary),
 } as const;

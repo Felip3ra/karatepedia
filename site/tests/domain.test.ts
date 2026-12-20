@@ -3,6 +3,7 @@ import { glossaryTermUrl } from "@/domain/glossary/glossary-term";
 import { compareByLearningOrder, directionAngle, kiaiMovements } from "@/domain/katas/kata";
 import { weakestStatus } from "@/domain/shared/review-status";
 import { normalizeText } from "@/domain/shared/values";
+import { isAvailable } from "@/lib/navigation";
 
 describe("domínio", () => {
   it("uma página só é revisada se todo o conteúdo dela for", () => {
@@ -40,5 +41,16 @@ describe("domínio", () => {
     expect(glossaryTermUrl({ slug: "seiken", category: "handWeapons" })).toBe("/armas-naturais#seiken");
     expect(glossaryTermUrl({ slug: "suigetsu", category: "vitalPoints" })).toBe("/kyusho#suigetsu");
     expect(glossaryTermUrl({ slug: "rei", category: "dojo" })).toBe("/glossario#rei");
+  });
+});
+
+describe("links internos durante a migração", () => {
+
+  it("páginas migradas aparecem; as futuras ficam escondidas", () => {
+    expect(isAvailable("/katas/heian-shodan")).toBe(true);
+    expect(isAvailable("/glossario#rei")).toBe(true);
+    expect(isAvailable("/")).toBe(true);
+    expect(isAvailable("/historia#evento-1")).toBe(false);
+    expect(isAvailable("/regras#jka-shobu-ippon")).toBe(false);
   });
 });

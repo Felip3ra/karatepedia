@@ -74,8 +74,14 @@ export function KataBrowser({ catalog }: { catalog: KataCatalog }) {
             {g.katas.map((k) => (
               <li key={k.slug}>
                 <Link href={`/katas/${k.slug}`} className="glass lift group flex h-full items-start gap-4 rounded-2xl p-5">
-                  <span className="kanji flex size-14 shrink-0 items-center justify-center rounded-xl bg-shu-500/10 text-xl text-shu-600 transition-colors group-hover:bg-shu-500 group-hover:text-white dark:text-shu-400">
-                    {k.name.kanji.slice(0, 2)}
+                  <span
+                    lang="ja"
+                    className={cn(
+                      "kanji flex h-14 min-w-14 shrink-0 items-center justify-center rounded-xl bg-shu-500/10 px-2 leading-tight text-shu-600 transition-colors group-hover:bg-shu-500 group-hover:text-white dark:text-shu-400",
+                      k.name.kanji.length <= 2 ? "text-xl" : k.name.kanji.length <= 4 ? "text-base" : "text-sm",
+                    )}
+                  >
+                    {k.name.kanji}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{k.name.romaji}</span>

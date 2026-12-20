@@ -21,7 +21,12 @@ export function PageHero({ eyebrow, title, description, watermark, children }: P
         </div>
       )}
       <div className="container-page relative animate-fade-up py-14 sm:py-16">
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="eyebrow flex items-center gap-3">
+          <svg viewBox="0 0 40 8" className="h-2 w-8 text-shu-500" aria-hidden>
+            <path d="M1 5.5C9 2 20 1.5 39 3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+          {eyebrow}
+        </p>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{title}</h1>
         {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{description}</p>}
         {children && <div className="mt-8">{children}</div>}

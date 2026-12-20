@@ -55,4 +55,19 @@ describe("integridade do conteúdo", () => {
       expect(kata.video!.channel.length).toBeGreaterThan(0);
     }
   });
+
+  it("os links \"saiba mais\" do glossário para katas e técnicas apontam para páginas que existem", () => {
+    const katas = new Set(content.katas.map((k) => `/katas/${k.slug}`));
+    const techniques = new Set(content.techniques.map((t) => `/tecnicas/${t.slug}`));
+    const categories = new Set(TECHNIQUE_CATEGORIES.map((c) => `/tecnicas#${c}`));
+    for (const term of content.glossary) {
+      const link = term.seeAlso;
+      if (!link) continue;
+      expect(link.startsWith("/"), term.slug).toBe(true);
+      if (link.startsWith("/katas/")) expect(katas.has(link.split("#")[0]), `${term.slug} → ${link}`).toBe(true);
+      if (link.startsWith("/tecnicas/")) expect(techniques.has(link.split("#")[0]), `${term.slug} → ${link}`).toBe(true);
+      if (link.startsWith("/tecnicas#")) expect(categories.has(link), `${term.slug} → ${link}`).toBe(true);
+      expect(link.includes("?"), `${term.slug} → ${link}`).toBe(false);
+    }
+  });
 });

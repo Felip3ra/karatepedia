@@ -7,6 +7,7 @@ import type { GlossaryCategoryView } from "@/application/use-cases/glossary";
 import { normalizeText } from "@/domain/shared/values";
 import { Input } from "@/components/ui/input";
 import { glossaryCategoryLabel } from "@/lib/labels";
+import { isAvailable } from "@/lib/navigation";
 
 /** Glossário com busca instantânea por termo, kanji, tradução ou definição. */
 export function GlossaryBrowser({ categories }: { categories: readonly GlossaryCategoryView[] }) {
@@ -72,7 +73,7 @@ export function GlossaryBrowser({ categories }: { categories: readonly GlossaryC
                 </dt>
                 <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {t.definition}
-                  {t.seeAlso && (
+                  {t.seeAlso && isAvailable(t.seeAlso) && (
                     <Link href={t.seeAlso} className="mt-2 block text-xs font-semibold text-shu-600 hover:underline dark:text-shu-400">
                       Saiba mais →
                     </Link>

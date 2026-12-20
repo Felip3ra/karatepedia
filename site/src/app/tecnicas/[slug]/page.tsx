@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { DetailSkeleton } from "@/components/content/detail-skeleton";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
+import { OnThisPage } from "@/components/content/on-this-page";
 import { ReviewBadge } from "@/components/content/review-badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { getTechnique, getTechniqueCatalog } from "@/lib/content";
@@ -125,6 +126,13 @@ async function TechniqueDetailsView({ params }: { params: Promise<{ slug: string
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <OnThisPage
+            headings={[
+              ...(t.executionSteps.length > 0 ? [{ id: "execucao", label: "Como executar" }] : []),
+              ...(t.commonErrors.length > 0 ? [{ id: "erros", label: "Erros comuns" }] : []),
+              ...(t.citations.length > 0 ? [{ id: "referencias", label: "Referências" }] : []),
+            ]}
+          />
           {t.usedIn.length > 0 && (
             <div className="glass rounded-2xl p-5">
               <h2 className="font-serif text-lg font-semibold">Aparece nas katas</h2>

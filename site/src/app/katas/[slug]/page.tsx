@@ -5,11 +5,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DetailSkeleton } from "@/components/content/detail-skeleton";
 import { CitationList } from "@/components/content/citation-list";
-import { EmbusenDiagram } from "@/components/content/embusen-diagram";
 import { PageHero } from "@/components/content/page-hero";
 import { ReviewBadge } from "@/components/content/review-badge";
 import { VideoEmbed } from "@/components/content/video-embed";
+import { EmbusenPlayer } from "@/components/katas/embusen-player";
 import { MovementList } from "@/components/katas/movement-list";
+import { OnThisPage } from "@/components/content/on-this-page";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { getKata, getKataCatalog } from "@/lib/content";
 import { kataGroupLabel } from "@/lib/labels";
@@ -103,7 +104,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
               <h2 id="passo-a-passo" className="section-title">
                 Passo a passo
               </h2>
-              <EmbusenDiagram movements={kata.movements} />
+              <EmbusenPlayer movements={kata.movements} />
               <MovementList movements={kata.movements} />
             </section>
           ) : (
@@ -116,6 +117,14 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <OnThisPage
+            headings={[
+              { id: "sobre", label: "Sobre a kata" },
+              ...(kata.video ? [{ id: "video", label: "Vídeo" }] : []),
+              ...(kata.movements.length > 0 ? [{ id: "passo-a-passo", label: "Passo a passo" }] : []),
+              ...(kata.citations.length > 0 ? [{ id: "referencias", label: "Referências" }] : []),
+            ]}
+          />
           {kata.techniques.length > 0 && (
             <div className="glass rounded-2xl p-5">
               <h2 className="font-serif text-lg font-semibold">Técnicas da kata</h2>

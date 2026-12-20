@@ -47,3 +47,17 @@ export const footerNav: readonly { readonly title: string; readonly items: reado
     ],
   },
 ];
+
+const allItems = [...mainNav, ...footerNav.flatMap((g) => g.items)];
+const availableRoots = new Set(["/", ...allItems.filter((i) => !i.soon).map((i) => i.href)]);
+
+/**
+ * Se um link interno leva a uma página que já existe nesta versão do site.
+ * Enquanto a migração não termina, links para páginas futuras ficam escondidos em vez de dar 404.
+ */
+export function isAvailable(href: string): boolean {
+  if (!href.startsWith("/")) return true;
+  const path = href.split(/[?#]/)[0];
+  const root = `/${path.split("/")[1] ?? ""}`;
+  return availableRoots.has(path) || availableRoots.has(root);
+}
