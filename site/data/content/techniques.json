@@ -66,7 +66,14 @@
       "romaji": "Choku-zuki",
       "translation": "Soco direto"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Choku-zuki, o soco direto parado na base.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-choku-zuki.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Jud-choku-zuki.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -367,7 +374,14 @@
       "romaji": "Haishu-uke",
       "translation": "Defesa com o dorso da mão"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "A superfície usada no haishu-uke: o dorso da mão.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-haishu.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Jud-haishu.svg/500px-Jud-haishu.svg.png"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -401,7 +415,14 @@
       "romaji": "Haiwan-uke",
       "translation": "Defesa com o dorso do antebraço"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "A superfície usada no haiwan-uke: o dorso do antebraço.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-haiwan.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Jud-haiwan.svg/500px-Jud-haiwan.svg.png"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -578,7 +599,14 @@
       "romaji": "Kagi-zuki",
       "translation": "Soco em gancho"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Kagi-zuki, o soco em gancho.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-kagi-zuki.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Jud-kagi-zuki.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -680,7 +708,14 @@
       "romaji": "Kata-ashi-dachi",
       "translation": "Base sobre uma perna"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Tsuruashi-dachi, uma das formas da base sobre uma perna.",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-tsuruashi-dashi.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Jud-tsuruashi-dashi.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -715,7 +750,14 @@
       "romaji": "Kiba-dachi",
       "translation": "Base do cavaleiro"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Kiba-dachi, a base do cavaleiro.",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-kiba-dashi.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Jud-kiba-dashi.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1234,7 +1276,14 @@
       "romaji": "Nukite",
       "translation": "Estocada com a ponta dos dedos"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "A superfície usada no nukite: a ponta dos quatro dedos.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-nukite-shihon.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Jud-nukite-shihon.svg/500px-Jud-nukite-shihon.svg.png"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1377,7 +1426,14 @@
       "romaji": "Renoji-dachi",
       "translation": "Base em forma de レ"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Renoji-dachi, com os pés em forma de レ.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-renoji-dashi.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Jud-renoji-dashi.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1453,7 +1509,14 @@
       "romaji": "Shutō-uke",
       "translation": "Defesa com a mão em faca"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "A superfície usada no shutō-uke: a borda da mão.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-shuto.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Jud-shuto.svg/500px-Jud-shuto.svg.png"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1623,7 +1686,14 @@
       "romaji": "Tettsui-uchi",
       "translation": "Golpe de martelo"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "A superfície usada no tettsui-uchi: a base do punho.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-tetsui.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Jud-tetsui.svg/500px-Jud-tetsui.svg.png"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1691,7 +1761,14 @@
       "romaji": "Tsukiage",
       "translation": "Soco ascendente"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Soco ascendente (age-zuki / tsukiage).",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-age-zuki.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Jud-age-zuki.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1876,7 +1953,14 @@
       "romaji": "Yama-zuki",
       "translation": "Soco em forma de montanha"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Yama-zuki, o soco duplo em forma de montanha.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-yama-zuki.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Jud-yama-zuki.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
@@ -1986,7 +2070,14 @@
       "romaji": "Yoko-zuki",
       "translation": "Soco lateral"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Yoko-zuki, o soco para o lado.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-yoko-zuki.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Jud-yoko-zuki.gif"
+    },
     "citations": [
       {
         "sourceId": "8a50a484-b488-3295-3936-84334267f2b3",
