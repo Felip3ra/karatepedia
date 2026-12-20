@@ -15,3 +15,7 @@ export interface Style extends CitedContent {
   readonly traits: readonly string[];
   readonly kataNote: string | null;
 }
+
+export function styleUrl(style: Pick<Style, "slug">): string {
+  return `/estilos/${style.slug}`;
+}

@@ -50,7 +50,8 @@ describe("links internos durante a migração", () => {
     expect(isAvailable("/katas/heian-shodan")).toBe(true);
     expect(isAvailable("/glossario#rei")).toBe(true);
     expect(isAvailable("/")).toBe(true);
-    expect(isAvailable("/historia#evento-1")).toBe(false);
-    expect(isAvailable("/regras#jka-shobu-ippon")).toBe(false);
+    expect(isAvailable("/historia#okinawa")).toBe(true);
+    expect(isAvailable("/quiz")).toBe(false);
+    expect(isAvailable("/pergunte?q=kata")).toBe(false);
   });
 });
