@@ -16,6 +16,7 @@ const FILES: readonly (readonly [string, PgTable])[] = [
   ["masters", schema.masters],
   ["history", schema.historyEvents],
   ["precepts", schema.precepts],
+  ["philosophy-topics", schema.philosophyTopics],
   ["grading", schema.gradingRanks],
   ["kihon", schema.kihonDrills],
   ["kumite-forms", schema.kumiteForms],

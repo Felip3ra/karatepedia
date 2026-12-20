@@ -4,7 +4,7 @@ import type { ContentType, EditorialAction } from "@/domain/editorial/editorial"
 import type { Invite, Member, Rank, Training } from "@/domain/organizations/organization";
 import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
-import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/heritage";
+import type { HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
 import type { KataGroup, KataMovement } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { Citation, JapaneseTerm, Picture, Video } from "@/domain/shared/values";
@@ -125,6 +125,16 @@ export const precepts = pgTable("precepts", {
   romaji: text("romaji").notNull(),
   translation: text("translation").notNull(),
   explanation: text("explanation").notNull(),
+});
+
+export const philosophyTopics = pgTable("philosophy_topics", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  kind: text("kind").$type<PhilosophyTopicKind>().notNull(),
+  order: integer("order").notNull(),
+  term: jsonb("term").$type<JapaneseTerm>().notNull(),
+  summary: text("summary").notNull(),
+  paragraphs: jsonb("paragraphs").$type<string[]>().notNull(),
 });
 
 export const gradingRanks = pgTable("grading_ranks", {

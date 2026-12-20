@@ -30,6 +30,7 @@ export const glossary: GlossaryRepository = {
 };
 export const history = list(content.history);
 export const precepts = list(content.precepts);
+export const philosophyTopics = list(content.philosophyTopics);
 export const grading = list(content.grading);
 export const kihon = list(content.kihon);
 export const kumiteForms = list(content.kumiteForms);

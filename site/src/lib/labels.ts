@@ -5,7 +5,7 @@ import type { PendingCheckKind } from "@/domain/editorial/pending-checks";
 import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { BodyRegion } from "@/domain/glossary/body";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
-import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/heritage";
+import type { HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
 import type { BodySide, KataGroup, TargetLevel } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { SourceKind, SourceReliability } from "@/domain/sources/source";
@@ -106,7 +106,8 @@ export const masterEraLabel: Record<MasterEra, Described> = {
 export const historyEraLabel: Record<HistoryEra, { name: string; kanji: string }> = {
   okinawa: { name: "Okinawa", kanji: "沖縄" },
   japan: { name: "Japão", kanji: "日本" },
-  modern: { name: "JKA e o mundo", kanji: "世界" },
+  modern: { name: "O karatê no mundo", kanji: "世界" },
+  brazil: { name: "Karatê no Brasil", kanji: "伯国" },
 };
 
 export const preceptSetLabel: Record<PreceptSet, { name: string; kanji: string; description: string }> = {
@@ -119,6 +120,12 @@ export const preceptSetLabel: Record<PreceptSet, { name: string; kanji: string; 
     name: "Shōtō Nijū Kun",
     kanji: "松濤二十訓",
     description: "Os vinte princípios deixados por Gichin Funakoshi, que ligam a técnica ao modo de viver.",
+  },
+  itosu: {
+    name: "Os dez preceitos de Itosu",
+    kanji: "唐手心得十ヶ条",
+    description:
+      "Carta de Itosu Ankō de outubro de 1908, que propõe levar o karatê às escolas. É o texto mais antigo que explica para que serve o treino e como fazê-lo.",
   },
 };
 
@@ -202,6 +209,7 @@ export const contentTypeLabel: Record<ContentType, string> = {
   style: "Estilo",
   history: "História",
   precept: "Preceito",
+  philosophyTopic: "Tema de filosofia",
   grading: "Graduação",
   glossary: "Glossário",
   competition: "Regra de competição",
@@ -250,3 +258,21 @@ export const examScoreClass: Record<ExamScore, string> = {
 
 /** 2026-12-20 → 20/12/2026. */
 export const formatDay = (day: string) => day.split("-").reverse().join("/");
+
+export const philosophyTopicKindLabel: Record<PhilosophyTopicKind, { name: string; kanji: string; description: string }> = {
+  name: {
+    name: "O nome da arte",
+    kanji: "空手道",
+    description: "Como \u201cmão chinesa\u201d virou \u201cmão vazia\u201d, e o que cada caractere de karatê-dō quer dizer.",
+  },
+  concept: {
+    name: "Conceitos do caminho",
+    kanji: "心構え",
+    description: "Ideias que atravessam o treino de qualquer estilo: a atenção depois do golpe, a mente livre, as etapas do aprendizado.",
+  },
+  etiquette: {
+    name: "Etiqueta do dojo",
+    kanji: "礼法",
+    description: "O porquê de cada gesto: o cumprimento, o seiza, o silêncio no começo do treino e as palavras ditas no dojo.",
+  },
+};

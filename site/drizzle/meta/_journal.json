@@ -29,6 +29,13 @@
       "when": 1797777402280,
       "tag": "0003_organizations",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797780782996,
+      "tag": "0004_philosophy_topics",
+      "breakpoints": true
     }
   ]
 }

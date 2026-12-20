@@ -1292,5 +1292,550 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "593acf4c-b0e3-5af7-852a-552a8c1f557f",
+    "year": 1429,
+    "dateLabel": "1429",
+    "era": "okinawa",
+    "title": "Nasce o Reino de Ryūkyū",
+    "description": "As ilhas de Okinawa são unificadas num só reino, que comercia com a China, o Japão e o Sudeste Asiático. É nesse ambiente de trocas que o karatê vai se formar.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f993a6fe-bcda-5ae4-8eda-145fd6976294",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "0f957496-c401-59e5-9fbf-0a2d63d6af08",
+    "year": 1477,
+    "dateLabel": "1477–1526",
+    "era": "okinawa",
+    "title": "O tī floresce em Shuri",
+    "description": "No reinado de Shō Shin, a nobreza se concentra em Shuri, a capital. Segundo a tradição de Okinawa, é ali que a arte nativa de luta, o tī (手, “mão”), se desenvolve.",
+    "masterSlug": null,
+    "note": "A página da província diz que as artes marciais chinesas chegaram por volta de 1400 a 1500, mas apresenta isso como uma das teorias sobre a origem.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "2dddccac-d82f-5c1a-ae3e-39c3aecbd2c1",
+        "locator": null
+      },
+      {
+        "sourceId": "f993a6fe-bcda-5ae4-8eda-145fd6976294",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "e386d91b-c6dc-581b-a3b8-5210d1ac1c8a",
+    "year": 1609,
+    "dateLabel": "1609",
+    "era": "okinawa",
+    "title": "A invasão de Satsuma",
+    "description": "O domínio japonês de Satsuma invade Ryūkyū, que passa a responder ao mesmo tempo à China e ao Japão. Uma explicação muito repetida liga a restrição às armas nesse período ao treino de mãos vazias.",
+    "masterSlug": null,
+    "note": "A ligação entre a proibição de armas e o surgimento do karatê é uma hipótese, não um fato comprovado.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "2dddccac-d82f-5c1a-ae3e-39c3aecbd2c1",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "ca1ca214-3d3d-5343-99da-fc6d538531a5",
+    "year": 1719,
+    "dateLabel": "1719 (publicado em 1721)",
+    "era": "okinawa",
+    "title": "O primeiro registro escrito",
+    "description": "Xu Baoguang (徐葆光), enviado chinês da missão de investidura, descreve Ryūkyū no Chūzan Denshinroku (中山伝信録). O livro cita a prática de golpes com o punho (拳頭打), um dos registros mais antigos de uma arte de luta na ilha.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f993a6fe-bcda-5ae4-8eda-145fd6976294",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "15ce2bd6-10fd-504b-af3d-29b5a31e8ae4",
+    "year": 1786,
+    "dateLabel": "1786?",
+    "era": "okinawa",
+    "title": "Nasce Sakugawa Kanga",
+    "description": "Nasce o mestre conhecido como “Tōde Sakugawa”, lembrado como um dos primeiros a ensinar a arte com influência chinesa em Shuri.",
+    "masterSlug": "sakugawa-kanga",
+    "note": "As datas de Sakugawa são disputadas. Parte da sua biografia vem da tradição oral.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sakugawa Kanga"
+      }
+    ]
+  },
+  {
+    "id": "8f8de750-ee0e-5081-9885-ece88dbe18b8",
+    "year": 1850,
+    "dateLabel": "Século XIX",
+    "era": "okinawa",
+    "title": "Shuri-te, Naha-te e Tomari-te",
+    "description": "Formam-se três linhas, com o nome das cidades onde eram ensinadas. A de Shuri é ligada a Matsumura Sōkon, a de Naha a Higaonna Kanryō e a de Tomari a Matsumora Kōsaku. Do Shuri-te e do Tomari-te vem o Shōrin-ryū; do Naha-te vem o Gōjū-ryū.",
+    "masterSlug": "matsumura-sokon",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f993a6fe-bcda-5ae4-8eda-145fd6976294",
+        "locator": null
+      },
+      {
+        "sourceId": "2dddccac-d82f-5c1a-ae3e-39c3aecbd2c1",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8d2f11cc-7d8a-542b-b1df-ace342a9e005",
+    "year": 1879,
+    "dateLabel": "1879",
+    "era": "okinawa",
+    "title": "Fim do Reino de Ryūkyū",
+    "description": "O Japão anexa o reino, que vira a Província de Okinawa. Nas décadas seguintes, Itosu Ankō e outros mestres levam o karatê às escolas, onde ele deixa de ser um ensino reservado.",
+    "masterSlug": "itosu-anko",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f993a6fe-bcda-5ae4-8eda-145fd6976294",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "bb28b70a-6902-5d89-9c6d-875abefc7848",
+    "year": 1905,
+    "dateLabel": "ago. 1905",
+    "era": "okinawa",
+    "title": "Primeiro uso de 空手",
+    "description": "Hanashiro Chōmo intitula um manuscrito de Karate Kumite (空手組手). É o primeiro uso conhecido da grafia com 空 (“vazio”) no lugar de 唐 (“China”), com o sentido de lutar sem nada nas mãos.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "53be9872-617b-5ef2-b745-c814b2801419",
+        "locator": "seção 名称"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Karate (Etymology)"
+      }
+    ]
+  },
+  {
+    "id": "db7c3f90-3840-5038-9c8b-8ad9f80edce7",
+    "year": 1922,
+    "dateLabel": "nov. 1922",
+    "era": "japan",
+    "title": "A luta de Motobu em Kyoto",
+    "description": "Aos 52 anos, Motobu Chōki derrota um boxeador estrangeiro numa exibição em Kyoto. O episódio sai numa revista popular e ajuda a tornar o karatê conhecido no Japão.",
+    "masterSlug": "motobu-choki",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "9d2aa390-c192-56ab-b09e-2bcc82e9a325",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Motobu Chōki"
+      }
+    ]
+  },
+  {
+    "id": "76db6aa3-9533-5349-ab15-af956e6f1ddd",
+    "year": 1929,
+    "dateLabel": "1929",
+    "era": "japan",
+    "title": "A Keio adota 空手道",
+    "description": "O clube de karatê da Universidade Keio, orientado por Funakoshi, passa a escrever 空手 com base na ideia de vazio do Sutra do Coração, e acrescenta 道 (“caminho”). A grafia se espalha pelas universidades de Tóquio.",
+    "masterSlug": "funakoshi-gichin",
+    "note": "Os registros do clube dão 1929 ou 1930.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "53be9872-617b-5ef2-b745-c814b2801419",
+        "locator": "seção 名称"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Karate (Etymology)"
+      }
+    ]
+  },
+  {
+    "id": "c5fd957b-315a-51c6-98e2-71ba228e7eae",
+    "year": 1936,
+    "dateLabel": "25 out. 1936",
+    "era": "okinawa",
+    "title": "A reunião que adotou 空手",
+    "description": "Numa mesa-redonda organizada pelo jornal Ryūkyū Shinpō, em Naha, mestres como Hanashiro Chōmo, Kyan Chōtoku, Motobu Chōki, Miyagi Chōjun e Chibana Chōshin decidem trocar oficialmente 唐手 por 空手. A data virou o Dia do Karatê.",
+    "masterSlug": "kyan-chotoku",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "cd6040a9-e723-5089-8889-957e2b0ffd05",
+        "locator": null
+      },
+      {
+        "sourceId": "53be9872-617b-5ef2-b745-c814b2801419",
+        "locator": "seção 名称"
+      }
+    ]
+  },
+  {
+    "id": "bd14a514-b273-5901-8ec5-6dea2ce88792",
+    "year": 1947,
+    "dateLabel": "1947",
+    "era": "modern",
+    "title": "Nasce o Matsubayashi-ryū",
+    "description": "Nagamine Shōshin dá nome ao seu karatê, Matsubayashi-ryū, uma linha do Shōrin-ryū. O nome (松林, “floresta de pinheiros”) homenageia Matsumura Sōkon e Matsumora Kōsaku, cujos nomes começam com 松.",
+    "masterSlug": "nagamine-shoshin",
+    "note": "Só a Wikipédia em inglês dá o ano de 1947.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shorin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Shōshin Nagamine"
+      }
+    ]
+  },
+  {
+    "id": "57737dd8-82e4-5431-b863-445365d10540",
+    "year": 1950,
+    "dateLabel": "1950",
+    "era": "modern",
+    "title": "Nasce o Gōjū-kai",
+    "description": "Yamaguchi Gōgen, aluno de Miyagi Chōjun, organiza o All Japan Karate-dō Gōjū-kai, que espalha o Gōjū-ryū pelo Japão continental.",
+    "masterSlug": "yamaguchi-gogen",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Gōgen Yamaguchi"
+      }
+    ]
+  },
+  {
+    "id": "f2ce1cc4-e632-5c1f-af4c-38bcaabe0764",
+    "year": 1964,
+    "dateLabel": "1 out. 1964",
+    "era": "modern",
+    "title": "Fundação da JKF",
+    "description": "Nasce a Federação Japonesa de Karatê-dō (全日本空手道連盟), que reúne os grandes estilos numa só entidade e cria regras comuns de competição.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "421d2ea3-1796-50d0-8041-cba4ae3b4dbc",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "cc8d06c7-2f91-5216-b57a-dc28a2c21178",
+    "year": 1985,
+    "dateLabel": "6 jun. 1985",
+    "era": "modern",
+    "title": "O COI reconhece a WUKO",
+    "description": "O Comitê Olímpico Internacional reconhece a União Mundial de Organizações de Karatê (WUKO), criada em 1970 e antecessora da WKF.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7c85d1e1-d98f-5e82-82f4-689d51ef075f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a80bfcd6-6efe-5bd5-bc29-3f37cbc96799",
+    "year": 2005,
+    "dateLabel": "29 mar. 2005",
+    "era": "modern",
+    "title": "Okinawa cria o Dia do Karatê",
+    "description": "A Assembleia da Província de Okinawa aprova o dia 25 de outubro como Dia do Karatê, em lembrança da reunião de 1936.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "cd6040a9-e723-5089-8889-957e2b0ffd05",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "c3320a63-4fbf-5507-b2af-6a5fd028e37f",
+    "year": 2016,
+    "dateLabel": "3 ago. 2016",
+    "era": "modern",
+    "title": "O karatê entra nos Jogos",
+    "description": "Na 129ª sessão do COI, no Rio de Janeiro, o karatê é aprovado como esporte adicional dos Jogos de Tóquio 2020.",
+    "masterSlug": null,
+    "note": "No horário do Japão, a decisão saiu em 4 de agosto.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "421d2ea3-1796-50d0-8041-cba4ae3b4dbc",
+        "locator": null
+      },
+      {
+        "sourceId": "7c85d1e1-d98f-5e82-82f4-689d51ef075f",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "3bc2362c-a8ca-5097-98e7-45334fc7a945",
+    "year": 2017,
+    "dateLabel": "4 mar. 2017",
+    "era": "modern",
+    "title": "Abre o Okinawa Karate Kaikan",
+    "description": "Okinawa inaugura um centro dedicado ao karatê, em Tomigusuku, com dojo, sala de exposição e biblioteca, para preservar e divulgar a arte.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "42a460f5-68ab-5692-8707-59e61e901169",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "08395e54-1084-508d-ace9-035eb069e175",
+    "year": 2019,
+    "dateLabel": "fev. 2019",
+    "era": "modern",
+    "title": "Fora de Paris 2024",
+    "description": "O comitê de Paris 2024 propõe quatro esportes adicionais (breaking, escalada, surfe e skate) e deixa o karatê de fora. A WKF protesta, mas a estreia de 2021 em Tóquio fica sendo, até agora, a única participação olímpica.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "121e7e16-8fa9-5d36-b1e7-629192c5d918",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "944909b9-c37d-5bad-b4ac-be8bfb5324e2",
+    "year": 2022,
+    "dateLabel": "1–8 ago. 2022",
+    "era": "modern",
+    "title": "2º Torneio Mundial de Okinawa",
+    "description": "Okinawa recebe praticantes de 29 países (2.384 participantes) num torneio dedicado ao karatê e ao kobudō tradicionais de Okinawa.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "b50fd2c6-10b4-5768-97a1-225c2532af73",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "9bf45c33-7138-554c-b982-29fb2a4efb9b",
+    "year": 1908,
+    "dateLabel": "1908",
+    "era": "brazil",
+    "title": "Chega o Kasato Maru",
+    "description": "O navio traz a Santos os primeiros imigrantes japoneses. As associações das colônias (kaikan) serão, décadas depois, o primeiro lugar de treino das artes marciais japonesas no Brasil.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f74e1080-67b1-54c5-bfe8-a55cb519ba10",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "12f9da9f-0825-50e9-b02f-1692853b8a81",
+    "year": 1955,
+    "dateLabel": "1955",
+    "era": "brazil",
+    "title": "A primeira academia",
+    "description": "Mitsusuke Harada, do Shotokan, abre em São Paulo a primeira academia de karatê do país.",
+    "masterSlug": null,
+    "note": "Frosi e Mazo mostram que há versões diferentes, e às vezes distorcidas, sobre quem foi o pioneiro. Aqui seguimos o artigo deles.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shotokan",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5776fbf3-962e-5c7c-b93e-2d5b1c36a3ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8eabdce9-de39-5eec-a75c-a705a579937e",
+    "year": 1959,
+    "dateLabel": "1959–1960",
+    "era": "brazil",
+    "title": "Akamine e a primeira associação",
+    "description": "Seiichi Akamine abre a primeira academia de Gōjū-ryū e, em 1960, funda a Associação Brasileira de Karate, de onde mais tarde nasceria a confederação. No mesmo ano já ensinavam Juichi Sagara, Yasutaka Tanaka, Tetsuma Higashino e Sadamu Uriu.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "goju-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5776fbf3-962e-5c7c-b93e-2d5b1c36a3ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "834efbcf-2b1a-5250-a435-5ed51ff65642",
+    "year": 1961,
+    "dateLabel": "1961",
+    "era": "brazil",
+    "title": "O karatê chega à Bahia",
+    "description": "Eisuke Oishi leva o karatê para a Bahia, um dos primeiros passos para fora do eixo São Paulo e Santos.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5776fbf3-962e-5c7c-b93e-2d5b1c36a3ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "439c26f2-e056-535c-9f03-3f4f8beec62f",
+    "year": 1962,
+    "dateLabel": "1962",
+    "era": "brazil",
+    "title": "Chega o Shōrin-ryū",
+    "description": "Yoshihide Shinzato traz o Shōrin-ryū de Okinawa. Ele também é lembrado como o pai do kobudō no Brasil.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shorin-ryu",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5776fbf3-962e-5c7c-b93e-2d5b1c36a3ec",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "964b07d1-f167-5955-80ed-7d0602573dd8",
+    "year": 1970,
+    "dateLabel": "1970",
+    "era": "brazil",
+    "title": "Karatê organizado no Rio Grande do Sul",
+    "description": "A Federação Rio-grandense de Pugilismo cria um departamento de karatê, primeiro documento da prática organizada no estado.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "13ea7093-2b58-5649-b43e-cbf6686ee4b0",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "13931aae-761b-51dd-9cce-701c3e71b919",
+    "year": 1972,
+    "dateLabel": "1972",
+    "era": "brazil",
+    "title": "Primeiro brasileiro campeão mundial",
+    "description": "Luiz Tasuke Watanabe, professor de Shotokan em Porto Alegre, conquista o título mundial em Paris, dando visibilidade ao karatê brasileiro.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": "shotokan",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "13ea7093-2b58-5649-b43e-cbf6686ee4b0",
+        "locator": null
+      },
+      {
+        "sourceId": "97d416e7-e4af-5845-961f-21a3691f40fd",
+        "locator": null
+      }
+    ]
   }
 ]

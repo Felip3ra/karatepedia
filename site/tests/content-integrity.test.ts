@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GLOSSARY_CATEGORIES } from "@/domain/glossary/glossary-term";
+import { HISTORY_ERAS, MASTER_ERAS, PHILOSOPHY_TOPIC_KINDS, PRECEPT_SETS } from "@/domain/heritage/heritage";
 import { DIRECTIONS, KATA_GROUPS } from "@/domain/katas/kata";
 import { REVIEW_STATUSES } from "@/domain/shared/review-status";
 import { TECHNIQUE_CATEGORIES } from "@/domain/techniques/technique";
@@ -82,5 +83,29 @@ describe("integridade do conteúdo", () => {
       const [page, anchor] = (term.seeAlso ?? "").split("#");
       if (anchor && anchors[page]) expect(anchors[page].has(anchor), `${term.slug} → ${term.seeAlso}`).toBe(true);
     }
+  });
+
+  it("história, mestres, preceitos e temas de filosofia citam fontes cadastradas e usam valores do domínio", () => {
+    const masterSlugs = new Set(content.masters.map((m) => m.slug));
+    const styleSlugs = new Set(content.styles.map((s) => s.slug));
+    const heritage = [...content.history, ...content.masters, ...content.precepts, ...content.philosophyTopics];
+    for (const item of heritage) {
+      expect(item.citations.length, item.id).toBeGreaterThan(0);
+      for (const c of item.citations) expect(sourceIds.has(c.sourceId), `${item.id} → ${c.sourceId}`).toBe(true);
+      expect(REVIEW_STATUSES).toContain(item.reviewStatus);
+    }
+    for (const e of content.history) {
+      expect(HISTORY_ERAS).toContain(e.era);
+      if (e.masterSlug) expect(masterSlugs.has(e.masterSlug), `${e.id} → ${e.masterSlug}`).toBe(true);
+      if (e.styleSlug) expect(styleSlugs.has(e.styleSlug), `${e.id} → ${e.styleSlug}`).toBe(true);
+    }
+    for (const m of content.masters) expect(MASTER_ERAS).toContain(m.era);
+    for (const p of content.precepts) expect(PRECEPT_SETS).toContain(p.set);
+    for (const t of content.philosophyTopics) {
+      expect(PHILOSOPHY_TOPIC_KINDS).toContain(t.kind);
+      expect(t.paragraphs.length, t.slug).toBeGreaterThan(0);
+    }
+    expect(unique(content.masters.map((m) => m.slug))).toBe(true);
+    expect(unique(content.philosophyTopics.map((t) => t.slug))).toBe(true);
   });
 });

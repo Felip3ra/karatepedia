@@ -56,7 +56,7 @@ describe("casos de uso da fase 2", () => {
 
   it("agrupa os mestres por geração e liga professores, alunos e estilos fundados", async () => {
     const eras = await new ListMasters(repo.masters).execute();
-    expect(eras.flatMap((e) => e.masters)).toHaveLength(21);
+    expect(eras.flatMap((e) => e.masters)).toHaveLength(27);
 
     const funakoshi = await new GetMasterDetails(repo.masters, repo.styles, repo.history, repo.citations).execute("funakoshi-gichin");
     expect(funakoshi?.teacherRefs.map((t) => t.slug)).toEqual(["asato-anko", "itosu-anko"]);
@@ -66,15 +66,15 @@ describe("casos de uso da fase 2", () => {
 
   it("ordena a história por ano dentro de cada era e liga mestres e estilos", async () => {
     const history = await new GetHistory(repo.history, repo.masters, repo.styles, repo.citations).execute();
-    expect(history.eras.map((e) => e.era)).toEqual(["okinawa", "japan", "modern"]);
-    expect(history.eras.flatMap((e) => e.events)).toHaveLength(62);
+    expect(history.eras.map((e) => e.era)).toEqual(["okinawa", "japan", "modern", "brazil"]);
+    expect(history.eras.flatMap((e) => e.events)).toHaveLength(89);
     const linked = history.eras.flatMap((e) => e.events).filter((e) => e.masterSlug);
     expect(linked.every((e) => e.master !== null)).toBe(true);
   });
 
   it("traz os 5 preceitos do dojo e os 20 de Funakoshi, em ordem", async () => {
-    const philosophy = await new GetPhilosophy(repo.precepts, repo.citations).execute();
-    expect(philosophy.sets.map((s) => s.precepts.length)).toEqual([5, 20]);
+    const philosophy = await new GetPhilosophy(repo.precepts, repo.philosophyTopics, repo.citations).execute();
+    expect(philosophy.sets.map((s) => s.precepts.length)).toEqual([5, 20, 10]);
     expect(philosophy.sets[1].precepts.map((p) => p.number)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
   });
 
@@ -121,7 +121,7 @@ describe("casos de uso da fase 2", () => {
   it("ordena as fontes da mais próxima da origem à complementar", async () => {
     const sources = await new ListSources(repo.sources).execute();
     expect(sources.groups[0].reliability).toBe("primary");
-    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(29);
+    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(50);
   });
 
   it("inclui estilos e mestres na busca", async () => {

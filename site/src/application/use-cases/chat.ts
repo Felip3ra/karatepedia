@@ -18,13 +18,19 @@ import type {
   KumiteFormRepository,
   KumiteRequirementRepository,
   MasterRepository,
+  PhilosophyTopicRepository,
   PreceptRepository,
   StyleRepository,
   TechniqueRepository,
 } from "../ports/repositories";
 import { glossaryTermUrl } from "@/domain/glossary/glossary-term";
+import type { PreceptSet } from "@/domain/heritage/heritage";
+
+/** Âncora de cada conjunto de preceitos na página de filosofia. */
+const PRECEPT_ANCHORS: Record<PreceptSet, string> = { dojoKun: "dojo-kun", nijuKun: "niju-kun", itosu: "itosu" };
 
 /** Trecho do site usado na resposta; o número é o que aparece entre colchetes no texto. */
+
 export interface ChatSource {
   readonly number: number;
   readonly title: string;
@@ -56,12 +62,13 @@ export class GetChatDocuments {
       readonly history: HistoryRepository;
       readonly rules: CompetitionRuleRepository;
       readonly precepts: PreceptRepository;
+      readonly philosophyTopics: PhilosophyTopicRepository;
     },
   ) {}
 
   async execute(): Promise<readonly ChatDocument[]> {
     const r = this.repos;
-    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, precepts] = await Promise.all([
+    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, precepts, topics] = await Promise.all([
       r.katas.list(),
       r.techniques.list(),
       r.styles.list(),
@@ -73,6 +80,7 @@ export class GetChatDocuments {
       r.history.list(),
       r.rules.list(),
       r.precepts.list(),
+      r.philosophyTopics.list(),
     ]);
     const styleName = new Map(styles.map((s) => [s.id, s.name.romaji]));
     const doc = (kind: ChatDocumentKind, title: string, subtitle: string | null, url: string, text: string): ChatDocument => ({
@@ -117,7 +125,10 @@ export class GetChatDocuments {
       ...history.map((e) => doc("history", e.title, e.dateLabel ?? String(e.year), `/historia#evento-${e.id}`, `${e.year}. ${e.description}`)),
       ...rules.map((q) => doc("competition", q.title, q.book === "wkf" ? "Regras WKF" : "Regras JKA", `/regras#${q.slug}`, `${q.summary} ${q.points.join(" ")}`)),
       ...precepts.map((p) =>
-        doc("philosophy", p.translation, p.japanese, `/filosofia#${p.set === "dojoKun" ? "dojo-kun" : "niju-kun"}`, `${p.romaji}. ${p.explanation}`),
+        doc("philosophy", p.translation, p.japanese, `/filosofia#${PRECEPT_ANCHORS[p.set]}`, `${p.romaji}. ${p.explanation}`),
+      ),
+      ...topics.map((t) =>
+        doc("philosophy", t.term.romaji, join(t.term.kanji, t.term.translation), `/filosofia#${t.slug}`, `${t.summary} ${t.paragraphs.join(" ")}`),
       ),
     ];
   }

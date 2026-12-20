@@ -871,5 +871,261 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "56779e96-2027-5916-a4fe-115503fa078f",
+    "slug": "sakugawa-kanga",
+    "era": "okinawa",
+    "order": 0,
+    "birthYear": 1786,
+    "deathYear": 1867,
+    "birthplace": "Shuri, Reino de Ryūkyū",
+    "role": "O “Tōde” Sakugawa",
+    "summary": "Mestre lembrado pelo apelido Tōde (唐手, “mão chinesa”), por ter trazido influências das artes de luta chinesas. A tradição de Shuri o coloca entre os primeiros mestres da linha que passa por Matsumura Sōkon.",
+    "dateNote": "As datas de nascimento e morte são disputadas e parte da biografia vem da tradição oral.",
+    "highlights": [
+      "Segundo a tradição, treinou com Peichin Takahara e depois com o mestre chinês Kūsankū.",
+      "Seu aluno mais famoso foi Matsumura Sōkon, que desenvolveu o Shuri-te.",
+      "O apelido Tōde Sakugawa mostra como a arte já era associada à China."
+    ],
+    "teachers": [
+      "Peichin Takahara",
+      "Kūsankū"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "佐久川寛賀",
+      "romaji": "Sakugawa Kanga",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Okinawa Karate Kaikan",
+      "caption": "Retrato desenhado de Sakugawa Kanga, do Okinawa Karate Kaikan.",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kanga_Sakugawa_(\"Toudi\"_Sakugawa).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Kanga_Sakugawa_%28%22Toudi%22_Sakugawa%29.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sakugawa Kanga"
+      }
+    ]
+  },
+  {
+    "id": "e131b076-1e30-5ae5-8564-f44b4bf87c54",
+    "slug": "motobu-choki",
+    "era": "okinawa",
+    "order": 4,
+    "birthYear": 1870,
+    "deathYear": 1944,
+    "birthplace": "Akahira, Shuri",
+    "role": "O lutador de Okinawa",
+    "summary": "Filho de uma família nobre de Shuri, ficou famoso pela experiência real de luta e pelo foco em kumite e na kata Naihanchi (Tekki). Levou o karatê a Osaka e Tóquio nos anos 1920 e escreveu dois livros pioneiros.",
+    "dateNote": null,
+    "highlights": [
+      "Em 1922, em Kyoto, venceu um boxeador estrangeiro numa exibição que deu fama ao karatê no Japão.",
+      "Publicou Okinawa Kenpō Karate-jutsu Kumite-hen (1926) e Watashi no Karate-jutsu (1932).",
+      "Participou da reunião de 1936, em Naha, que adotou a grafia 空手."
+    ],
+    "teachers": [
+      "itosu-anko",
+      "matsumura-sokon",
+      "Matsumora Kōsaku",
+      "Sakuma"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "本部朝基",
+      "romaji": "Motobu Chōki",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Publicada em Watashi no Karate-jutsu (1932)",
+      "caption": "Motobu Chōki em foto publicada no seu livro de 1932.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Motobu_Choki.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Motobu_Choki.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "9d2aa390-c192-56ab-b09e-2bcc82e9a325",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Motobu Chōki"
+      }
+    ]
+  },
+  {
+    "id": "dbf9abf0-5415-54fa-839d-f316b68ccc70",
+    "slug": "kyan-chotoku",
+    "era": "okinawa",
+    "order": 5,
+    "birthYear": 1870,
+    "deathYear": 1945,
+    "birthplace": "Shuri, Reino de Ryūkyū",
+    "role": "O mestre do Shōrin-ryū de Kyan",
+    "summary": "De família nobre de Shuri, estudou com Matsumura Sōkon e com mestres de Tomari, unindo o Shuri-te e o Tomari-te. Tornou-se um dos mestres mais respeitados de Okinawa e formou alunos que criariam linhas do Shōrin-ryū e o Isshin-ryū.",
+    "dateNote": null,
+    "highlights": [
+      "Transmitiu uma síntese do Shuri-te e do Tomari-te.",
+      "Seus alunos mais longevos foram Shimabuku Tatsuo, fundador do Isshin-ryū, e Shimabukuro Zenryō, cada um com mais de dez anos de treino.",
+      "Esteve na reunião de 1936 que adotou a grafia 空手; morreu em setembro de 1945, no fim da guerra."
+    ],
+    "teachers": [
+      "matsumura-sokon"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "喜屋武朝徳",
+      "romaji": "Kyan Chōtoku",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Nakasone Genwa, Karate-dō Taikan (1938)",
+      "caption": "Kyan Chōtoku em foto publicada em 1938.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kyan_Chotoku.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Kyan_Chotoku.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōtoku Kyan"
+      },
+      {
+        "sourceId": "53be9872-617b-5ef2-b745-c814b2801419",
+        "locator": "reunião de 1936"
+      }
+    ]
+  },
+  {
+    "id": "4652e206-09af-52b8-981f-768b87b67d7b",
+    "slug": "yabu-kentsu",
+    "era": "okinawa",
+    "order": 6,
+    "birthYear": 1866,
+    "deathYear": 1937,
+    "birthplace": "Shuri, Reino de Ryūkyū",
+    "role": "O “tenente” do karatê",
+    "summary": "Considerado o principal aluno de Itosu, entrou no exército japonês em dezembro de 1890, lutou na guerra sino-japonesa de 1894–1895 e chegou a tenente, patente pela qual os alunos o chamavam. Foi um dos primeiros a demonstrar karatê no Havaí.",
+    "dateNote": null,
+    "highlights": [
+      "Aprendeu Shuri-te com Matsumura Sōkon e Itosu Ankō, e Tomari-te com Matsumora Kōsaku.",
+      "Costuma ser apontado como o principal aluno de Itosu.",
+      "Esteve entre os primeiros a demonstrar karatê no Havaí."
+    ],
+    "teachers": [
+      "itosu-anko",
+      "matsumura-sokon",
+      "Matsumora Kōsaku"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "屋部憲通",
+      "romaji": "Yabu Kentsū",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Nakasone Genwa, Karate-dō Taikan (1938)",
+      "caption": "Yabu Kentsū em foto publicada em 1938.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yabu_Kentsu.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Yabu_Kentsu.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kentsū Yabu"
+      }
+    ]
+  },
+  {
+    "id": "3ef4b2e7-439b-524c-9aa0-3dcdbc58cee5",
+    "slug": "yamaguchi-gogen",
+    "era": "styleFounders",
+    "order": 9,
+    "birthYear": 1909,
+    "deathYear": 1989,
+    "birthplace": "Miyakonojō, Miyazaki, Japão",
+    "role": "Fundador do Gōjū-kai",
+    "summary": "Aluno de Miyagi Chōjun, espalhou o Gōjū-ryū pelo Japão continental. Ficou conhecido como “o Gato”, apelido que ele mesmo explicou pela leveza dos seus movimentos.",
+    "dateNote": null,
+    "highlights": [
+      "Organizou o All Japan Karate-dō Gōjū-kai em 1950.",
+      "Criou a International Karate-dō Gōjū-kai Association (IKGA) em 1965.",
+      "Contou a própria trajetória no livro Karate Gōjū-ryū by the Cat (1963)."
+    ],
+    "teachers": [
+      "miyagi-chojun"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "山口剛玄",
+      "romaji": "Yamaguchi Gōgen",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Tōkyō Shoten (1949)",
+      "caption": "Yamaguchi Gōgen com o filho Gōshi, em foto de 1949.",
+      "license": "Domínio público",
+      "licenseUrl": null,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gogen_and_Goshi.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Gogen_and_Goshi.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Gōgen Yamaguchi"
+      }
+    ]
+  },
+  {
+    "id": "490b122e-bda1-572a-be77-2352c6d44ef8",
+    "slug": "nagamine-shoshin",
+    "era": "styleFounders",
+    "order": 10,
+    "birthYear": 1907,
+    "deathYear": 1997,
+    "birthplace": "Okinawa",
+    "role": "Fundador do Matsubayashi-ryū",
+    "summary": "Foi soldado, comissário de polícia, vereador em Naha e autor. Estudou com Shimabukuro Zenryō, Arakaki Ankichi e Motobu Chōki, e em 1947 deu ao seu karatê o nome Matsubayashi-ryū, em homenagem a Matsumura Sōkon e Matsumora Kōsaku.",
+    "dateNote": null,
+    "highlights": [
+      "Fundou em 1947 o Matsubayashi-ryū, uma linha do Shōrin-ryū.",
+      "Escreveu The Essence of Okinawan Karate-dō e Tales of Okinawa's Great Masters.",
+      "Ensinou até morrer, em 1997."
+    ],
+    "teachers": [
+      "Shimabukuro Zenryō",
+      "Arakaki Ankichi",
+      "motobu-choki"
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "長嶺将真",
+      "romaji": "Nagamine Shōshin",
+      "translation": ""
+    },
+    "picture": {
+      "author": "Caballocoro1357911",
+      "caption": "Nagamine Shōshin.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shōshin_Nagamine.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Sh%C5%8Dshin_Nagamine.jpg"
+    },
+    "citations": [
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Shōshin Nagamine"
+      }
+    ]
   }
 ]

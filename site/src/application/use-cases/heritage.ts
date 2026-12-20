@@ -2,11 +2,14 @@ import {
   HISTORY_ERAS,
   lifespan,
   MASTER_ERAS,
+  PHILOSOPHY_TOPIC_KINDS,
   PRECEPT_SETS,
   type HistoryEra,
   type HistoryEvent,
   type Master,
   type MasterEra,
+  type PhilosophyTopic,
+  type PhilosophyTopicKind,
   type Precept,
   type PreceptSet,
 } from "@/domain/heritage/heritage";
@@ -19,6 +22,7 @@ import type {
   HistoryRepository,
   KataRepository,
   MasterRepository,
+  PhilosophyTopicRepository,
   PreceptRepository,
   StyleRepository,
 } from "../ports/repositories";
@@ -225,23 +229,29 @@ export class GetHistory {
 
 export interface PhilosophyView extends Cited {
   readonly sets: readonly { readonly set: PreceptSet; readonly precepts: readonly Precept[] }[];
+  readonly topics: readonly { readonly kind: PhilosophyTopicKind; readonly topics: readonly PhilosophyTopic[] }[];
 }
 
-/** Dōjō kun e Shōtō nijū kun, cada um em ordem. */
+/** Os preceitos (Dōjō kun, Niju kun, Itosu) e os temas (o nome, os conceitos, a etiqueta), cada um em ordem. */
 export class GetPhilosophy {
   constructor(
     private readonly precepts: PreceptRepository,
+    private readonly topics: PhilosophyTopicRepository,
     private readonly citations: CitationResolver,
   ) {}
 
   async execute(): Promise<PhilosophyView> {
-    const precepts = await this.precepts.list();
+    const [precepts, topics] = await Promise.all([this.precepts.list(), this.topics.list()]);
     return {
       sets: PRECEPT_SETS.map((set) => ({
         set,
         precepts: precepts.filter((p) => p.set === set).sort((a, b) => a.number - b.number),
       })),
-      ...(await cite(this.citations, precepts)),
+      topics: PHILOSOPHY_TOPIC_KINDS.map((kind) => ({
+        kind,
+        topics: topics.filter((t) => t.kind === kind).sort(byOrder),
+      })).filter((g) => g.topics.length > 0),
+      ...(await cite(this.citations, [...precepts, ...topics])),
     };
   }
 }

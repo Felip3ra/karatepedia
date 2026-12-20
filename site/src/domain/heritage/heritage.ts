@@ -31,7 +31,7 @@ export function masterUrl(master: Pick<Master, "slug">): string {
   return `/mestres/${master.slug}`;
 }
 
-export const HISTORY_ERAS = ["okinawa", "japan", "modern"] as const;
+export const HISTORY_ERAS = ["okinawa", "japan", "modern", "brazil"] as const;
 export type HistoryEra = (typeof HISTORY_ERAS)[number];
 
 export interface HistoryEvent extends CitedContent {
@@ -47,8 +47,11 @@ export interface HistoryEvent extends CitedContent {
   readonly note: string | null;
 }
 
-/** Dōjō kun (os cinco preceitos do dojo) e Shōtō nijū kun (os vinte preceitos de Funakoshi). */
-export const PRECEPT_SETS = ["dojoKun", "nijuKun"] as const;
+/**
+ * Dōjō kun (os cinco preceitos do dojo), Shōtō nijū kun (os vinte preceitos de Funakoshi)
+ * e os dez preceitos de Itosu (a carta de 1908).
+ */
+export const PRECEPT_SETS = ["dojoKun", "nijuKun", "itosu"] as const;
 export type PreceptSet = (typeof PRECEPT_SETS)[number];
 
 export interface Precept extends CitedContent {
@@ -58,4 +61,18 @@ export interface Precept extends CitedContent {
   readonly romaji: string;
   readonly translation: string;
   readonly explanation: string;
+}
+
+/** Temas da página de filosofia: o nome da arte, os conceitos do treino e a etiqueta do dojo. */
+export const PHILOSOPHY_TOPIC_KINDS = ["name", "concept", "etiquette"] as const;
+export type PhilosophyTopicKind = (typeof PHILOSOPHY_TOPIC_KINDS)[number];
+
+export interface PhilosophyTopic extends CitedContent {
+  readonly slug: string;
+  readonly kind: PhilosophyTopicKind;
+  readonly order: number;
+  readonly term: JapaneseTerm;
+  /** Uma frase que resume o tema, mostrada antes do texto. */
+  readonly summary: string;
+  readonly paragraphs: readonly string[];
 }
