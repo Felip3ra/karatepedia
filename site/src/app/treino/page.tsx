@@ -12,6 +12,7 @@ const tools = [
   { href: "/diario", kanji: "記", title: "Diário de treino", text: "Anote cada treino e descubra quais katas você anda esquecendo." },
   { href: "/flashcards", kanji: "札", title: "Flashcards", text: "Terminologia, técnicas, katas e contagem com repetição espaçada." },
   { href: "/quiz", kanji: "問", title: "Quiz", text: "Perguntas de múltipla escolha para testar o que você já sabe." },
+  { href: "/pergunte", kanji: "質", title: "Pergunte ao Karatepedia", text: "Tire dúvidas com um assistente que responde só com o conteúdo do site." },
 ] as const;
 
 export default function TrainingPage() {

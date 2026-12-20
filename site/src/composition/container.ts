@@ -1,5 +1,6 @@
 import "server-only";
 import { CitationResolver } from "@/application/citations";
+import { AskSite, GetChatDocuments } from "@/application/use-cases/chat";
 import { GetGlossary } from "@/application/use-cases/glossary";
 import {
   GetHistory,
@@ -18,6 +19,7 @@ import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/trainin
 import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { HistoryEvent, Master, Precept } from "@/domain/heritage/heritage";
 import type { GradingRank, KihonDrill, KumiteForm, KumiteRequirement } from "@/domain/training/training";
+import { chatOptionsFromEnv, OpenAiCompatibleChatModel } from "@/infrastructure/chat/openai-compatible-chat-model";
 import { getDatabase } from "@/infrastructure/db/client";
 import * as tables from "@/infrastructure/db/schema";
 import {
@@ -49,6 +51,7 @@ const kumiteRequirements = new DrizzleListRepository<KumiteRequirement>(getDatab
 const rules = new DrizzleListRepository<CompetitionRule>(getDatabase, tables.competitionRules);
 const comparisons = new DrizzleListRepository<RuleComparison>(getDatabase, tables.ruleComparisons);
 const citations = new CitationResolver(sources);
+const chatModel = new OpenAiCompatibleChatModel(chatOptionsFromEnv(process.env));
 
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
@@ -72,4 +75,18 @@ export const useCases = {
   listSources: new ListSources(sources),
   getStudyCards: new GetStudyCards(glossary, techniques, katas, styles),
   getRoulettePool: new GetRoulettePool(katas, styles),
+  getChatDocuments: new GetChatDocuments({
+    katas,
+    techniques,
+    styles,
+    masters,
+    glossary,
+    kihon,
+    kumiteForms,
+    kumiteRequirements,
+    history,
+    rules,
+    precepts,
+  }),
+  askSite: new AskSite(chatModel),
 } as const;

@@ -1,0 +1,155 @@
+import {
+  fallback,
+  instructions,
+  MAX_HISTORY_TURNS,
+  NOTHING_FOUND,
+  retrieve,
+  type ChatDocument,
+  type ChatDocumentKind,
+  type ChatTurn,
+} from "@/domain/chat/site-chat";
+import type { ChatModel } from "../ports/chat-model";
+import type {
+  CompetitionRuleRepository,
+  GlossaryRepository,
+  HistoryRepository,
+  KataRepository,
+  KihonRepository,
+  KumiteFormRepository,
+  KumiteRequirementRepository,
+  MasterRepository,
+  PreceptRepository,
+  StyleRepository,
+  TechniqueRepository,
+} from "../ports/repositories";
+import { glossaryTermUrl } from "@/domain/glossary/glossary-term";
+
+/** Trecho do site usado na resposta; o número é o que aparece entre colchetes no texto. */
+export interface ChatSource {
+  readonly number: number;
+  readonly title: string;
+  readonly url: string;
+  readonly kind: ChatDocumentKind;
+}
+
+export interface ChatAnswer {
+  readonly text: string;
+  readonly sources: readonly ChatSource[];
+  /** false quando não há modelo configurado ou ele falhou: o texto é só a lista de trechos. */
+  readonly fromModel: boolean;
+}
+
+const join = (...parts: (string | null | undefined)[]) => parts.filter((p) => p?.trim()).join(" · ") || null;
+
+/** Todo o conteúdo publicado, em trechos que o chat pode citar. */
+export class GetChatDocuments {
+  constructor(
+    private readonly repos: {
+      readonly katas: KataRepository;
+      readonly techniques: TechniqueRepository;
+      readonly styles: StyleRepository;
+      readonly masters: MasterRepository;
+      readonly glossary: GlossaryRepository;
+      readonly kihon: KihonRepository;
+      readonly kumiteForms: KumiteFormRepository;
+      readonly kumiteRequirements: KumiteRequirementRepository;
+      readonly history: HistoryRepository;
+      readonly rules: CompetitionRuleRepository;
+      readonly precepts: PreceptRepository;
+    },
+  ) {}
+
+  async execute(): Promise<readonly ChatDocument[]> {
+    const r = this.repos;
+    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, precepts] = await Promise.all([
+      r.katas.list(),
+      r.techniques.list(),
+      r.styles.list(),
+      r.masters.list(),
+      r.glossary.list(),
+      r.kihon.list(),
+      r.kumiteForms.list(),
+      r.kumiteRequirements.list(),
+      r.history.list(),
+      r.rules.list(),
+      r.precepts.list(),
+    ]);
+    const styleName = new Map(styles.map((s) => [s.id, s.name.romaji]));
+    const doc = (kind: ChatDocumentKind, title: string, subtitle: string | null, url: string, text: string): ChatDocument => ({
+      kind,
+      title,
+      subtitle,
+      url,
+      text: text.replace(/\s+/g, " ").trim(),
+    });
+
+    return [
+      ...katas.map((k) =>
+        doc("kata", k.name.romaji, join(k.name.kanji, k.name.translation, styleName.get(k.styleId)), `/katas/${k.slug}`, k.movementCount > 0 ? `${k.description} ${k.movementCount} movimentos.` : k.description),
+      ),
+      ...techniques.map((t) =>
+        doc(
+          "technique",
+          t.name.romaji,
+          join(t.name.kanji, t.name.translation),
+          `/tecnicas/${t.slug}`,
+          `${t.summary} ${t.contactSurface ? `Acerta com: ${t.contactSurface}.` : ""} ${t.executionSteps.join(" ")} Erros comuns: ${t.commonErrors.join(" ")} ${t.styleNote ?? ""}`,
+        ),
+      ),
+      ...styles.map((s) =>
+        doc("style", s.name.romaji, join(s.name.kanji, s.name.translation), `/estilos/${s.slug}`, `Fundador: ${s.founder}. ${s.origin ?? ""} ${s.description} ${s.traits.join(" ")} ${s.kataNote ?? ""}`),
+      ),
+      ...masters.map((m) =>
+        doc(
+          "master",
+          m.name.romaji,
+          join(m.name.kanji, m.role),
+          `/mestres/${m.slug}`,
+          `${m.birthYear ?? "?"}–${m.deathYear ?? "?"}, ${m.birthplace ?? ""}. ${m.summary} ${m.highlights.join(" ")} ${m.dateNote ?? ""}`,
+        ),
+      ),
+      ...terms.map((g) => doc("glossary", g.term.romaji, join(g.term.kanji, g.term.translation), glossaryTermUrl(g), g.definition)),
+      ...kihon.map((d) => doc("kihon", d.title, d.level, `/kihon#${d.slug}`, d.description)),
+      ...forms.map((f) => {
+        const exams = requirements.filter((q) => q.formSlug === f.slug).map((q) => `No exame de ${q.level} (JKA): ${q.attacks.join(", ")}.`);
+        return doc("kumite", f.name.romaji, join(f.name.kanji, f.name.translation), `/kumite#${f.slug}`, `${exams.join(" ")} ${f.summary} ${f.points.join(" ")}`);
+      }),
+      ...history.map((e) => doc("history", e.title, e.dateLabel ?? String(e.year), `/historia#evento-${e.id}`, `${e.year}. ${e.description}`)),
+      ...rules.map((q) => doc("competition", q.title, q.book === "wkf" ? "Regras WKF" : "Regras JKA", `/regras#${q.slug}`, `${q.summary} ${q.points.join(" ")}`)),
+      ...precepts.map((p) =>
+        doc("philosophy", p.translation, p.japanese, `/filosofia#${p.set === "dojoKun" ? "dojo-kun" : "niju-kun"}`, `${p.romaji}. ${p.explanation}`),
+      ),
+    ];
+  }
+}
+
+export interface AskSiteInput {
+  readonly question: string;
+  readonly history: readonly ChatTurn[];
+  readonly documents: readonly ChatDocument[];
+  readonly signal?: AbortSignal;
+}
+
+/**
+ * Responde uma pergunta só com o conteúdo do site: acha os trechos, pede ao modelo uma resposta que cite cada um
+ * e, sem modelo (ou se ele falhar), devolve os próprios trechos.
+ */
+export class AskSite {
+  constructor(private readonly model: ChatModel) {}
+
+  async execute({ question, history, documents, signal }: AskSiteInput): Promise<ChatAnswer> {
+    const previous = history.findLast((t) => t.role === "user")?.text;
+    const excerpts = retrieve(documents, question, previous);
+    if (excerpts.length === 0) return { text: NOTHING_FOUND, sources: [], fromModel: false };
+
+    const sources = excerpts.map((d, i) => ({ number: i + 1, title: d.title, url: d.url, kind: d.kind }));
+
+    if (this.model.isConfigured) {
+      const conversation = [...history.slice(-MAX_HISTORY_TURNS), { role: "user" as const, text: question }];
+      const text = await this.model.complete(instructions(excerpts), conversation, signal);
+      if (text?.trim()) return { text: text.trim(), sources, fromModel: true };
+    }
+
+    return { text: fallback(excerpts), sources, fromModel: false };
+  }
+}
