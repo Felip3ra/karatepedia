@@ -21,8 +21,8 @@ export function ExploreMenu({ groups }: { groups: readonly { title: string; item
       <DropdownMenuTrigger className="hidden items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-expanded:text-foreground lg:inline-flex">
         Explorar <ChevronDownIcon className="size-4" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-[34rem] p-2">
-        <div className="grid grid-cols-3 gap-2">
+      <DropdownMenuContent align="start" className="w-[44rem] max-w-[calc(100vw-2rem)] p-2">
+        <div className="grid grid-cols-4 gap-2">
           {groups.map((group) => (
               <DropdownMenuGroup key={group.title}>
                 <DropdownMenuLabel className="eyebrow px-2 pb-1 pt-1.5">{group.title}</DropdownMenuLabel>

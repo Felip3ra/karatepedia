@@ -70,4 +70,17 @@ describe("integridade do conteúdo", () => {
       expect(link.includes("?"), `${term.slug} → ${link}`).toBe(false);
     }
   });
+
+  it("as âncoras dos links do glossário existem na página de destino", () => {
+    const anchors: Record<string, Set<string>> = {
+      "/regras": new Set(content.rules.map((r) => r.slug)),
+      "/armas-naturais": new Set(content.glossary.filter((t) => t.category === "handWeapons" || t.category === "footWeapons").map((t) => t.slug)),
+      "/kyusho": new Set(content.glossary.filter((t) => t.category === "vitalPoints").map((t) => t.slug)),
+      "/tecnicas": new Set(["dachi", "kamae", "tsuki", "uchi", "uke", "geri"]),
+    };
+    for (const term of content.glossary) {
+      const [page, anchor] = (term.seeAlso ?? "").split("#");
+      if (anchor && anchors[page]) expect(anchors[page].has(anchor), `${term.slug} → ${term.seeAlso}`).toBe(true);
+    }
+  });
 });

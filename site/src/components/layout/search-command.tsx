@@ -1,6 +1,6 @@
 "use client";
 
-import { BookTextIcon, HandIcon, ScrollTextIcon, SearchIcon } from "lucide-react";
+import { BookTextIcon, GitBranchIcon, HandIcon, ScrollTextIcon, SearchIcon, UserIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import type { SearchEntry, SearchKind } from "@/application/use-cases/search";
@@ -12,6 +12,8 @@ import { Kbd } from "@/components/ui/kbd";
 const groups: readonly { kind: SearchKind; heading: string; icon: typeof SearchIcon }[] = [
   { kind: "kata", heading: "Katas", icon: ScrollTextIcon },
   { kind: "technique", heading: "Técnicas", icon: HandIcon },
+  { kind: "style", heading: "Estilos", icon: GitBranchIcon },
+  { kind: "master", heading: "Mestres", icon: UserIcon },
   { kind: "glossary", heading: "Glossário", icon: BookTextIcon },
 ];
 
@@ -70,7 +72,7 @@ export function SearchCommand() {
         <span className="hidden sm:inline">Buscar…</span>
         <Kbd className="ml-auto hidden sm:inline-flex">Ctrl K</Kbd>
       </Button>
-      <CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-xl" title="Buscar no Karatepedia" description="Katas, técnicas e termos do glossário">
+      <CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-xl" title="Buscar no Karatepedia" description="Katas, técnicas, estilos, mestres e termos do glossário">
         <CommandSearch entries={entries} onSelect={navigate} />
       </CommandDialog>
     </>
@@ -80,7 +82,7 @@ export function SearchCommand() {
 function CommandSearch({ entries, onSelect }: { entries: readonly SearchEntry[] | null; onSelect: (url: string) => void }) {
   return (
     <Command filter={matches}>
-      <CommandInput placeholder="Kata, técnica ou termo em japonês…" />
+      <CommandInput placeholder="Kata, técnica, mestre ou termo em japonês…" />
       <CommandList className="max-h-[60vh]">
         <CommandEmpty>{entries ? "Nada encontrado." : "Carregando…"}</CommandEmpty>
         {entries &&

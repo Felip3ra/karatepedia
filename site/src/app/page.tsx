@@ -1,5 +1,6 @@
 import { ArrowRightIcon, BookMarkedIcon, ShieldCheckIcon, VideoIcon } from "lucide-react";
 import Link from "next/link";
+import { footerNav } from "@/lib/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { getGlossary, getKataCatalog, getTechniqueCatalog } from "@/lib/content";
 import { kataGroupLabel, techniqueCategoryLabel } from "@/lib/labels";
@@ -18,6 +19,9 @@ const principles = [
 
 export default async function HomePage() {
   const [catalog, techniques, glossary] = await Promise.all([getKataCatalog(), getTechniqueCatalog(), getGlossary()]);
+  const explore = footerNav
+    .flatMap((g) => g.items)
+    .filter((i) => !i.soon && !["/katas", "/tecnicas", "/glossario"].includes(i.href));
   const commands = glossary.categories.find((c) => c.category === "commands")?.terms.slice(0, 8) ?? [];
   const heian = catalog.groups.find((g) => g.group === "heian")?.katas ?? [];
   const kataCount = catalog.groups.reduce((n, g) => n + g.katas.length, 0);
@@ -167,6 +171,23 @@ export default async function HomePage() {
           </ul>
         </section>
       )}
+
+      <section className="container-page mt-24">
+        <p className="eyebrow">道 · O caminho completo</p>
+        <h2 className="section-title mt-2">Mais para explorar</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {explore.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="glass lift group flex h-full items-center gap-3 rounded-2xl p-4">
+                <span className="kanji flex size-11 shrink-0 items-center justify-center rounded-xl bg-shu-500/10 text-xl text-shu-600 transition-colors group-hover:bg-shu-500 group-hover:text-white dark:text-shu-400" lang="ja">
+                  {item.kanji}
+                </span>
+                <span className="font-medium leading-tight">{item.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="container-page mt-24">
         <div className="grid gap-8 rounded-3xl bg-sumi-900 p-8 text-washi-100 sm:p-12 md:grid-cols-3 dark:bg-sumi-900/60 dark:ring-1 dark:ring-sumi-800">

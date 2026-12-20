@@ -46,3 +46,94 @@ export async function getSearchIndex() {
   cacheTag("content");
   return useCases.getSearchIndex.execute();
 }
+
+export async function getStyleCatalog() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.listStyles.execute();
+}
+
+export async function getStyle(slug: string) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getStyleDetails.execute(slug);
+}
+
+export async function getMasterCatalog() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.listMasters.execute();
+}
+
+export async function getMaster(slug: string) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getMasterDetails.execute(slug);
+}
+
+export async function getHistory() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getHistory.execute();
+}
+
+export async function getPhilosophy() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getPhilosophy.execute();
+}
+
+export async function getGrading() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getGrading.execute();
+}
+
+export async function getKihon() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getKihon.execute();
+}
+
+export async function getKumite() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getKumite.execute();
+}
+
+export async function getCompetitionRules() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getCompetitionRules.execute();
+}
+
+export async function getBodyWeapons() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getBodyWeapons.execute();
+}
+
+export async function getVitalPoints() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getVitalPoints.execute();
+}
+
+export async function getSources() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.listSources.execute();
+}

@@ -1,8 +1,13 @@
+import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
+import type { BodyRegion } from "@/domain/glossary/body";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
+import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/heritage";
 import type { BodySide, KataGroup, TargetLevel } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { SourceKind, SourceReliability } from "@/domain/sources/source";
+import type { StyleLineage } from "@/domain/styles/style";
 import type { TechniqueCategory } from "@/domain/techniques/technique";
+import type { KihonMovement } from "@/domain/training/training";
 
 /** Textos em português para os valores do domínio. */
 export const kataGroupLabel: Record<KataGroup, { name: string; kanji: string; description: string }> = {
@@ -59,4 +64,87 @@ export const reliabilityLabel: Record<SourceReliability, string> = {
   technicalReference: "Referência técnica reconhecida.",
   historical: "Pesquisa histórica.",
   complementary: "Fonte complementar.",
+};
+
+type Described = { name: string; kanji: string; description: string };
+
+export const masterEraLabel: Record<MasterEra, Described> = {
+  okinawa: {
+    name: "Os mestres de Okinawa",
+    kanji: "沖縄",
+    description: "Século XIX. A linha de Shuri, de onde vêm as katas e os princípios que Funakoshi levou ao Japão.",
+  },
+  foundation: {
+    name: "A fundação do Shotokan",
+    kanji: "創始",
+    description: "Funakoshi leva o karatê a Tóquio e, com o filho Yoshitaka, dá ao Shotokan a forma que conhecemos.",
+  },
+  jkaFounders: {
+    name: "Os fundadores da JKA",
+    kanji: "協会",
+    description: "Alunos de Funakoshi que organizaram o ensino depois da guerra, cada um à sua maneira.",
+  },
+  international: {
+    name: "A expansão pelo mundo",
+    kanji: "世界",
+    description: "Instrutores formados no Japão que levaram o Shotokan às Américas, à Europa e à Ásia.",
+  },
+  styleFounders: {
+    name: "Fundadores de outros estilos",
+    kanji: "流祖",
+    description: "Os mestres que deram origem aos outros grandes estilos de karatê.",
+  },
+};
+
+export const historyEraLabel: Record<HistoryEra, { name: string; kanji: string }> = {
+  okinawa: { name: "Okinawa", kanji: "沖縄" },
+  japan: { name: "Japão", kanji: "日本" },
+  modern: { name: "JKA e o mundo", kanji: "世界" },
+};
+
+export const preceptSetLabel: Record<PreceptSet, { name: string; kanji: string; description: string }> = {
+  dojoKun: {
+    name: "Dōjō Kun",
+    kanji: "道場訓",
+    description: "Os cinco preceitos recitados ao fim do treino, em pé ou em seiza, puxados pelo aluno mais graduado.",
+  },
+  nijuKun: {
+    name: "Shōtō Nijū Kun",
+    kanji: "松濤二十訓",
+    description: "Os vinte princípios deixados por Gichin Funakoshi, que ligam a técnica ao modo de viver.",
+  },
+};
+
+export const lineageLabel: Record<StyleLineage, string> = {
+  shuriTe: "Shuri-te",
+  nahaTe: "Naha-te",
+  both: "Shuri-te e Naha-te",
+  chinese: "Kenpō do sul da China",
+};
+
+export const ruleBookLabel: Record<RuleBook, { name: string; description: string }> = {
+  wkf: { name: "WKF", description: "World Karate Federation: o regulamento olímpico, por pontos." },
+  jka: { name: "JKA", description: "Japan Karate Association: shobu ippon, o combate decidido por um golpe." },
+};
+
+export const ruleTopicLabel: Record<RuleTopic, { name: string; kanji: string }> = {
+  general: { name: "Área, tempo e arbitragem", kanji: "審" },
+  kumite: { name: "Kumite", kanji: "組" },
+  kata: { name: "Kata", kanji: "型" },
+  penalties: { name: "Faltas e penalidades", kanji: "反" },
+};
+
+export const bodyRegionLabel: Record<BodyRegion, { name: string; anchor: string }> = {
+  headAndNeck: { name: "Cabeça e pescoço", anchor: "cabeca" },
+  trunk: { name: "Tronco", anchor: "tronco" },
+  arms: { name: "Braços e mãos", anchor: "bracos" },
+  legs: { name: "Pernas e pés", anchor: "pernas" },
+  back: { name: "Costas", anchor: "costas" },
+  other: { name: "Outros", anchor: "outros" },
+};
+
+export const kihonMovementLabel: Record<KihonMovement, { name: string; arrow: string }> = {
+  stationary: { name: "No lugar", arrow: "•" },
+  advancing: { name: "Avançando", arrow: "→" },
+  retreating: { name: "Recuando", arrow: "←" },
 };

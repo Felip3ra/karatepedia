@@ -1,11 +1,14 @@
-import { integer, jsonb, pgTable, text } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgTable, text } from "drizzle-orm/pg-core";
+import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
+import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/heritage";
 import type { KataGroup, KataMovement } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { Citation, JapaneseTerm, Picture, Video } from "@/domain/shared/values";
 import type { SourceKind, SourceReliability } from "@/domain/sources/source";
 import type { StyleLineage } from "@/domain/styles/style";
 import type { TechniqueCategory } from "@/domain/techniques/technique";
+import type { KihonStep } from "@/domain/training/training";
 
 /**
  * Cada tabela guarda um agregado. Objetos de valor (termo japonês, imagem, vídeo, citações)
@@ -80,4 +83,102 @@ export const glossaryTerms = pgTable("glossary_terms", {
   order: integer("order").notNull(),
   definition: text("definition").notNull(),
   seeAlso: text("see_also"),
+});
+
+export const masters = pgTable("masters", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  name: jsonb("name").$type<JapaneseTerm>().notNull(),
+  era: text("era").$type<MasterEra>().notNull(),
+  order: integer("order").notNull(),
+  birthYear: integer("birth_year"),
+  deathYear: integer("death_year"),
+  birthplace: text("birthplace"),
+  role: text("role").notNull(),
+  summary: text("summary").notNull(),
+  dateNote: text("date_note"),
+  highlights: jsonb("highlights").$type<string[]>().notNull().default([]),
+  teachers: jsonb("teachers").$type<string[]>().notNull().default([]),
+});
+
+export const historyEvents = pgTable("history_events", {
+  ...cited,
+  year: integer("year").notNull(),
+  dateLabel: text("date_label"),
+  era: text("era").$type<HistoryEra>().notNull(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  masterSlug: text("master_slug"),
+  styleSlug: text("style_slug"),
+  note: text("note"),
+});
+
+export const precepts = pgTable("precepts", {
+  ...cited,
+  set: text("set").$type<PreceptSet>().notNull(),
+  number: integer("number").notNull(),
+  japanese: text("japanese").notNull(),
+  romaji: text("romaji").notNull(),
+  translation: text("translation").notNull(),
+  explanation: text("explanation").notNull(),
+});
+
+export const gradingRanks = pgTable("grading_ranks", {
+  ...cited,
+  organization: text("organization").notNull(),
+  order: integer("order").notNull(),
+  rank: text("rank").notNull(),
+  isDan: boolean("is_dan").notNull(),
+  katas: jsonb("katas").$type<string[]>().notNull().default([]),
+  kumite: text("kumite"),
+  notes: text("notes"),
+});
+
+export const kihonDrills = pgTable("kihon_drills", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  level: text("level").notNull(),
+  order: integer("order").notNull(),
+  steps: jsonb("steps").$type<KihonStep[]>().notNull().default([]),
+});
+
+export const kumiteForms = pgTable("kumite_forms", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  name: jsonb("name").$type<JapaneseTerm>().notNull(),
+  order: integer("order").notNull(),
+  summary: text("summary").notNull(),
+  points: jsonb("points").$type<string[]>().notNull().default([]),
+  note: text("note"),
+});
+
+export const kumiteRequirements = pgTable("kumite_requirements", {
+  ...cited,
+  order: integer("order").notNull(),
+  level: text("level").notNull(),
+  formSlug: text("form_slug").notNull(),
+  attacks: jsonb("attacks").$type<string[]>().notNull().default([]),
+  note: text("note"),
+});
+
+export const competitionRules = pgTable("competition_rules", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  book: text("book").$type<RuleBook>().notNull(),
+  topic: text("topic").$type<RuleTopic>().notNull(),
+  order: integer("order").notNull(),
+  title: text("title").notNull(),
+  summary: text("summary").notNull(),
+  points: jsonb("points").$type<string[]>().notNull().default([]),
+  note: text("note"),
+});
+
+export const ruleComparisons = pgTable("rule_comparisons", {
+  ...cited,
+  order: integer("order").notNull(),
+  aspect: text("aspect").notNull(),
+  wkf: text("wkf").notNull(),
+  jka: text("jka").notNull(),
 });

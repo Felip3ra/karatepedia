@@ -1,35 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { CitationResolver } from "@/application/citations";
-import type {
-  GlossaryRepository,
-  KataRepository,
-  SourceRepository,
-  StyleRepository,
-  TechniqueRepository,
-} from "@/application/ports/repositories";
 import { GetGlossary } from "@/application/use-cases/glossary";
 import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { content } from "./content";
-
-/** Repositórios em memória: os casos de uso não sabem que não há banco. */
-const katas: KataRepository = {
-  list: async () => content.katas,
-  findBySlug: async (slug) => content.katas.find((k) => k.slug === slug) ?? null,
-};
-const techniques: TechniqueRepository = {
-  list: async () => content.techniques,
-  findBySlug: async (slug) => content.techniques.find((t) => t.slug === slug) ?? null,
-};
-const styles: StyleRepository = { list: async () => content.styles };
-const sources: SourceRepository = {
-  list: async () => content.sources,
-  findByIds: async (ids) => content.sources.filter((s) => ids.includes(s.id)),
-};
-const glossary: GlossaryRepository = {
-  list: async (categories) => content.glossary.filter((t) => !categories || categories.includes(t.category)),
-};
-const citations = new CitationResolver(sources);
+import { citations, glossary, katas, styles, techniques } from "./fakes";
 
 describe("casos de uso", () => {
   it("lista as katas do Shotokan começando pelas Heian, em ordem", async () => {

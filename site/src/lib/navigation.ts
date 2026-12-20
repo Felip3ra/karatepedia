@@ -11,31 +11,40 @@ export const mainNav: readonly NavItem[] = [
   { href: "/katas", label: "Katas", kanji: "型" },
   { href: "/tecnicas", label: "Técnicas", kanji: "技" },
   { href: "/glossario", label: "Glossário", kanji: "語" },
-  { href: "/estilos", label: "Estilos", kanji: "流", soon: true },
-  { href: "/mestres", label: "Mestres", kanji: "師", soon: true },
-  { href: "/historia", label: "História", kanji: "史", soon: true },
+  { href: "/estilos", label: "Estilos", kanji: "流" },
+  { href: "/mestres", label: "Mestres", kanji: "師" },
+  { href: "/historia", label: "História", kanji: "史" },
 ];
 
-/** Rodapé: o restante, agrupado. */
+/** Rodapé e menu "Explorar": o site inteiro, agrupado. */
 export const footerNav: readonly { readonly title: string; readonly items: readonly NavItem[] }[] = [
   {
     title: "Aprender",
     items: [
       { href: "/katas", label: "Katas", kanji: "型" },
       { href: "/tecnicas", label: "Técnicas", kanji: "技" },
-      { href: "/kihon", label: "Kihon", kanji: "基", soon: true },
-      { href: "/kumite", label: "Kumite", kanji: "組", soon: true },
-      { href: "/graduacao", label: "Graduação", kanji: "級", soon: true },
+      { href: "/kihon", label: "Kihon", kanji: "基" },
+      { href: "/kumite", label: "Kumite", kanji: "組" },
+      { href: "/graduacao", label: "Graduação", kanji: "級" },
+    ],
+  },
+  {
+    title: "Conhecer",
+    items: [
+      { href: "/estilos", label: "Estilos", kanji: "流" },
+      { href: "/mestres", label: "Mestres", kanji: "師" },
+      { href: "/historia", label: "História", kanji: "史" },
+      { href: "/filosofia", label: "Filosofia", kanji: "道" },
     ],
   },
   {
     title: "Consultar",
     items: [
       { href: "/glossario", label: "Glossário", kanji: "語" },
-      { href: "/regras", label: "Regras de competição", kanji: "試", soon: true },
-      { href: "/armas-naturais", label: "Armas naturais", kanji: "拳", soon: true },
-      { href: "/kyusho", label: "Kyūsho", kanji: "急", soon: true },
-      { href: "/fontes", label: "Fontes", kanji: "典", soon: true },
+      { href: "/regras", label: "Regras de competição", kanji: "試" },
+      { href: "/armas-naturais", label: "Armas naturais", kanji: "拳" },
+      { href: "/kyusho", label: "Kyūsho", kanji: "急" },
+      { href: "/fontes", label: "Fontes", kanji: "典" },
     ],
   },
   {

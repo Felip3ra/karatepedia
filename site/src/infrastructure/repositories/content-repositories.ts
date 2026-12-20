@@ -1,7 +1,9 @@
 import { asc, eq, inArray } from "drizzle-orm";
+import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type {
   GlossaryRepository,
   KataRepository,
+  ListRepository,
   SourceRepository,
   StyleRepository,
   TechniqueRepository,
@@ -59,6 +61,11 @@ export class DrizzleStyleRepository implements StyleRepository {
   async list(): Promise<readonly Style[]> {
     return (await this.db()).select().from(styles).orderBy(asc(styles.order));
   }
+
+  async findBySlug(slug: string): Promise<Style | null> {
+    const [row] = await (await this.db()).select().from(styles).where(eq(styles.slug, slug)).limit(1);
+    return row ?? null;
+  }
 }
 
 export class DrizzleSourceRepository implements SourceRepository {
@@ -71,5 +78,36 @@ export class DrizzleSourceRepository implements SourceRepository {
   async findByIds(ids: readonly string[]): Promise<readonly Source[]> {
     if (ids.length === 0) return [];
     return (await this.db()).select().from(sources).where(inArray(sources.id, [...ids]));
+  }
+}
+
+/**
+ * Repositório genérico para as tabelas cujo conteúdo é lido inteiro.
+ * O tipo de domínio T é o próprio formato da linha (ver schema.ts), por isso a conversão é direta.
+ */
+export class DrizzleListRepository<T> implements ListRepository<T> {
+  constructor(
+    protected readonly db: Connect,
+    protected readonly table: PgTable,
+  ) {}
+
+  async list(): Promise<readonly T[]> {
+    return (await (await this.db()).select().from(this.table)) as T[];
+  }
+}
+
+/** Repositório genérico com busca pelo slug, para as tabelas que têm página por item. */
+export class DrizzleSlugRepository<T> extends DrizzleListRepository<T> {
+  constructor(
+    db: Connect,
+    table: PgTable & { slug: PgColumn },
+  ) {
+    super(db, table);
+  }
+
+  async findBySlug(slug: string): Promise<T | null> {
+    const table = this.table as PgTable & { slug: PgColumn };
+    const [row] = await (await this.db()).select().from(table).where(eq(table.slug, slug)).limit(1);
+    return (row as T | undefined) ?? null;
   }
 }
