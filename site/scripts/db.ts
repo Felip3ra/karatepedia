@@ -15,7 +15,8 @@ import * as schema from "../src/infrastructure/db/schema";
 import { seedContent } from "../src/infrastructure/db/seed";
 
 async function main() {
-  const url = process.env.DATABASE_URL;
+  // Migrações pedem conexão direta; a integração Neon da Vercel a oferece em DATABASE_URL_UNPOOLED.
+  const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
   if (!url) {
     if (process.argv.includes("--if-configured")) {
       console.log("Sem DATABASE_URL: pulando a preparação do banco.");
