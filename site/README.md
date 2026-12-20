@@ -30,6 +30,16 @@ DATABASE_URL=postgres://... npm run db:setup
 
 O seed só insere o que falta, sem sobrescrever o que foi editado no banco.
 
+## Publicar na Vercel
+
+1. Na Vercel, importe o repositório e defina **Root Directory = `site`**. O framework (Next.js) é detectado sozinho.
+2. Em **Storage**, crie um banco **Neon** (Postgres) e ligue ao projeto: a Vercel cria a variável `DATABASE_URL`.
+3. Em **Environment Variables**, acrescente `ADMIN_EMAILS` e, se quiser o chat, `CHAT_BASE_URL`, `CHAT_MODEL` e `CHAT_API_KEY`.
+4. Faça o deploy. O build roda `npm run vercel-build`, que aplica as migrações, carrega o conteúdo de `data/content` e só então gera as páginas.
+
+O seed só insere registros novos (pelo id): mudanças em registros que já estão no banco não são reaplicadas. Por isso, publique o conteúdo
+que já está pronto antes do primeiro deploy; depois, as correções de conteúdo passam pelo editor do site.
+
 ## Chat "Pergunte ao Karatepedia"
 
 O chat acha os trechos do site ligados à pergunta e pede a um modelo de linguagem uma resposta que use só esses trechos, citando cada um como [1], [2]…
