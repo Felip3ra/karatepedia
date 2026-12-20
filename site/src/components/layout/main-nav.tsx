@@ -9,9 +9,13 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Marca a seção atual. Fica atrás de um Suspense: em rotas dinâmicas o caminho só existe na requisição. */
 export function MainNav({ items }: { items: readonly NavItem[] }) {
-  const pathname = usePathname();
+  return <MainNavLinks items={items} pathname={usePathname()} />;
+}
 
+/** Os mesmos links sem item ativo: o fallback estático do cabeçalho. */
+export function MainNavLinks({ items, pathname }: { items: readonly NavItem[]; pathname: string }) {
   return (
     <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
       {items

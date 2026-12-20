@@ -1,3 +1,6 @@
+import type { Role } from "@/domain/accounts/account";
+import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
+import type { PendingCheckKind } from "@/domain/editorial/pending-checks";
 import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { BodyRegion } from "@/domain/glossary/body";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
@@ -176,4 +179,47 @@ export const trainingFocusLabel: Record<TrainingFocus, string> = {
   kumite: "Kumite",
   physical: "Preparo físico",
   other: "Outro",
+};
+
+export const roleLabel: Record<Role, string> = {
+  admin: "Administrador",
+  reviewer: "Revisor",
+  editor: "Editor",
+};
+
+export const roleDescription: Record<Role, string> = {
+  admin: "Gerencia usuários e papéis.",
+  reviewer: "Faixa preta que aprova ou devolve conteúdo.",
+  editor: "Escreve conteúdo e envia para revisão.",
+};
+
+export const contentTypeLabel: Record<ContentType, string> = {
+  kata: "Kata",
+  technique: "Técnica",
+  kihon: "Kihon",
+  master: "Mestre",
+  style: "Estilo",
+  history: "História",
+  precept: "Preceito",
+  grading: "Graduação",
+  glossary: "Glossário",
+  competition: "Regra de competição",
+  comparison: "Comparação WKF × JKA",
+  kumite: "Kumite",
+  kumiteRequirement: "Exame de kumite",
+};
+
+export const editorialActionLabel: Record<EditorialAction, string> = {
+  submitted: "Enviado para revisão",
+  approved: "Aprovado",
+  changesRequested: "Devolvido para correção",
+  edited: "Editado",
+};
+
+export const pendingCheckKindLabel: Record<PendingCheckKind, string> = {
+  kataCount: "Contagem de movimentos",
+  stepByStep: "Passo a passo",
+  competitionRule: "Regra de competição",
+  kumite: "Kumite",
+  history: "Divergência histórica",
 };

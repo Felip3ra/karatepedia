@@ -60,7 +60,7 @@ export const footerNav: readonly { readonly title: string; readonly items: reado
 ];
 
 const allItems = [...mainNav, ...footerNav.flatMap((g) => g.items)];
-const availableRoots = new Set(["/", ...allItems.filter((i) => !i.soon).map((i) => i.href)]);
+const availableRoots = new Set(["/", "/conta", "/admin", "/organizacoes", "/convite", ...allItems.filter((i) => !i.soon).map((i) => i.href)]);
 
 /**
  * Se um link interno leva a uma página que já existe nesta versão do site.
