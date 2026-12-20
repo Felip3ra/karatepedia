@@ -1739,7 +1739,14 @@
       "romaji": "Koshi / Jōsokutei",
       "translation": "Planta anterior do pé"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Koshi (jōsokutei): a almofada sob os dedos do pé, com os dedos puxados para cima.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-koshi.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Jud-koshi.svg/500px-Jud-koshi.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1764,7 +1771,14 @@
       "romaji": "Sokutō",
       "translation": "Faca do pé"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Sokutō: a borda externa do pé.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-sokuto.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jud-sokuto.svg/500px-Jud-sokuto.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1789,7 +1803,14 @@
       "romaji": "Haisoku",
       "translation": "Peito do pé"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Haisoku: o peito do pé.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-haisoku.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Jud-haisoku.svg/500px-Jud-haisoku.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1814,7 +1835,14 @@
       "romaji": "Kakato",
       "translation": "Calcanhar"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Kakato: o calcanhar.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-kakato.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Jud-kakato.svg/500px-Jud-kakato.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1839,7 +1867,14 @@
       "romaji": "Teisoku / Sokutei",
       "translation": "Sola do pé"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Teisoku: a sola do pé.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-teisoku.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Jud-teisoku.svg/500px-Jud-teisoku.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1864,7 +1899,14 @@
       "romaji": "Tsumasaki",
       "translation": "Ponta dos dedos do pé"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Tsumasaki: a ponta dos dedos do pé.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-tsumasaki.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jud-tsumasaki.svg/500px-Jud-tsumasaki.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1889,7 +1931,14 @@
       "romaji": "Hiza",
       "translation": "Joelho"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Hiza: o joelho.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-hiza.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Jud-hiza.svg/500px-Jud-hiza.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1914,7 +1963,14 @@
       "romaji": "Seiken",
       "translation": "Punho frontal"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Seiken: os nós do indicador e do médio, destacados no punho fechado.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-seiken.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Jud-seiken.svg/500px-Jud-seiken.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1939,7 +1995,14 @@
       "romaji": "Uraken",
       "translation": "Dorso do punho"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Uraken: o dorso dos nós dos dedos.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-uraken.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Jud-uraken.svg/500px-Jud-uraken.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1964,7 +2027,14 @@
       "romaji": "Tettsui",
       "translation": "Martelo de ferro"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Tettsui: a base do punho, do lado do dedo mínimo.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-tetsui.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Jud-tetsui.svg/500px-Jud-tetsui.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -1989,7 +2059,14 @@
       "romaji": "Ippon-ken",
       "translation": "Punho de um nó"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Ippon-ken: o nó do indicador projetado à frente.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-ipponken.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Jud-ipponken.svg/500px-Jud-ipponken.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2014,7 +2091,14 @@
       "romaji": "Nakadaka-ippon-ken",
       "translation": "Punho com o nó do médio saliente"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Nakadaka-ippon-ken: o nó do dedo médio projetado à frente.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-nakadakaken.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Jud-nakadakaken.svg/500px-Jud-nakadakaken.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2039,7 +2123,14 @@
       "romaji": "Hiraken",
       "translation": "Punho plano"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Hiraken: a segunda falange dos dedos, com a mão meio fechada.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-hiraken.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Jud-hiraken.svg/500px-Jud-hiraken.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2064,7 +2155,14 @@
       "romaji": "Shutō",
       "translation": "Mão em faca"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Shutō: a borda da mão aberta, do lado do dedo mínimo.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-shuto.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Jud-shuto.svg/500px-Jud-shuto.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2089,7 +2187,14 @@
       "romaji": "Haitō",
       "translation": "Faca invertida"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Haitō: a borda da mão do lado do polegar.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-haito.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Jud-haito.svg/500px-Jud-haito.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2114,7 +2219,14 @@
       "romaji": "Nukite",
       "translation": "Mão em lança"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Nukite (shihon): a ponta dos quatro dedos estendidos.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-nukite-shihon.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Jud-nukite-shihon.svg/500px-Jud-nukite-shihon.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2139,7 +2251,14 @@
       "romaji": "Teishō",
       "translation": "Base da palma"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Teishō: a base da palma da mão.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-teisho.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Jud-teisho.svg/500px-Jud-teisho.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2164,7 +2283,14 @@
       "romaji": "Haishu",
       "translation": "Dorso da mão"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Haishu: o dorso da mão aberta.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-haishu.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Jud-haishu.svg/500px-Jud-haishu.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2189,7 +2315,14 @@
       "romaji": "Kokō",
       "translation": "Boca de tigre"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Kokō: o arco entre o polegar e o indicador.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-kokoken.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Jud-kokoken.svg/500px-Jud-kokoken.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2214,7 +2347,14 @@
       "romaji": "Kumade",
       "translation": "Mão de urso"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Kumade: a mão em garra, com os dedos dobrados.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-kumade.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Jud-kumade.svg/500px-Jud-kumade.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2264,7 +2404,14 @@
       "romaji": "Keitō",
       "translation": "Cabeça de galo"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Keitō: a base do polegar, área de contato destacada.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-keito.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jud-keito.svg/500px-Jud-keito.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2289,7 +2436,14 @@
       "romaji": "Seiryūtō",
       "translation": "Espada do dragão"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Seiryūtō: a base da borda da mão, perto do pulso.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-seiryuto.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Jud-seiryuto.svg/500px-Jud-seiryuto.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2339,7 +2493,14 @@
       "romaji": "Empi / Hiji",
       "translation": "Cotovelo"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Empi (hiji): a ponta do cotovelo.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-hiji.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jud-hiji.svg/500px-Jud-hiji.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",
@@ -2364,7 +2525,14 @@
       "romaji": "Ude",
       "translation": "Antebraço"
     },
-    "picture": null,
+    "picture": {
+      "author": "Judcosta",
+      "caption": "Ude: o antebraço, a superfície das defesas básicas.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-wan.svg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Jud-wan.svg/500px-Jud-wan.svg.png"
+    },
     "citations": [
       {
         "sourceId": "89b74f08-803e-3cb4-2ffc-9846523df051",

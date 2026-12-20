@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DetailSkeleton } from "@/components/content/detail-skeleton";
 import { CitationList } from "@/components/content/citation-list";
+import { CreditedPicture } from "@/components/content/credited-picture";
 import { PageHero } from "@/components/content/page-hero";
 import { OnThisPage } from "@/components/content/on-this-page";
 import { ReviewBadge } from "@/components/content/review-badge";
@@ -83,6 +84,8 @@ async function TechniqueDetailsView({ params }: { params: Promise<{ slug: string
       <div className="container-page grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-12">
           <p className="text-lg leading-relaxed">{t.summary}</p>
+
+          {t.picture && <CreditedPicture picture={t.picture} alt={t.picture.caption || t.name.romaji} paper className="max-w-md" />}
 
           {t.executionSteps.length > 0 && (
             <section aria-labelledby="execucao">

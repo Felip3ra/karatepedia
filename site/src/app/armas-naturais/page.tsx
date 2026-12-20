@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CitationList } from "@/components/content/citation-list";
+import { CreditedPicture } from "@/components/content/credited-picture";
 import { PageHero } from "@/components/content/page-hero";
 import { Section } from "@/components/content/section";
 import { getBodyWeapons } from "@/lib/content";
@@ -40,6 +41,7 @@ export default async function BodyWeaponsPage() {
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {weapons.map((w) => (
                 <li key={w.slug} id={w.slug} className="glass scroll-mt-24 rounded-2xl p-5 target:ring-2 target:ring-shu-500">
+                  {w.picture && <CreditedPicture picture={w.picture} alt={w.picture.caption || w.term.romaji} paper compact className="mb-4" />}
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-serif text-xl font-semibold">{w.term.romaji}</h3>
                     <span className="kanji text-2xl text-shu-500" lang="ja">
