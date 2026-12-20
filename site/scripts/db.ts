@@ -1,6 +1,9 @@
 /**
  * Prepara o Postgres de verdade (Neon na Vercel, ou um local): aplica as migrações e carrega o conteúdo.
  * Uso: DATABASE_URL=... npm run db:setup
+ *
+ * Com --if-configured (o build da Vercel), só avisa e segue quando DATABASE_URL não existe,
+ * para o build funcionar também sem banco (o site usa então o Postgres em memória).
  */
 import "dotenv/config";
 import path from "node:path";
@@ -13,7 +16,13 @@ import { seedContent } from "../src/infrastructure/db/seed";
 
 async function main() {
   const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("Defina DATABASE_URL com a conexão do Postgres.");
+  if (!url) {
+    if (process.argv.includes("--if-configured")) {
+      console.log("Sem DATABASE_URL: pulando a preparação do banco.");
+      return;
+    }
+    throw new Error("Defina DATABASE_URL com a conexão do Postgres.");
+  }
 
   const client = postgres(url, { max: 1 });
   const db = drizzle(client, { schema });
