@@ -17,6 +17,7 @@ const TABLES = {
   style: t.styles,
   history: t.historyEvents,
   precept: t.precepts,
+  philosophyTopic: t.philosophyTopics,
   grading: t.gradingRanks,
   glossary: t.glossaryTerms,
   competition: t.competitionRules,

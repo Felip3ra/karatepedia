@@ -503,5 +503,175 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "a9635ffa-df13-5112-adf5-cf8ec58ebec0",
+    "set": "itosu",
+    "number": 1,
+    "japanese": "唐手は体育を養成する而己（のみ）ならず、何れの時君親の為めには身命をも不惜（おしまず）、義勇公に奉ずるの旨意（しい）にして、決して一人の敵と戦ふ旨意に非ず。就（つい）ては、万一盗賊又は乱法人に逢ふ時は、成丈（なるた）け打ちはずし（す）べし。盟（ちかっ）て、拳足を以て人を傷ふ可らざるを要旨とすべき事。",
+    "romaji": "Karate wa taiiku o yōsei suru nomi narazu…",
+    "translation": "O karatê não é para brigar.",
+    "explanation": "O karatê fortalece o corpo, mas existe para servir ao país e à família, não para enfrentar um inimigo particular. Diante de um ladrão ou agressor, o praticante deve evitar o confronto e se desviar; a regra é nunca ferir alguém com os punhos ou os pés. É a mesma ideia que Funakoshi resumiria em “no karatê não há primeiro ataque”.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "315ccb8b-b974-546c-8317-336e30e1533e",
+    "set": "itosu",
+    "number": 2,
+    "japanese": "唐手は専一に筋骨を強（く）し、体を鉄石の如く凝（り）堅め、又、手足を鎗鋒（そうほう）に代用する目的とするものなれば、自然と勇武の気象を発揮せしむ。就ては、小学校時代より練習致させ候はば、他日兵士に充るの時、他の諸芸に応用するの便利を得て、前途軍人社会の一助にも可相成と存候。最もウエルリントン侯がナポレオン一世に克（よ）（く）捷（しょう）せし時、曰（く）、今日の戦勝は我国各学校の遊戯場に於て勝てると云々。実に格言とも云ふ可き乎。",
+    "romaji": "Karate wa sen'itsu ni kinkotsu o tsuyoku shi…",
+    "translation": "Um corpo forte como pedra.",
+    "explanation": "O treino endurece músculos e ossos e faz das mãos e dos pés armas, o que desenvolve coragem. Itosu propõe que as crianças comecem na escola primária, porque isso ajudaria os futuros soldados. Ele cita a frase atribuída a Wellington sobre Waterloo, de que a batalha foi ganha nos pátios das escolas. O texto é de 1908, num Japão militarizado, e esse tom é próprio da época.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "00fa4ef8-89a4-5911-a37d-4cb533f53189",
+    "set": "itosu",
+    "number": 3,
+    "japanese": "唐手は急速には熟練致し難く、所謂、牛の歩の寄りうす（遅）くとも、終に千里の外に達すと云ふ格言の如く、毎日一、二時間位、精入り練習致し候はば、三、四年の間には、通常の人と骨格異り、唐手の蘊奥を極める者、多数出来可致と存候事。",
+    "romaji": "Karate wa kyūsoku ni wa jukuren itashigataku…",
+    "translation": "Devagar se vai longe.",
+    "explanation": "O karatê não se domina depressa. Como o boi que anda devagar mas chega a mil léguas, quem treinar com dedicação uma ou duas horas por dia verá, em três ou quatro anos, o corpo mudar e poderá chegar ao fundo da arte.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "421f47ee-2906-52c6-bbae-c55dce81fb71",
+    "set": "itosu",
+    "number": 4,
+    "japanese": "唐手は拳足を要目とするものなれば、常に巻藁にて充分練習し、肩を下げ、肺を開き、強くカを取り、又、足も強く踏み付け丹田に気を沈（め）て、練習すべき。最も度数も片手に一、二百回程も衝くべき事。",
+    "romaji": "Karate wa kensoku o yōmoku to suru mono nareba…",
+    "translation": "Treine no makiwara.",
+    "explanation": "Como o karatê depende das mãos e dos pés, é preciso treinar bastante no makiwara: ombros baixos, peito aberto, pés firmes no chão e a energia concentrada no tanden (o baixo-ventre). Itosu fala em cem a duzentos golpes com cada mão.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "19d3c4a4-d7ec-5dab-9aad-7e81138c655b",
+    "set": "itosu",
+    "number": 5,
+    "japanese": "唐手の立様は、腰を真直に立て、肩を下げ、カを取り、足に力を入り踏立て、丹田に気を沈め、上下引合する様に凝（り）堅も（め）るを要とすべき事。",
+    "romaji": "Karate no tachiyō wa, koshi o massugu ni tate…",
+    "translation": "A postura correta.",
+    "explanation": "Nas bases do karatê, o quadril fica reto, os ombros baixos, as pernas firmes e a energia no tanden, com o corpo “puxado” de cima e de baixo, bem fechado. É a descrição mais antiga da postura que ainda se ensina no kihon.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "dc93e012-ccc5-5820-b7aa-e5ac1cf317bc",
+    "set": "itosu",
+    "number": 6,
+    "japanese": "唐手表芸は数多く練習し、一々手数の旨意を聞き届け、是は如何なる場合に用ふべきかを確定して練習すべし。且、入受はずし、取手の法有之。是又口傳多し。",
+    "romaji": "Karate omotegei wa kazu ōku renshū shi…",
+    "translation": "Entenda cada movimento da kata.",
+    "explanation": "Treine muitas vezes as katas (omotegei) e aprenda o sentido de cada movimento: em que situação ele serve. Itosu lembra que há técnicas de entrada, defesa, esquiva e agarre (torite), muitas delas ensinadas só de boca em boca (kuden). É a origem da ideia de estudar o bunkai.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "bca5cd33-b66b-5b8e-a9d9-7ff557bda3fd",
+    "set": "itosu",
+    "number": 7,
+    "japanese": "唐手表芸は、是れは体を養ふに適当するか、又、用を養ふに適当するかを予て確定して練習すべき事。",
+    "romaji": "Karate omotegei wa, kore wa tai o yashinau ni…",
+    "translation": "Saiba para que serve cada kata.",
+    "explanation": "Antes de treinar uma kata, decida se o objetivo é fortalecer o corpo ou desenvolver a aplicação prática. As duas coisas são legítimas, mas o modo de treinar muda conforme o objetivo.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "b3257c85-c47a-5b9d-a26e-ddfe1b54809f",
+    "set": "itosu",
+    "number": 8,
+    "japanese": "唐手練習の時は戦場に出る気勢にて、目をいからし、肩を下げ、体を堅め、又、受けたり突きたりする時も現実に敵手を受け、又、敵に突当る気勢の見へる様に常々練習すれば、自然と戦場に其妙（そのみょう）、相現（あいあら）はるものになり、克々（よくよく）注意すべき事。",
+    "romaji": "Karate renshū no toki wa senjō ni deru kisei nite…",
+    "translation": "Treine como se fosse real.",
+    "explanation": "No treino, tenha a disposição de quem vai a um combate de verdade: olhar firme, ombros baixos, corpo firme. Ao defender e atacar, imagine um adversário real. Treinando assim todos os dias, a técnica aparece naturalmente quando for preciso.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "01c4797f-f87c-566d-9323-0b442958b0e6",
+    "set": "itosu",
+    "number": 9,
+    "japanese": "唐手の練習は、体力不相応に余りカを取（り）過しければ、上部に気あがりて面をあかみ（め）、又、眼を赤み（め）、身体の害に成るものなれば、克々注意すべき事。",
+    "romaji": "Karate no renshū wa, tairyoku fusōō ni…",
+    "translation": "Não exagere na força.",
+    "explanation": "Usar mais força do que o corpo aguenta faz a energia subir à cabeça: o rosto e os olhos ficam vermelhos, e isso prejudica a saúde. O treino deve respeitar o limite de cada um.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
+  },
+  {
+    "id": "c6c0685c-d4bd-5a40-bf34-de457dbca247",
+    "set": "itosu",
+    "number": 10,
+    "japanese": "唐手熟練の人は、往古より多寿なるもの多し。其原因を尋るに、筋骨を発達せしめ、消化器を助け、血液循環を好くし、多寿なる者多し。就ては、自今以後、唐手は体育の土台として小学校時代より学課に編入り広く練習致させ候はば、追々致熟練一人にて十人勝つ輩も沢山可致出来と存候事。",
+    "romaji": "Karate jukuren no hito wa, ōko yori tajunaru mono ōshi…",
+    "translation": "O karatê faz viver mais.",
+    "explanation": "Desde antigamente, quem domina o karatê costuma viver muito, porque o treino desenvolve músculos e ossos, ajuda a digestão e melhora a circulação. Por isso Itosu pede que o karatê entre no currículo desde a escola primária, como base da educação física. Na conclusão da carta, propõe ensiná-lo na escola normal e na escola secundária, para que os futuros professores o levem a todas as escolas de Okinawa.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "abe5739c-464c-52e6-b131-ea9638c9575a",
+        "locator": "糸洲十訓（唐手心得十ヶ条）"
+      }
+    ]
   }
 ]

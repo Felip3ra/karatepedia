@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { GlossaryTerm } from "@/domain/glossary/glossary-term";
-import type { HistoryEvent, Master, Precept } from "@/domain/heritage/heritage";
+import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { Kata } from "@/domain/katas/kata";
 import type { Source } from "@/domain/sources/source";
 import type { Style } from "@/domain/styles/style";
@@ -23,6 +23,7 @@ export const content = {
   masters: load<Master>("masters"),
   history: load<HistoryEvent>("history"),
   precepts: load<Precept>("precepts"),
+  philosophyTopics: load<PhilosophyTopic>("philosophy-topics"),
   grading: load<GradingRank>("grading"),
   kihon: load<KihonDrill>("kihon"),
   kumiteForms: load<KumiteForm>("kumite-forms"),

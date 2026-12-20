@@ -1,0 +1,353 @@
+[
+  {
+    "id": "bf249074-c6f2-56ba-abc6-f7d5d88f7734",
+    "slug": "do-tode-ao-karate",
+    "kind": "name",
+    "order": 1,
+    "term": {
+      "kanji": "唐手 → 空手",
+      "romaji": "Tōde → Karate",
+      "translation": "Da “mão chinesa” à “mão vazia”"
+    },
+    "summary": "O nome mudou três vezes: tī, tōde e, por fim, karatê escrito com o caractere de “vazio”.",
+    "paragraphs": [
+      "Em Okinawa, a arte nativa de luta era chamada simplesmente de tī (手, “mão”), às vezes Okinawa-te. Com a influência das artes marciais chinesas, passou a ser chamada também de tōde ou tōdī, escrito 唐手: “mão de Tang”, isto é, da China.",
+      "No começo do século XX, quando a arte entrou nas escolas de Okinawa, a leitura japonesa do mesmo nome, karate, se firmou. A escrita continuava 唐手.",
+      "Em 1905, Hanashiro Chōmo escreveu num manuscrito a forma 空手, com 空 (“vazio”), no sentido de lutar sem armas. Em 1929, o clube da Universidade Keio, orientado por Funakoshi, adotou essa grafia ligando-a à ideia budista de vazio e acrescentou 道, “caminho”.",
+      "Em 25 de outubro de 1936, numa reunião de mestres organizada pelo jornal Ryūkyū Shinpō, em Naha, Okinawa decidiu adotar oficialmente 空手. É por isso que 25 de outubro é hoje o Dia do Karatê."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "53be9872-617b-5ef2-b745-c814b2801419",
+        "locator": "seção 名称"
+      },
+      {
+        "sourceId": "cd6040a9-e723-5089-8889-957e2b0ffd05",
+        "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Karate (Etymology)"
+      }
+    ]
+  },
+  {
+    "id": "7bb24055-a39b-58a8-902b-0b1dde29396a",
+    "slug": "sentido-de-karate-do",
+    "kind": "name",
+    "order": 2,
+    "term": {
+      "kanji": "空・手・道",
+      "romaji": "Kara · te · dō",
+      "translation": "Vazio · mão · caminho"
+    },
+    "summary": "Cada caractere de 空手道 carrega uma ideia: lutar sem armas, a técnica do corpo e o treino como caminho de vida.",
+    "paragraphs": [
+      "空 (kara) quer dizer “vazio”. No sentido mais direto, é a mão que não segura arma nenhuma. O clube da Keio ligou o caractere também ao vazio do Sutra do Coração, o ensinamento budista de que nada existe de forma fixa e separada: no treino, isso vira o ideal de esvaziar a mente do ego e dos maus pensamentos.",
+      "手 (te) é “mão”, mas no nome de uma arte marcial quer dizer técnica, o corpo todo como ferramenta. É a mesma palavra do antigo tī de Okinawa.",
+      "道 (dō) é “caminho”. A JKF descreve o karatê como uma arte que passou de técnica (術, jutsu) a caminho (道, dō): o objetivo deixa de ser só vencer e passa a ser formar a pessoa, equilibrando mente, técnica e corpo.",
+      "Funakoshi defendeu a nova grafia nos seus livros, que estão entre as nossas referências. O texto acima é um resumo nosso, não uma tradução deles."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "53be9872-617b-5ef2-b745-c814b2801419",
+        "locator": "seção 名称"
+      },
+      {
+        "sourceId": "00682ad5-818c-58e5-92e4-dc80176e7b1c",
+        "locator": null
+      },
+      {
+        "sourceId": "f1bca067-78a7-0ef1-1498-10fd08e4a68f",
+        "locator": null
+      },
+      {
+        "sourceId": "93a0a511-8c7b-1af6-4d0b-5e98ce12b353",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f073b3b7-b176-51c6-a5f3-c6b0a4bb025a",
+    "slug": "karate-ni-sente-nashi",
+    "kind": "concept",
+    "order": 1,
+    "term": {
+      "kanji": "空手に先手なし",
+      "romaji": "Karate ni sente nashi",
+      "translation": "No karatê não há primeiro ataque"
+    },
+    "summary": "O vigésimo princípio de Funakoshi: o karatê não serve para começar uma briga.",
+    "paragraphs": [
+      "É o último dos vinte princípios (空手二十箇条) de Gichin Funakoshi, e talvez o mais famoso. A JKF o explica como uma proibição de usar a técnica de forma leviana: a força que o treino dá deve servir à paz e à ordem.",
+      "Não é uma regra tática de luta. Ninguém está proibido de se mexer primeiro num combate esportivo. O sentido é moral: quem treina karatê não provoca, não ameaça e não procura o confronto.",
+      "Por isso muitas katas começam com uma defesa: o primeiro gesto da forma é receber, não atacar."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "d7ecf223-f00a-5c7b-af18-41fa9f93ab8d",
+        "locator": "空手に先手なし"
+      },
+      {
+        "sourceId": "343b7be4-5b3a-edfe-e5db-f06b407d7952",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "cfb22d12-0bed-5e6a-82ca-1679890eadc8",
+    "slug": "zanshin",
+    "kind": "concept",
+    "order": 2,
+    "term": {
+      "kanji": "残心",
+      "romaji": "Zanshin",
+      "translation": "A mente que permanece"
+    },
+    "summary": "Continuar atento depois que a técnica termina, sem baixar a guarda.",
+    "paragraphs": [
+      "残 quer dizer “ficar, restar” e 心, “mente, coração”. A JKF define zanshin como a atitude que se mantém depois da ação: a concentração não acaba quando o golpe acerta.",
+      "A ideia vem do bushidō e vale para a vitória e para a derrota. Quem vence não comemora de forma desrespeitosa; quem perde não se descontrola. Na defesa pessoal, zanshin é continuar observando o adversário depois do golpe.",
+      "Nas competições, a falta de zanshin pode tirar o ponto: o atleta precisa mostrar controle e atenção até o fim da técnica."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "d7ecf223-f00a-5c7b-af18-41fa9f93ab8d",
+        "locator": "残心"
+      },
+      {
+        "sourceId": "00682ad5-818c-58e5-92e4-dc80176e7b1c",
+        "locator": null
+      },
+      {
+        "sourceId": "0ca7c42b-bd72-3811-2cfe-950a7a6161a1",
+        "locator": "critérios de pontuação"
+      }
+    ]
+  },
+  {
+    "id": "0ac5a632-5b10-5e6b-8428-7b5652fdfce3",
+    "slug": "mushin",
+    "kind": "concept",
+    "order": 3,
+    "term": {
+      "kanji": "無心",
+      "romaji": "Mushin",
+      "translation": "Mente sem apego"
+    },
+    "summary": "Agir sem que a mente fique presa a um pensamento, a um golpe ou ao medo.",
+    "paragraphs": [
+      "無心 (“sem mente”) não quer dizer cabeça vazia ou distraída. É o estado em que a mente não se prende a nada: nem ao golpe que acabou de sair, nem ao medo do que vem.",
+      "A ideia vem do zen e foi aplicada às artes marciais pelo monge Takuan Sōhō, no século XVII, em cartas ao mestre de espada Yagyū Munenori (o Fudōchi shinmyōroku). Para Takuan, a mente que para num ponto, como a espada do adversário, deixa de reagir ao resto.",
+      "No karatê, é o que o treino repetido busca: que a técnica saia sozinha, no momento certo, sem hesitação."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "41fb2b41-5f8a-5dcb-a0b8-93d7903696a4",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "99f34cff-6b18-58fb-8429-997c21fd2a44",
+    "slug": "shoshin",
+    "kind": "concept",
+    "order": 4,
+    "term": {
+      "kanji": "初心",
+      "romaji": "Shoshin",
+      "translation": "Mente de iniciante"
+    },
+    "summary": "Manter a humildade e a vontade de aprender do primeiro dia, mesmo depois de anos de treino.",
+    "paragraphs": [
+      "O ditado 初心忘るべからず (“não esqueça o espírito do começo”) vem do Kakyō, tratado sobre o teatro nō escrito por Zeami no século XV.",
+      "O uso comum é: não perder a humildade e a seriedade de quando se começou. Pesquisadores de nō lembram que Zeami ia além: cada etapa da vida tem o seu “começo” e a sua inexperiência, e lembrar delas impede que a arte se acomode.",
+      "Para um faixa preta, shoshin é treinar o kihon como se fosse a primeira vez, procurando o que ainda pode melhorar."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8933935d-6723-5b01-a9e1-c5cb8049ea1a",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "7cca386d-2dc6-54ce-a166-c2ad30227244",
+    "slug": "shu-ha-ri",
+    "kind": "concept",
+    "order": 5,
+    "term": {
+      "kanji": "守破離",
+      "romaji": "Shu-ha-ri",
+      "translation": "Proteger, romper, separar"
+    },
+    "summary": "As três etapas do aprendizado: copiar fielmente, adaptar e, por fim, criar o próprio caminho.",
+    "paragraphs": [
+      "A JKF descreve o shu-ha-ri como o modo de progredir nas artes marciais. Em 守 (shu), o aluno aprende com fidelidade as formas e os fundamentos do mestre.",
+      "Em 破 (ha), sobre essa base, começa a acrescentar o que descobriu por conta própria. Em 離 (ri), afasta-se do mestre e desenvolve um caminho seu.",
+      "Segundo a JKF, a expressão vem dos poemas de ensinamento atribuídos ao mestre do chá Sen no Rikyū (利休道歌). A ordem importa: não existe ri sem anos de shu."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "d7ecf223-f00a-5c7b-af18-41fa9f93ab8d",
+        "locator": "守破離"
+      }
+    ]
+  },
+  {
+    "id": "c05367ad-8da8-5458-bd5c-97141bb3b760",
+    "slug": "shin-gi-tai",
+    "kind": "concept",
+    "order": 6,
+    "term": {
+      "kanji": "心技体",
+      "romaji": "Shin-gi-tai",
+      "translation": "Mente, técnica e corpo"
+    },
+    "summary": "O treino busca desenvolver os três juntos, sem que um cresça à custa dos outros.",
+    "paragraphs": [
+      "A JKF diz que o karatê busca aperfeiçoar 心 (shin, mente), 技 (gi, técnica) e 体 (tai, corpo) de forma equilibrada.",
+      "Técnica sem preparo físico não se sustenta; força sem técnica é desperdício; e as duas sem controle mental podem ser perigosas. Por isso o treino junta kihon, condicionamento e etiqueta.",
+      "É a mesma ideia do primeiro preceito do Dōjō Kun: o objetivo final é a formação do caráter."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "00682ad5-818c-58e5-92e4-dc80176e7b1c",
+        "locator": null
+      },
+      {
+        "sourceId": "c1230040-4563-5998-bcb0-862557e0c9da",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2c0b8398-7995-5158-b459-406d46b4d1d4",
+    "slug": "rei",
+    "kind": "etiquette",
+    "order": 1,
+    "term": {
+      "kanji": "礼",
+      "romaji": "Rei",
+      "translation": "O cumprimento"
+    },
+    "summary": "“O karatê começa e termina com o rei”: o cumprimento mostra respeito ao parceiro, ao professor e ao lugar.",
+    "paragraphs": [
+      "A JKF lembra o ditado 礼に始まり礼に終わる: o treino começa e termina com o cumprimento. A aula se abre e se fecha com uma saudação de todos, e o aluno agradece aos professores, aos colegas e ao próprio local de treino.",
+      "Em pé (立礼, ritsurei), a posição é de pés abertos, com o tronco inclinado cerca de 15 a 20 graus à frente. É o cumprimento usado no início e no fim dos combates.",
+      "Sentado (坐礼, zarei), parte-se do seiza: as mãos vão ao chão em forma de 八, uns 10 cm à frente dos joelhos, e o tronco se inclina sem curvar as costas.",
+      "A ordem exata dos cumprimentos (ao shōmen, ao professor, entre os alunos) varia de dojo para dojo; siga a do seu."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "d7ecf223-f00a-5c7b-af18-41fa9f93ab8d",
+        "locator": "立礼・坐礼"
+      },
+      {
+        "sourceId": "c1230040-4563-5998-bcb0-862557e0c9da",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8f0e6de0-14e6-5410-86eb-a2009069955f",
+    "slug": "seiza-mokuso",
+    "kind": "etiquette",
+    "order": 2,
+    "term": {
+      "kanji": "正座・黙想",
+      "romaji": "Seiza · mokusō",
+      "translation": "Sentar-se correto · meditação em silêncio"
+    },
+    "summary": "O momento de silêncio no começo e no fim do treino, para acalmar a mente.",
+    "paragraphs": [
+      "正座 (seiza, “sentar-se correto”) é a posição ajoelhada, sentado sobre os calcanhares. Segundo a JKF, ao sentar desce primeiro o joelho esquerdo e, ao levantar, sobe primeiro o pé direito.",
+      "黙想 (mokusō, “pensar em silêncio”) é a breve meditação feita em seiza. Nas orientações para crianças, a JKF descreve o começo da aula com todos em silêncio, para acalmar a mente, antes da saudação.",
+      "O mokusō separa o dia lá fora do treino: o aluno deixa as preocupações na porta e entra inteiro na aula."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "d7ecf223-f00a-5c7b-af18-41fa9f93ab8d",
+        "locator": "坐礼"
+      },
+      {
+        "sourceId": "c1230040-4563-5998-bcb0-862557e0c9da",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "04091c02-792c-5833-964e-968678bcf83d",
+    "slug": "osu",
+    "kind": "etiquette",
+    "order": 3,
+    "term": {
+      "kanji": "押忍",
+      "romaji": "Osu",
+      "translation": "Saudação e “entendido”"
+    },
+    "summary": "Uma saudação curta, comum em alguns estilos, cuja origem não é certa.",
+    "paragraphs": [
+      "Osu serve como cumprimento e como resposta (“sim, entendido”). O uso varia muito: em alguns estilos e dojos ele aparece a todo momento, em outros quase nunca.",
+      "A origem mais aceita é a contração de ohayō gozaimasu (“bom dia”), que teria começado entre os estudantes da Budō Senmon Gakkō, escola de artes marciais de Kyoto, e se espalhado depois.",
+      "Os caracteres 押 (“empurrar”) e 忍 (“suportar”) foram escolhidos pelo som (ateji). A leitura “perseverar sob pressão” é bonita, mas veio depois da palavra."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0a830bd1-aeca-55de-849b-5ce82b4c5888",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "cab3ec81-2e81-52e6-9af5-d3617476ec46",
+    "slug": "dojo",
+    "kind": "etiquette",
+    "order": 4,
+    "term": {
+      "kanji": "道場",
+      "romaji": "Dōjō",
+      "translation": "O lugar do caminho"
+    },
+    "summary": "O dojo não é só uma sala de treino: é o lugar onde se pratica o caminho.",
+    "paragraphs": [
+      "A JKF define o dōjō como o lugar onde se pratica a arte marcial, também chamado keikoba (稽古場, “lugar de treino”).",
+      "道 é o mesmo “caminho” de karatê-dō e 場 quer dizer “lugar”. Por isso é costume cumprimentar o dojo ao entrar e ao sair.",
+      "A JKF lembra que o agradecimento se estende ao próprio local de treino: o respeito pelo espaço faz parte da etiqueta."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "d7ecf223-f00a-5c7b-af18-41fa9f93ab8d",
+        "locator": "道場"
+      },
+      {
+        "sourceId": "c1230040-4563-5998-bcb0-862557e0c9da",
+        "locator": null
+      }
+    ]
+  }
+]

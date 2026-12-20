@@ -36,7 +36,7 @@ import { GetRoulettePool, GetStudyCards } from "@/application/use-cases/study";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/training";
 import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
-import type { HistoryEvent, Master, Precept } from "@/domain/heritage/heritage";
+import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { GradingRank, KihonDrill, KumiteForm, KumiteRequirement } from "@/domain/training/training";
 import { nextContentCache } from "@/infrastructure/cache/next-content-cache";
 import { chatOptionsFromEnv, OpenAiCompatibleChatModel } from "@/infrastructure/chat/openai-compatible-chat-model";
@@ -72,6 +72,7 @@ const sources = new DrizzleSourceRepository(getDatabase);
 const masters = new DrizzleSlugRepository<Master>(getDatabase, tables.masters);
 const history = new DrizzleListRepository<HistoryEvent>(getDatabase, tables.historyEvents);
 const precepts = new DrizzleListRepository<Precept>(getDatabase, tables.precepts);
+const philosophyTopics = new DrizzleListRepository<PhilosophyTopic>(getDatabase, tables.philosophyTopics);
 const grading = new DrizzleListRepository<GradingRank>(getDatabase, tables.gradingRanks);
 const kihon = new DrizzleListRepository<KihonDrill>(getDatabase, tables.kihonDrills);
 const kumiteForms = new DrizzleListRepository<KumiteForm>(getDatabase, tables.kumiteForms);
@@ -101,7 +102,7 @@ export const useCases = {
   listMasters: new ListMasters(masters),
   getMasterDetails: new GetMasterDetails(masters, styles, history, citations),
   getHistory: new GetHistory(history, masters, styles, citations),
-  getPhilosophy: new GetPhilosophy(precepts, citations),
+  getPhilosophy: new GetPhilosophy(precepts, philosophyTopics, citations),
   getGrading: new GetGrading(grading, katas, citations),
   getKihon: new GetKihon(kihon, techniques, citations),
   getKumite: new GetKumite(kumiteForms, kumiteRequirements, citations),
@@ -123,6 +124,7 @@ export const useCases = {
     history,
     rules,
     precepts,
+    philosophyTopics,
   }),
   askSite: new AskSite(chatModel),
 

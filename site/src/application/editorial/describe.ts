@@ -21,6 +21,7 @@ const describers: Record<ContentType, (row: ContentRow) => Omit<ContentLabel, "s
   style: (r) => ({ title: term(r, "name"), url: `/estilos/${str(r, "slug")}` }),
   history: (r) => ({ title: `${str(r, "year")} · ${str(r, "title")}`, url: `/historia#evento-${r.id}` }),
   precept: (r) => ({ title: `${str(r, "number")}. ${str(r, "translation")}`, url: "/filosofia" }),
+  philosophyTopic: (r) => ({ title: term(r, "term"), url: `/filosofia#${str(r, "slug")}` }),
   grading: (r) => ({ title: `${str(r, "organization")} · ${str(r, "rank")}`, url: "/graduacao" }),
   glossary: (r) => ({ title: term(r, "term"), url: `/glossario#${str(r, "slug")}` }),
   competition: (r) => ({ title: str(r, "title"), url: `/regras#${str(r, "slug")}` }),

@@ -11,6 +11,7 @@ export const CONTENT_TYPES = [
   "style",
   "history",
   "precept",
+  "philosophyTopic",
   "grading",
   "glossary",
   "competition",
