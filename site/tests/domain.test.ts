@@ -51,7 +51,7 @@ describe("links internos durante a migração", () => {
     expect(isAvailable("/glossario#rei")).toBe(true);
     expect(isAvailable("/")).toBe(true);
     expect(isAvailable("/historia#okinawa")).toBe(true);
-    expect(isAvailable("/quiz")).toBe(false);
+    expect(isAvailable("/quiz")).toBe(true);
     expect(isAvailable("/pergunte?q=kata")).toBe(false);
   });
 });

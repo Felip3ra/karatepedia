@@ -137,3 +137,17 @@ export async function getSources() {
   cacheTag("content");
   return useCases.listSources.execute();
 }
+
+export async function getStudyCards() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getStudyCards.execute();
+}
+
+export async function getRoulettePool() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getRoulettePool.execute();
+}

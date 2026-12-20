@@ -12,6 +12,7 @@ import {
 import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
 import { GetBodyWeapons, GetCompetitionRules, GetVitalPoints, ListSources } from "@/application/use-cases/reference";
 import { GetSearchIndex } from "@/application/use-cases/search";
+import { GetRoulettePool, GetStudyCards } from "@/application/use-cases/study";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/training";
 import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
@@ -69,4 +70,6 @@ export const useCases = {
   getBodyWeapons: new GetBodyWeapons(glossary, techniques, citations),
   getVitalPoints: new GetVitalPoints(glossary, citations),
   listSources: new ListSources(sources),
+  getStudyCards: new GetStudyCards(glossary, techniques, katas, styles),
+  getRoulettePool: new GetRoulettePool(katas, styles),
 } as const;
