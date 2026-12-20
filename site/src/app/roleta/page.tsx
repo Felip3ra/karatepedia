@@ -5,7 +5,7 @@ import { getRoulettePool } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Roleta de katas",
-  description: "Sorteie a kata do treino entre as katas do Shotokan: simples, sem repetir, em sequência, em rodadas de competição ou pelo seu diário.",
+  description: "Gire a roleta e sorteie a kata do treino: escolha as katas de qualquer estilo, adicione as suas e sorteie simples, sem repetir, em sequência, em rodadas de competição ou pelo seu diário.",
 };
 
 export default async function RoulettePage() {
@@ -16,7 +16,7 @@ export default async function RoulettePage() {
         eyebrow="輪 · Rin"
         title="Roleta de katas"
         watermark="輪"
-        description="Para o treino não cair sempre nas mesmas katas: escolha os grupos, o modo de sorteio e gire."
+        description="Para o treino não cair sempre nas mesmas katas: monte a sua lista, escolha o modo de sorteio e gire."
       />
       <div className="container-page py-12">
         <KataRoulette katas={katas} />

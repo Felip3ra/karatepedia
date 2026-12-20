@@ -76,30 +76,41 @@ export interface RouletteKata {
   readonly movementCount: number;
   readonly hasStepByStep: boolean;
   readonly hasVideo: boolean;
+  readonly styleSlug: string;
+  readonly styleName: string;
 }
 
-const SHOTOKAN = "shotokan";
+export const SHOTOKAN = "shotokan";
 
-/** As katas da roleta: as do Shotokan, as únicas com os grupos e o passo a passo usados aqui, em ordem de estudo. */
+/**
+ * As katas para a roleta e o diário, em ordem de estilo e de estudo (Shotokan primeiro, Heian no começo).
+ * Com `style`, só as daquele estilo.
+ */
 export class GetRoulettePool {
   constructor(
     private readonly katas: KataRepository,
     private readonly styles: StyleRepository,
   ) {}
 
-  async execute(): Promise<readonly RouletteKata[]> {
-    const [katas, shotokan] = await Promise.all([this.katas.list(), this.styles.findBySlug(SHOTOKAN)]);
-    if (!shotokan) return [];
-    return katas
-      .filter((k) => k.styleId === shotokan.id)
-      .sort(compareByLearningOrder)
-      .map((k) => ({
-        slug: k.slug,
-        name: k.name,
-        group: k.group,
-        movementCount: k.movementCount,
-        hasStepByStep: k.movements.length > 0,
-        hasVideo: k.video !== null,
-      }));
+  async execute(style?: string): Promise<readonly RouletteKata[]> {
+    const [katas, styles] = await Promise.all([this.katas.list(), this.styles.list()]);
+    const ordered = [...styles]
+      .filter((s) => !style || s.slug === style)
+      .sort((a, b) => (a.slug === SHOTOKAN ? -1 : b.slug === SHOTOKAN ? 1 : a.order - b.order));
+    return ordered.flatMap((s) =>
+      katas
+        .filter((k) => k.styleId === s.id)
+        .sort(compareByLearningOrder)
+        .map((k) => ({
+          slug: k.slug,
+          name: k.name,
+          group: k.group,
+          movementCount: k.movementCount,
+          hasStepByStep: k.movements.length > 0,
+          hasVideo: k.video !== null,
+          styleSlug: s.slug,
+          styleName: s.name.romaji,
+        })),
+    );
   }
 }

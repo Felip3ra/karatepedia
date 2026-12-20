@@ -148,9 +148,13 @@ describe("casos de uso de estudo", () => {
     expect(new Set(cards.map((c) => c.deck)).size).toBe(7);
   });
 
-  it("a roleta usa só as katas do Shotokan, começando pelas Heian", async () => {
-    const pool = await new GetRoulettePool(repo.katas, repo.styles).execute();
-    expect(pool[0].slug).toBe("heian-shodan");
-    expect(pool.length).toBeGreaterThanOrEqual(26);
+  it("a roleta tem as katas de todos os estilos, com o Shotokan primeiro e as Heian no começo", async () => {
+    const useCase = new GetRoulettePool(repo.katas, repo.styles);
+    const all = await useCase.execute();
+    expect(all[0]).toMatchObject({ slug: "heian-shodan", styleSlug: "shotokan", styleName: "Shōtōkan" });
+    expect(new Set(all.map((k) => k.styleSlug)).size).toBeGreaterThan(1);
+    const shotokan = await useCase.execute("shotokan");
+    expect(shotokan.every((k) => k.styleSlug === "shotokan")).toBe(true);
+    expect(shotokan.length).toBeGreaterThanOrEqual(26);
   });
 });
