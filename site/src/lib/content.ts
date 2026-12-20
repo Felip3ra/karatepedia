@@ -151,3 +151,10 @@ export async function getRoulettePool() {
   cacheTag("content");
   return useCases.getRoulettePool.execute();
 }
+
+export async function getChatDocuments() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getChatDocuments.execute();
+}

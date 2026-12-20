@@ -52,6 +52,7 @@ describe("links internos durante a migração", () => {
     expect(isAvailable("/")).toBe(true);
     expect(isAvailable("/historia#okinawa")).toBe(true);
     expect(isAvailable("/quiz")).toBe(true);
-    expect(isAvailable("/pergunte?q=kata")).toBe(false);
+    expect(isAvailable("/pergunte?q=kata")).toBe(true);
+    expect(isAvailable("/configuracoes")).toBe(false);
   });
 });

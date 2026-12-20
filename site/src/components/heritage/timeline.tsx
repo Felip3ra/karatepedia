@@ -13,7 +13,7 @@ export function Timeline({ events }: { events: readonly TimelineEvent[] }) {
   return (
     <ol className="relative space-y-6 border-l-2 border-shu-500/25 pl-6 sm:ml-20 sm:pl-8">
       {events.map((e) => (
-        <li key={e.id} className="relative">
+        <li key={e.id} id={`evento-${e.id}`} className="relative scroll-mt-24">
           <span aria-hidden className="absolute -left-[1.95rem] top-1.5 size-3.5 rounded-full border-2 border-shu-500 bg-background sm:-left-[2.45rem]" />
           <p className="font-mono text-sm font-semibold tabular-nums text-shu-600 sm:absolute sm:-left-[8.25rem] sm:top-0.5 sm:w-20 sm:text-right dark:text-shu-400">
             {e.year}

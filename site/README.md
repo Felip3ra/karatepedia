@@ -30,6 +30,20 @@ DATABASE_URL=postgres://... npm run db:setup
 
 O seed só insere o que falta, sem sobrescrever o que foi editado no banco.
 
+## Chat "Pergunte ao Karatepedia"
+
+O chat acha os trechos do site ligados à pergunta e pede a um modelo de linguagem uma resposta que use só esses trechos, citando cada um como [1], [2]…
+Serve qualquer API de chat no formato da OpenAI (Gemini, Groq, OpenRouter, Ollama). Configure em `.env.local` (veja `.env.example`) ou nas variáveis de ambiente da Vercel:
+
+```bash
+CHAT_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+CHAT_MODEL=nome-do-modelo   # o nome exato está na documentação do provedor
+CHAT_API_KEY=sua-chave
+```
+
+A chave nunca vai para o repositório. Sem essas variáveis, ou se o provedor falhar, o chat responde listando os trechos encontrados.
+Cada visita pode fazer 20 perguntas, e o servidor limita 30 por hora por endereço.
+
 ## Comandos
 
 ```bash

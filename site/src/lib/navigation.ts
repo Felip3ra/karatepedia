@@ -54,7 +54,7 @@ export const footerNav: readonly { readonly title: string; readonly items: reado
       { href: "/diario", label: "Diário de treino", kanji: "記" },
       { href: "/flashcards", label: "Flashcards", kanji: "札" },
       { href: "/quiz", label: "Quiz", kanji: "問" },
-      { href: "/pergunte", label: "Pergunte ao Karatepedia", kanji: "質", soon: true },
+      { href: "/pergunte", label: "Pergunte ao Karatepedia", kanji: "質" },
     ],
   },
 ];
