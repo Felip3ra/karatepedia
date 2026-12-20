@@ -1,4 +1,6 @@
-import { boolean, integer, jsonb, pgTable, text } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import type { Role } from "@/domain/accounts/account";
+import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
 import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
 import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/heritage";
@@ -19,6 +21,7 @@ const cited = {
   citations: jsonb("citations").$type<Citation[]>().notNull().default([]),
   reviewStatus: text("review_status").$type<ReviewStatus>().notNull().default("draft"),
   picture: jsonb("picture").$type<Picture | null>(),
+  reviewedBy: text("reviewed_by"),
 };
 
 export const sources = pgTable("sources", {
@@ -182,3 +185,42 @@ export const ruleComparisons = pgTable("rule_comparisons", {
   wkf: text("wkf").notNull(),
   jka: text("jka").notNull(),
 });
+
+// ---------- Contas e fluxo editorial ----------
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  displayName: text("display_name").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  roles: jsonb("roles").$type<Role[]>().notNull().default([]),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+export const editorialEvents = pgTable(
+  "editorial_events",
+  {
+    id: text("id").primaryKey(),
+    contentType: text("content_type").$type<ContentType>().notNull(),
+    contentId: text("content_id").notNull(),
+    contentTitle: text("content_title").notNull(),
+    action: text("action").$type<EditorialAction>().notNull(),
+    resultingStatus: text("resulting_status").$type<ReviewStatus>().notNull(),
+    userName: text("user_name").notNull(),
+    at: timestamp("at", { withTimezone: true }).notNull(),
+    comment: text("comment"),
+  },
+  (t) => [index("editorial_events_content_idx").on(t.contentType, t.contentId), index("editorial_events_at_idx").on(t.at)],
+);

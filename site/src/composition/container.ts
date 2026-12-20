@@ -1,5 +1,15 @@
 import "server-only";
 import { CitationResolver } from "@/application/citations";
+import { ListUsers, Register, Sessions, SetUserRole, SignIn } from "@/application/use-cases/accounts";
+import { CreateSource, GetContentForEdit, SaveContent } from "@/application/use-cases/editing";
+import {
+  GetEditorialOverview,
+  GetReviewItem,
+  ListEditorialHistory,
+  ListPendingChecks,
+  ListReviewQueue,
+  ReviewContent,
+} from "@/application/use-cases/editorial";
 import { AskSite, GetChatDocuments } from "@/application/use-cases/chat";
 import { GetGlossary } from "@/application/use-cases/glossary";
 import {
@@ -19,6 +29,7 @@ import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/trainin
 import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { HistoryEvent, Master, Precept } from "@/domain/heritage/heritage";
 import type { GradingRank, KihonDrill, KumiteForm, KumiteRequirement } from "@/domain/training/training";
+import { nextContentCache } from "@/infrastructure/cache/next-content-cache";
 import { chatOptionsFromEnv, OpenAiCompatibleChatModel } from "@/infrastructure/chat/openai-compatible-chat-model";
 import { getDatabase } from "@/infrastructure/db/client";
 import * as tables from "@/infrastructure/db/schema";
@@ -31,6 +42,13 @@ import {
   DrizzleStyleRepository,
   DrizzleTechniqueRepository,
 } from "@/infrastructure/repositories/content-repositories";
+import { DrizzleSessionStore, DrizzleUserRepository } from "@/infrastructure/repositories/account-repositories";
+import {
+  DrizzleContentEditor,
+  DrizzleEditorialStore,
+  DrizzleSourceWriter,
+} from "@/infrastructure/repositories/editorial-repositories";
+import { nodeTokens, ScryptPasswordHasher, systemClock } from "@/infrastructure/security/node-security";
 
 /**
  * Raiz de composição: o único lugar que conhece as implementações concretas.
@@ -52,6 +70,13 @@ const rules = new DrizzleListRepository<CompetitionRule>(getDatabase, tables.com
 const comparisons = new DrizzleListRepository<RuleComparison>(getDatabase, tables.ruleComparisons);
 const citations = new CitationResolver(sources);
 const chatModel = new OpenAiCompatibleChatModel(chatOptionsFromEnv(process.env));
+
+const users = new DrizzleUserRepository(getDatabase);
+const hasher = new ScryptPasswordHasher();
+const sessions = new Sessions(new DrizzleSessionStore(getDatabase), users, nodeTokens, systemClock);
+const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").filter((e) => e.trim());
+const editorial = new DrizzleEditorialStore(getDatabase);
+const editor = new DrizzleContentEditor(getDatabase);
 
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
@@ -89,4 +114,20 @@ export const useCases = {
     precepts,
   }),
   askSite: new AskSite(chatModel),
+
+  sessions,
+  register: new Register(users, hasher, nodeTokens, sessions, adminEmails),
+  signIn: new SignIn(users, hasher, sessions),
+  listUsers: new ListUsers(users),
+  setUserRole: new SetUserRole(users),
+
+  getEditorialOverview: new GetEditorialOverview(editorial),
+  listReviewQueue: new ListReviewQueue(editorial),
+  getReviewItem: new GetReviewItem(editorial, citations),
+  reviewContent: new ReviewContent(editorial, nextContentCache, nodeTokens, systemClock),
+  listEditorialHistory: new ListEditorialHistory(editorial),
+  listPendingChecks: new ListPendingChecks(katas, rules, kumiteForms, history),
+  getContentForEdit: new GetContentForEdit(editor, sources),
+  saveContent: new SaveContent(editor, sources, nextContentCache, nodeTokens, systemClock),
+  createSource: new CreateSource(new DrizzleSourceWriter(getDatabase), nextContentCache, nodeTokens),
 } as const;
