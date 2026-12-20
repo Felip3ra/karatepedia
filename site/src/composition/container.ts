@@ -1,6 +1,15 @@
 import "server-only";
 import { CitationResolver } from "@/application/citations";
 import { ListUsers, Register, Sessions, SetUserRole, SignIn } from "@/application/use-cases/accounts";
+import {
+  AcceptInvite,
+  ChangeOrganization,
+  CreateInvite,
+  CreateOrganization,
+  GetInvite,
+  GetOrganization,
+  ListOrganizations,
+} from "@/application/use-cases/organizations";
 import { CreateSource, GetContentForEdit, SaveContent } from "@/application/use-cases/editing";
 import {
   GetEditorialOverview,
@@ -48,6 +57,7 @@ import {
   DrizzleEditorialStore,
   DrizzleSourceWriter,
 } from "@/infrastructure/repositories/editorial-repositories";
+import { DrizzleOrganizationRepository } from "@/infrastructure/repositories/organization-repository";
 import { nodeTokens, ScryptPasswordHasher, systemClock } from "@/infrastructure/security/node-security";
 
 /**
@@ -77,6 +87,7 @@ const sessions = new Sessions(new DrizzleSessionStore(getDatabase), users, nodeT
 const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").filter((e) => e.trim());
 const editorial = new DrizzleEditorialStore(getDatabase);
 const editor = new DrizzleContentEditor(getDatabase);
+const organizations = new DrizzleOrganizationRepository(getDatabase);
 
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
@@ -130,4 +141,12 @@ export const useCases = {
   getContentForEdit: new GetContentForEdit(editor, sources),
   saveContent: new SaveContent(editor, sources, nextContentCache, nodeTokens, systemClock),
   createSource: new CreateSource(new DrizzleSourceWriter(getDatabase), nextContentCache, nodeTokens),
+
+  listOrganizations: new ListOrganizations(organizations),
+  createOrganization: new CreateOrganization(organizations, users, nodeTokens, systemClock),
+  getOrganization: new GetOrganization(organizations, systemClock),
+  changeOrganization: new ChangeOrganization(organizations, users, nodeTokens, systemClock),
+  createInvite: new CreateInvite(organizations, nodeTokens, systemClock),
+  getInvite: new GetInvite(organizations, nodeTokens, systemClock),
+  acceptInvite: new AcceptInvite(organizations, nodeTokens, systemClock),
 } as const;
