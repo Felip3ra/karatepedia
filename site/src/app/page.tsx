@@ -19,9 +19,13 @@ const principles = [
 
 export default async function HomePage() {
   const [catalog, techniques, glossary] = await Promise.all([getKataCatalog(), getTechniqueCatalog(), getGlossary()]);
-  const explore = footerNav
-    .flatMap((g) => g.items)
-    .filter((i) => !i.soon && !["/katas", "/tecnicas", "/glossario"].includes(i.href));
+  const explore = [
+    ...footerNav
+      .filter((g) => g.title !== "Praticar")
+      .flatMap((g) => g.items)
+      .filter((i) => !i.soon && !["/katas", "/tecnicas", "/glossario"].includes(i.href)),
+    { href: "/treino", label: "Treino: roleta, quiz e mais", kanji: "稽" },
+  ];
   const commands = glossary.categories.find((c) => c.category === "commands")?.terms.slice(0, 8) ?? [];
   const heian = catalog.groups.find((g) => g.group === "heian")?.katas ?? [];
   const kataCount = catalog.groups.reduce((n, g) => n + g.katas.length, 0);

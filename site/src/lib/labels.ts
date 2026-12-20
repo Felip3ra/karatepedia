@@ -5,6 +5,9 @@ import type { HistoryEra, MasterEra, PreceptSet } from "@/domain/heritage/herita
 import type { BodySide, KataGroup, TargetLevel } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { SourceKind, SourceReliability } from "@/domain/sources/source";
+import type { DrawMode } from "@/domain/study/roulette";
+import type { StudyDeck } from "@/domain/study/study-card";
+import type { TrainingFocus } from "@/domain/study/training-diary";
 import type { StyleLineage } from "@/domain/styles/style";
 import type { TechniqueCategory } from "@/domain/techniques/technique";
 import type { KihonMovement } from "@/domain/training/training";
@@ -147,4 +150,30 @@ export const kihonMovementLabel: Record<KihonMovement, { name: string; arrow: st
   stationary: { name: "No lugar", arrow: "•" },
   advancing: { name: "Avançando", arrow: "→" },
   retreating: { name: "Recuando", arrow: "←" },
+};
+
+export const deckLabel: Record<StudyDeck, { name: string; kanji: string }> = {
+  glossary: { name: "Vocabulário do dojo", kanji: "語" },
+  techniques: { name: "Técnicas", kanji: "技" },
+  katas: { name: "Katas", kanji: "型" },
+  counting: { name: "Contagem", kanji: "数" },
+  bodyWeapons: { name: "Armas naturais", kanji: "拳" },
+  vitalPoints: { name: "Kyūsho", kanji: "急" },
+  competition: { name: "Competição", kanji: "試" },
+};
+
+export const drawModeLabel: Record<DrawMode, { name: string; description: string }> = {
+  simple: { name: "Simples", description: "Qualquer kata, a cada giro." },
+  noRepeat: { name: "Sem repetir", description: "Só repete depois que todas saírem." },
+  sequence: { name: "Sequência", description: "Várias katas diferentes de uma vez." },
+  competition: { name: "Competição", description: "Rodadas de torneio: kata apresentada não volta." },
+  weighted: { name: "Pelo diário", description: "Quanto menos você treinou uma kata, mais chance ela tem." },
+};
+
+export const trainingFocusLabel: Record<TrainingFocus, string> = {
+  kihon: "Kihon",
+  kata: "Kata",
+  kumite: "Kumite",
+  physical: "Preparo físico",
+  other: "Outro",
 };
