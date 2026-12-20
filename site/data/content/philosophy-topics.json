@@ -349,5 +349,127 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "6ac897fa-c07e-5838-af11-635f38e6a3fc",
+    "slug": "o-que-e-budo",
+    "kind": "budo",
+    "order": 1,
+    "term": {
+      "kanji": "武道",
+      "romaji": "Budō",
+      "translation": "O caminho marcial"
+    },
+    "summary": "O nome que reúne as artes marciais japonesas modernas, entre elas o karatê-dō, como caminho de formação da pessoa.",
+    "paragraphs": [
+      "武 (bu) é o marcial, a arte da guerra; 道 (dō) é o caminho. O Conselho Japonês de Budō define o budō como uma cultura física sistematizada no Japão, nascida da tradição do bushidō, em que o treino das técnicas de luta é inseparável do treino da mente (心技一如, shingi ichinyo).",
+      "Pela definição oficial, o objetivo é treinar juntos mente, técnica e corpo (心技体), aprimorar o caráter, elevar o senso moral e cultivar o respeito e a cortesia. Por isso o budō é descrito como um caminho de formação humana, e não só como um esporte de combate.",
+      "Hoje o termo designa nove artes: jūdō, kendō, kyūdō (arco), sumō, karatê-dō, aikidō, shōrinji kempō, naginata e jūkendō. A Federação Japonesa de Karatê-dō (JKF) é uma das entidades que formam o conselho.",
+      "A filosofia oficial, de 2008, termina dizendo que essa formação deve contribuir para a paz e a prosperidade da sociedade, e, na versão em inglês, para o bem das pessoas do mundo todo."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "6952042d-bf60-5a0a-8a9c-b1babdff9110",
+        "locator": "武道の定義・武道の理念"
+      },
+      {
+        "sourceId": "907ce22c-10ff-5e7b-9997-548ce0d79533",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "3ae37af0-df43-58bc-b758-a5b6bc472019",
+    "slug": "jutsu-e-do",
+    "kind": "budo",
+    "order": 2,
+    "term": {
+      "kanji": "術から道へ",
+      "romaji": "Do jutsu ao dō",
+      "translation": "Da técnica ao caminho"
+    },
+    "summary": "As artes de guerra viraram caminhos de educação: a técnica continua, mas o objetivo passa a ser a pessoa.",
+    "paragraphs": [
+      "術 (jutsu) é técnica, a habilidade de fazer algo. 道 (dō) é caminho. A Carta do Budō abre dizendo que o budō nasceu do espírito marcial do Japão antigo e, ao longo de uma longa história, passou de jutsu a dō.",
+      "A JKF conta a mesma história para o karatê: uma arte de luta que se desenvolveu de técnica a caminho. Por isso se escreve karatê-dō, com o 道 no fim.",
+      "Na prática, a mudança está no motivo de treinar. Quem treina jutsu quer vencer; quem segue o dō usa o treino da técnica para lapidar o caráter. A técnica não perde importância: ela vira o meio."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "6952042d-bf60-5a0a-8a9c-b1babdff9110",
+        "locator": "武道憲章 (preâmbulo)"
+      },
+      {
+        "sourceId": "00682ad5-818c-58e5-92e4-dc80176e7b1c",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "3b57054e-fcc8-5e74-bfc9-ae01510df647",
+    "slug": "budo-kensho",
+    "kind": "budo",
+    "order": 3,
+    "term": {
+      "kanji": "武道憲章",
+      "romaji": "Budō kenshō",
+      "translation": "A Carta do Budō (1987)"
+    },
+    "summary": "Seis artigos que orientam quem pratica e ensina budō: objetivo, treino, competição, dojo, ensino e difusão.",
+    "paragraphs": [
+      "Adotada pelo Conselho Japonês de Budō em 23 de abril de 1987, a carta alerta contra treinar só a técnica ou se perder no resultado das lutas, “longe da essência do budō”. Resumimos os seis artigos com palavras nossas:",
+      "1. Objetivo: formar o caráter, ampliar a visão e desenvolver pessoas úteis à sociedade, por meio do treino do corpo e da mente.",
+      "2. Treino (keiko): respeitar a etiqueta do começo ao fim, valorizar o básico e treinar mente, técnica e corpo juntos, sem se fixar só na técnica.",
+      "3. Competição (shiai): dar o melhor de si, “sem arrogância na vitória e sem lamentação na derrota” (勝っておごらず負けて悔まず), sempre com moderação.",
+      "4. Dojo: lugar de treino do corpo e da mente, com disciplina, cortesia, silêncio, limpeza e segurança.",
+      "5. Ensino: o professor cuida do próprio caráter, estuda a teoria das técnicas e não se prende a vitórias ou à habilidade técnica, sendo um exemplo para os alunos.",
+      "6. Difusão: espalhar o budō com visão internacional, preservando as suas características tradicionais.",
+      "Em 2004 o conselho publicou uma versão para crianças, com cinco artigos em linguagem simples. Um deles pede para valorizar os colegas de dojo e treinar com alegria."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "6952042d-bf60-5a0a-8a9c-b1babdff9110",
+        "locator": "武道憲章・こども武道憲章"
+      }
+    ]
+  },
+  {
+    "id": "adfe1d10-bf81-527b-9e07-0530d4754e28",
+    "slug": "budo-na-escola",
+    "kind": "budo",
+    "order": 4,
+    "term": {
+      "kanji": "武道必修化",
+      "romaji": "Budō na escola",
+      "translation": "O budō obrigatório no Japão"
+    },
+    "summary": "Desde 2012, todos os alunos japoneses do 1º e do 2º ano do chūgakkō (12 a 14 anos) têm aulas de budō.",
+    "paragraphs": [
+      "O currículo nacional revisado em março de 2008 tornou o budō obrigatório nas aulas de educação física do 1º e do 2º ano do chūgakkō, para meninos e meninas. A mudança valeu por completo a partir do ano letivo de 2012; no 3º ano ele continua opcional.",
+      "A justificativa oficial foi aproximar os alunos da tradição e da cultura japonesas, um objetivo incluído na lei de educação revista em 2006. Cada escola escolhe as artes que vai ensinar. O karatê-dō é uma delas, e o Budokan e a JKF acompanham aulas de karatê em escolas para melhorar o método de ensino.",
+      "O Nippon Budokan defendia o budō como matéria escolar desde a sua inauguração, em 1964. A ideia lembra a proposta de Itosu em 1908, quando ele pediu que o karatê entrasse nas escolas de Okinawa."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "84c9c9d4-b17d-5e64-9470-059252253147",
+        "locator": "中学校武道必修化の概要と経緯"
+      },
+      {
+        "sourceId": "f326fd3c-6677-5d7d-b490-75891db2be3e",
+        "locator": "空手道"
+      },
+      {
+        "sourceId": "6c962e2c-d94e-5497-b897-113e86e53dad",
+        "locator": null
+      }
+    ]
   }
 ]

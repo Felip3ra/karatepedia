@@ -67,7 +67,7 @@ describe("casos de uso da fase 2", () => {
   it("ordena a história por ano dentro de cada era e liga mestres e estilos", async () => {
     const history = await new GetHistory(repo.history, repo.masters, repo.styles, repo.citations).execute();
     expect(history.eras.map((e) => e.era)).toEqual(["okinawa", "japan", "modern", "brazil"]);
-    expect(history.eras.flatMap((e) => e.events)).toHaveLength(89);
+    expect(history.eras.flatMap((e) => e.events)).toHaveLength(92);
     const linked = history.eras.flatMap((e) => e.events).filter((e) => e.masterSlug);
     expect(linked.every((e) => e.master !== null)).toBe(true);
   });
@@ -121,7 +121,7 @@ describe("casos de uso da fase 2", () => {
   it("ordena as fontes da mais próxima da origem à complementar", async () => {
     const sources = await new ListSources(repo.sources).execute();
     expect(sources.groups[0].reliability).toBe("primary");
-    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(50);
+    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(55);
   });
 
   it("inclui estilos e mestres na busca", async () => {

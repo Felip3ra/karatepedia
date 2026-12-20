@@ -19,6 +19,7 @@ export default async function PhilosophyPage() {
   const topicsOf = (kind: PhilosophyTopic["kind"]) => topics.find((g) => g.kind === kind)?.topics ?? [];
   const nav = [
     { id: "nome", label: philosophyTopicKindLabel.name.name },
+    { id: "budo", label: "Budō" },
     { id: "dojo-kun", label: preceptSetLabel.dojoKun.name },
     { id: "niju-kun", label: preceptSetLabel.nijuKun.name },
     { id: "itosu", label: "Preceitos de Itosu" },
@@ -44,6 +45,7 @@ export default async function PhilosophyPage() {
         </nav>
 
         <TopicSection id="nome" kind="name" topics={topicsOf("name")} />
+        <TopicSection id="budo" kind="budo" topics={topicsOf("budo")} />
 
         <Section id="dojo-kun" title={preceptSetLabel.dojoKun.name} kanji={preceptSetLabel.dojoKun.kanji} lead={preceptSetLabel.dojoKun.description}>
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

@@ -548,5 +548,60 @@
     "publisher": null,
     "url": "https://en.wikipedia.org/wiki/The_Unfettered_Mind",
     "notes": "O Fudōchi shinmyōroku, cartas do monge zen Takuan Sōhō ao mestre de espada Yagyū Munenori, e o conceito de mushin."
+  },
+  {
+    "id": "6952042d-bf60-5a0a-8a9c-b1babdff9110",
+    "title": "武道とは (O que é o budō)",
+    "author": "Nippon Budokan / Japanese Budo Association (日本武道協議会)",
+    "kind": "officialDocument",
+    "reliability": "primary",
+    "year": null,
+    "publisher": null,
+    "url": "https://www.nipponbudokan.or.jp/budo/",
+    "notes": "Textos oficiais do Conselho Japonês de Budō: a definição de budō (1º/02/2014), a filosofia do budō (10/10/2008), a Carta do Budō (23/04/1987) e a Carta do Budō para crianças (16/09/2004)."
+  },
+  {
+    "id": "907ce22c-10ff-5e7b-9997-548ce0d79533",
+    "title": "The Philosophy of Budo",
+    "author": "Japanese Budo Association",
+    "kind": "officialDocument",
+    "reliability": "primary",
+    "year": 2009,
+    "publisher": null,
+    "url": "https://www.nipponbudokan.or.jp/wp/wp-content/uploads/2026/11/budo_rinenn_A4_E.pdf",
+    "notes": "Tradução oficial para o inglês da filosofia do budō (aprovada em 1º/05/2009), com a lista das nove artes e das entidades membros."
+  },
+  {
+    "id": "6c962e2c-d94e-5497-b897-113e86e53dad",
+    "title": "日本武道協議会 (Japanese Budo Association)",
+    "author": "Nippon Budokan",
+    "kind": "website",
+    "reliability": "primary",
+    "year": null,
+    "publisher": null,
+    "url": "https://www.nipponbudokan.or.jp/about/japanese-budo-association/",
+    "notes": "Fundação do conselho (23/04/1977), objetivo e as dez entidades membros, entre elas a Federação Japonesa de Karatê-dō."
+  },
+  {
+    "id": "84c9c9d4-b17d-5e64-9470-059252253147",
+    "title": "中学校武道授業特設ページ (O budō obrigatório no ensino fundamental)",
+    "author": "Nippon Budokan",
+    "kind": "website",
+    "reliability": "primary",
+    "year": null,
+    "publisher": null,
+    "url": "https://www.nipponbudokan.or.jp/mandatory-budo/",
+    "notes": "O currículo de março de 2008 tornou o budō obrigatório no 1º e no 2º ano do ensino médio japonês (chūgakkō), aplicado desde o ano letivo de 2012; histórico da campanha do Budokan desde 1964."
+  },
+  {
+    "id": "f326fd3c-6677-5d7d-b490-75891db2be3e",
+    "title": "中学校武道授業指導法研究事業 (Estudo do ensino de budō nas escolas)",
+    "author": "Nippon Budokan",
+    "kind": "website",
+    "reliability": "primary",
+    "year": null,
+    "publisher": null,
+    "url": "https://www.nipponbudokan.or.jp/activities/budo/junior-high-school-budo-education/",
+    "notes": "Programa em que pesquisadores indicados pelas federações, entre elas a JKF, acompanham aulas de budō em escolas, inclusive de karatê-dō."
   }
 ]
