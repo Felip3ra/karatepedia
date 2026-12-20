@@ -145,11 +145,11 @@ export async function getStudyCards() {
   return useCases.getStudyCards.execute();
 }
 
-export async function getRoulettePool() {
+export async function getRoulettePool(style?: string) {
   "use cache";
   cacheLife("days");
   cacheTag("content");
-  return useCases.getRoulettePool.execute();
+  return useCases.getRoulettePool.execute(style);
 }
 
 export async function getChatDocuments() {
