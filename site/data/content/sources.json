@@ -74,7 +74,7 @@
     "year": 2015,
     "publisher": null,
     "url": "https://www.jka.or.jp/wp/wp-content/uploads/2017/04/Tournament-Rules-Regulations-Text-2015rev.pdf",
-    "notes": "Revisão de 31/8/2015, a última publicada no site da JKA. Existe uma revisão de abril de 2018, vista só em cópia de terceiros; os pontos resumidos aqui são iguais nas duas."
+    "notes": "Revisão de 31/8/2015. A JKA publicou depois a revisão de 1/4/2025, também citada no site; os pontos resumidos aqui são iguais nas duas."
   },
   {
     "id": "a77e8e71-6b3c-848e-030b-88d0a1fdf6ec",
@@ -603,5 +603,27 @@
     "publisher": null,
     "url": "https://www.nipponbudokan.or.jp/activities/budo/junior-high-school-budo-education/",
     "notes": "Programa em que pesquisadores indicados pelas federações, entre elas a JKF, acompanham aulas de budō em escolas, inclusive de karatê-dō."
+  },
+  {
+    "id": "36aee996-8060-5de6-94be-a943a6f04061",
+    "title": "JKA Tournament Rules & Regulations (revisão de 1/4/2025)",
+    "author": "Japan Karate Association (JKA)",
+    "kind": "officialDocument",
+    "reliability": "primary",
+    "year": 2025,
+    "publisher": null,
+    "url": "https://www.jka.or.jp/wp/wp-content/uploads/2017/05/Tournament-Rules-Regulations-20250401.pdf",
+    "notes": "Versão em inglês do regulamento de competição, publicada no site da JKA."
+  },
+  {
+    "id": "10f407db-aa57-530f-8036-64d07557499d",
+    "title": "試合規約・審判規約 (Regulamento de competição e de arbitragem)",
+    "author": "Japan Karate Association (JKA)",
+    "kind": "officialDocument",
+    "reliability": "primary",
+    "year": null,
+    "publisher": null,
+    "url": "http://www.jka.or.jp/wp/wp-content/uploads/2017/05/6ca209c815d91ef4ab8d26d603eba1e9.pdf",
+    "notes": "Texto original em japonês do regulamento, publicado no site da JKA."
   }
 ]

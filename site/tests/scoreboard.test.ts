@@ -72,3 +72,17 @@ describe("treino livre", () => {
     expect(scoreMatch("wkf", events, false, { gapEnds: false, senshu: false }).over).toBe(true);
   });
 });
+
+describe("placar JKA (shobu sanbon)", () => {
+  it("vence quem soma dois ippons; dois waza-ari valem um ippon", () => {
+    expect(scoreMatch("sanbon", [score("aka", "ippon")], false).over).toBe(false);
+    expect(scoreMatch("sanbon", [score("aka", "ippon"), score("aka", "ippon")], false)).toMatchObject({ winner: "aka", reason: "ippon" });
+    const mixed = [score("ao", "waza-ari"), score("ao", "waza-ari"), score("ao", "waza-ari")];
+    expect(scoreMatch("sanbon", mixed, false).over).toBe(false);
+    expect(scoreMatch("sanbon", [...mixed, score("ao", "waza-ari")], false)).toMatchObject({ winner: "ao" });
+  });
+
+  it("sem os dois ippons no tempo, os juízes decidem", () => {
+    expect(scoreMatch("sanbon", [score("aka", "ippon")], true)).toMatchObject({ winner: null, needsDecision: true });
+  });
+});

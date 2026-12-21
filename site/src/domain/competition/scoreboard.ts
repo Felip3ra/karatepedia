@@ -3,6 +3,8 @@
  * - WKF: yuko 1, waza-ari 2, ippon 3; 8 pontos de diferença encerram a luta; senshu; escala única de penalidades;
  *   desempate por senshu, mais ippons, mais waza-aris e, por fim, decisão dos juízes (hantei).
  * - JKA (shobu ippon): um ippon ou dois waza-ari encerram a luta; sem ippon no tempo, os juízes decidem.
+ * - JKA (shobu sanbon): apesar do nome, vence quem soma primeiro dois ippons no tempo; dois waza-ari valem um ippon
+ *   (regulamento da JKA, Item/Art. 19 e Art. 21).
  * - Treino livre: a pontuação da WKF, com tempo à escolha e, se quiser, sem os 8 pontos ou sem senshu.
  * O placar é derivado de uma lista de eventos: desfazer é só tirar o último.
  */
@@ -10,12 +12,13 @@ export type Side = "aka" | "ao";
 export const SIDES: readonly Side[] = ["aka", "ao"];
 export const opponent = (side: Side): Side => (side === "aka" ? "ao" : "aka");
 
-export type RuleSet = "wkf" | "jka" | "livre";
+export type RuleSet = "wkf" | "jka" | "sanbon" | "livre";
 export type ScoreKind = "yuko" | "waza-ari" | "ippon";
 
 export const SCORE_VALUES: Record<RuleSet, Partial<Record<ScoreKind, number>>> = {
   wkf: { yuko: 1, "waza-ari": 2, ippon: 3 },
   jka: { "waza-ari": 1, ippon: 2 },
+  sanbon: { "waza-ari": 1, ippon: 2 },
   livre: { yuko: 1, "waza-ari": 2, ippon: 3 },
 };
 
@@ -28,7 +31,10 @@ export interface MatchOptions {
 export const OFFICIAL_OPTIONS: MatchOptions = { gapEnds: true, senshu: true };
 
 /** Pontuação acumulada (WKF e treino livre) ou shobu ippon (JKA). */
-export const isPointsRule = (rules: RuleSet) => rules !== "jka";
+export const isPointsRule = (rules: RuleSet) => rules === "wkf" || rules === "livre";
+
+/** Shobu ippon e sanbon contam em meios ippons: waza-ari vale 1, ippon vale 2. Quantos meios encerram a luta. */
+export const SHOBU_TARGET: Partial<Record<RuleSet, number>> = { jka: 2, sanbon: 4 };
 
 /** Tempos de luta citados nas regras (em segundos). */
 export const DURATIONS: Record<RuleSet, readonly { readonly seconds: number; readonly label: string }[]> = {
@@ -38,6 +44,10 @@ export const DURATIONS: Record<RuleSet, readonly { readonly seconds: number; rea
     { seconds: 90, label: "1 min 30 · Sub-14" },
   ],
   jka: [
+    { seconds: 120, label: "2 min" },
+    { seconds: 300, label: "5 min · final masculina" },
+  ],
+  sanbon: [
     { seconds: 120, label: "2 min" },
     { seconds: 300, label: "5 min · final masculina" },
   ],
@@ -113,7 +123,7 @@ export function scoreMatch(
         if (isPointsRule(rules)) {
           if (senshu === null && useSenshu) senshu = e.side;
           if (gapEnds && f[e.side].points - f[opponent(e.side)].points >= WKF_GAP) [winner, reason] = [e.side, "gap"];
-        } else if (f[e.side].points >= 2) {
+        } else if (f[e.side].points >= (SHOBU_TARGET[rules] ?? 2)) {
           [winner, reason] = [e.side, "ippon"];
         }
         break;
@@ -138,7 +148,7 @@ export function scoreMatch(
   let needsDecision = false;
   if (!winner && timeUp) {
     const [a, b] = [f.aka, f.ao];
-    if (rules === "jka") needsDecision = true;
+    if (!isPointsRule(rules)) needsDecision = true;
     else if (a.points !== b.points) [winner, reason] = [a.points > b.points ? "aka" : "ao", "time"];
     else if (senshu === "aka" || senshu === "ao") [winner, reason] = [senshu, "senshu"];
     else if (a.counts.ippon !== b.counts.ippon) [winner, reason] = [a.counts.ippon > b.counts.ippon ? "aka" : "ao", "ippons"];
