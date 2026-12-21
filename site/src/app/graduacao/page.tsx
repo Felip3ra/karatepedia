@@ -82,7 +82,11 @@ export default async function GradingPage() {
           </Section>
         ))}
         <p className="text-sm text-muted-foreground">
-          O detalhe dos ataques e defesas de cada exame está em{" "}
+          Vai prestar exame?{" "}
+          <Link href="/graduacao/preparar" className="font-medium text-shu-600 hover:underline dark:text-shu-400">
+            Monte a sua lista de estudo
+          </Link>
+          . O detalhe dos ataques e defesas de cada exame está em{" "}
           <Link href="/kumite#exames" className="font-medium text-shu-600 hover:underline dark:text-shu-400">
             Kumite
           </Link>

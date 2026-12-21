@@ -42,6 +42,7 @@ import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
 import { GetBodyWeapons, GetCompetitionRules, GetVitalPoints, ListSources } from "@/application/use-cases/reference";
 import { GetSearchIndex } from "@/application/use-cases/search";
 import { GetRoulettePool, GetStudyCards } from "@/application/use-cases/study";
+import { GetExamPrep, MarkExamItem } from "@/application/use-cases/exam-prep";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/training";
 import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
@@ -73,6 +74,7 @@ import {
   DrizzleSourceWriter,
 } from "@/infrastructure/repositories/editorial-repositories";
 import { DrizzleOrganizationRepository } from "@/infrastructure/repositories/organization-repository";
+import { DrizzleExamProgressRepository } from "@/infrastructure/repositories/exam-progress-repository";
 import { nodeTokens, ScryptPasswordHasher, systemClock } from "@/infrastructure/security/node-security";
 
 /**
@@ -108,6 +110,7 @@ const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").filter((e) => e.
 const editorial = new DrizzleEditorialStore(getDatabase);
 const editor = new DrizzleContentEditor(getDatabase);
 const organizations = new DrizzleOrganizationRepository(getDatabase);
+const examProgress = new DrizzleExamProgressRepository(getDatabase);
 
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
@@ -131,6 +134,8 @@ export const useCases = {
   listSources: new ListSources(sources),
   getStudyCards: new GetStudyCards(glossary, techniques, katas, styles),
   getRoulettePool: new GetRoulettePool(katas, styles),
+  getExamPrep: new GetExamPrep(grading, katas, techniques, kumiteRequirements, kumiteForms, examProgress, citations),
+  markExamItem: new MarkExamItem(examProgress),
   getChatDocuments: new GetChatDocuments({
     katas,
     techniques,
