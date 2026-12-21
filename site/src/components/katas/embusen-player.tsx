@@ -1,15 +1,46 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, RotateCcwIcon } from "lucide-react";
+import { BrainIcon, ChevronLeftIcon, ChevronRightIcon, EyeIcon, PauseIcon, PlayIcon, RotateCcwIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { MovementView } from "@/application/use-cases/katas";
 import { Button } from "@/components/ui/button";
+import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
 import { levelLabel, sideLabel } from "@/lib/labels";
+import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
 
-const STEP_MS = 1600;
+/** Tempo entre movimentos na reprodução automática. */
+const SPEEDS = [
+  { id: "devagar", label: "Devagar", ms: 2600 },
+  { id: "normal", label: "Normal", ms: 1600 },
+  { id: "rapido", label: "Rápido", ms: 1000 },
+] as const;
+type SpeedId = (typeof SPEEDS)[number]["id"];
+
+export interface PlayerPrefs {
+  readonly speed: SpeedId;
+  readonly voice: boolean;
+  readonly memorize: boolean;
+}
+
+export const PLAYER_PREFS_KEY = "karatepedia:embusen";
+export const DEFAULT_PREFS: PlayerPrefs = { speed: "normal", voice: false, memorize: false };
+
+const noSubscribe = () => () => {};
+const hasSpeech = () => "speechSynthesis" in window;
+
+/** Fala a contagem com a voz japonesa do navegador (nada sai do aparelho). */
+function speak(text: string) {
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ja-JP";
+  const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith("ja"));
+  if (voice) utterance.voice = voice;
+  synth.speak(utterance);
+}
 
 /**
  * Embusen interativo: o traçado da kata visto de cima, movimento a movimento.
@@ -19,15 +50,27 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
   const layout = useMemo(() => layoutEmbusen(movements), [movements]);
   const [current, setCurrent] = useState(0); // 0 = visão geral
   const [autoplay, setAutoplay] = useState(false);
+  const [revealed, setRevealed] = useState(0); // último movimento já revelado no modo memorizar
+  const [prefs, setPrefs] = useLocalStorage<PlayerPrefs>(PLAYER_PREFS_KEY, DEFAULT_PREFS);
+  const speechAvailable = useSyncExternalStore(noSubscribe, hasSpeech, () => false);
+  const stepMs = (SPEEDS.find((s) => s.id === prefs.speed) ?? SPEEDS[1]).ms;
   const last = movements.length;
   // Ao chegar ao último movimento, a reprodução para sozinha.
   const playing = autoplay && current < last;
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => setCurrent((c) => c + 1), current === 0 ? 300 : STEP_MS);
+    const timer = setTimeout(() => setCurrent((c) => c + 1), current === 0 ? 300 : stepMs);
     return () => clearTimeout(timer);
-  }, [playing, current]);
+  }, [playing, current, stepMs]);
+
+  useEffect(() => {
+    if (!prefs.voice || !speechAvailable || current === 0) return;
+    const count = japaneseCount(current);
+    if (count) speak(count.kana);
+  }, [current, prefs.voice, speechAvailable]);
+
+  const setPref = <K extends keyof PlayerPrefs>(key: K, value: PlayerPrefs[K]) => setPrefs((p) => ({ ...DEFAULT_PREFS, ...p, [key]: value }));
 
   const go = (n: number) => {
     setAutoplay(false);
@@ -44,6 +87,9 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
   };
 
   const movement = current > 0 ? movements[current - 1] : null;
+  const count = japaneseCount(current);
+  // No modo memorizar, o movimento fica escondido até a pessoa pedir; na reprodução automática, tudo aparece.
+  const hidden = prefs.memorize && !playing && current > revealed;
   const path = [layout.start, ...layout.movements.map((m) => m.anchor)];
   const pathUntil = (n: number) => path.slice(0, n + 1).map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ");
 
@@ -137,12 +183,63 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
           </span>
         </div>
 
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <div role="group" aria-label="Velocidade" className="inline-flex rounded-lg bg-muted p-0.5">
+            {SPEEDS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setPref("speed", s.id)}
+                aria-pressed={prefs.speed === s.id}
+                className={cn(
+                  "rounded-md px-2.5 py-1 font-medium transition-colors",
+                  prefs.speed === s.id ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          {speechAvailable && (
+            <Button
+              variant={prefs.voice ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() => setPref("voice", !prefs.voice)}
+              aria-pressed={prefs.voice}
+            >
+              {prefs.voice ? <Volume2Icon /> : <VolumeXIcon />}
+              Contar em voz alta
+            </Button>
+          )}
+          <Button
+            variant={prefs.memorize ? "secondary" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setRevealed(current);
+              setPref("memorize", !prefs.memorize);
+            }}
+            aria-pressed={prefs.memorize}
+          >
+            <BrainIcon />
+            Modo memorizar
+          </Button>
+        </div>
+
         <div aria-live="polite" className="mt-4 min-h-16">
-          {movement ? (
+          {movement && hidden ? (
+            <div className="flex items-center gap-3">
+              <CountBadge number={movement.number} count={count} />
+              <div className="flex flex-1 flex-wrap items-center justify-between gap-2">
+                <p className="text-sm text-muted-foreground">Qual é o movimento {movement.number}? Faça e depois confira.</p>
+                <Button size="sm" variant="outline" onClick={() => setRevealed(current)}>
+                  <EyeIcon />
+                  Mostrar
+                </Button>
+              </div>
+            </div>
+          ) : movement ? (
             <div className="flex gap-3">
-              <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white", "bg-shu-500")}>
-                {movement.number}
-              </span>
+              <CountBadge number={movement.number} count={count} />
               <div>
                 <p className="flex flex-wrap items-center gap-x-2 font-semibold">
                   {movement.technique && (
@@ -175,5 +272,22 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
         </div>
       </div>
     </figure>
+  );
+}
+
+/** Número do movimento com a contagem japonesa que o sensei usaria para comandá-lo. */
+function CountBadge({ number, count }: { number: number; count: ReturnType<typeof japaneseCount> }) {
+  return (
+    <span className="flex shrink-0 items-center gap-2">
+      <span className="flex size-9 items-center justify-center rounded-full bg-shu-500 text-sm font-bold text-white">{number}</span>
+      {count && (
+        <span className="flex flex-col leading-tight">
+          <span className="kanji text-base text-shu-600 dark:text-shu-400" lang="ja">
+            {count.kanji}
+          </span>
+          <span className="text-[0.7rem] italic text-muted-foreground">{count.romaji}</span>
+        </span>
+      )}
+    </span>
   );
 }

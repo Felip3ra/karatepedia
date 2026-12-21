@@ -10,6 +10,7 @@ import { ReviewBadge } from "@/components/content/review-badge";
 import { VideoEmbed } from "@/components/content/video-embed";
 import { EmbusenPlayer } from "@/components/katas/embusen-player";
 import { MovementList } from "@/components/katas/movement-list";
+import { SequenceGuard } from "@/components/katas/sequence-guard";
 import { OnThisPage } from "@/components/content/on-this-page";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { getKata, getKataCatalog } from "@/lib/content";
@@ -105,7 +106,9 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
                 Passo a passo
               </h2>
               <EmbusenPlayer movements={kata.movements} />
-              <MovementList movements={kata.movements} />
+              <SequenceGuard>
+                <MovementList movements={kata.movements} />
+              </SequenceGuard>
             </section>
           ) : (
             <p className="glass rounded-2xl p-6 text-sm text-muted-foreground">
