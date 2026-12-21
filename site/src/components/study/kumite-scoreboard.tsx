@@ -9,11 +9,14 @@ import {
   DURATIONS,
   endReasonLabel,
   FINAL_SECONDS,
+  isPointsRule,
+  OFFICIAL_OPTIONS,
   PENALTY_STEPS,
   SCORE_VALUES,
   scoreMatch,
   SIDES,
   type MatchEvent,
+  type MatchOptions,
   type RuleSet,
   type ScoreKind,
   type Side,
@@ -24,6 +27,7 @@ import { cn } from "@/lib/utils";
 interface Setup {
   readonly rules: RuleSet;
   readonly seconds: number;
+  readonly options?: MatchOptions;
   readonly names: Readonly<Record<Side, string>>;
   readonly roster: string;
 }
@@ -38,7 +42,33 @@ interface SavedResult {
   readonly reason: string;
 }
 
-const DEFAULT_SETUP: Setup = { rules: "wkf", seconds: 180, names: { aka: "", ao: "" }, roster: "" };
+const DEFAULT_SETUP: Setup = { rules: "wkf", seconds: 180, options: OFFICIAL_OPTIONS, names: { aka: "", ao: "" }, roster: "" };
+
+const MODES: readonly { readonly rules: RuleSet; readonly title: string; readonly tag: string; readonly text: string }[] = [
+  {
+    rules: "wkf",
+    title: "Competição atual",
+    tag: "WKF",
+    text: "Pontos somados: yuko 1, waza-ari 2 e ippon 3. Senshu, penalidades e fim com 8 pontos de diferença.",
+  },
+  {
+    rules: "jka",
+    title: "Shobu ippon",
+    tag: "JKA",
+    text: "O tradicional: um ippon, ou dois waza-ari, encerra a luta. Sem ippon no tempo, os juízes decidem.",
+  },
+  {
+    rules: "livre",
+    title: "Treino livre",
+    tag: "Dojo",
+    text: "A pontuação da WKF, com o tempo que você quiser e sem os 8 pontos ou o senshu, se preferir.",
+  },
+];
+
+export const modeLabel = (rules: RuleSet) => MODES.find((m) => m.rules === rules)?.title ?? rules;
+
+/** No shobu ippon, o placar mostra a fração do ippon: um waza-ari é meio. */
+const shobuDisplay = (points: number) => (points >= 2 ? "1" : points === 1 ? "½" : "0");
 
 const sideStyle: Record<Side, { label: string; panel: string; button: string; text: string }> = {
   aka: { label: "Aka", panel: "from-red-600/25 to-red-600/5 ring-red-600/40", button: "bg-red-600 hover:bg-red-700 text-white", text: "text-red-600 dark:text-red-400" },
@@ -105,7 +135,9 @@ export function KumiteScoreboard() {
   const clock = useMatchClock(setup.seconds);
   const boardRef = useRef<HTMLDivElement>(null);
   const timeUp = clock.remaining === 0;
-  const result = scoreMatch(setup.rules, events, timeUp);
+  const options = setup.options ?? OFFICIAL_OPTIONS;
+  const result = scoreMatch(setup.rules, events, timeUp, options);
+  const points = isPointsRule(setup.rules);
   const remainingSeconds = Math.ceil(clock.remaining / 1000);
   const finalSeconds = remainingSeconds <= FINAL_SECONDS && remainingSeconds > 0;
   const names = { aka: setup.names.aka.trim() || "Aka", ao: setup.names.ao.trim() || "Ao" };
@@ -163,7 +195,9 @@ export function KumiteScoreboard() {
         rules: setup.rules,
         aka: names.aka,
         ao: names.ao,
-        score: `${result.aka.points} × ${result.ao.points}`,
+        score: points
+          ? `${result.aka.points} × ${result.ao.points}`
+          : `${shobuDisplay(result.aka.points)} × ${shobuDisplay(result.ao.points)}`,
         winner: names[winner],
         reason: result.reason ? endReasonLabel[result.reason] : "",
       },
@@ -175,26 +209,41 @@ export function KumiteScoreboard() {
   return (
     <div className="space-y-8">
       {/* Configuração */}
+      <section aria-labelledby="modo">
+        <h2 id="modo" className="eyebrow mb-3">
+          Modo de competição
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {MODES.map((m) => (
+            <button
+              key={m.rules}
+              type="button"
+              aria-pressed={setup.rules === m.rules}
+              onClick={() => {
+                const seconds = m.rules === "livre" ? setup.seconds : DURATIONS[m.rules][0].seconds;
+                update({ rules: m.rules, seconds });
+                newMatch(seconds);
+              }}
+              className={cn(
+                "glass rounded-2xl p-4 text-left transition-all",
+                setup.rules === m.rules ? "ring-2 ring-shu-500" : "opacity-80 hover:opacity-100",
+              )}
+            >
+              <span className="flex items-center justify-between gap-2">
+                <span className="font-serif text-lg font-semibold">{m.title}</span>
+                <span className={cn("rounded-full px-2 py-0.5 text-[0.65rem] font-bold", setup.rules === m.rules ? "bg-shu-500 text-white" : "bg-muted text-muted-foreground")}>
+                  {m.tag}
+                </span>
+              </span>
+              <span className="mt-1.5 block text-xs leading-relaxed text-muted-foreground">{m.text}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className="glass grid gap-5 rounded-2xl p-5 lg:grid-cols-[1fr_1fr_1.2fr]" aria-label="Configuração da luta">
         <div className="space-y-3">
-          <p className="eyebrow">Regra</p>
-          <div className="inline-flex rounded-lg bg-muted p-0.5 text-sm">
-            {(["wkf", "jka"] as const).map((r) => (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={setup.rules === r}
-                onClick={() => {
-                  update({ rules: r, seconds: DURATIONS[r][0].seconds });
-                  newMatch(DURATIONS[r][0].seconds);
-                }}
-                className={cn("rounded-md px-3 py-1.5 font-medium", setup.rules === r ? "bg-background shadow-xs" : "text-muted-foreground")}
-              >
-                {r === "wkf" ? "WKF (pontos)" : "JKA (shobu ippon)"}
-              </button>
-            ))}
-          </div>
-          <p className="eyebrow pt-1">Tempo</p>
+          <p className="eyebrow">Tempo</p>
           <div className="flex flex-wrap gap-1.5">
             {DURATIONS[setup.rules].map((d) => (
               <button
@@ -214,6 +263,45 @@ export function KumiteScoreboard() {
               </button>
             ))}
           </div>
+          {setup.rules === "livre" && (
+            <div className="space-y-2 pt-1 text-sm">
+              <label className="flex items-center gap-2">
+                Outro tempo:
+                <Input
+                  type="number"
+                  min={0.5}
+                  max={20}
+                  step={0.5}
+                  value={setup.seconds / 60}
+                  onChange={(e) => {
+                    const minutes = Number(e.target.value);
+                    if (!Number.isFinite(minutes) || minutes < 0.5 || minutes > 20) return;
+                    update({ seconds: Math.round(minutes * 60) });
+                    newMatch(Math.round(minutes * 60));
+                  }}
+                  className="h-8 w-20"
+                  aria-label="Tempo da luta em minutos"
+                />
+                min
+              </label>
+              {(
+                [
+                  ["gapEnds", "Encerrar com 8 pontos de diferença"],
+                  ["senshu", "Usar o senshu"],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={options[key]}
+                    onChange={(e) => update({ options: { ...options, [key]: e.target.checked } })}
+                    className="size-4 accent-shu-500"
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          )}
         </div>
         <div className="space-y-3">
           {SIDES.map((side) => (
@@ -290,11 +378,11 @@ export function KumiteScoreboard() {
                   {f.senshu && <span className="rounded-full bg-kin-500 px-2.5 py-1 text-xs font-bold text-sumi-900">Senshu</span>}
                 </div>
                 <p className="my-4 text-center font-mono text-8xl font-bold tabular-nums sm:text-9xl" aria-live="polite">
-                  {f.points}
+                  {points ? f.points : shobuDisplay(f.points)}
                 </p>
                 <p className="text-center text-xs text-muted-foreground">
                   {kinds.map((k) => `${k} ${f.counts[k]}`).join(" · ")}
-                  {setup.rules === "wkf" && f.penalties > 0 && (
+                  {points && f.penalties > 0 && (
                     <span className="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
                       {PENALTY_STEPS[f.penalties - 1]}
                     </span>
@@ -307,15 +395,17 @@ export function KumiteScoreboard() {
                       type="button"
                       disabled={result.over}
                       onClick={() => add({ type: "score", side, kind: k, remaining: remainingSeconds })}
-                      className={cn("rounded-xl px-2 py-3 text-sm font-semibold capitalize disabled:opacity-40", style.button, kinds.length === 2 && k === "ippon" && "col-span-2")}
+                      className={cn("rounded-xl px-2 py-3 text-sm font-semibold disabled:opacity-40", style.button, kinds.length === 2 && k === "ippon" && "col-span-2")}
                     >
-                      {k}
-                      <span className="block text-xs font-normal opacity-80">+{SCORE_VALUES[setup.rules][k]}</span>
+                      <span className="capitalize">{k}</span>
+                      <span className="block text-xs font-normal opacity-80">
+                        {points ? `+${SCORE_VALUES[setup.rules][k]}` : k === "ippon" ? "encerra a luta" : "meio ippon"}
+                      </span>
                     </button>
                   ))}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                  {setup.rules === "wkf" && (
+                  {points && (
                     <Button
                       variant="outline"
                       size="sm"
@@ -458,7 +548,7 @@ export function KumiteScoreboard() {
                   <span className="font-semibold text-blue-600 dark:text-blue-400">{h.ao}</span>
                 </span>
                 <span className="text-muted-foreground">
-                  Venceu <strong className="text-foreground">{h.winner}</strong> · {h.reason} · {h.rules.toUpperCase()} ·{" "}
+                  Venceu <strong className="text-foreground">{h.winner}</strong> · {h.reason} · {modeLabel(h.rules)} ·{" "}
                   {new Date(h.at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
                 </span>
               </li>

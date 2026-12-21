@@ -62,3 +62,13 @@ describe("placar JKA (shobu ippon)", () => {
     expect(scoreMatch("jka", [score("aka", "waza-ari")], true)).toMatchObject({ winner: null, needsDecision: true });
   });
 });
+
+describe("treino livre", () => {
+  it("pontua como a WKF e pode dispensar os 8 pontos e o senshu", () => {
+    const events = [score("aka", "ippon"), score("aka", "ippon"), score("aka", "ippon")];
+    expect(scoreMatch("livre", events, false)).toMatchObject({ winner: "aka", reason: "gap" });
+    const open = scoreMatch("livre", events, false, { gapEnds: false, senshu: false });
+    expect(open).toMatchObject({ over: false, senshu: null, aka: { points: 9, senshu: false } });
+    expect(scoreMatch("wkf", events, false, { gapEnds: false, senshu: false }).over).toBe(true);
+  });
+});
