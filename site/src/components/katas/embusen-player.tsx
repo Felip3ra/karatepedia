@@ -28,8 +28,15 @@ export interface PlayerPrefs {
 export const PLAYER_PREFS_KEY = "karatepedia:embusen";
 export const DEFAULT_PREFS: PlayerPrefs = { speed: "normal", voice: false, memorize: false };
 
-const noSubscribe = () => () => {};
-const hasSpeech = () => "speechSynthesis" in window;
+/** As vozes do navegador carregam depois da página: acompanha o evento voiceschanged. */
+const subscribeVoices = (onChange: () => void) => {
+  if (!("speechSynthesis" in window)) return () => {};
+  window.speechSynthesis.addEventListener("voiceschanged", onChange);
+  return () => window.speechSynthesis.removeEventListener("voiceschanged", onChange);
+};
+/** Só oferece a voz quando há uma voz japonesa instalada; outra voz leria a contagem errado. */
+const hasJapaneseVoice = () =>
+  "speechSynthesis" in window && window.speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith("ja"));
 
 /** Fala a contagem com a voz japonesa do navegador (nada sai do aparelho). */
 function speak(text: string) {
@@ -38,7 +45,8 @@ function speak(text: string) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "ja-JP";
   const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith("ja"));
-  if (voice) utterance.voice = voice;
+  if (!voice) return;
+  utterance.voice = voice;
   synth.speak(utterance);
 }
 
@@ -52,7 +60,7 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
   const [autoplay, setAutoplay] = useState(false);
   const [revealed, setRevealed] = useState(0); // último movimento já revelado no modo memorizar
   const [prefs, setPrefs] = useLocalStorage<PlayerPrefs>(PLAYER_PREFS_KEY, DEFAULT_PREFS);
-  const speechAvailable = useSyncExternalStore(noSubscribe, hasSpeech, () => false);
+  const speechAvailable = useSyncExternalStore(subscribeVoices, hasJapaneseVoice, () => false);
   const stepMs = (SPEEDS.find((s) => s.id === prefs.speed) ?? SPEEDS[1]).ms;
   const last = movements.length;
   // Ao chegar ao último movimento, a reprodução para sozinha.
