@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 const tools = [
+  { href: "/kumite/placar", kanji: "試", title: "Placar de kumite", text: "Nomes, cronômetro, pontos, senshu e penalidades, nas regras WKF ou JKA." },
   { href: "/graduacao/preparar", kanji: "審", title: "Preparar o exame", text: "Escolha a faixa e marque o que já domina: katas, kumite e técnicas do exame." },
   { href: "/roleta", kanji: "輪", title: "Roleta de katas", text: "Sorteie a kata do treino: simples, sem repetir, sequência, competição ou pelo seu diário." },
   { href: "/diario", kanji: "記", title: "Diário de treino", text: "Anote cada treino e descubra quais katas você anda esquecendo." },
