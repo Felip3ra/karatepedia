@@ -1,6 +1,8 @@
 "use client";
 
-import { MaximizeIcon, PauseIcon, PlayIcon, RotateCcwIcon, SaveIcon, TrashIcon, Undo2Icon, UsersIcon } from "lucide-react";
+import { ListTreeIcon, MaximizeIcon, PauseIcon, PlayIcon, RotateCcwIcon, SaveIcon, TrashIcon, Undo2Icon, UsersIcon } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,8 +23,10 @@ import {
   type ScoreKind,
   type Side,
 } from "@/domain/competition/scoreboard";
+import { findMatch, recordResult, resolveBracket, roundName, THIRD_PLACE_ID } from "@/domain/competition/bracket";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
+import { useBracket } from "./bracket-storage";
 
 interface Setup {
   readonly rules: RuleSet;
@@ -158,6 +162,23 @@ export function KumiteScoreboard() {
   /** Lê o nome salvo na hora, para duas escolhas seguidas não se sobreporem. */
   const setName = (side: Side, name: string) =>
     setSetup((s) => ({ ...DEFAULT_SETUP, ...s, names: { ...DEFAULT_SETUP.names, ...s.names, [side]: name } }));
+  // Luta vinda da chave do torneio (/kumite/placar?luta=r1-0): traz os atletas e, ao salvar, devolve o vencedor.
+  const router = useRouter();
+  const [bracket, setBracket, bracketReady] = useBracket();
+  const [bracketFight, setBracketFight] = useState<{ id: string; label: string } | null>(null);
+  const loadedFight = useRef(false);
+  useEffect(() => {
+    if (!bracketReady || loadedFight.current) return;
+    loadedFight.current = true;
+    const id = new URLSearchParams(window.location.search).get("luta");
+    const match = bracket && id ? findMatch(bracket, id) : null;
+    if (!bracket || !match?.ready || typeof match.aka !== "number" || typeof match.ao !== "number") return;
+    const total = resolveBracket(bracket).rounds.length;
+    setSetup((s) => ({ ...DEFAULT_SETUP, ...s, names: { aka: bracket.names[match.aka as number], ao: bracket.names[match.ao as number] } }));
+    clock.reset(setup.seconds);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- carrega a luta uma vez, a partir do endereço
+    setBracketFight({ id: match.id, label: match.id === THIRD_PLACE_ID ? "Disputa do 3º lugar" : roundName(match.round, total) });
+  }, [bracket, bracketReady, clock, setSetup, setup.seconds]);
   const add = (event: MatchEvent) => setEvents((list) => [...list, event]);
   const undo = () => setEvents((list) => list.slice(0, -1));
   const newMatch = (seconds = setup.seconds) => {
@@ -213,6 +234,15 @@ export function KumiteScoreboard() {
       },
       ...h,
     ].slice(0, 200));
+    if (bracketFight) {
+      const score = points
+        ? `${result.aka.points} × ${result.ao.points}`
+        : `${shobuDisplay(result.aka.points)} × ${shobuDisplay(result.ao.points)}`;
+      const reason = result.reason ? endReasonLabel[result.reason] : null;
+      setBracket((b) => (b ? (recordResult(b, bracketFight.id, winner, { score, reason }) ?? b) : b));
+      router.push("/kumite/chave");
+      return;
+    }
     newMatch();
   };
 
@@ -362,6 +392,18 @@ export function KumiteScoreboard() {
           )}
         </div>
       </section>
+
+      {bracketFight && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-shu-500/40 bg-shu-500/10 px-4 py-3 text-sm">
+          <span className="flex items-center gap-2 font-semibold">
+            <ListTreeIcon className="size-4" />
+            Luta da chave · {bracketFight.label}: {names.aka} × {names.ao}
+          </span>
+          <Link href="/kumite/chave" className="text-muted-foreground hover:text-foreground hover:underline">
+            Voltar à chave
+          </Link>
+        </div>
+      )}
 
       {/* Placar */}
       <div ref={boardRef} className="space-y-4 rounded-3xl bg-background p-1 [&:fullscreen]:overflow-y-auto [&:fullscreen]:p-6">
@@ -517,7 +559,7 @@ export function KumiteScoreboard() {
               {result.winner ? (
                 <Button onClick={save}>
                   <SaveIcon />
-                  Salvar e próxima luta
+                  {bracketFight ? "Salvar e voltar à chave" : "Salvar e próxima luta"}
                 </Button>
               ) : (
                 <>
