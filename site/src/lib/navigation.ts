@@ -52,6 +52,7 @@ export const footerNav: readonly { readonly title: string; readonly items: reado
     items: [
       { href: "/graduacao/preparar", label: "Preparar o exame", kanji: "審" },
       { href: "/kumite/placar", label: "Placar de kumite", kanji: "試" },
+      { href: "/kumite/chave", label: "Chaveamento", kanji: "組" },
       { href: "/roleta", label: "Roleta de katas", kanji: "輪" },
       { href: "/diario", label: "Diário de treino", kanji: "記" },
       { href: "/flashcards", label: "Flashcards", kanji: "札" },
