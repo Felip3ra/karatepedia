@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/account/auth-form";
 import { PageHero } from "@/components/content/page-hero";
+import { useCases } from "@/composition/container";
 import { safeNext } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Criar conta", robots: { index: false } };
@@ -26,5 +27,11 @@ export default function RegisterPage({ searchParams }: PageProps<"/conta/cadastr
 
 async function Form({ searchParams }: { searchParams: PageProps<"/conta/cadastrar">["searchParams"] }) {
   const { proximo } = await searchParams;
-  return <AuthForm mode="register" next={safeNext(typeof proximo === "string" ? proximo : null)} />;
+  return (
+    <AuthForm
+      mode="register"
+      next={safeNext(typeof proximo === "string" ? proximo : null)}
+      google={useCases.signInWithGoogle.isAvailable}
+    />
+  );
 }

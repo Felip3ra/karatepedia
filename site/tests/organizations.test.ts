@@ -194,6 +194,11 @@ const users: UserRepository = {
   async findById() {
     return null;
   },
+  async findByGoogleId() {
+    return null;
+  },
+  async linkGoogle() {},
+  async setPasswordHash() {},
   async list() {
     return [];
   },

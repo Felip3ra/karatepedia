@@ -1,6 +1,15 @@
 import "server-only";
 import { CitationResolver } from "@/application/citations";
-import { ListUsers, Register, Sessions, SetUserRole, SignIn } from "@/application/use-cases/accounts";
+import {
+  ListUsers,
+  Register,
+  RequestPasswordReset,
+  ResetPassword,
+  Sessions,
+  SetUserRole,
+  SignIn,
+  SignInWithGoogle,
+} from "@/application/use-cases/accounts";
 import {
   AcceptInvite,
   ChangeOrganization,
@@ -51,7 +60,13 @@ import {
   DrizzleStyleRepository,
   DrizzleTechniqueRepository,
 } from "@/infrastructure/repositories/content-repositories";
-import { DrizzleSessionStore, DrizzleUserRepository } from "@/infrastructure/repositories/account-repositories";
+import {
+  DrizzlePasswordResetStore,
+  DrizzleSessionStore,
+  DrizzleUserRepository,
+} from "@/infrastructure/repositories/account-repositories";
+import { GoogleIdentityProvider, googleOptionsFromEnv } from "@/infrastructure/auth/google-identity-provider";
+import { mailerFromOptions, mailOptionsFromEnv } from "@/infrastructure/mail/mailers";
 import {
   DrizzleContentEditor,
   DrizzleEditorialStore,
@@ -84,7 +99,11 @@ const chatModel = new OpenAiCompatibleChatModel(chatOptionsFromEnv(process.env))
 
 const users = new DrizzleUserRepository(getDatabase);
 const hasher = new ScryptPasswordHasher();
-const sessions = new Sessions(new DrizzleSessionStore(getDatabase), users, nodeTokens, systemClock);
+const sessionStore = new DrizzleSessionStore(getDatabase);
+const sessions = new Sessions(sessionStore, users, nodeTokens, systemClock);
+const passwordResets = new DrizzlePasswordResetStore(getDatabase);
+const mailer = mailerFromOptions(mailOptionsFromEnv(process.env));
+const google = new GoogleIdentityProvider(googleOptionsFromEnv(process.env));
 const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").filter((e) => e.trim());
 const editorial = new DrizzleEditorialStore(getDatabase);
 const editor = new DrizzleContentEditor(getDatabase);
@@ -131,6 +150,9 @@ export const useCases = {
   sessions,
   register: new Register(users, hasher, nodeTokens, sessions, adminEmails),
   signIn: new SignIn(users, hasher, sessions),
+  signInWithGoogle: new SignInWithGoogle(google, users, nodeTokens, sessions, adminEmails),
+  requestPasswordReset: new RequestPasswordReset(users, passwordResets, mailer, nodeTokens, systemClock),
+  resetPassword: new ResetPassword(users, passwordResets, sessionStore, hasher, nodeTokens, sessions, systemClock),
   listUsers: new ListUsers(users),
   setUserRole: new SetUserRole(users),
 
