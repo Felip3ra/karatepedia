@@ -53,3 +53,9 @@ export type KumiteFormRepository = ListRepository<KumiteForm>;
 export type KumiteRequirementRepository = ListRepository<KumiteRequirement>;
 export type CompetitionRuleRepository = ListRepository<CompetitionRule>;
 export type RuleComparisonRepository = ListRepository<RuleComparison>;
+
+/** O que cada pessoa já marcou como dominado na preparação para exame. */
+export interface ExamProgressRepository {
+  listDone(userId: string): Promise<readonly string[]>;
+  set(userId: string, itemKey: string, done: boolean): Promise<void>;
+}

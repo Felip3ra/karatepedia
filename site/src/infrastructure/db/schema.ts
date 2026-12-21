@@ -1,4 +1,4 @@
-import { boolean, index, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
 import type { Invite, Member, Rank, Training } from "@/domain/organizations/organization";
@@ -219,6 +219,19 @@ export const sessions = pgTable(
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   },
   (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+/** Itens que cada pessoa marcou como dominados na preparação para exame. */
+export const examProgress = pgTable(
+  "exam_progress",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    itemKey: text("item_key").notNull(),
+    doneAt: timestamp("done_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.itemKey] })],
 );
 
 export const passwordResets = pgTable(
