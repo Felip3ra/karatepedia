@@ -58,6 +58,12 @@ const MODES: readonly { readonly rules: RuleSet; readonly title: string; readonl
     text: "O tradicional: um ippon, ou dois waza-ari, encerra a luta. Sem ippon no tempo, os juízes decidem.",
   },
   {
+    rules: "sanbon",
+    title: "Shobu sanbon",
+    tag: "JKA",
+    text: "A luta mais longa: vence quem soma primeiro dois ippons (dois waza-ari valem um). Sem isso no tempo, os juízes decidem.",
+  },
+  {
     rules: "livre",
     title: "Treino livre",
     tag: "Dojo",
@@ -67,8 +73,12 @@ const MODES: readonly { readonly rules: RuleSet; readonly title: string; readonl
 
 export const modeLabel = (rules: RuleSet) => MODES.find((m) => m.rules === rules)?.title ?? rules;
 
-/** No shobu ippon, o placar mostra a fração do ippon: um waza-ari é meio. */
-const shobuDisplay = (points: number) => (points >= 2 ? "1" : points === 1 ? "½" : "0");
+/** No shobu ippon e no sanbon, o placar mostra ippons: um waza-ari é meio (pontos contados em meios). */
+const shobuDisplay = (halves: number) => {
+  const whole = Math.floor(halves / 2);
+  const half = halves % 2 === 1 ? "½" : "";
+  return whole === 0 && half ? half : `${whole}${half}`;
+};
 
 const sideStyle: Record<Side, { label: string; panel: string; button: string; text: string }> = {
   aka: { label: "Aka", panel: "from-red-600/25 to-red-600/5 ring-red-600/40", button: "bg-red-600 hover:bg-red-700 text-white", text: "text-red-600 dark:text-red-400" },
@@ -213,7 +223,7 @@ export function KumiteScoreboard() {
         <h2 id="modo" className="eyebrow mb-3">
           Modo de competição
         </h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {MODES.map((m) => (
             <button
               key={m.rules}
@@ -399,7 +409,13 @@ export function KumiteScoreboard() {
                     >
                       <span className="capitalize">{k}</span>
                       <span className="block text-xs font-normal opacity-80">
-                        {points ? `+${SCORE_VALUES[setup.rules][k]}` : k === "ippon" ? "encerra a luta" : "meio ippon"}
+                        {points
+                          ? `+${SCORE_VALUES[setup.rules][k]}`
+                          : k === "ippon"
+                            ? setup.rules === "sanbon"
+                              ? "um ippon"
+                              : "encerra a luta"
+                            : "meio ippon"}
                       </span>
                     </button>
                   ))}
@@ -515,7 +531,7 @@ export function KumiteScoreboard() {
                       Vence {names[side]}
                     </button>
                   ))}
-                  {setup.rules === "jka" && (
+                  {!points && (
                     <Button variant="outline" onClick={() => newMatch()}>
                       Empate: nova luta (sai-shiai)
                     </Button>

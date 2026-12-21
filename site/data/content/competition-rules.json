@@ -77,11 +77,12 @@
     "order": 16,
     "title": "Shobu ippon",
     "summary": "A competição tradicional do Shotokan imita a ideia de um combate real: um único golpe decisivo encerra a luta.",
-    "note": "O texto da JKA descreve o shobu sanbon de um jeito que não bate com o nome (\"três pontos\"): falta conferir.",
+    "note": null,
     "points": [
       "Vence quem marca primeiro um ippon, ou dois waza-ari.",
       "É permitido um toque leve.",
-      "O regulamento prevê também o shobu sanbon, uma luta mais longa por pontos."
+      "O regulamento prevê também o shobu sanbon (\"três pontos\"). Apesar do nome, nele vence quem soma primeiro dois ippons dentro do tempo, e dois waza-ari também valem um ippon.",
+      "Sem ippon (ou sem os dois ippons do sanbon) até o fim do tempo, os juízes decidem, e o primeiro critério é ter marcado waza-ari."
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -89,6 +90,14 @@
       {
         "sourceId": "bb65b979-358d-adbf-6c44-1c6801825015",
         "locator": "Item 19"
+      },
+      {
+        "sourceId": "36aee996-8060-5de6-94be-a943a6f04061",
+        "locator": "Item 19"
+      },
+      {
+        "sourceId": "10f407db-aa57-530f-8036-64d07557499d",
+        "locator": "Arts. 19, 21 e 22"
       }
     ]
   },
