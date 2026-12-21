@@ -1,7 +1,26 @@
 import { describe, expect, it } from "vitest";
-import type { PasswordHasher, SessionStore, Tokens, UserRecord, UserRepository } from "@/application/ports/accounts";
+import type {
+  ExternalIdentity,
+  IdentityProvider,
+  Mail,
+  PasswordHasher,
+  PasswordResetStore,
+  SessionStore,
+  Tokens,
+  UserRecord,
+  UserRepository,
+} from "@/application/ports/accounts";
 import type { ContentEditor, ContentRow, EditorialStore } from "@/application/ports/editorial";
-import { ListUsers, Register, Sessions, SetUserRole, SignIn } from "@/application/use-cases/accounts";
+import {
+  ListUsers,
+  Register,
+  RequestPasswordReset,
+  ResetPassword,
+  Sessions,
+  SetUserRole,
+  SignIn,
+  SignInWithGoogle,
+} from "@/application/use-cases/accounts";
 import { CreateSource, SaveContent } from "@/application/use-cases/editing";
 import { ListPendingChecks, ListReviewQueue, ReviewContent } from "@/application/use-cases/editorial";
 import { changeRole, initialRoles, validateRegistration, type Role, type User } from "@/domain/accounts/account";
@@ -139,6 +158,9 @@ function fakeAccounts() {
   const repo: UserRepository = {
     findByEmail: async (email) => [...users.values()].find((u) => u.email === email) ?? null,
     findById: async (id) => users.get(id) ?? null,
+    findByGoogleId: async (g) => [...users.values()].find((u) => u.googleId === g) ?? null,
+    linkGoogle: async (id, googleId) => void users.set(id, { ...users.get(id)!, googleId }),
+    setPasswordHash: async (id, passwordHash) => void users.set(id, { ...users.get(id)!, passwordHash }),
     list: async () => [...users.values()],
     create: async (u) => void users.set(u.id, u),
     setRoles: async (id, roles) => void users.set(id, { ...users.get(id)!, roles }),
@@ -151,13 +173,16 @@ function fakeAccounts() {
       return s && s.expiresAt > now ? s.userId : null;
     },
     delete: async (hash) => void sessionsById.delete(hash),
+    deleteForUser: async (userId) => {
+      for (const [hash, s] of sessionsById) if (s.userId === userId) sessionsById.delete(hash);
+    },
   };
   const hasher: PasswordHasher = { hash: async (p) => `h:${p}`, verify: async (p, h) => h === `h:${p}` };
   const tokens: Tokens = { newId: () => `id${++n}`, newSecret: () => `secret${++n}`, hash: (s) => `#${s}` };
   let now = new Date("2026-01-01T00:00:00Z");
   const clock = { now: () => now };
   const sessions = new Sessions(store, repo, tokens, clock);
-  return { users, repo, hasher, tokens, clock, sessions, advance: (days: number) => (now = new Date(now.getTime() + days * 86_400_000)) };
+  return { users, repo, store, hasher, tokens, clock, sessions, advance: (days: number) => (now = new Date(now.getTime() + days * 86_400_000)) };
 }
 
 describe("contas (casos de uso)", () => {
@@ -194,6 +219,154 @@ describe("contas (casos de uso)", () => {
     expect((await setRole.execute(editor, { userId: "e", role: "admin", enabled: true })).ok).toBe(false);
     expect((await setRole.execute(admin, { userId: "e", role: "reviewer", enabled: true })).ok).toBe(true);
     expect(f.users.get("e")?.roles).toEqual(["reviewer", "editor"]);
+  });
+});
+
+describe("login com o Google", () => {
+  const identity: ExternalIdentity = { subject: "g-1", email: "Aluno@Gmail.com", emailVerified: true, name: "Aluno Teste" };
+  const provider = (result: ExternalIdentity | null): IdentityProvider & { seen: unknown[] } => {
+    const seen: unknown[] = [];
+    return {
+      seen,
+      isConfigured: true,
+      authorizationUrl: ({ state }) => `https://google.test/auth?state=${state}`,
+      exchange: async (input) => {
+        seen.push(input);
+        return result;
+      },
+    };
+  };
+  const finish = (g: SignInWithGoogle, state = "s") =>
+    g.finish({ code: "c", state, expectedState: "s", codeVerifier: "v", redirectUri: "https://site/retorno" });
+
+  it("sem credenciais, o botão some", () => {
+    const f = fakeAccounts();
+    const g = new SignInWithGoogle({ ...provider(identity), isConfigured: false }, f.repo, f.tokens, f.sessions, []);
+    expect(g.isAvailable).toBe(false);
+    expect(g.start("https://site/retorno")).toBeNull();
+  });
+
+  it("começa com state e verificador novos", () => {
+    const f = fakeAccounts();
+    const start = new SignInWithGoogle(provider(identity), f.repo, f.tokens, f.sessions, []).start("x");
+    expect(start?.url).toContain(`state=${start?.state}`);
+    expect(start?.state).not.toBe(start?.codeVerifier);
+  });
+
+  it("recusa a volta com state diferente, sem falar com o Google", async () => {
+    const f = fakeAccounts();
+    const p = provider(identity);
+    const g = new SignInWithGoogle(p, f.repo, f.tokens, f.sessions, []);
+    expect((await finish(g, "forjado")).ok).toBe(false);
+    expect(p.seen).toHaveLength(0);
+  });
+
+  it("cria a conta sem senha e entra; na volta seguinte acha pelo Google", async () => {
+    const f = fakeAccounts();
+    const g = new SignInWithGoogle(provider(identity), f.repo, f.tokens, f.sessions, ["aluno@gmail.com"]);
+    const first = await finish(g);
+    expect(first.ok).toBe(true);
+    expect([...f.users.values()]).toMatchObject([
+      { email: "aluno@gmail.com", displayName: "Aluno Teste", passwordHash: null, googleId: "g-1", roles: ["admin"] },
+    ]);
+    expect((await finish(g)).ok).toBe(true);
+    expect(f.users.size).toBe(1);
+    const signIn = new SignIn(f.repo, f.hasher, f.sessions);
+    expect((await signIn.execute({ email: "aluno@gmail.com", password: "qualquer-coisa" })).ok).toBe(false);
+  });
+
+  it("liga o Google à conta de senha com o mesmo e-mail", async () => {
+    const f = fakeAccounts();
+    await new Register(f.repo, f.hasher, f.tokens, f.sessions, []).execute({
+      email: "aluno@gmail.com",
+      displayName: "Aluno",
+      password: "senha-longa-1",
+    });
+    const result = await finish(new SignInWithGoogle(provider(identity), f.repo, f.tokens, f.sessions, []));
+    expect(result.ok).toBe(true);
+    expect([...f.users.values()]).toMatchObject([{ displayName: "Aluno", googleId: "g-1", passwordHash: "h:senha-longa-1" }]);
+  });
+
+  it("não liga e-mail que o Google não confirmou", async () => {
+    const f = fakeAccounts();
+    await new Register(f.repo, f.hasher, f.tokens, f.sessions, []).execute({
+      email: "aluno@gmail.com",
+      displayName: "Aluno",
+      password: "senha-longa-1",
+    });
+    const g = new SignInWithGoogle(provider({ ...identity, emailVerified: false }), f.repo, f.tokens, f.sessions, []);
+    expect((await finish(g)).ok).toBe(false);
+    expect([...f.users.values()][0].googleId).toBeUndefined();
+  });
+
+  it("falha quando o Google recusa o código", async () => {
+    const f = fakeAccounts();
+    expect((await finish(new SignInWithGoogle(provider(null), f.repo, f.tokens, f.sessions, []))).ok).toBe(false);
+  });
+});
+
+describe("recuperar senha", () => {
+  function setup() {
+    const f = fakeAccounts();
+    const resets = new Map<string, { userId: string; expiresAt: Date }>();
+    const store: PasswordResetStore = {
+      create: async (hash, userId, expiresAt) => {
+        for (const [k, v] of resets) if (v.userId === userId) resets.delete(k);
+        resets.set(hash, { userId, expiresAt });
+      },
+      consume: async (hash, now) => {
+        const r = resets.get(hash);
+        resets.delete(hash);
+        return r && r.expiresAt > now ? r.userId : null;
+      },
+    };
+    const sent: Mail[] = [];
+    const request = new RequestPasswordReset(f.repo, store, { send: async (m) => void sent.push(m) }, f.tokens, f.clock);
+    const reset = new ResetPassword(f.repo, store, f.store, f.hasher, f.tokens, f.sessions, f.clock);
+    const tokenFrom = (mail: Mail) => decodeURIComponent(/token=([^\s]+)/.exec(mail.text)![1]);
+    return { ...f, sent, request, reset, tokenFrom };
+  }
+
+  it("manda o link, troca a senha uma vez só e derruba as sessões antigas", async () => {
+    const f = setup();
+    const created = await new Register(f.repo, f.hasher, f.tokens, f.sessions, []).execute({
+      email: "aluno@dojo.com",
+      displayName: "Aluno",
+      password: "senha-antiga-1",
+    });
+    await f.request.execute({ email: " ALUNO@dojo.com", siteUrl: "https://karatepedia.test" });
+    expect(f.sent).toHaveLength(1);
+    expect(f.sent[0]).toMatchObject({ to: "aluno@dojo.com" });
+    expect(f.sent[0].text).toContain("https://karatepedia.test/conta/nova-senha?token=");
+    const token = f.tokenFrom(f.sent[0]);
+
+    expect((await f.reset.execute({ token, password: "curta" })).ok).toBe(false);
+    expect((await f.reset.execute({ token, password: "senha-nova-123" })).ok).toBe(true);
+    expect((await f.reset.execute({ token, password: "senha-nova-456" })).ok).toBe(false);
+    if (created.ok) expect(await f.sessions.currentUser(created.value.token)).toBeNull();
+    const signIn = new SignIn(f.repo, f.hasher, f.sessions);
+    expect((await signIn.execute({ email: "aluno@dojo.com", password: "senha-nova-123" })).ok).toBe(true);
+    expect((await signIn.execute({ email: "aluno@dojo.com", password: "senha-antiga-1" })).ok).toBe(false);
+  });
+
+  it("não revela quem tem conta e o link vence em 1 hora", async () => {
+    const f = setup();
+    await f.request.execute({ email: "ninguem@dojo.com", siteUrl: "https://k.test" });
+    expect(f.sent).toHaveLength(0);
+    await new Register(f.repo, f.hasher, f.tokens, f.sessions, []).execute({
+      email: "aluno@dojo.com",
+      displayName: "Aluno",
+      password: "senha-antiga-1",
+    });
+    await f.request.execute({ email: "aluno@dojo.com", siteUrl: "https://k.test" });
+    f.advance(1 / 24 + 0.001);
+    expect((await f.reset.execute({ token: f.tokenFrom(f.sent[0]), password: "senha-nova-123" })).ok).toBe(false);
+  });
+
+  it("sem envio de e-mail, a opção fica indisponível", () => {
+    const f = setup();
+    expect(f.request.isAvailable).toBe(true);
+    expect(new RequestPasswordReset(f.repo, { create: async () => {}, consume: async () => null }, null, f.tokens, f.clock).isAvailable).toBe(false);
   });
 });
 

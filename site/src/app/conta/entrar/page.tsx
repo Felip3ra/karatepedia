@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/account/auth-form";
 import { PageHero } from "@/components/content/page-hero";
+import { useCases } from "@/composition/container";
 import { safeNext } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Entrar", robots: { index: false } };
@@ -25,6 +26,14 @@ export default function SignInPage({ searchParams }: PageProps<"/conta/entrar">)
 }
 
 async function Form({ searchParams }: { searchParams: PageProps<"/conta/entrar">["searchParams"] }) {
-  const { proximo } = await searchParams;
-  return <AuthForm mode="signIn" next={safeNext(typeof proximo === "string" ? proximo : null)} />;
+  const { proximo, erro } = await searchParams;
+  return (
+    <AuthForm
+      mode="signIn"
+      next={safeNext(typeof proximo === "string" ? proximo : null)}
+      google={useCases.signInWithGoogle.isAvailable}
+      canReset={useCases.requestPasswordReset.isAvailable}
+      notice={erro === "google" ? "Não foi possível entrar com o Google. Tente de novo." : undefined}
+    />
+  );
 }

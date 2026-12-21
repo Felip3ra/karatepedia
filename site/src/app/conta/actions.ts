@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { useCases } from "@/composition/container";
 import { RateLimiter } from "@/lib/rate-limit";
-import { clientIp, endSession, safeNext, startSession } from "@/lib/session";
+import { clientIp, endSession, safeNext, siteUrl, startSession } from "@/lib/session";
 
 export interface FormState {
   readonly error?: string;
@@ -32,6 +32,27 @@ export async function registerAction(_: FormState, form: FormData): Promise<Form
   if (!result.ok) return { error: result.error };
   await startSession(result.value);
   redirect(safeNext(form.get("proximo")));
+}
+
+const resetRequests = new RateLimiter(5, 15 * 60_000);
+
+export async function requestPasswordResetAction(_: FormState, form: FormData): Promise<FormState> {
+  if (!resetRequests.take(await clientIp())) return { error: "Muitos pedidos. Espere alguns minutos e tente de novo." };
+  const email = field(form, "email").trim();
+  if (!email) return { error: "Informe o seu e-mail." };
+  await useCases.requestPasswordReset.execute({ email, siteUrl: await siteUrl() });
+  return {
+    message: "Se houver uma conta com este e-mail, enviamos um link para criar a nova senha. Ele vale por 1 hora.",
+  };
+}
+
+export async function resetPasswordAction(_: FormState, form: FormData): Promise<FormState> {
+  if (!attempts.take(await clientIp())) return { error: "Muitas tentativas. Espere alguns minutos e tente de novo." };
+  if (field(form, "password") !== field(form, "confirm")) return { error: "As duas senhas não são iguais." };
+  const result = await useCases.resetPassword.execute({ token: field(form, "token"), password: field(form, "password") });
+  if (!result.ok) return { error: result.error };
+  await startSession(result.value);
+  redirect("/conta");
 }
 
 export async function signOutAction(): Promise<void> {

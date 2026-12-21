@@ -1,8 +1,8 @@
 import { and, eq, gt, sql } from "drizzle-orm";
-import type { SessionStore, UserRecord, UserRepository } from "@/application/ports/accounts";
+import type { PasswordResetStore, SessionStore, UserRecord, UserRepository } from "@/application/ports/accounts";
 import type { Role, User } from "@/domain/accounts/account";
 import type { Database } from "../db/client";
-import { sessions, users } from "../db/schema";
+import { passwordResets, sessions, users } from "../db/schema";
 
 type Connect = () => Promise<Database>;
 
@@ -23,6 +23,19 @@ export class DrizzleUserRepository implements UserRepository {
   async findById(id: string): Promise<User | null> {
     const [row] = await (await this.db()).select(publicColumns).from(users).where(eq(users.id, id)).limit(1);
     return row ?? null;
+  }
+
+  async findByGoogleId(googleId: string): Promise<User | null> {
+    const [row] = await (await this.db()).select(publicColumns).from(users).where(eq(users.googleId, googleId)).limit(1);
+    return row ?? null;
+  }
+
+  async linkGoogle(id: string, googleId: string): Promise<void> {
+    await (await this.db()).update(users).set({ googleId }).where(eq(users.id, id));
+  }
+
+  async setPasswordHash(id: string, passwordHash: string): Promise<void> {
+    await (await this.db()).update(users).set({ passwordHash }).where(eq(users.id, id));
   }
 
   async list(): Promise<readonly User[]> {
@@ -64,5 +77,27 @@ export class DrizzleSessionStore implements SessionStore {
 
   async delete(tokenHash: string): Promise<void> {
     await (await this.db()).delete(sessions).where(eq(sessions.tokenHash, tokenHash));
+  }
+
+  async deleteForUser(userId: string): Promise<void> {
+    await (await this.db()).delete(sessions).where(eq(sessions.userId, userId));
+  }
+}
+
+export class DrizzlePasswordResetStore implements PasswordResetStore {
+  constructor(private readonly db: Connect) {}
+
+  async create(tokenHash: string, userId: string, expiresAt: Date): Promise<void> {
+    const db = await this.db();
+    await db.delete(passwordResets).where(eq(passwordResets.userId, userId)); // só o último link vale
+    await db.insert(passwordResets).values({ tokenHash, userId, expiresAt });
+  }
+
+  async consume(tokenHash: string, now: Date): Promise<string | null> {
+    const [row] = await (await this.db())
+      .delete(passwordResets)
+      .where(eq(passwordResets.tokenHash, tokenHash))
+      .returning({ userId: passwordResets.userId, expiresAt: passwordResets.expiresAt });
+    return row && row.expiresAt > now ? row.userId : null;
   }
 }

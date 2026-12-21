@@ -12,6 +12,8 @@ import type { User } from "@/domain/accounts/account";
  * O cookie guarda só um token aleatório; quem é o usuário e quais papéis tem vem sempre do banco.
  */
 const SESSION_COOKIE = "kp_session";
+/** Guarda, por 10 minutos, o state e o verificador PKCE do login com o Google. */
+export const GOOGLE_COOKIE = "kp_google";
 
 /** Usuário da requisição atual, ou nulo. Memorizado por requisição. */
 export const getCurrentUser = cache(async (): Promise<User | null> => {
@@ -42,6 +44,22 @@ export async function endSession(): Promise<void> {
   await useCases.sessions.close(store.get(SESSION_COOKIE)?.value);
   store.delete(SESSION_COOKIE);
 }
+
+/**
+ * Endereço público do site, para links em e-mails e para a volta do Google.
+ * Vem do ambiente (SITE_URL, ou o domínio de produção que a Vercel informa), nunca do cabeçalho Host
+ * da requisição em produção: assim ninguém faz o e-mail de nova senha apontar para outro site.
+ */
+export async function siteUrl(): Promise<string> {
+  const configured =
+    process.env.SITE_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
+  if (configured) return configured.replace(/\/+$/, "");
+  const h = await headers();
+  return `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host") ?? "localhost:3100"}`;
+}
+
+export const googleRedirectUri = async () => `${await siteUrl()}/conta/google/retorno`;
 
 /** IP de quem pediu, para limitar tentativas de login. */
 export async function clientIp(): Promise<string> {
