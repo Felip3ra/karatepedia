@@ -10,10 +10,18 @@ let instance: Promise<Database> | undefined;
  * Conexão única por processo.
  * - Com DATABASE_URL (Vercel + Neon, ou um Postgres local): conecta ao banco real.
  * - Sem DATABASE_URL (desenvolvimento): sobe um Postgres em memória (PGlite) com o conteúdo de data/content.
+ * Se a abertura falhar, a falha não fica guardada: a próxima chamada tenta de novo.
  */
 export function getDatabase(): Promise<Database> {
-  instance ??= process.env.DATABASE_URL ? connect(process.env.DATABASE_URL) : startInMemory();
+  instance ??= open().catch((error: unknown) => {
+    instance = undefined;
+    throw error;
+  });
   return instance;
+}
+
+function open(): Promise<Database> {
+  return process.env.DATABASE_URL ? connect(process.env.DATABASE_URL) : startInMemory();
 }
 
 async function connect(url: string): Promise<Database> {
