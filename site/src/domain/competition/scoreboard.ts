@@ -64,7 +64,7 @@ export const WKF_GAP = 8;
 export const FINAL_SECONDS = 15;
 
 /** Escala única de penalidades da WKF; o último degrau (hansoku) desclassifica da luta. */
-export const PENALTY_STEPS = ["Chui 1", "Chui 2", "Chui 3", "Hansoku-chui", "Hansoku"] as const;
+export const PENALTY_STEPS = ["Chūi 1", "Chūi 2", "Chūi 3", "Hansoku-chūi", "Hansoku"] as const;
 
 export type EndReason = "gap" | "ippon" | "time" | "senshu" | "ippons" | "waza-aris" | "hantei" | "hansoku" | "shikkaku" | "kiken";
 

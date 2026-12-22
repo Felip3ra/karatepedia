@@ -383,7 +383,7 @@
     "set": "nijuKun",
     "number": 15,
     "japanese": "人の手足を劔と思へ",
-    "romaji": "Hito no te ashi o ken to omoe",
+    "romaji": "Hito no teashi o ken to omoe",
     "translation": "Considere as mãos e os pés do outro como espadas.",
     "explanation": "Nunca subestime um ataque.",
     "reviewStatus": "pendingReview",
@@ -447,8 +447,8 @@
     "number": 18,
     "japanese": "型は正しく実戦は別物",
     "romaji": "Kata wa tadashiku, jissen wa betsumono",
-    "translation": "Faça o kata corretamente; o combate real é outra coisa.",
-    "explanation": "O kata deve ser preciso, mas sua aplicação exige adaptação.",
+    "translation": "Faça a kata corretamente; o combate real é outra coisa.",
+    "explanation": "A kata deve ser precisa, mas sua aplicação exige adaptação.",
     "reviewStatus": "pendingReview",
     "picture": null,
     "citations": [
@@ -469,7 +469,7 @@
     "japanese": "力の強弱体の伸縮技の緩急を忘るな",
     "romaji": "Chikara no kyōjaku, karada no shinshuku, waza no kankyū o wasuru na",
     "translation": "Não esqueça a força e a suavidade, a expansão e a contração do corpo, a rapidez e a lentidão da técnica.",
-    "explanation": "São os contrastes que dão vida ao kata e eficácia à técnica.",
+    "explanation": "São os contrastes que dão vida à kata e eficácia à técnica.",
     "reviewStatus": "pendingReview",
     "picture": null,
     "citations": [

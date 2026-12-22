@@ -34,7 +34,7 @@
     "points": [
       "Juiz-chefe e quatro juízes.",
       "Kata shitei (designadas): Heian Nidan a Godan e Tekki Shodan.",
-      "Kata sentei (escolhidas): Bassai Dai, Kankū Dai, Enpi e Jion."
+      "Kata sentei (escolhidas): Bassai Dai, Kankū Dai, Empi e Jion."
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -75,13 +75,13 @@
     "book": "jka",
     "topic": "kumite",
     "order": 16,
-    "title": "Shobu ippon",
+    "title": "Shōbu ippon",
     "summary": "A competição tradicional do Shotokan imita a ideia de um combate real: um único golpe decisivo encerra a luta.",
     "note": null,
     "points": [
       "Vence quem marca primeiro um ippon, ou dois waza-ari.",
       "É permitido um toque leve.",
-      "O regulamento prevê também o shobu sanbon (\"três pontos\"). Apesar do nome, nele vence quem soma primeiro dois ippons dentro do tempo, e dois waza-ari também valem um ippon.",
+      "O regulamento prevê também o shōbu sanbon (“três pontos”). Apesar do nome, nele vence quem soma primeiro dois ippons dentro do tempo, e dois waza-ari também valem um ippon.",
       "Sem ippon (ou sem os dois ippons do sanbon) até o fim do tempo, os juízes decidem, e o primeiro critério é ter marcado waza-ari."
     ],
     "reviewStatus": "pendingReview",
@@ -111,7 +111,7 @@
     "summary": "Não importa se é soco ou chute: o que decide é a qualidade da técnica.",
     "note": null,
     "points": [
-      "Alvos: jodan (cabeça e pescoço) e chudan (abdômen, lados e costas).",
+      "Alvos: jōdan (cabeça e pescoço) e chūdan (abdômen, lados e costas).",
       "Critérios: execução e potência, distância e momento, postura e atitude, espírito concentrado e alvo correto.",
       "Ippon: técnica que cumpre todos os critérios, ou casos especiais, como o contra-ataque no instante do ataque (deai), atacar depois de desequilibrar o adversário, uma combinação toda certeira ou o adversário sem defesa.",
       "Waza-ari: técnica boa, mas aquém do ippon. Dois waza-ari valem um ippon.",
@@ -160,8 +160,8 @@
     "note": null,
     "points": [
       "Hansoku: contato excessivo, projeções perigosas, cabeçada ou nukite nos olhos, por exemplo.",
-      "Jogai: sair da área.",
-      "Mubobi: atacar sem cuidar da própria defesa.",
+      "Jōgai: sair da área.",
+      "Mubōbi: atacar sem cuidar da própria defesa.",
       "Shikkaku: desclassificação; kiken: desistência."
     ],
     "reviewStatus": "pendingReview",
@@ -316,7 +316,7 @@
     "summary": "Só valem as katas da lista oficial da WKF, que reúne 102 katas de vários estilos, entre elas as do Shotokan.",
     "note": null,
     "points": [
-      "Exemplos da lista: Heian Shodan a Godan, Tekki Shodan, Bassai Dai, Kankū Dai, Enpi, Jion, Unsu e Gojūshiho Shō, ao lado de katas do Gōjū, Shitō e Wadō.",
+      "Exemplos da lista: Heian Shodan a Godan, Tekki Shodan, Bassai Dai, Kankū Dai, Empi, Jion, Unsu e Gojūshiho Shō, ao lado de katas do Gōjū, Shitō e Wadō.",
       "Para chegar à disputa de medalha são precisos até 5 katas diferentes (4 no Sub-14).",
       "A mesma kata não pode ser feita em duas rodadas seguidas, nem mais de duas vezes no torneio."
     ],
@@ -358,14 +358,14 @@
     "book": "wkf",
     "topic": "kumite",
     "order": 4,
-    "title": "Yuko, waza-ari e ippon",
+    "title": "Yūkō, waza-ari e ippon",
     "summary": "O kumite da WKF é por pontos acumulados, e o valor depende da técnica e da altura do golpe.",
     "note": null,
     "points": [
-      "Yuko, 1 ponto: soco (tsuki) ou golpe de mão (uchi) numa área válida.",
-      "Waza-ari, 2 pontos: chute no tronco (chudan).",
-      "Ippon, 3 pontos: chute na cabeça ou no pescoço (jodan), ou técnica de mão no adversário que está no chão.",
-      "Áreas válidas: chudan, o tronco da pelve até a clavícula (sem o ombro), e jodan, acima da clavícula."
+      "Yūkō, 1 ponto: soco (tsuki) ou golpe de mão (uchi) numa área válida.",
+      "Waza-ari, 2 pontos: chute no tronco (chūdan).",
+      "Ippon, 3 pontos: chute na cabeça ou no pescoço (jōdan), ou técnica de mão no adversário que está no chão.",
+      "Áreas válidas: chūdan, o tronco da pelve até a clavícula (sem o ombro), e jōdan, acima da clavícula."
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -416,7 +416,7 @@
     "summary": "O golpe tem que chegar com controle. No rosto, ele para perto do alvo; contato forte é falta.",
     "note": null,
     "points": [
-      "Adultos: o chute no jodan para a até 5 cm e o golpe de mão a até 2 cm.",
+      "Adultos: o chute no jōdan para a até 5 cm e o golpe de mão a até 2 cm.",
       "Cadetes e Sub-14: até 10 cm no chute e 5 cm na mão.",
       "Desde 2026, o toque leve na pele é aceito em todas as categorias, e o capacete é obrigatório no Sub-14.",
       "Na garganta não pode haver contato nenhum."
@@ -491,10 +491,10 @@
     "order": 13,
     "title": "Escala de penalidades",
     "summary": "As faltas sobem por uma escala única, do aviso à desclassificação do torneio.",
-    "note": "Até 2020 eram duas escalas separadas, uma para contato e outra para comportamento (chukoku, keikoku, hansoku-chui, hansoku). Em 2024 já era a escala única; o ano exato da mudança falta conferir.",
+    "note": "Até 2020 eram duas escalas separadas, uma para contato e outra para comportamento (chūkoku, keikoku, hansoku-chūi, hansoku). Em 2024 já era a escala única; o ano exato da mudança falta conferir.",
     "points": [
-      "Chui: advertência, até três vezes.",
-      "Hansoku-chui: último aviso antes da desclassificação.",
+      "Chūi: advertência, até três vezes.",
+      "Hansoku-chūi: último aviso antes da desclassificação.",
       "Hansoku: desclassificação da luta.",
       "Shikkaku: desclassificação do torneio inteiro."
     ],
@@ -521,8 +521,8 @@
       "Golpes nos braços, pernas, virilha, articulações ou peito do pé; mão aberta no rosto; cabeçada, joelhada e cotovelada.",
       "Projeções perigosas e, desde 2026, chutar o adversário caído.",
       "Simular ou exagerar uma lesão.",
-      "Sair da área (jogai) sem ser empurrado; atacar sem se proteger (mubobi).",
-      "Fugir do combate, agarrar ou empurrar sem técnica, e passividade. Fugir nos 15 segundos finais (ato shibaraku) dá no mínimo hansoku-chui e custa o senshu."
+      "Sair da área (jōgai) sem ser empurrado; atacar sem se proteger (mubōbi).",
+      "Fugir do combate, agarrar ou empurrar sem técnica, e passividade. Fugir nos 15 segundos finais (ato shibaraku) dá no mínimo hansoku-chūi e custa o senshu."
     ],
     "reviewStatus": "pendingReview",
     "picture": null,

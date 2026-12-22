@@ -21,7 +21,7 @@ const SUGGESTIONS = [
   "Qual a diferença entre o kumite da WKF e o da JKA?",
   "Quem foi o professor de Funakoshi?",
   "O que é kime?",
-  "Como se faz o kokutsu-dachi?",
+  "Como se faz o kōkutsu-dachi?",
   "O que o exame de 6º kyū pede?",
 ];
 

@@ -321,7 +321,7 @@
     "slug": "ippon",
     "category": "competition",
     "order": 91,
-    "definition": "Na WKF, vale 3 pontos: chute jodan ou golpe de mão no adversário caído. Na JKA, é a técnica decisiva que encerra o shobu ippon.",
+    "definition": "Na WKF, vale 3 pontos: chute jōdan ou golpe de mão no adversário caído. Na JKA, é a técnica decisiva que encerra o shōbu ippon.",
     "seeAlso": "/regras#wkf-pontuacao",
     "reviewStatus": "pendingReview",
     "term": {
@@ -685,7 +685,7 @@
     "slug": "sentei-gata",
     "category": "competition",
     "order": 107,
-    "definition": "Kata escolhida entre poucas opções. Na JKA: Bassai Dai, Kankū Dai, Enpi e Jion.",
+    "definition": "Kata escolhida entre poucas opções. Na JKA: Bassai Dai, Kankū Dai, Empi e Jion.",
     "seeAlso": "/regras#jka-kata-bandeiras",
     "reviewStatus": "pendingReview",
     "term": {
@@ -1006,7 +1006,7 @@
     "slug": "shi",
     "category": "counting",
     "order": 25,
-    "definition": "Número 4. Na contagem do dojo costuma-se usar \"shi\".",
+    "definition": "Número 4. Na contagem do dojo costuma-se usar “shi”.",
     "seeAlso": null,
     "reviewStatus": "pendingReview",
     "term": {
@@ -1381,7 +1381,7 @@
     "slug": "karate-do",
     "category": "dojo",
     "order": 1,
-    "definition": "Nome completo da arte. \"Kara\" (vazio) e \"te\" (mão) indicam a luta sem armas; \"dō\" (caminho) indica que a prática é também um meio de formação pessoal.",
+    "definition": "Nome completo da arte. “Kara” (vazio) e “te” (mão) indicam a luta sem armas; “dō” (caminho) indica que a prática é também um meio de formação pessoal.",
     "seeAlso": "/historia",
     "reviewStatus": "pendingReview",
     "term": {
@@ -1431,7 +1431,7 @@
     "slug": "sensei",
     "category": "dojo",
     "order": 3,
-    "definition": "Literalmente, \"quem nasceu antes\". Forma de tratamento do professor do dojo.",
+    "definition": "Literalmente, “quem nasceu antes”. Forma de tratamento do professor do dojo.",
     "seeAlso": null,
     "reviewStatus": "pendingReview",
     "term": {
@@ -2849,7 +2849,7 @@
     "slug": "kasumi",
     "category": "vitalPoints",
     "order": 110,
-    "definition": "Na têmpora, onde o osso frontal encontra o da maçã do rosto. O nome quer dizer \"névoa\".",
+    "definition": "Na têmpora, onde o osso frontal encontra o da maçã do rosto. O nome quer dizer “névoa”.",
     "seeAlso": "/kyusho#kasumi",
     "reviewStatus": "pendingReview",
     "term": {
@@ -3049,7 +3049,7 @@
     "slug": "suigetsu",
     "category": "vitalPoints",
     "order": 118,
-    "definition": "O vão logo abaixo do esterno. O nome quer dizer \"lua na água\".",
+    "definition": "O vão logo abaixo do esterno. O nome quer dizer “lua na água”.",
     "seeAlso": "/kyusho#suigetsu",
     "reviewStatus": "pendingReview",
     "term": {
@@ -3124,7 +3124,7 @@
     "slug": "denko",
     "category": "vitalPoints",
     "order": 121,
-    "definition": "Na frente e ao lado do abdômen, na altura da 7ª e da 8ª costelas. O nome quer dizer \"relâmpago\".",
+    "definition": "Na frente e ao lado do abdômen, na altura da 7ª e da 8ª costelas. O nome quer dizer “relâmpago”.",
     "seeAlso": "/kyusho#denko",
     "reviewStatus": "pendingReview",
     "term": {
@@ -3149,7 +3149,7 @@
     "slug": "inazuma",
     "category": "vitalPoints",
     "order": 122,
-    "definition": "As pontas das costelas flutuantes (11ª e 12ª). O nome também quer dizer \"relâmpago\".",
+    "definition": "As pontas das costelas flutuantes (11ª e 12ª). O nome também quer dizer “relâmpago”.",
     "seeAlso": "/kyusho#inazuma",
     "reviewStatus": "pendingReview",
     "term": {

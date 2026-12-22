@@ -23,7 +23,7 @@ export function RankEditor({ slug, rank }: { slug: string; rank?: Rank }) {
           <Input id={`r-name-${id}`} name="name" defaultValue={rank?.name} required placeholder="Faixa amarela" />
         </Field>
         <Field label="Graduação" htmlFor={`r-grade-${id}`}>
-          <Input id={`r-grade-${id}`} name="grade" defaultValue={rank?.grade} required placeholder="8º kyu" />
+          <Input id={`r-grade-${id}`} name="grade" defaultValue={rank?.grade} required placeholder="8º kyū" />
         </Field>
         <Field label="Cor" htmlFor={`r-color-${id}`}>
           <Input id={`r-color-${id}`} name="beltColor" type="color" defaultValue={rank?.beltColor ?? "#facc15"} className="p-1" />

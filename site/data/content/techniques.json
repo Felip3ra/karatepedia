@@ -138,7 +138,7 @@
       "Quadril alto."
     ],
     "executionSteps": [
-      "Posicione os pés como numa base longa, com o quadril semi-lateral.",
+      "Posicione os pés como numa base longa, com o quadril semilateral.",
       "Flexione os dois joelhos para fora.",
       "Distribua o peso quase igualmente."
     ],
@@ -150,7 +150,7 @@
     },
     "picture": {
       "author": "Judcosta",
-      "caption": "Ilustração da base sochin-dachi (fudō-dachi).",
+      "caption": "Ilustração da base sōchin-dachi (fudō-dachi).",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-sochin-dashi.gif",
@@ -282,7 +282,7 @@
       "Ombro avançando antes do quadril."
     ],
     "executionSteps": [
-      "Em zenkutsu-dachi, mantenha o quadril em posição semi-lateral.",
+      "Em zenkutsu-dachi, mantenha o quadril em posição semilateral.",
       "Gire o quadril para a frente, empurrando o chão com a perna de trás.",
       "Projete o soco enquanto o quadril completa a rotação."
     ],
@@ -315,7 +315,7 @@
     "id": "0ae55745-751b-b22c-649d-08ecd22862f1",
     "slug": "hachiji-dachi",
     "category": "dachi",
-    "summary": "Postura natural (shizentai) com os pés na largura dos ombros e as pontas levemente abertas. É a posição de prontidão (yoi).",
+    "summary": "Postura natural (shizentai) com os pés na largura dos ombros e as pontas levemente abertas. É a posição de prontidão (yōi).",
     "contactSurface": null,
     "styleNote": null,
     "commonErrors": [
@@ -824,12 +824,12 @@
     "reviewStatus": "pendingReview",
     "name": {
       "kanji": "後屈立ち",
-      "romaji": "Kokutsu-dachi",
+      "romaji": "Kōkutsu-dachi",
       "translation": "Base recuada"
     },
     "picture": {
       "author": "Judcosta",
-      "caption": "Ilustração esquemática da base kokutsu-dachi.",
+      "caption": "Ilustração esquemática da base kōkutsu-dachi.",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Jud-kokutsu-dashi-esquema.gif",
@@ -1490,7 +1490,7 @@
     "id": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
     "slug": "shuto-uke",
     "category": "uke",
-    "summary": "Defesa com a borda da mão aberta, geralmente executada em kokutsu-dachi.",
+    "summary": "Defesa com a borda da mão aberta, geralmente executada em kōkutsu-dachi.",
     "contactSurface": "Shutō (borda da mão)",
     "styleNote": null,
     "commonErrors": [
