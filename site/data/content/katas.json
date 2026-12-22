@@ -29,9 +29,29 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Passai"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "パッサイ"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Passai Shō",
+    "meaning": "抜塞 costuma ser traduzido como “romper a fortaleza”: 抜 é arrancar ou tomar, 塞 é um forte ou passagem fortificada. É a explicação ligada a Funakoshi, que escolheu esses kanji. Eles foram postos sobre um nome mais antigo, Passai, cujo sentido já não se conhecia. “Shō” (小) é “menor”.",
+    "origin": [
+      "Costuma ser atribuída a Itosu, que a teria criado a partir de uma Passai praticada em Shuri para formar par com a Dai.",
+      "Há várias versões. Os pesquisadores veem uma linha que vai da Passai de Matsumura à de Oyadomari, de Tomari, e dela à de Itosu, que chegou ao Shotokan.",
+      "Uma interpretação tradicional lê parte da kata como defesa contra bastão."
+    ],
+    "debate": "A autoria de Itosu não é certa: dividir formas em “maior” e “menor” também existe em estilos chineses, e o costume pode ter vindo de lá. O nome tem várias explicações, nenhuma provada. Uma o liga à dança do leão de Fujian (拍獅, lida “pa sai” em Fuzhou). Outra, a “leopardo e leão”, dois estilos chineses. Outras falam em “oito fortalezas” ou no nome de uma pessoa."
   },
   {
     "id": "c340b1a5-40cc-d99a-1a26-28a83ab784ed",
@@ -63,9 +83,41 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū (kata)"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 157-158"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Kūsankū Shō; Kōsōkun Shō (Shitō-ryū)",
+    "meaning": "観空 é “contemplar o céu” ou “contemplar o vazio”: 観 é observar com atenção e 空 é céu ou vazio, o mesmo caractere de karatê (空手). O nome remete à abertura, quando as mãos sobem juntas e o olhar passa entre elas. “Shō” (小) é “menor”.",
+    "origin": [
+      "As versões Dai e Shō já eram conhecidas em Okinawa no começo do século 20. Em 1909, o programa do festival do Butokukai, em Kyoto, traz a Kūsankū Dai e a Shō entre as demonstrações de estudantes de Okinawa.",
+      "O caminho no chão é parecido com o da Kankū Dai, mas o começo é diferente: não tem o gesto de contemplar o céu que dá nome à kata.",
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "a818caa9-eb7c-4b39-4973-a7a776e882e1",
@@ -92,9 +144,24 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "珍手 é “mão rara” ou “mão incomum”. Combina com as técnicas pouco usadas em outras katas, como os golpes com a ponta dos dedos.",
+    "origin": [
+      "No relato de Asato que Funakoshi publicou em 1914, a Chinte está entre as katas ensinadas em Tomari por um náufrago. Quem a aprendeu foram Matsumura (talvez Matsumora, de Tomari) e Oyadomari.",
+      "Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois."
+    ],
+    "debate": "O relato do náufrago é tradição oral, anotada muitos anos depois."
   },
   {
     "id": "361b1ec1-a861-6694-7b41-814228fafdc1",
@@ -126,9 +193,29 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sōchin"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Arakaki Seishō"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "壮鎮 junta “vigoroso” (壮) e “acalmar” ou “firmar” (鎮). Costuma ser traduzido como “força tranquila” ou “preservar a paz”.",
+    "origin": [
+      "Seishō Arakaki (1840–1918) era intérprete de chinês da corte de Ryūkyū. É apontado como o mestre que transmitiu Unsu, Sōchin e Nijūshiho.",
+      "No Shotokan ela chegou por Yoshitaka (Gigō) Funakoshi, filho de Gichin. A versão dele fica quase toda em fudō-dachi, a base que também se chama sōchin-dachi. A do Shitō-ryū usa outras, como neko-ashi-dachi.",
+      "Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois."
+    ],
+    "debate": "As fontes não concordam nem sobre a raiz: ora a ligam a Naha, ora a Shuri. A ideia de que vem do estilo chinês do dragão é só hipótese."
   },
   {
     "id": "3d3f4b62-9e60-09a6-d020-e6733c8d475b",
@@ -155,9 +242,28 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Nijūshiho"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Arakaki Seishō"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Niseishi",
+    "meaning": "二十四歩 é “vinte e quatro passos”. O nome antigo, Niseishi, é o mesmo número (二十四) numa leitura próxima do chinês.",
+    "origin": [
+      "Seishō Arakaki (1840–1918) era intérprete de chinês da corte de Ryūkyū. É apontado como o mestre que transmitiu Unsu, Sōchin e Nijūshiho.",
+      "Funakoshi é apontado como quem trocou Niseishi por Nijūshiho, a leitura japonesa. Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois."
+    ],
+    "debate": "A origem exata não é conhecida. A ligação com Arakaki se apoia na semelhança com a Unsu."
   },
   {
     "id": "adb1aa37-31ce-85a0-7894-a0ccd2327b2d",
@@ -189,9 +295,25 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Rōhai"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Rōhai",
+    "meaning": "明鏡 é “espelho límpido”: 明 é claro e 鏡 é espelho. O nome antigo, Rōhai, remete à garça.",
+    "origin": [
+      "Foi Funakoshi quem trocou Rōhai por Meikyō. Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois.",
+      "A Rōhai é de Tomari e está ligada ao nome de Kōsaku Matsumora. Itosu fez a partir dela uma série de três: Shodan, Nidan e Sandan.",
+      "Nos anos 1990, Tetsuhiko Asai apresentou duas katas suas com o mesmo nome, Meikyō Nidan e Sandan."
+    ],
+    "debate": "A versão do Shotokan é bem diferente da de Matsumora e das três de Itosu. Supõe-se que Funakoshi tenha aprendido com Itosu uma versão mais antiga."
   },
   {
     "id": "21abd033-641c-2b3d-7df3-02f3059a102a",
@@ -218,9 +340,19 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "王冠 é “coroa do rei”: 王 é rei e 冠 é coroa.",
+    "origin": [
+      "Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois. É uma das katas menos documentadas do estilo."
+    ],
+    "debate": "Não encontramos fonte confiável que explique o nome ou diga quem criou a kata."
   },
   {
     "id": "ce1d8936-529f-5678-84fe-138a7366a3c8",
@@ -247,9 +379,29 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "慈陰 junta “compaixão” (慈) e “sombra” (陰). Os kanji variam entre as fontes, e a tradução “nome de templo” vem da ligação com a Jion.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "No relato de Asato publicado em 1914, a Jiin está entre as katas ensinadas em Tomari por um náufrago: quem a aprendeu foi um morador chamado Yamasato.",
+      "Não estava entre as 15 katas do livro de Funakoshi e saiu do programa de ensino e de exames da JKA."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese."
   },
   {
     "id": "2fa9bb14-62d7-b8ad-f605-3d379ad5b747",
@@ -281,9 +433,28 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Unsū"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Arakaki Seishō"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Unshu, Unshū",
+    "meaning": "雲手 é “mãos de nuvem”. Uma leitura fala do gesto que afasta as mãos do adversário como nuvens se juntando. Nakayama ligava o nome ao corpo, que se expande, encolhe e muda sem parar, como as nuvens.",
+    "origin": [
+      "Seishō Arakaki (1840–1918) era intérprete de chinês da corte de Ryūkyū. É apontado como o mestre que transmitiu Unsu, Sōchin e Nijūshiho.",
+      "Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois. Reúne passagens que lembram Bassai, Kankū, Jion, Empi, Jitte e Gankaku, e por isso costuma ser estudada depois delas."
+    ],
+    "debate": "Um autor atribui a criação ao próprio Arakaki, por volta de 1860 a 1870. É uma hipótese dele, não um dado documentado."
   },
   {
     "id": "c28fb589-fc1e-f5ee-8389-04d1e3ad2321",
@@ -310,9 +481,32 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sōkon Matsumura"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Tatsuo Shimabuku"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Useishi",
+    "meaning": "五十四歩 é “cinquenta e quatro passos”. “Dai” (大) é “maior”.",
+    "origin": [
+      "A Gojūshiho está entre as katas atribuídas a Sōkon Matsumura. Uma tradição japonesa diz que ele transmitia só três: Naihanchi, Kūsankū e esta.",
+      "Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois. O Shotokan tem duas versões, a Dai e a Shō."
+    ],
+    "debate": "As fontes que consultamos não explicam por que cinquenta e quatro."
   },
   {
     "id": "55265d2c-7322-90b3-0a9e-3c132e6969c4",
@@ -344,9 +538,32 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sōkon Matsumura"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Tatsuo Shimabuku"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Useishi",
+    "meaning": "五十四歩 é “cinquenta e quatro passos”. “Shō” (小) é “menor”.",
+    "origin": [
+      "A Gojūshiho está entre as katas atribuídas a Sōkon Matsumura. Uma tradição japonesa diz que ele transmitia só três: Naihanchi, Kūsankū e esta.",
+      "Não estava entre as 15 katas do livro de Funakoshi: entrou no Shotokan depois. O Shotokan tem duas versões, a Dai e a Shō."
+    ],
+    "debate": "As fontes que consultamos não explicam por que cinquenta e quatro."
   },
   {
     "id": "a30edd20-409b-0fdc-c3c3-f678ada79fa9",
@@ -379,7 +596,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "d35c48ea-f498-6c81-a4d7-696ae1f9ef83",
@@ -406,9 +627,32 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Passai"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "パッサイ"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Passai; Bassai",
+    "meaning": "抜塞 costuma ser traduzido como “romper a fortaleza”: 抜 é arrancar ou tomar, 塞 é um forte ou passagem fortificada. É a explicação ligada a Funakoshi, que escolheu esses kanji. Eles foram postos sobre um nome mais antigo, Passai, cujo sentido já não se conhecia.",
+    "origin": [
+      "A Passai é uma das katas com registro mais antigo. Em 1896, uma revista de educação de Okinawa citou Passai, Kūsankū e Naihanchi como as katas principais da época. Motobu também a contava entre as três mais praticadas da ilha.",
+      "Há várias versões. Os pesquisadores veem uma linha que vai da Passai de Matsumura à de Oyadomari, de Tomari, e dela à de Itosu, que chegou ao Shotokan."
+    ],
+    "debate": "O nome tem várias explicações, nenhuma provada. Uma o liga à dança do leão de Fujian (拍獅, lida “pa sai” em Fuzhou). Outra, a “leopardo e leão”, dois estilos chineses. Outras falam em “oito fortalezas” ou no nome de uma pessoa."
   },
   {
     "id": "eb913251-748f-12c9-a75a-50f739e931dc",
@@ -440,9 +684,32 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Kūsankū, Kūshankū, Kōsōkun; Kankū (Shotokan)",
+    "meaning": "É o nome, ou melhor, o título de um chinês que visitou Okinawa no século 18. Funakoshi trocou o nome por Kankū (観空), “contemplar o céu”.",
+    "origin": [
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte.",
+      "Kūsankū não era o nome da pessoa: o próprio texto diz que é um título de elogio. Muitos supõem que ele veio com a missão chinesa de 1756, mas ninguém provou quem foi."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "08644302-a278-ac52-c932-2ef5bcd5b619",
@@ -469,9 +736,24 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kōsaku Matsumora"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Empi (Shotokan); Wanshū, Wansū",
+    "meaning": "A tradição diz que é o nome de um chinês, Wang Ji (Wanshū na leitura de Okinawa).",
+    "origin": [
+      "A tradição liga o nome a Wang Ji (汪楫), enviado chinês que esteve em Okinawa em 1683. No livro de 1935, Funakoshi escreve o nome com o mesmo sobrenome, 汪.",
+      "Um aluno de Matsumora, Maeda Pechin, é apontado como quem ensinou a Wanshū a Chōtoku Kyan. É uma pista de que a kata circulava em Tomari."
+    ],
+    "debate": "A ligação com Wang Ji é duvidosa. Ele era um alto funcionário letrado, ficou só seis meses na ilha, e nada indica que ensinasse luta. Outra hipótese é um professor chinês de sobrenome Wang; outra, a chegada no século 20 com os chineses Go Kenki e Tō Daiki, que moravam em Okinawa."
   },
   {
     "id": "3922354f-83d4-cef7-6605-4e7f27115b1f",
@@ -503,9 +785,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Seisan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Hangetsu (Shotokan); Seishan",
+    "meaning": "十三 é o número treze.",
+    "origin": [
+      "É uma das katas mais antigas com registro. Em março de 1867, o programa de uma apresentação para o rei Shō Tai traz “treze passos” (十三歩), feita por um intérprete da família Arakaki, identificado como Seishō Arakaki. A festa celebrava a visita da missão chinesa que tinha investido o rei.",
+      "Ela aparece em linhas muito diferentes: a de Higaonna, a de Kanbun Uechi, a de Tomari e a de Kyan. Por isso há versões bem distintas com o mesmo nome."
+    ],
+    "debate": "Ninguém sabe a que se refere o treze. Já se falou em número de técnicas, de passos, de tipos de força e de ataques defendidos, sem prova. A história de um mestre chinês chamado Seisan não aparece na literatura de Okinawa nem do Japão."
   },
   {
     "id": "3bc7f8cc-1650-dddc-43da-ff1ef9e0a7fc",
@@ -532,9 +833,32 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Kūsankū, Kūshankū, Kōsōkun; Kankū (Shotokan)",
+    "meaning": "É o nome, ou melhor, o título de um chinês que visitou Okinawa no século 18. Funakoshi trocou o nome por Kankū (観空), “contemplar o céu”.",
+    "origin": [
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte.",
+      "Kūsankū não era o nome da pessoa: o próprio texto diz que é um título de elogio. Muitos supõem que ele veio com a missão chinesa de 1756, mas ninguém provou quem foi."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "b3c0c5cf-e6ca-0e0b-b8a7-ed5e8776efa8",
@@ -572,7 +896,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "e60e1350-45a3-f08f-d4fa-2064c3865567",
@@ -605,7 +933,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "0bb46655-492f-53ea-db4f-0af3b5ed263d",
@@ -643,7 +975,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "0cde1995-971a-1bc1-fa22-c32d10a53de9",
@@ -670,9 +1006,20 @@
       {
         "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōjun Miyagi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "転掌 é “palmas que giram”: 転 é girar e 掌 é a palma da mão.",
+    "origin": [
+      "Chōjun Miyagi a criou depois da segunda viagem a Fuzhou, feita com Go Kenki após a morte de Higaonna. Lá ele conheceu o Rokkishu, um conjunto de exercícios de mão que trabalha a rotação do antebraço e do punho, e o adaptou.",
+      "No Gōjū-ryū ela é o lado suave (jū), e a Sanchin, o lado duro (gō)."
+    ],
+    "debate": null
   },
   {
     "id": "486f331b-1a4f-be75-3b34-7c1d0fdc6576",
@@ -703,9 +1050,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Seisan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Hangetsu (Shotokan); Seishan",
+    "meaning": "十三 é o número treze.",
+    "origin": [
+      "É uma das katas mais antigas com registro. Em março de 1867, o programa de uma apresentação para o rei Shō Tai traz “treze passos” (十三歩), feita por um intérprete da família Arakaki, identificado como Seishō Arakaki. A festa celebrava a visita da missão chinesa que tinha investido o rei.",
+      "Ela aparece em linhas muito diferentes: a de Higaonna, a de Kanbun Uechi, a de Tomari e a de Kyan. Por isso há versões bem distintas com o mesmo nome."
+    ],
+    "debate": "Ninguém sabe a que se refere o treze. Já se falou em número de técnicas, de passos, de tipos de força e de ataques defendidos, sem prova. A história de um mestre chinês chamado Seisan não aparece na literatura de Okinawa nem do Japão."
   },
   {
     "id": "979abb4c-536c-b081-7371-cba26a40383c",
@@ -737,9 +1103,29 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chintō"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Gankaku (Shotokan)",
+    "meaning": "A tradição diz que é o nome de um navegante chinês. Escrito 鎮東, pode ser lido como “pacificar o leste”.",
+    "origin": [
+      "Diz a lenda que um navegante chinês chamado Chintō naufragou em Okinawa e roubava plantações para sobreviver. O rei mandou Sōkon Matsumura prendê-lo. A luta terminou empatada, e Matsumura quis aprender a técnica do estranho.",
+      "Em 1914 Funakoshi publicou um relato do seu professor Asato. Nele, um náufrago de Annan ensinou katas diferentes a moradores de Tomari: Chintō, Chinte, Jiin e Jitte. Cada um aprendeu uma, porque o professor tinha pressa de voltar para casa.",
+      "Há três famílias: a de Itosu, feita para a frente e para trás; a de Matsumora, de Tomari, feita para os lados; e a de Chōtoku Kyan, na diagonal."
+    ],
+    "debate": "A história de Matsumura e Chintō não tem documento que a confirme, e há quem diga que Matsumura nem ensinava esta kata. O pesquisador Akio Kinjō lembra que existe na China uma forma de som parecido, Chen Tou (“afundar a cabeça”), cujo gesto é igual ao que abre a Chintō."
   },
   {
     "id": "a6848f74-6bf4-87e0-c580-4cbd5580484b",
@@ -771,9 +1157,32 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Passai"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "パッサイ"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Passai; Bassai",
+    "meaning": "抜塞 costuma ser traduzido como “romper a fortaleza”: 抜 é arrancar ou tomar, 塞 é um forte ou passagem fortificada. É a explicação ligada a Funakoshi, que escolheu esses kanji. Eles foram postos sobre um nome mais antigo, Passai, cujo sentido já não se conhecia.",
+    "origin": [
+      "A Passai é uma das katas com registro mais antigo. Em 1896, uma revista de educação de Okinawa citou Passai, Kūsankū e Naihanchi como as katas principais da época. Motobu também a contava entre as três mais praticadas da ilha.",
+      "Há várias versões. Os pesquisadores veem uma linha que vai da Passai de Matsumura à de Oyadomari, de Tomari, e dela à de Itosu, que chegou ao Shotokan."
+    ],
+    "debate": "O nome tem várias explicações, nenhuma provada. Uma o liga à dança do leão de Fujian (拍獅, lida “pa sai” em Fuzhou). Outra, a “leopardo e leão”, dois estilos chineses. Outras falam em “oito fortalezas” ou no nome de uma pessoa."
   },
   {
     "id": "a6a61335-9bb9-6f8d-9d9a-c1f32fcd7618",
@@ -800,9 +1209,29 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chintō"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Gankaku (Shotokan)",
+    "meaning": "A tradição diz que é o nome de um navegante chinês. Escrito 鎮東, pode ser lido como “pacificar o leste”.",
+    "origin": [
+      "Diz a lenda que um navegante chinês chamado Chintō naufragou em Okinawa e roubava plantações para sobreviver. O rei mandou Sōkon Matsumura prendê-lo. A luta terminou empatada, e Matsumura quis aprender a técnica do estranho.",
+      "Em 1914 Funakoshi publicou um relato do seu professor Asato. Nele, um náufrago de Annan ensinou katas diferentes a moradores de Tomari: Chintō, Chinte, Jiin e Jitte. Cada um aprendeu uma, porque o professor tinha pressa de voltar para casa.",
+      "Há três famílias: a de Itosu, feita para a frente e para trás; a de Matsumora, de Tomari, feita para os lados; e a de Chōtoku Kyan, na diagonal."
+    ],
+    "debate": "A história de Matsumura e Chintō não tem documento que a confirme, e há quem diga que Matsumura nem ensinava esta kata. O pesquisador Akio Kinjō lembra que existe na China uma forma de som parecido, Chen Tou (“afundar a cabeça”), cujo gesto é igual ao que abre a Chintō."
   },
   {
     "id": "ed7e3f00-f234-1c73-0686-c9630e9c364e",
@@ -829,9 +1258,29 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chintō"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Gankaku (Shotokan)",
+    "meaning": "A tradição diz que é o nome de um navegante chinês. Escrito 鎮東, pode ser lido como “pacificar o leste”.",
+    "origin": [
+      "Diz a lenda que um navegante chinês chamado Chintō naufragou em Okinawa e roubava plantações para sobreviver. O rei mandou Sōkon Matsumura prendê-lo. A luta terminou empatada, e Matsumura quis aprender a técnica do estranho.",
+      "Em 1914 Funakoshi publicou um relato do seu professor Asato. Nele, um náufrago de Annan ensinou katas diferentes a moradores de Tomari: Chintō, Chinte, Jiin e Jitte. Cada um aprendeu uma, porque o professor tinha pressa de voltar para casa.",
+      "Há três famílias: a de Itosu, feita para a frente e para trás; a de Matsumora, de Tomari, feita para os lados; e a de Chōtoku Kyan, na diagonal."
+    ],
+    "debate": "A história de Matsumura e Chintō não tem documento que a confirme, e há quem diga que Matsumura nem ensinava esta kata. O pesquisador Akio Kinjō lembra que existe na China uma forma de som parecido, Chen Tou (“afundar a cabeça”), cujo gesto é igual ao que abre a Chintō."
   },
   {
     "id": "0ff3fe4f-56e5-8b2f-8b09-78e53b259004",
@@ -858,9 +1307,32 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Kūsankū, Kūshankū, Kōsōkun; Kankū (Shotokan)",
+    "meaning": "É o nome, ou melhor, o título de um chinês que visitou Okinawa no século 18. Funakoshi trocou o nome por Kankū (観空), “contemplar o céu”.",
+    "origin": [
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte.",
+      "Kūsankū não era o nome da pessoa: o próprio texto diz que é um título de elogio. Muitos supõem que ele veio com a missão chinesa de 1756, mas ninguém provou quem foi."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "49cd2d49-a55f-bdfa-cdd6-1a87bd1674a0",
@@ -893,7 +1365,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "5e30a716-1f37-a723-563d-900f90b8e77e",
@@ -920,9 +1396,32 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Passai"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "パッサイ"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Passai; Bassai",
+    "meaning": "抜塞 costuma ser traduzido como “romper a fortaleza”: 抜 é arrancar ou tomar, 塞 é um forte ou passagem fortificada. É a explicação ligada a Funakoshi, que escolheu esses kanji. Eles foram postos sobre um nome mais antigo, Passai, cujo sentido já não se conhecia.",
+    "origin": [
+      "A Passai é uma das katas com registro mais antigo. Em 1896, uma revista de educação de Okinawa citou Passai, Kūsankū e Naihanchi como as katas principais da época. Motobu também a contava entre as três mais praticadas da ilha.",
+      "Há várias versões. Os pesquisadores veem uma linha que vai da Passai de Matsumura à de Oyadomari, de Tomari, e dela à de Itosu, que chegou ao Shotokan."
+    ],
+    "debate": "O nome tem várias explicações, nenhuma provada. Uma o liga à dança do leão de Fujian (拍獅, lida “pa sai” em Fuzhou). Outra, a “leopardo e leão”, dois estilos chineses. Outras falam em “oito fortalezas” ou no nome de uma pessoa."
   },
   {
     "id": "a857835a-0bdd-e672-406b-d4af0924680c",
@@ -949,9 +1448,27 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sōkon Matsumura"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Tatsuo Shimabuku"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Useishi; Gojūshiho Dai e Shō (Shotokan)",
+    "meaning": "五十四歩 é “cinquenta e quatro passos”. Useishi é o mesmo número na leitura antiga de Okinawa.",
+    "origin": [
+      "A Gojūshiho está entre as katas atribuídas a Sōkon Matsumura. Uma tradição japonesa diz que ele transmitia só três: Naihanchi, Kūsankū e esta."
+    ],
+    "debate": "As fontes que consultamos não explicam por que cinquenta e quatro."
   },
   {
     "id": "afdc0a35-880d-d962-c4c4-16367b4e47fb",
@@ -978,9 +1495,32 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Kūsankū, Kūshankū, Kōsōkun; Kankū (Shotokan)",
+    "meaning": "É o nome, ou melhor, o título de um chinês que visitou Okinawa no século 18. Funakoshi trocou o nome por Kankū (観空), “contemplar o céu”.",
+    "origin": [
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte.",
+      "Kūsankū não era o nome da pessoa: o próprio texto diz que é um título de elogio. Muitos supõem que ele veio com a missão chinesa de 1756, mas ninguém provou quem foi."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "e63d2949-79f7-5176-7fcb-25d3bfc2c4a5",
@@ -1009,7 +1549,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "f8fd5a46-674a-8369-880d-8dba384cf0db",
@@ -1045,9 +1589,28 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Arakaki Seishō"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōjun Miyagi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "四向戦 é “batalha em quatro direções”.",
+    "origin": [
+      "Está entre as katas ligadas a Seishō Arakaki. O programa de 1867 para o rei traz uma “Chishaukin” (ちしやうきん) feita por um intérprete Arakaki, e o som lembra o desta kata.",
+      "Era a preferida de Chōjun Miyagi no fim da vida."
+    ],
+    "debate": "A ligação entre a “Chishaukin” de 1867 e a Shisochin é uma aproximação pelo som do nome, não um fato confirmado."
   },
   {
     "id": "1ebc3894-5825-4fba-11ee-c324cdd74303",
@@ -1080,7 +1643,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "4c9a835a-7f36-9bc9-061e-40317869bcac",
@@ -1107,9 +1674,19 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Tatsuo Shimabuku"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "É o apelido de Tatsuo Shimabuku, “Sun nu su”. Era também o nome de uma dança cômica criada pelo avô dele.",
+    "origin": [
+      "Shimabuku reuniu nela técnicas das katas que ensinava. O apelido foi dado pelo prefeito da vila de Kyan."
+    ],
+    "debate": null
   },
   {
     "id": "97a4563d-6142-a969-e526-9eac20eb65e5",
@@ -1136,9 +1713,24 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Jutte",
+    "meaning": "十手 é “dez mãos”. A explicação mais comum é que quem domina a kata vale por dez pessoas.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "O registro mais antigo que se conhece é de 1914, num artigo de Funakoshi no jornal Ryūkyū Shinpō. Ali, a Jitte teria sido ensinada em Tomari por um náufrago."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese. Há quem ache que a Jitte veio de uma kata de bastão, também sem prova."
   },
   {
     "id": "9909185c-c61d-635e-a97b-e1688b404835",
@@ -1170,9 +1762,23 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Nijūshiho"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Arakaki Seishō"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Nijūshiho (Shotokan)",
+    "meaning": "二十四 é o número vinte e quatro.",
+    "origin": [
+      "Seishō Arakaki (1840–1918) era intérprete de chinês da corte de Ryūkyū. É apontado como o mestre que transmitiu Unsu, Sōchin e Nijūshiho."
+    ],
+    "debate": "A origem exata não é conhecida. A ligação com Arakaki se apoia na semelhança com a Unsu."
   },
   {
     "id": "9d50007c-479f-c8af-e9f6-1664151816d0",
@@ -1203,9 +1809,19 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Higaonna Kanryō"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "三十六 é o número trinta e seis.",
+    "origin": [
+      "É uma das quatro katas que Kanryō Higaonna aprendeu em Fuzhou, ao lado de Sanchin, Seisan e Bechurin."
+    ],
+    "debate": null
   },
   {
     "id": "d50d37bf-8260-8902-00ba-b022394a1010",
@@ -1234,7 +1850,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "161d5f0c-7fb3-245b-a3a8-84fdf0435a5b",
@@ -1270,9 +1890,19 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kanbun Uechi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Sanseru (Gōjū-ryū)",
+    "meaning": "三十六 é o número trinta e seis.",
+    "origin": [
+      "É uma das três katas que Kanbun Uechi trouxe de Fuzhou, com a Sanchin e a Seisan. As cinco intermediárias do estilo foram criadas depois, pelo filho Kanei e pelos alunos mais antigos, para fazer a ponte entre elas."
+    ],
+    "debate": null
   },
   {
     "id": "297f196e-105f-dfae-0b77-6fd56a0a4dfc",
@@ -1299,9 +1929,28 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 182"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "慈恩 junta “compaixão” (慈) e “graça” ou “gratidão” (恩). É também nome de templo budista, e daí vem a tradução “nome de templo”.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "Funakoshi a descreveu no livro de 1922. Em 1938, Chōmo Hanashiro, aluno de Matsumura e de Itosu, apareceu fazendo a Jion no livro Karate-dō Taikan."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese. Outra teoria a liga ao tekkō, uma arma de punho, também sem prova."
   },
   {
     "id": "6e33b556-b20e-f863-a2b1-f59d9b207d65",
@@ -1328,9 +1977,26 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sanchin"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 156-158"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "三戦 é “três batalhas”. A leitura mais comum é a luta para unir mente, corpo e espírito, mas há outras.",
+    "origin": [
+      "A Sanchin vem do sul da China, da região de Fujian, e existe também em estilos chineses como a garça branca. É o centro do Gōjū-ryū e do Uechi-ryū.",
+      "Em 1908, seis estudantes de Okinawa fizeram karatê no Butokuden de Kyoto. O jornal contou que Jigorō Kanō assistiu prendendo a respiração a uma kata que, pela descrição, devia ser a Sanchin. No ano seguinte ela aparece com nome no programa.",
+      "Um relato do dojo de Kanryō Higaonna, por volta de 1912, descreve o treino: sem camisa, com o professor batendo nos ombros para corrigir a postura, e andando com jarros cheios de areia presos pelos dedos.",
+      "Chōjun Miyagi criou uma versão própria, sem os giros de 180 graus. Alunos dele deram explicações diferentes para a mudança."
+    ],
+    "debate": null
   },
   {
     "id": "833b119a-f251-4df4-df90-d1edaeca1f95",
@@ -1357,9 +2023,19 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Rōhai"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Meikyō (Shotokan)",
+    "meaning": "É entendido como “imagem” ou “sinal da garça” (鷺牌). Remete à posição sobre uma perna só.",
+    "origin": [
+      "A Rōhai é de Tomari e está ligada ao nome de Kōsaku Matsumora. Itosu fez a partir dela uma série de três: Shodan, Nidan e Sandan."
+    ],
+    "debate": null
   },
   {
     "id": "b752ea26-9f7e-d02d-2721-02d513664754",
@@ -1397,7 +2073,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "e6408423-c934-b016-2795-eee43dac12c5",
@@ -1426,7 +2106,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "49d13b8b-d049-02e6-5e35-71bcaa76657a",
@@ -1453,9 +2137,32 @@
       {
         "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Kūsankū; Kankū Dai (Shotokan)",
+    "meaning": "観空 é “contemplar o céu” ou “contemplar o vazio”: 観 é observar com atenção e 空 é céu ou vazio, o mesmo caractere de karatê (空手). É o nome que Funakoshi deu à antiga Kūsankū, e remete ao gesto de abertura.",
+    "origin": [
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte.",
+      "Kūsankū não era o nome da pessoa: o próprio texto diz que é um título de elogio. Muitos supõem que ele veio com a missão chinesa de 1756, mas ninguém provou quem foi."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "548fff18-9738-7f4c-0439-eff2a3cf9a44",
@@ -1493,7 +2200,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "7c57470a-8181-e066-b5e9-70f4b60c0105",
@@ -1520,9 +2231,24 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kōsaku Matsumora"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Empi (Shotokan); Wanshū, Wansū",
+    "meaning": "A tradição diz que é o nome de um chinês, Wang Ji (Wanshū na leitura de Okinawa).",
+    "origin": [
+      "A tradição liga o nome a Wang Ji (汪楫), enviado chinês que esteve em Okinawa em 1683. No livro de 1935, Funakoshi escreve o nome com o mesmo sobrenome, 汪.",
+      "Um aluno de Matsumora, Maeda Pechin, é apontado como quem ensinou a Wanshū a Chōtoku Kyan. É uma pista de que a kata circulava em Tomari."
+    ],
+    "debate": "A ligação com Wang Ji é duvidosa. Ele era um alto funcionário letrado, ficou só seis meses na ilha, e nada indica que ensinasse luta. Outra hipótese é um professor chinês de sobrenome Wang; outra, a chegada no século 20 com os chineses Go Kenki e Tō Daiki, que moravam em Okinawa."
   },
   {
     "id": "c4d50e8a-4d09-c331-9c38-ef40a01dbe79",
@@ -1549,9 +2275,29 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chintō"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Gankaku (Shotokan)",
+    "meaning": "A tradição diz que é o nome de um navegante chinês. Escrito 鎮東, pode ser lido como “pacificar o leste”.",
+    "origin": [
+      "Diz a lenda que um navegante chinês chamado Chintō naufragou em Okinawa e roubava plantações para sobreviver. O rei mandou Sōkon Matsumura prendê-lo. A luta terminou empatada, e Matsumura quis aprender a técnica do estranho.",
+      "Em 1914 Funakoshi publicou um relato do seu professor Asato. Nele, um náufrago de Annan ensinou katas diferentes a moradores de Tomari: Chintō, Chinte, Jiin e Jitte. Cada um aprendeu uma, porque o professor tinha pressa de voltar para casa.",
+      "Há três famílias: a de Itosu, feita para a frente e para trás; a de Matsumora, de Tomari, feita para os lados; e a de Chōtoku Kyan, na diagonal."
+    ],
+    "debate": "A história de Matsumura e Chintō não tem documento que a confirme, e há quem diga que Matsumura nem ensinava esta kata. O pesquisador Akio Kinjō lembra que existe na China uma forma de som parecido, Chen Tou (“afundar a cabeça”), cujo gesto é igual ao que abre a Chintō."
   },
   {
     "id": "3bd6c5d2-c77b-345c-87f2-9eddc9d786b8",
@@ -1578,9 +2324,19 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Rōhai"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Meikyō (Shotokan)",
+    "meaning": "É entendido como “imagem” ou “sinal da garça” (鷺牌). Remete à posição sobre uma perna só.",
+    "origin": [
+      "A Rōhai é de Tomari e está ligada ao nome de Kōsaku Matsumora. Itosu fez a partir dela uma série de três: Shodan, Nidan e Sandan."
+    ],
+    "debate": null
   },
   {
     "id": "836444af-281a-b33b-40ff-8d4c1d779274",
@@ -1616,9 +2372,28 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Seisan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Hangetsu (Shotokan); Seishan",
+    "meaning": "十三 é o número treze.",
+    "origin": [
+      "É uma das katas mais antigas com registro. Em março de 1867, o programa de uma apresentação para o rei Shō Tai traz “treze passos” (十三歩), feita por um intérprete da família Arakaki, identificado como Seishō Arakaki. A festa celebrava a visita da missão chinesa que tinha investido o rei.",
+      "Ela aparece em linhas muito diferentes: a de Higaonna, a de Kanbun Uechi, a de Tomari e a de Kyan. Por isso há versões bem distintas com o mesmo nome."
+    ],
+    "debate": "Ninguém sabe a que se refere o treze. Já se falou em número de técnicas, de passos, de tipos de força e de ataques defendidos, sem prova. A história de um mestre chinês chamado Seisan não aparece na literatura de Okinawa nem do Japão."
   },
   {
     "id": "a14d0abe-f6ca-32b9-6072-59803fb9e62f",
@@ -1647,7 +2422,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "d6ee61b8-39ee-1527-08e1-8feddc0e09fe",
@@ -1674,9 +2453,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 182"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "慈恩 junta “compaixão” (慈) e “graça” ou “gratidão” (恩). É também nome de templo budista, e daí vem a tradução “nome de templo”.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "Funakoshi a descreveu no livro de 1922. Em 1938, Chōmo Hanashiro, aluno de Matsumura e de Itosu, apareceu fazendo a Jion no livro Karate-dō Taikan."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese. Outra teoria a liga ao tekkō, uma arma de punho, também sem prova."
   },
   {
     "id": "91a64364-f902-9b60-4a3f-d956ae37ca16",
@@ -1710,7 +2508,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "cbd02ba7-ce8c-20ed-acf9-e6955a928c4f",
@@ -1737,9 +2539,27 @@
       {
         "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sōkon Matsumura"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Tatsuo Shimabuku"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Useishi; Gojūshiho Dai e Shō (Shotokan)",
+    "meaning": "五十四歩 é “cinquenta e quatro passos”. Useishi é o mesmo número na leitura antiga de Okinawa.",
+    "origin": [
+      "A Gojūshiho está entre as katas atribuídas a Sōkon Matsumura. Uma tradição japonesa diz que ele transmitia só três: Naihanchi, Kūsankū e esta."
+    ],
+    "debate": "As fontes que consultamos não explicam por que cinquenta e quatro."
   },
   {
     "id": "d04fc7af-faf7-524f-6f83-2ebb792a7ede",
@@ -1766,9 +2586,24 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Jutte",
+    "meaning": "十手 é “dez mãos”. A explicação mais comum é que quem domina a kata vale por dez pessoas.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "O registro mais antigo que se conhece é de 1914, num artigo de Funakoshi no jornal Ryūkyū Shinpō. Ali, a Jitte teria sido ensinada em Tomari por um náufrago."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese. Há quem ache que a Jitte veio de uma kata de bastão, também sem prova."
   },
   {
     "id": "df4c4402-12cb-0def-033e-4a5ffc95cb2a",
@@ -1799,9 +2634,24 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Higaonna Kanryō"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Pechurin (Bechurin)",
+    "meaning": "壱百零八 é o número cento e oito, na leitura vinda do chinês.",
+    "origin": [
+      "No programa da apresentação de março de 1867 para o rei Shō Tai aparece “cento e oito passos” (壱百〇八歩), feita por um homem chamado Tomimura. É o registro mais antigo de um nome como esse em Okinawa.",
+      "Kanryō Higaonna trouxe da China uma forma aparentada, a Bechurin, junto com Sanchin, Seisan e Sanseru."
+    ],
+    "debate": "O programa de 1867 traz só o nome. Não dá para saber se os movimentos eram os de hoje."
   },
   {
     "id": "ccebc32d-5869-51eb-d9f5-6c3ee224725f",
@@ -1830,7 +2680,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "ea6f4bac-c2e9-c2a0-da34-fe8531691ade",
@@ -1859,7 +2713,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "00df1594-66e2-e06d-cfc9-8a5c23670093",
@@ -1888,7 +2746,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "8ff65ce4-352d-1fa5-f900-e6ad0e105592",
@@ -1917,7 +2779,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "cda4d1cc-057e-0223-68eb-eb671f2fbd1f",
@@ -1946,7 +2812,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "30861253-0d4e-dd1b-8a1b-67f1725caf06",
@@ -1973,9 +2843,24 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Higaonna Kanryō"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Pechurin (Bechurin)",
+    "meaning": "壱百零八 é o número cento e oito, na leitura vinda do chinês.",
+    "origin": [
+      "No programa da apresentação de março de 1867 para o rei Shō Tai aparece “cento e oito passos” (壱百〇八歩), feita por um homem chamado Tomimura. É o registro mais antigo de um nome como esse em Okinawa.",
+      "Kanryō Higaonna trouxe da China uma forma aparentada, a Bechurin, junto com Sanchin, Seisan e Sanseru."
+    ],
+    "debate": "O programa de 1867 traz só o nome. Não dá para saber se os movimentos eram os de hoje."
   },
   {
     "id": "c7955566-9991-f66b-8c3a-2cd36e41791b",
@@ -2002,9 +2887,23 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Unsū"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Arakaki Seishō"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Unsu (Shotokan)",
+    "meaning": "雲手 é “mãos de nuvem”, associado ao gesto que afasta as mãos do adversário.",
+    "origin": [
+      "Seishō Arakaki (1840–1918) era intérprete de chinês da corte de Ryūkyū. É apontado como o mestre que transmitiu Unsu, Sōchin e Nijūshiho."
+    ],
+    "debate": null
   },
   {
     "id": "3e77b67b-653e-9abf-1cb5-09645df6fdea",
@@ -2038,7 +2937,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "73cb5cc8-539e-1cb7-37f1-045a96136977",
@@ -2067,7 +2970,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "1d56489d-8677-a4d2-0614-d7cb460ad7c1",
@@ -2096,7 +3003,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "4aa5b598-591d-4c0f-ee94-87565282dc75",
@@ -2123,9 +3034,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Seisan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Hangetsu (Shotokan); Seishan",
+    "meaning": "十三 é o número treze.",
+    "origin": [
+      "É uma das katas mais antigas com registro. Em março de 1867, o programa de uma apresentação para o rei Shō Tai traz “treze passos” (十三歩), feita por um intérprete da família Arakaki, identificado como Seishō Arakaki. A festa celebrava a visita da missão chinesa que tinha investido o rei.",
+      "Ela aparece em linhas muito diferentes: a de Higaonna, a de Kanbun Uechi, a de Tomari e a de Kyan. Por isso há versões bem distintas com o mesmo nome."
+    ],
+    "debate": "Ninguém sabe a que se refere o treze. Já se falou em número de técnicas, de passos, de tipos de força e de ataques defendidos, sem prova. A história de um mestre chinês chamado Seisan não aparece na literatura de Okinawa nem do Japão."
   },
   {
     "id": "5e7e495e-3e9d-3e5d-69e6-c5a8ed449e62",
@@ -2157,9 +3087,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Heian (Shotokan); Channan, segundo Motobu",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor."
   },
   {
     "id": "76daff42-59d1-bf09-339f-a77226d95e23",
@@ -2190,9 +3139,29 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sanchin"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 156-158"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kanbun Uechi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "三戦 é “três batalhas”. A leitura mais comum é a luta para unir mente, corpo e espírito, mas há outras.",
+    "origin": [
+      "A Sanchin vem do sul da China, da região de Fujian, e existe também em estilos chineses como a garça branca. É o centro do Gōjū-ryū e do Uechi-ryū.",
+      "É a primeira kata do Uechi-ryū e uma das três que Kanbun Uechi trouxe de Fuzhou. Nela os golpes são de mão aberta, com a ponta dos dedos; na maioria dos outros estilos, de punho fechado.",
+      "Em 1908, seis estudantes de Okinawa fizeram karatê no Butokuden de Kyoto. O jornal contou que Jigorō Kanō assistiu prendendo a respiração a uma kata que, pela descrição, devia ser a Sanchin. No ano seguinte ela aparece com nome no programa."
+    ],
+    "debate": null
   },
   {
     "id": "8d037788-c9a3-f85a-b4d6-2fb547e1fc8f",
@@ -2228,9 +3197,20 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōjun Miyagi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "撃砕 é “atacar e destruir”: 撃 é golpear e 砕 é despedaçar.",
+    "origin": [
+      "Chōjun Miyagi criou as duas Gekisai em 1940, com técnicas tiradas de katas mais avançadas, sobretudo a Suparinpei.",
+      "Elas serviam de ponte entre a Sanchin e a Saifa e davam a Miyagi um material simples para as escolas, numa época em que se queria padronizar o karatê."
+    ],
+    "debate": null
   },
   {
     "id": "9c2fa684-f7e3-fe68-7778-0b7c99391895",
@@ -2257,9 +3237,28 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Tekki (Shotokan); Naifanchi, Naifanchin",
+    "meaning": "O sentido original se perdeu. Todas as escritas em kanji são posteriores: Kenwa Mabuni usou 内歩進 (“avançar por dentro”) e Funakoshi, 騎馬立 e depois 鉄騎.",
+    "origin": [
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "Kentsū Yabu, aluno de Itosu, dizia que a kata começa e termina na Naihanchi. Chōki Motobu fez dela o centro do seu karatê e a tratava como kata de combate, não só de fortalecimento."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   },
   {
     "id": "b1fc8d55-4a69-2153-3069-7ee4b2f58c01",
@@ -2286,9 +3285,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Tekki (Shotokan); Naifanchi, Naifanchin",
+    "meaning": "O sentido original se perdeu. Todas as escritas em kanji são posteriores: Kenwa Mabuni usou 内歩進 (“avançar por dentro”) e Funakoshi, 騎馬立 e depois 鉄騎.",
+    "origin": [
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "Kentsū Yabu, aluno de Itosu, dizia que a kata começa e termina na Naihanchi. Chōki Motobu fez dela o centro do seu karatê e a tratava como kata de combate, não só de fortalecimento."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   },
   {
     "id": "14df8e39-c73c-bb7c-755e-eb270892b62c",
@@ -2321,7 +3339,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "24ac6b4f-4e79-f9d3-6b96-99020516d133",
@@ -2350,7 +3372,11 @@
         "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": null,
+    "origin": [],
+    "debate": null
   },
   {
     "id": "321f080c-52a5-e21e-7c70-47f7f346d2ab",
@@ -2377,9 +3403,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Heian (Shotokan); Channan, segundo Motobu",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor."
   },
   {
     "id": "53227e1f-ebeb-04e0-c146-a85cb355499b",
@@ -2410,9 +3455,26 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sanchin"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 156-158"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "三戦 é “três batalhas”. A leitura mais comum é a luta para unir mente, corpo e espírito, mas há outras.",
+    "origin": [
+      "A Sanchin vem do sul da China, da região de Fujian, e existe também em estilos chineses como a garça branca. É o centro do Gōjū-ryū e do Uechi-ryū.",
+      "Em 1908, seis estudantes de Okinawa fizeram karatê no Butokuden de Kyoto. O jornal contou que Jigorō Kanō assistiu prendendo a respiração a uma kata que, pela descrição, devia ser a Sanchin. No ano seguinte ela aparece com nome no programa.",
+      "Um relato do dojo de Kanryō Higaonna, por volta de 1912, descreve o treino: sem camisa, com o professor batendo nos ombros para corrigir a postura, e andando com jarros cheios de areia presos pelos dedos.",
+      "Chōjun Miyagi criou uma versão própria, sem os giros de 180 graus. Alunos dele deram explicações diferentes para a mudança."
+    ],
+    "debate": null
   },
   {
     "id": "720b8090-86d8-a7f8-489f-cac5124c0b37",
@@ -2439,9 +3501,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Tekki (Shotokan); Naifanchi, Naifanchin",
+    "meaning": "O sentido original se perdeu. Todas as escritas em kanji são posteriores: Kenwa Mabuni usou 内歩進 (“avançar por dentro”) e Funakoshi, 騎馬立 e depois 鉄騎.",
+    "origin": [
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "Kentsū Yabu, aluno de Itosu, dizia que a kata começa e termina na Naihanchi. Chōki Motobu fez dela o centro do seu karatê e a tratava como kata de combate, não só de fortalecimento."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   },
   {
     "id": "933c0dc6-b745-3f8a-3901-3b0f49680005",
@@ -2468,9 +3549,28 @@
       {
         "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Heian (Shotokan); Channan, segundo Motobu",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor."
   },
   {
     "id": "fd3cbd03-e2ea-c3a0-5d1b-fadb40be5510",
@@ -2502,9 +3602,28 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Heian (Shotokan); Channan, segundo Motobu",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor."
   },
   {
     "id": "5c24fe9d-ed23-6b1d-7444-ce415cd558a0",
@@ -2535,9 +3654,20 @@
       {
         "sourceId": "e777aa35-c698-7b52-6b70-d7bffc9f596d",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōjun Miyagi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "転掌 é “palmas que giram”: 転 é girar e 掌 é a palma da mão.",
+    "origin": [
+      "Chōjun Miyagi a criou depois da segunda viagem a Fuzhou, feita com Go Kenki após a morte de Higaonna. Lá ele conheceu o Rokkishu, um conjunto de exercícios de mão que trabalha a rotação do antebraço e do punho, e o adaptou.",
+      "No Gōjū-ryū ela é o lado suave (jū), e a Sanchin, o lado duro (gō)."
+    ],
+    "debate": null
   },
   {
     "id": "5e1da312-7cd9-6307-0661-0ca9f34ea8e4",
@@ -2564,9 +3694,28 @@
       {
         "sourceId": "5ced5d50-e54c-68f3-c6e3-704a9a1c9d88",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Tekki (Shotokan); Naifanchi, Naifanchin",
+    "meaning": "O sentido original se perdeu. Todas as escritas em kanji são posteriores: Kenwa Mabuni usou 内歩進 (“avançar por dentro”) e Funakoshi, 騎馬立 e depois 鉄騎.",
+    "origin": [
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "Kentsū Yabu, aluno de Itosu, dizia que a kata começa e termina na Naihanchi. Chōki Motobu fez dela o centro do seu karatê e a tratava como kata de combate, não só de fortalecimento."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   },
   {
     "id": "a45ee885-2a2d-f241-e7d6-633974b83f88",
@@ -2593,9 +3742,26 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sanchin"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 156-158"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "三戦 é “três batalhas”. A leitura mais comum é a luta para unir mente, corpo e espírito, mas há outras.",
+    "origin": [
+      "A Sanchin vem do sul da China, da região de Fujian, e existe também em estilos chineses como a garça branca. É o centro do Gōjū-ryū e do Uechi-ryū.",
+      "Em 1908, seis estudantes de Okinawa fizeram karatê no Butokuden de Kyoto. O jornal contou que Jigorō Kanō assistiu prendendo a respiração a uma kata que, pela descrição, devia ser a Sanchin. No ano seguinte ela aparece com nome no programa.",
+      "Um relato do dojo de Kanryō Higaonna, por volta de 1912, descreve o treino: sem camisa, com o professor batendo nos ombros para corrigir a postura, e andando com jarros cheios de areia presos pelos dedos.",
+      "Chōjun Miyagi criou uma versão própria, sem os giros de 180 graus. Alunos dele deram explicações diferentes para a mudança."
+    ],
+    "debate": null
   },
   {
     "id": "d5114ad3-45c2-49a0-55e1-71b5fad371f2",
@@ -2622,9 +3788,26 @@
       {
         "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Sanchin"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 156-158"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "三戦 é “três batalhas”. A leitura mais comum é a luta para unir mente, corpo e espírito, mas há outras.",
+    "origin": [
+      "A Sanchin vem do sul da China, da região de Fujian, e existe também em estilos chineses como a garça branca. É o centro do Gōjū-ryū e do Uechi-ryū.",
+      "Em 1908, seis estudantes de Okinawa fizeram karatê no Butokuden de Kyoto. O jornal contou que Jigorō Kanō assistiu prendendo a respiração a uma kata que, pela descrição, devia ser a Sanchin. No ano seguinte ela aparece com nome no programa.",
+      "Um relato do dojo de Kanryō Higaonna, por volta de 1912, descreve o treino: sem camisa, com o professor batendo nos ombros para corrigir a postura, e andando com jarros cheios de areia presos pelos dedos.",
+      "Chōjun Miyagi criou uma versão própria, sem os giros de 180 graus. Alunos dele deram explicações diferentes para a mudança."
+    ],
+    "debate": null
   },
   {
     "id": "0c2d23c6-0fbe-606b-5a7c-31c85df0a955",
@@ -2651,9 +3834,20 @@
       {
         "sourceId": "af5a46b7-a157-f1e6-9e72-9d21f9deaa29",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōjun Miyagi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "転掌 é “palmas que giram”: 転 é girar e 掌 é a palma da mão.",
+    "origin": [
+      "Chōjun Miyagi a criou depois da segunda viagem a Fuzhou, feita com Go Kenki após a morte de Higaonna. Lá ele conheceu o Rokkishu, um conjunto de exercícios de mão que trabalha a rotação do antebraço e do punho, e o adaptou.",
+      "No Gōjū-ryū ela é o lado suave (jū), e a Sanchin, o lado duro (gō)."
+    ],
+    "debate": null
   },
   {
     "id": "57d50027-90da-e5a9-90e1-1acc8bd5710f",
@@ -2680,9 +3874,20 @@
       {
         "sourceId": "3f7a365b-7884-13ac-c547-ac853701d4f2",
         "locator": null
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chōjun Miyagi"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "撃砕 é “atacar e destruir”: 撃 é golpear e 砕 é despedaçar.",
+    "origin": [
+      "Chōjun Miyagi criou as duas Gekisai em 1940, com técnicas tiradas de katas mais avançadas, sobretudo a Suparinpei.",
+      "Elas serviam de ponte entre a Sanchin e a Saifa e davam a Miyagi um material simples para as escolas, numa época em que se queria padronizar o karatê."
+    ],
+    "debate": null
   },
   {
     "id": "c0f84447-d9d0-f095-b691-611083e75e22",
@@ -2713,6 +3918,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-145"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -2969,7 +4194,15 @@
         "isKiai": false,
         "notes": "Passo a 45°, na diagonal. Depois, yame: retorne à posição inicial."
       }
-    ]
+    ],
+    "formerName": "Pinan Nidan (outros estilos)",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos. O complemento indica o lugar na série.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Funakoshi trocou a ordem das duas primeiras: a antiga Pinan Nidan, mais simples, virou a Heian Shodan. Ele explicou que seguia a dificuldade e a ordem de ensino. Por isso a primeira kata do Shotokan é a “segunda” em estilos como o Shitō-ryū.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Pinan passou a se chamar Heian."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor. Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
   },
   {
     "id": "bf269e0c-9307-c0c2-28b7-e7e232ac13a1",
@@ -3000,6 +4233,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-145"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -3316,7 +4569,15 @@
         "isKiai": true,
         "notes": "Passo a 45°. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Pinan Shodan (outros estilos)",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos. O complemento indica o lugar na série.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Esta era a primeira da série de Itosu, a Pinan Shodan. Funakoshi a passou para o segundo lugar, porque a outra é mais simples para quem começa.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Pinan passou a se chamar Heian."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor. Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
   },
   {
     "id": "05c8e82b-1e1b-9cb7-5f6a-c323b77f5951",
@@ -3347,6 +4608,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-145"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -3591,7 +4872,15 @@
         "isKiai": true,
         "notes": "Deslize (yori-ashi) e inverta os braços. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Pinan Sandan (outros estilos)",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos. O complemento indica o lugar na série.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Um aluno de Itosu, Hisateru Miyagi, contou que o mestre ensinava com entusiasmo principalmente as três primeiras Pinan. A Sandan é a última delas.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Pinan passou a se chamar Heian."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor. Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
   },
   {
     "id": "3eaedfca-ece8-3b86-484b-380d90867889",
@@ -3622,6 +4911,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-145"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -3950,7 +5259,15 @@
         "isKiai": false,
         "notes": "Passo à frente. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Pinan Yondan (outros estilos)",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos. O complemento indica o lugar na série.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "Um aluno de Itosu, Hisateru Miyagi, contou que o mestre dava pouca atenção às duas últimas Pinan, a Yondan e a Godan, e ensinava com mais entusiasmo as três primeiras.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Pinan passou a se chamar Heian."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor. Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
   },
   {
     "id": "5dc3c2db-ccb4-4b1c-1dda-4adec11c8bf6",
@@ -3981,6 +5298,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Pinan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 97-98 e 145"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-145"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -4261,7 +5598,15 @@
         "isKiai": false,
         "notes": "Mesmo movimento do 21, para o outro lado. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Pinan Godan (outros estilos)",
+    "meaning": "平安 junta “paz” (平) e “tranquilidade” (安). Lê-se Pinan em Okinawa e Heian no japonês padrão: os caracteres são os mesmos. O complemento indica o lugar na série.",
+    "origin": [
+      "Ankō Itosu criou as cinco Pinan para ensinar karatê a estudantes, porque achava as katas antigas difíceis demais para eles. Elas costumam ser datadas de 1904, um ano antes de o karatê entrar oficialmente na escola secundária da prefeitura de Okinawa.",
+      "A Godan fecha a série criada por Itosu. Um aluno dele, Hisateru Miyagi, contou que as duas últimas Pinan recebiam menos atenção nas aulas do mestre do que as três primeiras.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Pinan passou a se chamar Heian."
+    ],
+    "debate": "Não há acordo sobre o ponto de partida. Uma corrente diz que Itosu montou a série a partir de katas como Kūsankū e Passai. Outra diz que ele refez uma forma chinesa chamada Channan, hoje perdida. Os alunos diretos de Itosu o apontam como o autor. Chōki Motobu, que treinou com Itosu, contou que a primeira versão se chamava Channan e tinha movimentos um pouco diferentes. Itosu teria adotado o nome Pinan porque era o preferido dos alunos."
   },
   {
     "id": "57ae777c-9464-aa40-8573-9c53ff5d1f44",
@@ -4287,6 +5632,30 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Passai"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "パッサイ"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 131-132"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 139-145"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -4795,7 +6164,16 @@
         "isKiai": true,
         "notes": "A conferir: shutō-uke da esquerda na outra diagonal. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Passai Dai",
+    "meaning": "抜塞 costuma ser traduzido como “romper a fortaleza”: 抜 é arrancar ou tomar, 塞 é um forte ou passagem fortificada. É a explicação ligada a Funakoshi, que escolheu esses kanji. Eles foram postos sobre um nome mais antigo, Passai, cujo sentido já não se conhecia. “Dai” (大) é “maior”.",
+    "origin": [
+      "A Passai é uma das katas com registro mais antigo. Em 1896, uma revista de educação de Okinawa citou Passai, Kūsankū e Naihanchi como as katas principais da época. Motobu também a contava entre as três mais praticadas da ilha.",
+      "Há várias versões. Os pesquisadores veem uma linha que vai da Passai de Matsumura à de Oyadomari, de Tomari, e dela à de Itosu, que chegou ao Shotokan.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Passai passou a se chamar Bassai. No livro ela aparece como Bassai Shodan.",
+      "A kata abre com o punho direito envolvido pela mão esquerda. O mesmo gesto está na Jion, na Jitte e na Empi, e se parece com uma saudação das escolas do sul da China."
+    ],
+    "debate": "O nome tem várias explicações, nenhuma provada. Uma o liga à dança do leão de Fujian (拍獅, lida “pa sai” em Fuzhou). Outra, a “leopardo e leão”, dois estilos chineses. Outras falam em “oito fortalezas” ou no nome de uma pessoa."
   },
   {
     "id": "b140e84b-5290-978f-c66c-d1da47a7776a",
@@ -4826,6 +6204,34 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52 e 131-132"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Kūsankū (kata)"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -5610,7 +7016,16 @@
         "isKiai": true,
         "notes": "A conferir: salte com nidan-geri (dois mae-geri no ar) e pouse em zenkutsu-dachi com uraken vertical da direita. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Kūsankū, Kūshankū; Kōsōkun (Shitō-ryū)",
+    "meaning": "観空 é “contemplar o céu” ou “contemplar o vazio”: 観 é observar com atenção e 空 é céu ou vazio, o mesmo caractere de karatê (空手). O nome remete à abertura, quando as mãos sobem juntas e o olhar passa entre elas. “Dai” (大) é “maior”.",
+    "origin": [
+      "O nome vem de um chinês que os okinawanos chamavam de Kūsankū (公相君). Ele aparece no Ōshima Hikki, relato colhido em 1762 dos tripulantes de um navio de Ryūkyū que foi parar em Tosa. Um deles contou que, pouco antes, esse homem tinha chegado da China com alunos e mostrado uma arte de luta: magro e de aparência fraca, ele derrubava gente muito mais forte.",
+      "Kūsankū não era o nome da pessoa: o próprio texto diz que é um título de elogio. Muitos supõem que ele veio com a missão chinesa de 1756, mas ninguém provou quem foi.",
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Kūsankū passou a se chamar Kankū. No livro ele compara a posição inicial das mãos à da saudação da escola Ogasawara, tradicional da etiqueta japonesa.",
+      "Itosu usou trechos dela nas Pinan, por isso quem treina as Heian reconhece várias passagens. Era uma das preferidas de Funakoshi."
+    ],
+    "debate": "O Ōshima Hikki não fala em kata, nem diz que Kūsankū ensinou os okinawanos. A ligação com a kata vem do nome e da tradição oral. A história de que ele treinou Sakugawa também esbarra nas datas: a visita foi por volta de 1756, e o nascimento de Sakugawa costuma ser posto em 1786. E a ideia de que seria uma “kata de luta noturna” não aparece nas fontes antigas."
   },
   {
     "id": "ab096253-8b13-d0b9-650b-565461fb697f",
@@ -5642,9 +7057,29 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145 e 182"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": null,
+    "meaning": "慈恩 junta “compaixão” (慈) e “graça” ou “gratidão” (恩). É também nome de templo budista, e daí vem a tradução “nome de templo”.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "Funakoshi a descreveu no livro de 1922 e manteve o nome em 1935, quando rebatizou outras. Em 1938, Chōmo Hanashiro, aluno de Matsumura e de Itosu, apareceu fazendo a Jion no livro Karate-dō Taikan.",
+      "É provável que Funakoshi a tenha aprendido com Itosu ou em Tomari, onde foi professor."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese. Outra teoria a liga ao tekkō, uma arma de punho, também sem prova."
   },
   {
     "id": "48b4bd85-8f14-2649-f6d9-83ad87f25c18",
@@ -5676,9 +7111,29 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 139-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+        "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Wanshū, Wansū",
+    "meaning": "燕飛 é “voo da andorinha”: 燕 é andorinha e 飛 é voar. O nome combina com as subidas e descidas rápidas e com o salto no fim. Não confunda com empi (猿臂), o golpe de cotovelo.",
+    "origin": [
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Wanshū passou a se chamar Empi.",
+      "A tradição liga o nome a Wang Ji (汪楫), enviado chinês que esteve em Okinawa em 1683. No livro de 1935, Funakoshi escreve o nome com o mesmo sobrenome, 汪.",
+      "A posição inicial, com o punho encostado na palma, é da mesma família da Bassai, da Jitte e da Jion."
+    ],
+    "debate": "A ligação com Wang Ji é duvidosa. Ele era um alto funcionário letrado, ficou só seis meses na ilha, e nada indica que ensinasse luta. Outra hipótese é um professor chinês de sobrenome Wang; outra, a chegada no século 20 com os chineses Go Kenki e Tō Daiki, que moravam em Okinawa."
   },
   {
     "id": "f6287932-91a9-03a1-f6c2-3937c899d9cb",
@@ -5705,9 +7160,38 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Seisan"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+        "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Seisan, Seishan",
+    "meaning": "半月 é “meia-lua”. O nome descreve o movimento dos pés, que avançam em arco, e a base hangetsu-dachi. O nome antigo, Seisan, é o número treze.",
+    "origin": [
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Seisan passou a se chamar Hangetsu.",
+      "É uma das katas mais antigas com registro. Em março de 1867, o programa de uma apresentação para o rei Shō Tai traz “treze passos” (十三歩), feita por um intérprete da família Arakaki, identificado como Seishō Arakaki. A festa celebrava a visita da missão chinesa que tinha investido o rei.",
+      "Ela aparece em linhas muito diferentes: a de Higaonna, a de Kanbun Uechi, a de Tomari e a de Kyan. Por isso há versões bem distintas com o mesmo nome.",
+      "O pesquisador Hiroshi Kinjō acha que a versão do Shotokan vem de Tomari, onde Funakoshi foi professor, e não da linha de Matsumura e Itosu."
+    ],
+    "debate": "Ninguém sabe a que se refere o treze. Já se falou em número de técnicas, de passos, de tipos de força e de ataques defendidos, sem prova. A história de um mestre chinês chamado Seisan não aparece na literatura de Okinawa nem do Japão."
   },
   {
     "id": "5f6b1d30-c0a7-8a1e-6929-33cd67d1501a",
@@ -5734,9 +7218,29 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Jion kata group"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 145"
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Jutte",
+    "meaning": "十手 é “dez mãos”. A explicação mais comum é que quem domina a kata vale por dez pessoas.",
+    "origin": [
+      "Jion, Jitte e Jiin formam uma família: as três abrem com o punho direito coberto pela mão esquerda, um gesto parecido com saudações do sul da China. A tradição as liga a Tomari.",
+      "O registro mais antigo que se conhece é de 1914, num artigo de Funakoshi no jornal Ryūkyū Shinpō. Ali, a Jitte teria sido ensinada em Tomari por um náufrago.",
+      "Foi uma das que mantiveram o nome quando Funakoshi rebatizou as outras em 1935. No Shotokan, várias passagens são explicadas como defesa contra bastão."
+    ],
+    "debate": "Quase não há documentos antigos sobre a origem. Hirokazu Kanazawa supunha que elas nasceram num templo chamado Jion-ji, mas é uma hipótese. Há quem ache que a Jitte veio de uma kata de bastão, também sem prova."
   },
   {
     "id": "84ac9dc3-d603-f771-8c24-d86a6bf6e56f",
@@ -5768,9 +7272,38 @@
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
         "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Chintō"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "チントウ"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+        "locator": null
       }
     ],
-    "movements": []
+    "movements": [],
+    "formerName": "Chintō",
+    "meaning": "岩鶴 é “garça sobre a rocha”: 岩 é rocha e 鶴 é garça (ou grou). O nome descreve a posição mais marcante da kata, o equilíbrio numa perna só.",
+    "origin": [
+      "Em 1935, no Karate-dō Kyōhan, Gichin Funakoshi deu nomes japoneses às 15 katas que ensinava. Ele explicou que o karatê já era uma arte do Japão e que não queria manter nomes de som chinês que ninguém entendia. Foi quando a Chintō passou a se chamar Gankaku.",
+      "Diz a lenda que um navegante chinês chamado Chintō naufragou em Okinawa e roubava plantações para sobreviver. O rei mandou Sōkon Matsumura prendê-lo. A luta terminou empatada, e Matsumura quis aprender a técnica do estranho.",
+      "Em 1914 Funakoshi publicou um relato do seu professor Asato. Nele, um náufrago de Annan ensinou katas diferentes a moradores de Tomari: Chintō, Chinte, Jiin e Jitte. Cada um aprendeu uma, porque o professor tinha pressa de voltar para casa.",
+      "Há três famílias: a de Itosu, feita para a frente e para trás; a de Matsumora, de Tomari, feita para os lados; e a de Chōtoku Kyan, na diagonal. A do Shotokan vem da linha de Itosu."
+    ],
+    "debate": "A história de Matsumura e Chintō não tem documento que a confirme, e há quem diga que Matsumura nem ensinava esta kata. O pesquisador Akio Kinjō lembra que existe na China uma forma de som parecido, Chen Tou (“afundar a cabeça”), cujo gesto é igual ao que abre a Chintō. As fontes também divergem sobre com quem Funakoshi a aprendeu: a linha de Itosu ou Kenwa Mabuni."
   },
   {
     "id": "690801db-91f9-204a-dee5-b12fe74a275b",
@@ -5796,6 +7329,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 137-146"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -6148,7 +7701,16 @@
         "isKiai": true,
         "notes": "Soco duplo para a direita. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Naihanchi Shodan",
+    "meaning": "鉄騎 quer dizer “cavaleiro de ferro”: 鉄 é ferro e 騎 é montar a cavalo. O nome vem da base kiba-dachi, a posição de quem cavalga, que a kata mantém do começo ao fim.",
+    "origin": [
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "Kentsū Yabu, aluno de Itosu, dizia que a kata começa e termina na Naihanchi. Chōki Motobu fez dela o centro do seu karatê e a tratava como kata de combate, não só de fortalecimento.",
+      "O nome mudou aos poucos. Em 1922 Funakoshi a chamava de Naihanchi; em 1935, de Kiba-dachi (騎馬立). Tekki só se firmou nas edições posteriores.",
+      "A saudação de abertura tem um recado. Funakoshi escreveu que as mãos abertas mostram que a pessoa não traz armas e, ao mesmo tempo, protegem a virilha."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   },
   {
     "id": "4fd75f54-1021-3fad-28cf-50693f1e52f8",
@@ -6174,6 +7736,26 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -6466,7 +8048,15 @@
         "isKiai": true,
         "notes": "Haiwan nagashi-uke e uraken vertical. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Naihanchi Nidan",
+    "meaning": "鉄騎 quer dizer “cavaleiro de ferro”: 鉄 é ferro e 騎 é montar a cavalo. O nome vem da base kiba-dachi, a posição de quem cavalga, que a kata mantém do começo ao fim.",
+    "origin": [
+      "A Nidan continua o trabalho lateral da Shodan. Ao contrário dela, não tem a abertura formal com as mãos sobrepostas, detalhe que alguns pesquisadores usam para defender que as três já foram uma kata só.",
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "O nome mudou aos poucos. Em 1922 Funakoshi a chamava de Naihanchi; em 1935, de Kiba-dachi (騎馬立). Tekki só se firmou nas edições posteriores."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   },
   {
     "id": "9e186c3d-3a83-e3ec-705f-fc21540a87bb",
@@ -6492,6 +8082,30 @@
       },
       {
         "sourceId": "3e3a0618-2754-6820-f8a0-cce1b4ba4d56",
+        "locator": null
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 2"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "ナイファンチ"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Naihanchi"
+      },
+      {
+        "sourceId": "ba394a00-60a4-8663-6a9e-736be4027628",
+        "locator": "en.wikipedia: Ankō Itosu"
+      },
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
       }
     ],
@@ -6928,6 +8542,14 @@
         "isKiai": true,
         "notes": "Haiwan nagashi-uke e uraken vertical. Depois, yame."
       }
-    ]
+    ],
+    "formerName": "Naihanchi Sandan",
+    "meaning": "鉄騎 quer dizer “cavaleiro de ferro”: 鉄 é ferro e 騎 é montar a cavalo. O nome vem da base kiba-dachi, a posição de quem cavalga, que a kata mantém do começo ao fim.",
+    "origin": [
+      "Chōshin Chibana, aluno de Itosu por treze anos, dizia que o mestre pode ter criado a terceira Naihanchi a partir das que já existiam.",
+      "Antes das Pinan, esta era a primeira kata ensinada em Shuri e em Tomari. Era comum passar anos só nela: Funakoshi conta que levou dez anos nas três Naihanchi com Itosu.",
+      "O nome mudou aos poucos. Em 1922 Funakoshi a chamava de Naihanchi; em 1935, de Kiba-dachi (騎馬立). Tekki só se firmou nas edições posteriores."
+    ],
+    "debate": "A origem não está documentada. Motobu escreveu que a kata veio da China e já não se praticava lá. O pesquisador Akio Kinjō a liga a uma forma chamada Neixi (“dentro do joelho”), do estilo da garça branca. Quanto à Nidan e à Sandan, uns dizem que Itosu as criou, outros que ele dividiu em três uma kata única."
   }
 ]

@@ -93,7 +93,7 @@ export class GetChatDocuments {
 
     return [
       ...katas.map((k) =>
-        doc("kata", k.name.romaji, join(k.name.kanji, k.name.translation, styleName.get(k.styleId)), `/katas/${k.slug}`, k.movementCount > 0 ? `${k.description} ${k.movementCount} movimentos.` : k.description),
+        doc("kata", k.name.romaji, join(k.name.kanji, k.name.translation, styleName.get(k.styleId)), `/katas/${k.slug}`, `${k.description} ${k.movementCount > 0 ? `${k.movementCount} movimentos.` : ""} ${k.formerName ? `Também chamada de ${k.formerName}.` : ""} ${k.meaning ?? ""} ${k.origin.join(" ")} ${k.debate ?? ""}`.trim()),
       ),
       ...techniques.map((t) =>
         doc(
@@ -113,7 +113,7 @@ export class GetChatDocuments {
           m.name.romaji,
           join(m.name.kanji, m.role),
           `/mestres/${m.slug}`,
-          `${m.birthYear ?? "?"}–${m.deathYear ?? "?"}, ${m.birthplace ?? ""}. ${m.summary} ${m.highlights.join(" ")} ${m.dateNote ?? ""}`,
+          `${m.birthYear ?? "?"}–${m.deathYear ?? "?"}, ${m.birthplace ?? ""}. ${m.summary} ${m.highlights.join(" ")} ${m.dateNote ?? ""} ${m.biography.map((b) => b.text).join(" ")}`,
         ),
       ),
       ...terms.map((g) => doc("glossary", g.term.romaji, join(g.term.kanji, g.term.translation), glossaryTermUrl(g), g.definition)),

@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { eq } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
+import type { Citation } from "@/domain/shared/values";
 import type { Database } from "./client";
 import * as schema from "./schema";
 
@@ -31,7 +33,45 @@ const FILES: readonly (readonly [string, PgTable])[] = [
  */
 export async function seedContent(db: Database): Promise<void> {
   for (const [file, table] of FILES) {
-    const rows = JSON.parse(await readFile(path.join(CONTENT_DIR, `${file}.json`), "utf8")) as Record<string, unknown>[];
+    const rows = await read<Record<string, unknown>>(file);
     if (rows.length > 0) await db.insert(table).values(rows).onConflictDoNothing();
   }
+  await fillNewTexts(db);
+}
+
+/**
+ * Os textos de história chegaram depois das primeiras cargas: num banco que já existia, as linhas estão lá
+ * com esses campos vazios. Preenche só as que continuam vazias, junto das fontes que as sustentam.
+ */
+async function fillNewTexts(db: Database): Promise<void> {
+  const mergeCitations = (current: readonly Citation[], added: readonly Citation[]) => [
+    ...current,
+    ...added.filter((a) => !current.some((c) => c.sourceId === a.sourceId && c.locator === a.locator)),
+  ];
+
+  const { katas, masters } = schema;
+  const kataFile = new Map((await read<typeof katas.$inferSelect>("katas")).map((k) => [k.id, k]));
+  for (const row of await db.select().from(katas)) {
+    const file = kataFile.get(row.id);
+    if (!file?.meaning || row.meaning || row.origin.length > 0 || row.debate) continue;
+    const { formerName, meaning, origin, debate } = file;
+    await db
+      .update(katas)
+      .set({ formerName, meaning, origin, debate, citations: mergeCitations(row.citations, file.citations) })
+      .where(eq(katas.id, row.id));
+  }
+
+  const masterFile = new Map((await read<typeof masters.$inferSelect>("masters")).map((m) => [m.id, m]));
+  for (const row of await db.select().from(masters)) {
+    const file = masterFile.get(row.id);
+    if (!file?.biography?.length || row.biography.length > 0) continue;
+    await db
+      .update(masters)
+      .set({ biography: file.biography, citations: mergeCitations(row.citations, file.citations) })
+      .where(eq(masters.id, row.id));
+  }
+}
+
+async function read<T>(file: string): Promise<T[]> {
+  return JSON.parse(await readFile(path.join(CONTENT_DIR, `${file}.json`), "utf8")) as T[];
 }

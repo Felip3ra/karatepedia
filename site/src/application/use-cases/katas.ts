@@ -73,6 +73,10 @@ export interface KataDetails {
   readonly movementCount: number;
   readonly embusenShape: string | null;
   readonly description: string;
+  readonly formerName: string | null;
+  readonly meaning: string | null;
+  readonly origin: readonly string[];
+  readonly debate: string | null;
   readonly style: { readonly slug: string; readonly name: string } | null;
   readonly video: Video | null;
   readonly picture: Picture | null;
@@ -118,6 +122,10 @@ export class GetKataDetails {
       movementCount: kata.movementCount,
       embusenShape: kata.embusenShape,
       description: kata.description,
+      formerName: kata.formerName,
+      meaning: kata.meaning,
+      origin: kata.origin,
+      debate: kata.debate,
       style: style ? { slug: style.slug, name: style.name.romaji } : null,
       video: kata.video,
       picture: kata.picture,

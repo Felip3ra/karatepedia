@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DetailSkeleton } from "@/components/content/detail-skeleton";
+import { Callout } from "@/components/content/callout";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
 import { ReviewBadge } from "@/components/content/review-badge";
@@ -91,6 +92,31 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
             </div>
           </section>
 
+          {(kata.meaning || kata.origin.length > 0) && (
+            <section aria-labelledby="nome-e-historia">
+              <h2 id="nome-e-historia" className="section-title">
+                Nome e história
+              </h2>
+              <div className="mt-4 space-y-5 text-base leading-relaxed text-muted-foreground">
+                {kata.meaning && (
+                  <div className="glass rounded-2xl p-5">
+                    <p className="eyebrow mb-2">O que o nome quer dizer</p>
+                    <p>{kata.meaning}</p>
+                    {kata.formerName && (
+                      <p className="mt-3 text-sm">
+                        <span className="font-semibold text-foreground">Outros nomes:</span> {kata.formerName}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {kata.origin.map((p) => (
+                  <p key={p.slice(0, 48)}>{p}</p>
+                ))}
+                {kata.debate && <Callout title="Lenda ou fato?">{kata.debate}</Callout>}
+              </div>
+            </section>
+          )}
+
           {kata.video && (
             <section aria-labelledby="video">
               <h2 id="video" className="section-title mb-4">
@@ -123,6 +149,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
           <OnThisPage
             headings={[
               { id: "sobre", label: "Sobre a kata" },
+              ...(kata.meaning || kata.origin.length > 0 ? [{ id: "nome-e-historia", label: "Nome e história" }] : []),
               ...(kata.video ? [{ id: "video", label: "Vídeo" }] : []),
               ...(kata.movements.length > 0 ? [{ id: "passo-a-passo", label: "Passo a passo" }] : []),
               ...(kata.citations.length > 0 ? [{ id: "referencias", label: "Referências" }] : []),

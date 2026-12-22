@@ -1894,5 +1894,150 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "52a7f824-c128-5aa3-931a-13611b319db5",
+    "year": 1762,
+    "dateLabel": "1762",
+    "era": "okinawa",
+    "title": "O relato sobre Kūsankū",
+    "description": "Um navio de Ryūkyū vai parar em Tosa, no Japão, e um estudioso anota o que a tripulação conta. O Ōshima Hikki fala de um chinês chamado Kūsankū, magro e de aparência fraca, que mostrou na ilha uma arte de luta e derrubava gente muito mais forte. A kata Kūsankū (Kankū) leva o seu nome.",
+    "masterSlug": null,
+    "note": "O texto não fala em kata nem diz que ele ensinou os okinawanos.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 44-52"
+      },
+      {
+        "sourceId": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+        "locator": "公相君"
+      }
+    ]
+  },
+  {
+    "id": "45ecace2-4c2b-59b8-a7f0-746110d2eb11",
+    "year": 1801,
+    "dateLabel": "1801",
+    "era": "okinawa",
+    "title": "Seis telhas com um soco",
+    "description": "Um samurai de Kumamoto que viajava por Satsuma registra no diário Satsuyū Kikō o que ouviu sobre os homens de Ryūkyū: quebravam seis telhas empilhadas com o punho e, os melhores, golpeavam com a ponta dos dedos.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 53-56 e 70"
+      }
+    ]
+  },
+  {
+    "id": "5d5d5072-2227-5c01-a8ff-d1cfead002e6",
+    "year": 1867,
+    "dateLabel": "mar. 1867",
+    "era": "okinawa",
+    "title": "Karatê diante do rei",
+    "description": "A comunidade de Kumemura apresenta artes ao rei Shō Tai para celebrar a visita da missão chinesa. O programa traz karatê (唐手), armas, luta em dupla e dois nomes conhecidos: “treze passos” (Seisan) e “cento e oito passos” (Suparinpei).",
+    "masterSlug": "arakaki-seisho",
+    "note": "O programa traz só os nomes. Não dá para saber se os movimentos eram os de hoje.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 65-69"
+      }
+    ]
+  },
+  {
+    "id": "1eb90498-638a-59d3-85a6-1609ec698b0c",
+    "year": 1896,
+    "dateLabel": "1896",
+    "era": "okinawa",
+    "title": "As katas aparecem por escrito",
+    "description": "A revista Ryūkyū Kyōiku cita Passai, Kūsankū e Naihanchi, no registro moderno mais antigo de nomes de katas em Okinawa. São as bases de Bassai, Kankū e Tekki.",
+    "masterSlug": null,
+    "note": "Traz só os nomes, sem descrever os movimentos.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 131-132"
+      }
+    ]
+  },
+  {
+    "id": "f1c5a5a3-f44a-5cdb-81ac-d23af54ffb29",
+    "year": 1908,
+    "dateLabel": "ago. 1908",
+    "era": "japan",
+    "title": "Estudantes no Butokuden de Kyoto",
+    "description": "Seis alunos da escola secundária de Okinawa fazem karatê no festival de jovens do Butokukai, diante de Jigorō Kanō. O jornal de Osaka noticia a novidade. Faltavam catorze anos para Funakoshi se mudar para Tóquio.",
+    "masterSlug": null,
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 116-117 e 156-158"
+      }
+    ]
+  },
+  {
+    "id": "eeb8a9d2-012f-5f15-a4d2-54c6f58a4084",
+    "year": 1914,
+    "dateLabel": "jan. 1914",
+    "era": "okinawa",
+    "title": "Funakoshi escreve sobre as katas",
+    "description": "Com o pseudônimo Shōtō, Funakoshi publica em três dias seguidos no Ryūkyū Shinpō o que ouviu de Asato. O texto conta que um náufrago ensinou Chintō, Chinte, Jiin e Jitte a moradores de Tomari.",
+    "masterSlug": "funakoshi-gichin",
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 125-126 e 149"
+      },
+      {
+        "sourceId": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+        "locator": "Parte 3"
+      }
+    ]
+  },
+  {
+    "id": "352dc859-ea61-550c-b32e-db6b2be69b1d",
+    "year": 1935,
+    "dateLabel": "1935",
+    "era": "japan",
+    "title": "As katas ganham nomes japoneses",
+    "description": "No Karate-dō Kyōhan, Funakoshi rebatiza as katas: Pinan vira Heian, Kūsankū vira Kankū, Wanshū vira Empi, Chintō vira Gankaku e Seisan vira Hangetsu. Ele explica que o karatê já era uma arte do Japão e não fazia sentido manter nomes que ninguém entendia.",
+    "masterSlug": "funakoshi-gichin",
+    "note": "A Naihanchi aparece ali como Kiba-dachi; o nome Tekki se firmou depois.",
+    "reviewStatus": "pendingReview",
+    "styleSlug": null,
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+        "locator": "p. 143-147"
+      },
+      {
+        "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+        "locator": null
+      }
+    ]
   }
 ]

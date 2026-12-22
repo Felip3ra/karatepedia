@@ -33,6 +33,14 @@ export interface Kata extends CitedContent {
   readonly movementCount: number;
   readonly embusenShape: string | null;
   readonly description: string;
+  /** Nome antigo ou de outros estilos ("Passai", "Chintō"); nulo quando não há. */
+  readonly formerName: string | null;
+  /** O que o nome quer dizer e por quê. */
+  readonly meaning: string | null;
+  /** De onde a kata veio, um parágrafo por item. */
+  readonly origin: readonly string[];
+  /** O que é lenda, hipótese ou divergência entre as fontes. */
+  readonly debate: string | null;
   readonly video: Video | null;
   readonly movements: readonly KataMovement[];
 }
