@@ -52,7 +52,7 @@ describe("preparação para exame (casos de uso)", () => {
     expect(view.ranks.map((r) => r.slug)).toEqual(["8-kyu", "7-kyu", "6-kyu", "5-kyu", "4-kyu", "3-kyu", "2-kyu", "1-kyu", "1-dan"]);
     const groups = Object.fromEntries(view.selected!.groups.map((g) => [g.kind, g.items]));
     expect(groups.kata.map((i) => i.href)).toEqual(["/katas/heian-shodan"]);
-    expect(groups.kumite.map((i) => i.label)).toEqual(["Oi-zuki jodan", "Oi-zuki chudan"]);
+    expect(groups.kumite.map((i) => i.label)).toEqual(["Oi-zuki jōdan", "Oi-zuki chūdan"]);
     expect(groups.technique.map((i) => i.label)).toEqual(expect.arrayContaining(["Gedan-barai", "Oi-zuki", "Age-uke"]));
     expect(view.citations.length).toBeGreaterThan(0);
   });

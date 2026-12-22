@@ -5,7 +5,7 @@ import { KumiteScoreboard } from "@/components/study/kumite-scoreboard";
 
 export const metadata: Metadata = {
   title: "Placar de kumite",
-  description: "Placar de kumite com cronômetro, pontos, senshu e penalidades, nas regras da WKF ou no shobu ippon da JKA.",
+  description: "Placar de kumite com cronômetro, pontos, senshu e penalidades, nas regras da WKF ou no shōbu ippon da JKA.",
 };
 
 export default function ScoreboardPage() {

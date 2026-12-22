@@ -9,7 +9,7 @@ import { glossaryCategoryLabel } from "@/lib/labels";
 
 export const metadata: Metadata = {
   title: "Armas naturais",
-  description: "As partes do corpo usadas para golpear e defender no karatê (seiken, shutō, enpi, haisoku…), com as técnicas que usam cada uma.",
+  description: "As partes do corpo usadas para golpear e defender no karatê (seiken, shutō, empi, haisoku…), com as técnicas que usam cada uma.",
 };
 
 export default async function BodyWeaponsPage() {

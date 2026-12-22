@@ -53,17 +53,17 @@ const MODES: readonly { readonly rules: RuleSet; readonly title: string; readonl
     rules: "wkf",
     title: "Competição atual",
     tag: "WKF",
-    text: "Pontos somados: yuko 1, waza-ari 2 e ippon 3. Senshu, penalidades e fim com 8 pontos de diferença.",
+    text: "Pontos somados: yūkō 1, waza-ari 2 e ippon 3. Senshu, penalidades e fim com 8 pontos de diferença.",
   },
   {
     rules: "jka",
-    title: "Shobu ippon",
+    title: "Shōbu ippon",
     tag: "JKA",
     text: "O tradicional: um ippon, ou dois waza-ari, encerra a luta. Sem ippon no tempo, os juízes decidem.",
   },
   {
     rules: "sanbon",
-    title: "Shobu sanbon",
+    title: "Shōbu sanbon",
     tag: "JKA",
     text: "A luta mais longa: vence quem soma primeiro dois ippons (dois waza-ari valem um). Sem isso no tempo, os juízes decidem.",
   },
@@ -76,6 +76,8 @@ const MODES: readonly { readonly rules: RuleSet; readonly title: string; readonl
 ];
 
 export const modeLabel = (rules: RuleSet) => MODES.find((m) => m.rules === rules)?.title ?? rules;
+
+const SCORE_LABELS: Record<ScoreKind, string> = { yuko: "yūkō", "waza-ari": "waza-ari", ippon: "ippon" };
 
 /** No shobu ippon e no sanbon, o placar mostra ippons: um waza-ari é meio (pontos contados em meios). */
 const shobuDisplay = (halves: number) => {
@@ -433,7 +435,7 @@ export function KumiteScoreboard() {
                   {points ? f.points : shobuDisplay(f.points)}
                 </p>
                 <p className="text-center text-xs text-muted-foreground">
-                  {kinds.map((k) => `${k} ${f.counts[k]}`).join(" · ")}
+                  {kinds.map((k) => `${SCORE_LABELS[k]} ${f.counts[k]}`).join(" · ")}
                   {points && f.penalties > 0 && (
                     <span className="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
                       {PENALTY_STEPS[f.penalties - 1]}
@@ -449,7 +451,7 @@ export function KumiteScoreboard() {
                       onClick={() => add({ type: "score", side, kind: k, remaining: remainingSeconds })}
                       className={cn("rounded-xl px-2 py-3 text-sm font-semibold disabled:opacity-40", style.button, kinds.length === 2 && k === "ippon" && "col-span-2")}
                     >
-                      <span className="capitalize">{k}</span>
+                      <span className="capitalize">{SCORE_LABELS[k]}</span>
                       <span className="block text-xs font-normal opacity-80">
                         {points
                           ? `+${SCORE_VALUES[setup.rules][k]}`

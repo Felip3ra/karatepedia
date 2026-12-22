@@ -138,7 +138,7 @@ export const lineageLabel: Record<StyleLineage, string> = {
 
 export const ruleBookLabel: Record<RuleBook, { name: string; description: string }> = {
   wkf: { name: "WKF", description: "World Karate Federation: o regulamento olímpico, por pontos." },
-  jka: { name: "JKA", description: "Japan Karate Association: shobu ippon, o combate decidido por um golpe." },
+  jka: { name: "JKA", description: "Japan Karate Association: shōbu ippon, o combate decidido por um golpe." },
 };
 
 export const ruleTopicLabel: Record<RuleTopic, { name: string; kanji: string }> = {

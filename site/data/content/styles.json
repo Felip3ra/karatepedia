@@ -19,7 +19,7 @@
     "name": {
       "kanji": "松濤館",
       "romaji": "Shōtōkan",
-      "translation": "Casa de Shōtō (pseudônimo de Funakoshi: \"ondas de pinheiro\")"
+      "translation": "Casa de Shōtō (pseudônimo de Funakoshi: “ondas de pinheiro”)"
     },
     "picture": null,
     "citations": [
@@ -37,7 +37,7 @@
     "id": "ca6bc5a8-6ff8-859d-4ce8-81354ce6eaa4",
     "slug": "goju-ryu",
     "founder": "Chōjun Miyagi (1888–1953)",
-    "description": "Estilo de Naha-te organizado por Chōjun Miyagi a partir do que aprendeu com Kanryō Higaonna, que estudou artes marciais em Fuzhou, na China. O nome, \"duro e suave\", vem de um verso do Bubishi e resume a ideia de alternar tensão e relaxamento.",
+    "description": "Estilo de Naha-te organizado por Chōjun Miyagi a partir do que aprendeu com Kanryō Higaonna, que estudou artes marciais em Fuzhou, na China. O nome, “duro e suave”, vem de um verso do Bubishi e resume a ideia de alternar tensão e relaxamento.",
     "reviewStatus": "pendingReview",
     "founderSlug": "miyagi-chojun",
     "kataNote": "A IOGKF fala em 12 katas centrais. A grafia e a ordem de ensino mudam um pouco entre as associações.",
@@ -78,10 +78,10 @@
     "description": "Criado por Kenwa Mabuni, que estudou com Ankō Itosu (Shuri-te) e com Kanryō Higaonna (Naha-te). O nome junta o primeiro caractere do nome de cada mestre: 糸 (Ito) e 東 (Higa). Por unir as duas raízes, é o estilo com o maior repertório de katas.",
     "reviewStatus": "pendingReview",
     "founderSlug": "mabuni-kenwa",
-    "kataNote": "O Shitokai lista mais de 50 katas, agrupadas pela linhagem de origem (Itosu, Higaonna, Matsumura, Aragaki e outras). Aqui estão as principais.",
+    "kataNote": "O Shitōkai lista mais de 50 katas, agrupadas pela linhagem de origem (Itosu, Higaonna, Matsumura, Arakaki e outras). Aqui estão as principais.",
     "lineage": "both",
     "order": 3,
-    "origin": "Osaka, Japão; o Shitokai dá 1931 como início e 1934 para o nome",
+    "origin": "Osaka, Japão; o Shitōkai dá 1931 como início e 1934 para o nome",
     "traits": [
       "Une Shuri-te e Naha-te: tem tanto Pinan e Bassai quanto Sanchin e Seienchin.",
       "As katas são a base do treino e se ligam ao kumite pelo bunkai kumite.",
@@ -177,10 +177,10 @@
     "id": "fcf7e7ca-0f26-5561-d78c-0bbfe1b1c89f",
     "slug": "uechi-ryu",
     "founder": "Kanbun Uechi (1877–1948)",
-    "description": "Criado por Kanbun Uechi, que passou cerca de 13 anos em Fuzhou, na China, estudando o estilo Pangai-noon com Shū Shiwa (Zhou Zihe). Ensinou primeiro em Wakayama, no Japão, onde o estilo recebeu o nome atual. Seu filho, Kanei Uechi, levou o estilo de volta a Okinawa.",
+    "description": "Criado por Kanbun Uechi, que passou cerca de 13 anos em Fuzhou, na China, estudando o estilo Pangai-noon com Shū Shiwa (Zhou Zihe). Ensinou primeiro em Wakayama, no Japão, onde o estilo recebeu o nome atual. Seu filho, Kan’ei Uechi, levou o estilo de volta a Okinawa.",
     "reviewStatus": "pendingReview",
     "founderSlug": "uechi-kanbun",
-    "kataNote": "Kanbun Uechi ensinava três katas: Sanchin, Seisan e Sanseiryū. As outras cinco foram criadas depois, por Kanei Uechi e seus alunos, para preparar o caminho entre elas.",
+    "kataNote": "Kanbun Uechi ensinava três katas: Sanchin, Seisan e Sanseiryū. As outras cinco foram criadas depois, por Kan’ei Uechi e seus alunos, para preparar o caminho entre elas.",
     "lineage": "chinese",
     "order": 6,
     "origin": "Wakayama, Japão; nome Uechi-ryū adotado em 1940",

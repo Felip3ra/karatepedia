@@ -24,8 +24,8 @@
     "formSlug": "gohon-kumite",
     "note": null,
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -43,8 +43,8 @@
     "formSlug": "kihon-ippon-kumite",
     "note": "Os dois lados.",
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -62,9 +62,9 @@
     "formSlug": "kihon-ippon-kumite",
     "note": "Os dois lados. O programa cita o mae-geri junto com gedan kakiwake; ler isso como a defesa indicada é interpretação nossa.",
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan",
-      "Mae-geri chudan"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan",
+      "Mae-geri chūdan"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -82,10 +82,10 @@
     "formSlug": "kihon-ippon-kumite",
     "note": "Os dois lados.",
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan",
-      "Mae-geri chudan",
-      "Yoko-geri kekomi chudan"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan",
+      "Mae-geri chūdan",
+      "Yoko-geri kekomi chūdan"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -103,9 +103,9 @@
     "formSlug": "jiyu-ippon-kumite",
     "note": "Os dois lados.",
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan",
-      "Mae-geri chudan"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan",
+      "Mae-geri chūdan"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -123,11 +123,11 @@
     "formSlug": "jiyu-ippon-kumite",
     "note": "Os dois lados.",
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan",
-      "Mae-geri chudan",
-      "Yoko-geri kekomi chudan",
-      "Mawashi-geri (anunciar jodan ou chudan)"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan",
+      "Mae-geri chūdan",
+      "Yoko-geri kekomi chūdan",
+      "Mawashi-geri (anunciar jōdan ou chūdan)"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,
@@ -143,13 +143,13 @@
     "order": 8,
     "level": "1º dan",
     "formSlug": "jiyu-ippon-kumite",
-    "note": "Os dois lados. O programa lista o mawashi-geri como jodan, mas repete a nota de anunciar jodan ou chudan.",
+    "note": "Os dois lados. O programa lista o mawashi-geri como jōdan, mas repete a nota de anunciar jōdan ou chūdan.",
     "attacks": [
-      "Oi-zuki jodan",
-      "Oi-zuki chudan",
-      "Mae-geri chudan",
-      "Yoko-geri kekomi chudan",
-      "Mawashi-geri jodan"
+      "Oi-zuki jōdan",
+      "Oi-zuki chūdan",
+      "Mae-geri chūdan",
+      "Yoko-geri kekomi chūdan",
+      "Mawashi-geri jōdan"
     ],
     "reviewStatus": "pendingReview",
     "picture": null,

@@ -22,7 +22,7 @@ export default async function RulesPage() {
         eyebrow="試合 · Shiai"
         title="Regras de competição"
         watermark="試"
-        description="Dois regulamentos convivem: o da WKF, por pontos, usado nos Jogos Olímpicos, e o da JKA, o shobu ippon tradicional. Resumos em linguagem simples; o texto oficial manda."
+        description="Dois regulamentos convivem: o da WKF, por pontos, usado nos Jogos Olímpicos, e o da JKA, o shōbu ippon tradicional. Resumos em linguagem simples; o texto oficial manda."
       >
         <nav aria-label="Regulamentos" className="flex flex-wrap gap-2">
           {books.map(({ book }) => (

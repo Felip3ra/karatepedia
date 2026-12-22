@@ -572,7 +572,7 @@
     "group": "classical",
     "learningOrder": 3,
     "movementCount": 0,
-    "description": "Kata intermediária criada por Kanei Uechi.",
+    "description": "Kata intermediária criada por Kan’ei Uechi.",
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
@@ -909,7 +909,7 @@
     "group": "classical",
     "learningOrder": 4,
     "movementCount": 0,
-    "description": "Kata intermediária criada na geração de Kanei Uechi.",
+    "description": "Kata intermediária criada na geração de Kan’ei Uechi.",
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
@@ -1341,7 +1341,7 @@
     "group": "classical",
     "learningOrder": 6,
     "movementCount": 0,
-    "description": "Criada por Kanei Uechi, com muitas técnicas de mão aberta.",
+    "description": "Criada por Kan’ei Uechi, com muitas técnicas de mão aberta.",
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
@@ -1567,12 +1567,12 @@
     "reviewStatus": "pendingReview",
     "name": {
       "kanji": "四向戦",
-      "romaji": "Shisochin",
+      "romaji": "Shisōchin",
       "translation": "Lutar em quatro direções"
     },
     "picture": null,
     "video": {
-      "caption": "Shisochin por Tetsuji Nakamura, no canal oficial da IOGKF.",
+      "caption": "Shisōchin por Tetsuji Nakamura, no canal oficial da IOGKF.",
       "channel": "IOGKF International",
       "isVertical": false,
       "youTubeId": "Odnn-_GtTCY"
@@ -1610,7 +1610,7 @@
       "Está entre as katas ligadas a Seishō Arakaki. O programa de 1867 para o rei traz uma “Chishaukin” (ちしやうきん) feita por um intérprete Arakaki, e o som lembra o desta kata.",
       "Era a preferida de Chōjun Miyagi no fim da vida."
     ],
-    "debate": "A ligação entre a “Chishaukin” de 1867 e a Shisochin é uma aproximação pelo som do nome, não um fato confirmado."
+    "debate": "A ligação entre a “Chishaukin” de 1867 e a Shisōchin é uma aproximação pelo som do nome, não um fato confirmado."
   },
   {
     "id": "1ebc3894-5825-4fba-11ee-c324cdd74303",
@@ -1619,7 +1619,7 @@
     "group": "classical",
     "learningOrder": 7,
     "movementCount": 0,
-    "description": "Criada por Kanei Uechi, rápida e dinâmica.",
+    "description": "Criada por Kan’ei Uechi, rápida e dinâmica.",
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
@@ -1900,7 +1900,7 @@
     "formerName": "Sanseru (Gōjū-ryū)",
     "meaning": "三十六 é o número trinta e seis.",
     "origin": [
-      "É uma das três katas que Kanbun Uechi trouxe de Fuzhou, com a Sanchin e a Seisan. As cinco intermediárias do estilo foram criadas depois, pelo filho Kanei e pelos alunos mais antigos, para fazer a ponte entre elas."
+      "É uma das três katas que Kanbun Uechi trouxe de Fuzhou, com a Sanchin e a Seisan. As cinco intermediárias do estilo foram criadas depois, pelo filho Kan’ei e pelos alunos mais antigos, para fazer a ponte entre elas."
     ],
     "debate": null
   },
@@ -2009,7 +2009,7 @@
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
-      "kanji": "鷲牌",
+      "kanji": "鷺牌",
       "romaji": "Rōhai",
       "translation": "Garça"
     },
@@ -2310,7 +2310,7 @@
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
-      "kanji": "鷲牌",
+      "kanji": "鷺牌",
       "romaji": "Rōhai (Shodan a Sandan)",
       "translation": "Garça"
     },
@@ -2869,7 +2869,7 @@
     "group": "classical",
     "learningOrder": 16,
     "movementCount": 0,
-    "description": "Kata da linha de Aragaki, parente da Unsu do Shotokan.",
+    "description": "Kata da linha de Arakaki, parente da Unsu do Shotokan.",
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
@@ -3315,7 +3315,7 @@
     "group": "fundamental",
     "learningOrder": 2,
     "movementCount": 0,
-    "description": "Criada em 1954 por Kanei Uechi como primeira kata para iniciantes.",
+    "description": "Criada em 1954 por Kan’ei Uechi como primeira kata para iniciantes.",
     "embusenShape": null,
     "reviewStatus": "pendingReview",
     "name": {
@@ -5548,7 +5548,7 @@
         "x": 0.0,
         "y": 1.0,
         "isKiai": true,
-        "notes": "Gire sobre o pé esquerdo e salte (tobikomi) em direção ao ponto de partida, aterrissando em kosa-dachi com defesa em X para baixo. Conferir: uma das fontes põe o kiai no movimento 20."
+        "notes": "Gire sobre o pé esquerdo e salte (tobikomi) em direção ao ponto de partida, aterrissando em kōsa-dachi com defesa em X para baixo. Conferir: uma das fontes põe o kiai no movimento 20."
       },
       {
         "number": 20,
@@ -7098,7 +7098,7 @@
     },
     "picture": null,
     "video": {
-      "caption": "Enpi no manual de katas designadas da JKF.",
+      "caption": "Empi no manual de katas designadas da JKF.",
       "channel": "全日本空手道連盟 [Japan Karatedo Federation] 公式チャンネル",
       "isVertical": false,
       "youTubeId": "6E020F9wPBM"
