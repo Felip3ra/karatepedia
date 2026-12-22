@@ -3,6 +3,7 @@ import type { PhilosophyTopic } from "@/domain/heritage/heritage";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
 import { Section } from "@/components/content/section";
+import { SpeakButton } from "@/components/content/speak-button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getPhilosophy } from "@/lib/content";
 import { philosophyTopicKindLabel, preceptSetLabel } from "@/lib/labels";
@@ -57,7 +58,10 @@ export default async function PhilosophyPage() {
                 >
                   {p.japanese}
                 </p>
-                <p className="mt-4 text-xs italic text-muted-foreground">{p.romaji}</p>
+                <p className="mt-4 text-xs italic text-muted-foreground">
+                  {p.romaji}
+                  <SpeakButton romaji={p.romaji} className="ml-1 align-middle not-italic" />
+                </p>
                 <p className="mt-2 font-serif font-semibold leading-snug">{p.translation}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground lg:text-left">{p.explanation}</p>
               </li>
@@ -81,7 +85,10 @@ export default async function PhilosophyPage() {
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pl-10">
-                  <p className="text-xs italic text-muted-foreground">{p.romaji}</p>
+                  <p className="text-xs italic text-muted-foreground">
+                    {p.romaji}
+                    <SpeakButton romaji={p.romaji} className="ml-1 align-middle not-italic" />
+                  </p>
                   <p className="mt-2 leading-relaxed">{p.explanation}</p>
                 </AccordionContent>
               </AccordionItem>
@@ -139,6 +146,7 @@ function TopicSection({ id, kind, topics }: { id: string; kind: PhilosophyTopic[
                 <span className="block font-serif text-lg font-semibold">{t.term.romaji}</span>
                 <span className="block text-xs text-muted-foreground">{t.term.translation}</span>
               </span>
+              {kind !== "budo" && kind !== "name" && <SpeakButton romaji={t.term.romaji} className="ml-auto" />}
             </header>
             <p className="mt-3 font-medium leading-relaxed">{t.summary}</p>
             <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">

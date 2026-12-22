@@ -45,6 +45,7 @@ async function TechniqueDetailsView({ params }: { params: Promise<{ slug: string
       <PageHero
         eyebrow={`${category.kanji} · ${category.name}`}
         watermark={t.name.kanji}
+        speak={t.name.romaji}
         title={
           <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             {t.name.romaji}

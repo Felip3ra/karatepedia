@@ -7,6 +7,7 @@ import type { MovementView } from "@/application/use-cases/katas";
 import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
+import { hasJapaneseVoice, speakJapanese, subscribeVoices } from "@/lib/japanese-voice";
 import { levelLabel, sideLabel } from "@/lib/labels";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
@@ -27,28 +28,6 @@ export interface PlayerPrefs {
 
 export const PLAYER_PREFS_KEY = "karatepedia:embusen";
 export const DEFAULT_PREFS: PlayerPrefs = { speed: "normal", voice: false, memorize: false };
-
-/** As vozes do navegador carregam depois da página: acompanha o evento voiceschanged. */
-const subscribeVoices = (onChange: () => void) => {
-  if (!("speechSynthesis" in window)) return () => {};
-  window.speechSynthesis.addEventListener("voiceschanged", onChange);
-  return () => window.speechSynthesis.removeEventListener("voiceschanged", onChange);
-};
-/** Só oferece a voz quando há uma voz japonesa instalada; outra voz leria a contagem errado. */
-const hasJapaneseVoice = () =>
-  "speechSynthesis" in window && window.speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith("ja"));
-
-/** Fala a contagem com a voz japonesa do navegador (nada sai do aparelho). */
-function speak(text: string) {
-  const synth = window.speechSynthesis;
-  synth.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "ja-JP";
-  const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith("ja"));
-  if (!voice) return;
-  utterance.voice = voice;
-  synth.speak(utterance);
-}
 
 /**
  * Embusen interativo: o traçado da kata visto de cima, movimento a movimento.
@@ -75,7 +54,7 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
   useEffect(() => {
     if (!prefs.voice || !speechAvailable || current === 0) return;
     const count = japaneseCount(current);
-    if (count) speak(count.kana);
+    if (count) speakJapanese(count.kana);
   }, [current, prefs.voice, speechAvailable]);
 
   const setPref = <K extends keyof PlayerPrefs>(key: K, value: PlayerPrefs[K]) => setPrefs((p) => ({ ...DEFAULT_PREFS, ...p, [key]: value }));

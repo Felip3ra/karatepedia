@@ -46,6 +46,7 @@ async function MasterView({ params }: { params: Promise<{ slug: string }> }) {
       <PageHero
         eyebrow={`${era.kanji} · ${era.name}`}
         watermark={m.name.kanji.slice(0, 2)}
+        speak={m.name.romaji}
         title={
           <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             {m.name.romaji}
