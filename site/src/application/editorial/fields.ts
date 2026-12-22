@@ -36,6 +36,10 @@ export const EDIT_FIELDS = {
   kata: z.object({
     name: term,
     description: text("descrição", 2000),
+    formerName: optional("outros nomes", 120),
+    meaning: optional("significado do nome", 1500),
+    origin: lines("origem", 1500),
+    debate: optional("lenda e divergências", 1500),
     embusenShape: optional("forma do embusen", 40),
     movementCount: z
       .number({ error: "Informe a quantidade de movimentos." })

@@ -4,7 +4,7 @@ import type { ContentType, EditorialAction } from "@/domain/editorial/editorial"
 import type { Invite, Member, Rank, Training } from "@/domain/organizations/organization";
 import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
-import type { HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
+import type { BiographySection, HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
 import type { KataGroup, KataMovement } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { Citation, JapaneseTerm, Picture, Video } from "@/domain/shared/values";
@@ -75,6 +75,10 @@ export const katas = pgTable("katas", {
   movementCount: integer("movement_count").notNull(),
   embusenShape: text("embusen_shape"),
   description: text("description").notNull(),
+  formerName: text("former_name"),
+  meaning: text("meaning"),
+  origin: jsonb("origin").$type<string[]>().notNull().default([]),
+  debate: text("debate"),
   video: jsonb("video").$type<Video | null>(),
   movements: jsonb("movements").$type<KataMovement[]>().notNull().default([]),
 });
@@ -102,6 +106,7 @@ export const masters = pgTable("masters", {
   summary: text("summary").notNull(),
   dateNote: text("date_note"),
   highlights: jsonb("highlights").$type<string[]>().notNull().default([]),
+  biography: jsonb("biography").$type<BiographySection[]>().notNull().default([]),
   teachers: jsonb("teachers").$type<string[]>().notNull().default([]),
 });
 

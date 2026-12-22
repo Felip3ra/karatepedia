@@ -466,7 +466,7 @@ describe("revisão (casos de uso)", () => {
     const result = await save.execute(writer, {
       type: "kata",
       slug: kata.slug,
-      fields: { name: kata.name, description: kata.description, embusenShape: kata.embusenShape ?? "", movementCount: kata.movements.length + 1 },
+      fields: { name: kata.name, description: kata.description, origin: [...kata.origin], embusenShape: kata.embusenShape ?? "", movementCount: kata.movements.length + 1 },
       citations: kata.citations,
       changeSummary: "Contagem",
     });

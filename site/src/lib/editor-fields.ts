@@ -23,6 +23,10 @@ export const editorFields: Record<EditableType, readonly EditorField[]> = {
   kata: [
     name,
     { name: "description", label: "Descrição", kind: "textarea", rows: 6 },
+    { name: "formerName", label: "Outros nomes", kind: "text", hint: "Ex.: Passai." },
+    { name: "meaning", label: "Significado do nome", kind: "textarea", rows: 4 },
+    { name: "origin", label: "Origem e história", kind: "lines", rows: 8, hint: "Um parágrafo por linha." },
+    { name: "debate", label: "Lenda ou fato?", kind: "textarea", rows: 4, hint: "O que é lenda, hipótese ou divergência entre as fontes." },
     { name: "embusenShape", label: "Forma do embusen", kind: "text", hint: "Ex.: I, H, T, cruz." },
     { name: "movementCount", label: "Quantidade de movimentos", kind: "number", hint: "Se houver passo a passo, precisa bater com ele." },
   ],

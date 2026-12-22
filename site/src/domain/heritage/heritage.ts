@@ -4,6 +4,12 @@ import type { CitedContent, JapaneseTerm } from "../shared/values";
 export const MASTER_ERAS = ["okinawa", "foundation", "jkaFounders", "international", "styleFounders"] as const;
 export type MasterEra = (typeof MASTER_ERAS)[number];
 
+/** Um capítulo da biografia. */
+export interface BiographySection {
+  readonly title: string;
+  readonly text: string;
+}
+
 export interface Master extends CitedContent {
   readonly slug: string;
   readonly name: JapaneseTerm;
@@ -17,6 +23,7 @@ export interface Master extends CitedContent {
   /** Observação sobre datas divergentes entre as fontes. */
   readonly dateNote: string | null;
   readonly highlights: readonly string[];
+  readonly biography: readonly BiographySection[];
   /** Slugs dos mestres com quem treinou. */
   readonly teachers: readonly string[];
 }

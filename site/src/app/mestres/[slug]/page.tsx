@@ -93,6 +93,23 @@ async function MasterView({ params }: { params: Promise<{ slug: string }> }) {
             {m.dateNote && <Callout title="Sobre as datas">{m.dateNote}</Callout>}
           </div>
 
+          {m.biography.length > 0 && (
+            <Section id="biografia" title="Biografia" kanji="伝">
+              <div className="space-y-8">
+                {m.biography.map((b) => (
+                  <div key={b.title}>
+                    <h3 className="font-serif text-xl font-semibold">{b.title}</h3>
+                    {b.text.split(/\n{2,}/).map((p) => (
+                      <p key={p.slice(0, 48)} className="mt-3 leading-relaxed text-muted-foreground">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
+
           {m.highlights.length > 0 && (
             <Section id="destaques" title="Destaques">
               <ul className="space-y-3">
@@ -140,6 +157,7 @@ async function MasterView({ params }: { params: Promise<{ slug: string }> }) {
           {m.picture && <CreditedPicture picture={m.picture} alt={`Retrato de ${m.name.romaji}`} />}
           <OnThisPage
             headings={[
+              ...(m.biography.length > 0 ? [{ id: "biografia", label: "Biografia" }] : []),
               ...(m.highlights.length > 0 ? [{ id: "destaques", label: "Destaques" }] : []),
               ...(hasLineage ? [{ id: "linhagem", label: "Linhagem" }] : []),
               ...(m.timeline.length > 0 ? [{ id: "historia", label: "Na história" }] : []),

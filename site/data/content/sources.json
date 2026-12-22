@@ -625,5 +625,49 @@
     "publisher": null,
     "url": "http://www.jka.or.jp/wp/wp-content/uploads/2017/05/6ca209c815d91ef4ab8d26d603eba1e9.pdf",
     "notes": "Texto original em japonês do regulamento, publicado no site da JKA."
+  },
+  {
+    "id": "192b8cce-69b1-5209-868b-9bf3e405f67f",
+    "title": "沖縄空手の創造と展開 (Criação e desenvolvimento do karatê de Okinawa), tese de doutorado",
+    "author": "Tōru Kadekaru (嘉手苅徹), Universidade Waseda",
+    "kind": "article",
+    "reliability": "historical",
+    "year": 2017,
+    "publisher": "Universidade Waseda",
+    "url": "https://waseda.repo.nii.ac.jp/record/40324/files/Honbun-7673.pdf",
+    "notes": "Pesquisa acadêmica apoiada em documentos da época: registros do reino de Ryūkyū, jornais e os livros de Funakoshi."
+  },
+  {
+    "id": "5a70e129-5dcb-5abd-b31e-0677791d66c5",
+    "title": "Roots of Shotokan: Funakoshi's Original 15 Kata (partes 1 a 3)",
+    "author": "Joe Swift",
+    "kind": "website",
+    "reliability": "historical",
+    "year": null,
+    "publisher": "FightingArts.com",
+    "url": "https://fightingarts.com/roots-of-shotokan-funakoshis-original-15-kata-part-3-seisan-wanshu-chinto-jitte-jion-kata/",
+    "notes": "Reúne e compara o que autores japoneses e okinawanos escreveram sobre a origem das 15 primeiras katas do Shotokan."
+  },
+  {
+    "id": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+    "title": "What is Shotokan Style? (coluna Bunbu-Ryodo, nº 3)",
+    "author": "Katsuhide Kusahara, presidente da JKA",
+    "kind": "website",
+    "reliability": "primary",
+    "year": null,
+    "publisher": "Japan Karate Association (JKA)",
+    "url": "https://jka.or.jp/?p=22116",
+    "notes": null
+  },
+  {
+    "id": "3c1c5591-d44a-581b-a6df-82f8c48c70ec",
+    "title": "Wikipédia (ja): verbetes das katas",
+    "author": "Wikipédia em japonês",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": null,
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%82%A4%E3%83%95%E3%82%A1%E3%83%B3%E3%83%81",
+    "notes": "Verbetes ナイファンチ, パッサイ, 公相君 e チントウ."
   }
 ]
