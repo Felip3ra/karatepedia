@@ -48,6 +48,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
       <PageHero
         eyebrow={`${kataGroupLabel[kata.group].name}${kata.style ? ` · ${kata.style.name}` : ""}`}
         watermark={kata.name.kanji}
+        speak={kata.name.romaji}
         title={
           <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             {kata.name.romaji}

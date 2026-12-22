@@ -5,6 +5,7 @@ import { Callout } from "@/components/content/callout";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
 import { Section } from "@/components/content/section";
+import { SpeakButton } from "@/components/content/speak-button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getKumite } from "@/lib/content";
 
@@ -35,7 +36,10 @@ export default async function KumitePage() {
                     {f.name.kanji}
                   </span>
                 </div>
-                <h3 className="mt-2 font-serif text-xl font-semibold">{f.name.romaji}</h3>
+                <h3 className="mt-2 flex items-center gap-1 font-serif text-xl font-semibold">
+                  {f.name.romaji}
+                  <SpeakButton romaji={f.name.romaji} />
+                </h3>
                 <p className="text-sm italic text-muted-foreground">{f.name.translation}</p>
                 <p className="mt-3 text-sm leading-relaxed">{f.summary}</p>
                 {f.points.length > 0 && (

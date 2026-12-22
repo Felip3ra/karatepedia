@@ -4,6 +4,7 @@ import { CitationList } from "@/components/content/citation-list";
 import { CreditedPicture } from "@/components/content/credited-picture";
 import { PageHero } from "@/components/content/page-hero";
 import { Section } from "@/components/content/section";
+import { SpeakButton } from "@/components/content/speak-button";
 import { getBodyWeapons } from "@/lib/content";
 import { glossaryCategoryLabel } from "@/lib/labels";
 
@@ -43,7 +44,10 @@ export default async function BodyWeaponsPage() {
                 <li key={w.slug} id={w.slug} className="glass scroll-mt-24 rounded-2xl p-5 target:ring-2 target:ring-shu-500">
                   {w.picture && <CreditedPicture picture={w.picture} alt={w.picture.caption || w.term.romaji} paper compact className="mb-4" />}
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-serif text-xl font-semibold">{w.term.romaji}</h3>
+                    <h3 className="flex items-center gap-1 font-serif text-xl font-semibold">
+                      {w.term.romaji}
+                      <SpeakButton romaji={w.term.romaji} />
+                    </h3>
                     <span className="kanji text-2xl text-shu-500" lang="ja">
                       {w.term.kanji}
                     </span>

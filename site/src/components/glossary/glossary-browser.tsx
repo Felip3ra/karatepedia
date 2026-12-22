@@ -8,6 +8,7 @@ import { normalizeText } from "@/domain/shared/values";
 import { Input } from "@/components/ui/input";
 import { glossaryCategoryLabel } from "@/lib/labels";
 import { isAvailable } from "@/lib/navigation";
+import { SpeakButton } from "@/components/content/speak-button";
 
 /** Glossário com busca instantânea por termo, kanji, tradução ou definição. */
 export function GlossaryBrowser({ categories }: { categories: readonly GlossaryCategoryView[] }) {
@@ -64,7 +65,10 @@ export function GlossaryBrowser({ categories }: { categories: readonly GlossaryC
               <div key={t.slug} id={t.slug} className="glass rounded-2xl p-5 target:ring-2 target:ring-shu-400">
                 <dt className="flex items-start justify-between gap-3">
                   <span>
-                    <span className="block font-semibold">{t.term.romaji}</span>
+                    <span className="flex items-center gap-1 font-semibold">
+                      {t.term.romaji}
+                      <SpeakButton romaji={t.term.romaji} />
+                    </span>
                     <span className="block text-sm italic text-shu-600 dark:text-shu-400">{t.term.translation}</span>
                   </span>
                   <span className="kanji text-2xl" lang="ja">

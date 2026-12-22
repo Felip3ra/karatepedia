@@ -42,6 +42,7 @@ async function StyleView({ params }: { params: Promise<{ slug: string }> }) {
       <PageHero
         eyebrow={`流 · ${lineageLabel[s.lineage]}`}
         watermark={s.name.kanji}
+        speak={s.name.romaji}
         title={
           <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             {s.name.romaji}

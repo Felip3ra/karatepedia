@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SpeakButton } from "./speak-button";
 
 interface PageHeroProps {
   readonly eyebrow: string;
@@ -6,10 +7,12 @@ interface PageHeroProps {
   readonly description?: ReactNode;
   /** Kanji grande e translúcido ao fundo. */
   readonly watermark?: string;
+  /** Termo japonês do título: põe ao lado o botão de ouvir a pronúncia. */
+  readonly speak?: string;
   readonly children?: ReactNode;
 }
 
-export function PageHero({ eyebrow, title, description, watermark, children }: PageHeroProps) {
+export function PageHero({ eyebrow, title, description, watermark, speak, children }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-border/60">
       {watermark && (
@@ -27,7 +30,10 @@ export function PageHero({ eyebrow, title, description, watermark, children }: P
           </svg>
           {eyebrow}
         </p>
-        <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{title}</h1>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1 className="text-4xl font-bold sm:text-5xl">{title}</h1>
+          {speak && <SpeakButton romaji={speak} className="size-10 rounded-full border border-border/60 [&_svg]:size-5" />}
+        </div>
         {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{description}</p>}
         {children && <div className="mt-8">{children}</div>}
       </div>

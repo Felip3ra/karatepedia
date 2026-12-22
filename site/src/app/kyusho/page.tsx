@@ -3,6 +3,7 @@ import { Callout } from "@/components/content/callout";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
 import { Section } from "@/components/content/section";
+import { SpeakButton } from "@/components/content/speak-button";
 import { getVitalPoints } from "@/lib/content";
 import { bodyRegionLabel } from "@/lib/labels";
 
@@ -45,7 +46,10 @@ export default async function VitalPointsPage() {
                     {p.term.kanji}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-lg font-semibold leading-tight">{p.term.romaji}</h3>
+                    <h3 className="flex items-center gap-1 font-serif text-lg font-semibold leading-tight">
+                      {p.term.romaji}
+                      <SpeakButton romaji={p.term.romaji} />
+                    </h3>
                     <p className="text-xs italic text-muted-foreground">{p.term.translation}</p>
                     <p className="mt-1.5 text-sm leading-relaxed">{p.definition}</p>
                   </div>

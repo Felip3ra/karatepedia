@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { deckLabel } from "@/lib/labels";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
+import { SpeakButton } from "@/components/content/speak-button";
 import { DeckPicker } from "./deck-picker";
 
 const SESSION_SIZE = 20;
@@ -53,7 +54,7 @@ export function FlashcardTrainer({ cards }: { cards: readonly StudyCard[] }) {
   useEffect(() => {
     if (!current) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select")) return;
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [data-speak]")) return;
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
         setFlipped((f) => !f);
@@ -71,6 +72,7 @@ export function FlashcardTrainer({ cards }: { cards: readonly StudyCard[] }) {
           <span>
             {deckLabel[current.deck].name} · {session.index + 1} de {session.cards.length}
           </span>
+          <SpeakButton romaji={current.term} className="ml-auto mr-3" />
           <button type="button" onClick={() => setSession(null)} className="hover:text-foreground">
             Encerrar
           </button>
