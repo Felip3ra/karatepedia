@@ -1,21 +1,41 @@
-import { RULE_BOOKS, RULE_TOPICS, type CompetitionRule, type RuleBook, type RuleComparison, type RuleTopic } from "@/domain/competition/competition";
+import {
+  KATA_LIST_LEVELS,
+  RULE_BOOKS,
+  RULE_TOPICS,
+  type CompetitionRule,
+  type KataListLevel,
+  type ListedKata,
+   type RuleBook,
+  type RuleComparison,
+  type RuleTopic,
+} from "@/domain/competition/competition";
 import { BODY_REGIONS, usesWeapon, vitalPointRegion, type BodyRegion } from "@/domain/glossary/body";
 import type { GlossaryCategory, GlossaryTerm } from "@/domain/glossary/glossary-term";
 import { SOURCE_RELIABILITIES, type Source, type SourceReliability } from "@/domain/sources/source";
 import type { CitationResolver } from "../citations";
 import type {
+  CompetitionKataListRepository,
   CompetitionRuleRepository,
   GlossaryRepository,
   RuleComparisonRepository,
   SourceRepository,
+  StyleRepository,
   TechniqueRepository,
 } from "../ports/repositories";
 import { byOrder, cite, techniqueRef, type Cited, type Ref } from "./shared";
 
 // ── Regras de competição ─────────────────────────────────────────────────
 
+export interface KataListView {
+  readonly styleSlug: string;
+  readonly styleName: string;
+  readonly levels: readonly { readonly level: KataListLevel; readonly katas: readonly ListedKata[] }[];
+}
+
 export interface RuleBookView {
   readonly book: RuleBook;
+  /** As katas aceitas, por estilo; vazio quando o regulamento não tem lista cadastrada. */
+  readonly kataLists: readonly KataListView[];
   readonly topics: readonly { readonly topic: RuleTopic; readonly rules: readonly CompetitionRule[] }[];
 }
 
@@ -24,28 +44,44 @@ export interface CompetitionView extends Cited {
   readonly comparisons: readonly RuleComparison[];
 }
 
-/** Os regulamentos da WKF e da JKA, por assunto, e a comparação lado a lado. */
+/** Os regulamentos da WKF, da JKA e da WUKF, por assunto, e a comparação lado a lado. */
 export class GetCompetitionRules {
   constructor(
     private readonly rules: CompetitionRuleRepository,
     private readonly comparisons: RuleComparisonRepository,
+    private readonly kataLists: CompetitionKataListRepository,
+    private readonly styles: StyleRepository,
     private readonly citations: CitationResolver,
   ) {}
 
   async execute(): Promise<CompetitionView> {
-    const [rules, comparisons] = await Promise.all([this.rules.list(), this.comparisons.list()]);
+    const [rules, comparisons, kataLists, styles] = await Promise.all([
+      this.rules.list(),
+      this.comparisons.list(),
+      this.kataLists.list(),
+      this.styles.list(),
+    ]);
+    const styleName = new Map(styles.map((s) => [s.slug, s.name.romaji]));
     const sorted = [...rules].sort(byOrder);
 
     return {
       books: RULE_BOOKS.map((book) => ({
         book,
+        kataLists: [...kataLists]
+          .filter((l) => l.book === book)
+          .sort(byOrder)
+          .map((l) => ({
+            styleSlug: l.styleSlug,
+            styleName: styleName.get(l.styleSlug) ?? l.styleSlug,
+            levels: KATA_LIST_LEVELS.map((level) => ({ level, katas: l[level] })),
+          })),
         topics: RULE_TOPICS.map((topic) => ({
           topic,
           rules: sorted.filter((r) => r.book === book && r.topic === topic),
         })).filter((t) => t.rules.length > 0),
       })),
       comparisons: [...comparisons].sort(byOrder),
-      ...(await cite(this.citations, [...rules, ...comparisons])),
+      ...(await cite(this.citations, [...rules, ...comparisons, ...kataLists])),
     };
   }
 }

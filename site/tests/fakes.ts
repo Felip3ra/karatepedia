@@ -36,5 +36,6 @@ export const kihon = list(content.kihon);
 export const kumiteForms = list(content.kumiteForms);
 export const kumiteRequirements = list(content.kumiteRequirements);
 export const rules = list(content.rules);
+export const kataLists = list(content.kataLists);
 export const comparisons = list(content.comparisons);
 export const citations = new CitationResolver(sources);

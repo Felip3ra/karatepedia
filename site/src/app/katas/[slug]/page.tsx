@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { DetailSkeleton } from "@/components/content/detail-skeleton";
 import { Callout } from "@/components/content/callout";
 import { CitationList } from "@/components/content/citation-list";
@@ -15,7 +16,7 @@ import { SequenceGuard } from "@/components/katas/sequence-guard";
 import { OnThisPage } from "@/components/content/on-this-page";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { getKata, getKataCatalog } from "@/lib/content";
-import { kataGroupLabel } from "@/lib/labels";
+import { kataGroupLabel, kataListLevelLabel, ruleBookLabel } from "@/lib/labels";
 
 export async function generateStaticParams() {
   const catalog = await getKataCatalog();
@@ -74,6 +75,17 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
           <Fact label="Movimentos" value={kata.movementCount} />
           {kata.embusenShape && <Fact label="Embusen" value={kata.embusenShape} />}
           {kata.kiai.length > 0 && <Fact label="Kiai" value={kata.kiai.map((n) => `nº ${n}`).join(" e ")} />}
+          {kata.competition.map((c) => (
+            <Fact
+              key={c.book}
+              label={`Competição ${ruleBookLabel[c.book].name}`}
+              value={
+                <Link href={`/regras#katas-${c.book}-${kata.style?.slug}`} className="hover:underline" title="Ver a lista de katas de competição">
+                  {c.levels.map((l) => kataListLevelLabel[l].name).join(" e ")}
+                </Link>
+              }
+            />
+          ))}
           <div className="flex items-center">
             <ReviewBadge status={kata.reviewStatus} />
           </div>
@@ -195,7 +207,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
   );
 }
 
-function Fact({ label, value }: { label: string; value: string | number }) {
+function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="glass rounded-xl px-4 py-2">
       <dt className="text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">{label}</dt>

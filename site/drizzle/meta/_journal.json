@@ -57,6 +57,13 @@
       "when": 1797973300201,
       "tag": "0007_kata_history_biographies",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797975100437,
+      "tag": "0008_competition_kata_lists",
+      "breakpoints": true
     }
   ]
 }

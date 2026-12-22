@@ -3,7 +3,7 @@ import { GetGlossary } from "@/application/use-cases/glossary";
 import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { content } from "./content";
-import { citations, glossary, katas, styles, techniques } from "./fakes";
+import { citations, glossary, kataLists, katas, styles, techniques } from "./fakes";
 
 describe("casos de uso", () => {
   it("lista as katas do Shotokan começando pelas Heian, em ordem", async () => {
@@ -21,7 +21,7 @@ describe("casos de uso", () => {
   });
 
   it("monta a kata com os nomes das técnicas, o kiai, as vizinhas e as fontes", async () => {
-    const kata = await new GetKataDetails(katas, techniques, styles, citations).execute("heian-shodan");
+    const kata = await new GetKataDetails(katas, techniques, styles, citations, kataLists).execute("heian-shodan");
 
     expect(kata).not.toBeNull();
     expect(kata!.movements).toHaveLength(21);
@@ -34,7 +34,7 @@ describe("casos de uso", () => {
   });
 
   it("devolve nulo para uma kata que não existe", async () => {
-    expect(await new GetKataDetails(katas, techniques, styles, citations).execute("nao-existe")).toBeNull();
+    expect(await new GetKataDetails(katas, techniques, styles, citations, kataLists).execute("nao-existe")).toBeNull();
   });
 
   it("agrupa as técnicas por categoria e mostra em que katas cada uma aparece", async () => {

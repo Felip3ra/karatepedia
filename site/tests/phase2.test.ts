@@ -99,10 +99,11 @@ describe("casos de uso da fase 2", () => {
   });
 
   it("separa as regras por livro e assunto e traz a comparação", async () => {
-    const rules = await new GetCompetitionRules(repo.rules, repo.comparisons, repo.citations).execute();
-    expect(rules.books.map((b) => b.book)).toEqual(["wkf", "jka"]);
-    expect(rules.books.flatMap((b) => b.topics.flatMap((t) => t.rules))).toHaveLength(21);
+    const rules = await new GetCompetitionRules(repo.rules, repo.comparisons, repo.kataLists, repo.styles, repo.citations).execute();
+    expect(rules.books.map((b) => b.book)).toEqual(["wkf", "jka", "wukf"]);
+    expect(rules.books.flatMap((b) => b.topics.flatMap((t) => t.rules))).toHaveLength(25);
     expect(rules.comparisons).toHaveLength(8);
+    expect(rules.books.map((b) => b.kataLists.length)).toEqual([0, 0, 8]);
   });
 
   it("liga as armas naturais às técnicas que as usam", async () => {
@@ -121,7 +122,7 @@ describe("casos de uso da fase 2", () => {
   it("ordena as fontes da mais próxima da origem à complementar", async () => {
     const sources = await new ListSources(repo.sources).execute();
     expect(sources.groups[0].reliability).toBe("primary");
-    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(61);
+    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(63);
   });
 
   it("inclui estilos e mestres na busca", async () => {

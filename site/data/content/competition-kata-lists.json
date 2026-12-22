@@ -1,0 +1,818 @@
+[
+  {
+    "id": "de4be2cf-78fd-5137-9195-772858daf7d5",
+    "book": "wukf",
+    "styleSlug": "shotokan",
+    "order": 1,
+    "shitei": [
+      {
+        "name": "Heian Shodan",
+        "kataSlug": "heian-shodan"
+      },
+      {
+        "name": "Heian Nidan",
+        "kataSlug": "heian-nidan"
+      },
+      {
+        "name": "Heian Sandan",
+        "kataSlug": "heian-sandan"
+      },
+      {
+        "name": "Heian Yondan",
+        "kataSlug": "heian-yondan"
+      },
+      {
+        "name": "Heian Godan",
+        "kataSlug": "heian-godan"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Tekki Shodan",
+        "kataSlug": "tekki-shodan"
+      },
+      {
+        "name": "Bassai Dai",
+        "kataSlug": "bassai-dai"
+      },
+      {
+        "name": "Empi",
+        "kataSlug": "empi"
+      },
+      {
+        "name": "Kankū Dai",
+        "kataSlug": "kanku-dai"
+      },
+      {
+        "name": "Jion",
+        "kataSlug": "jion"
+      },
+      {
+        "name": "Hangetsu",
+        "kataSlug": "hangetsu"
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Jiin",
+        "kataSlug": "jiin"
+      },
+      {
+        "name": "Tekki Nidan",
+        "kataSlug": "tekki-nidan"
+      },
+      {
+        "name": "Tekki Sandan",
+        "kataSlug": "tekki-sandan"
+      },
+      {
+        "name": "Gankaku",
+        "kataSlug": "gankaku"
+      },
+      {
+        "name": "Bassai Shō",
+        "kataSlug": "bassai-sho"
+      },
+      {
+        "name": "Sōchin",
+        "kataSlug": "sochin"
+      },
+      {
+        "name": "Kankū Shō",
+        "kataSlug": "kanku-sho"
+      },
+      {
+        "name": "Nijūshiho",
+        "kataSlug": "nijushiho"
+      },
+      {
+        "name": "Gojūshiho Shō",
+        "kataSlug": "gojushiho-sho"
+      },
+      {
+        "name": "Gojūshiho Dai",
+        "kataSlug": "gojushiho-dai"
+      },
+      {
+        "name": "Chinte",
+        "kataSlug": "chinte"
+      },
+      {
+        "name": "Unsu",
+        "kataSlug": "unsu"
+      },
+      {
+        "name": "Meikyō",
+        "kataSlug": "meikyo"
+      },
+      {
+        "name": "Wankan",
+        "kataSlug": "wankan"
+      },
+      {
+        "name": "Jitte",
+        "kataSlug": "jitte"
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 1-2"
+      }
+    ]
+  },
+  {
+    "id": "5fe96b4e-e5af-5b5c-84c7-2aa90c0215f7",
+    "book": "wukf",
+    "styleSlug": "goju-ryu",
+    "order": 2,
+    "shitei": [
+      {
+        "name": "Gekisai Dai Ichi",
+        "kataSlug": "gekisai-goju"
+      },
+      {
+        "name": "Gekisai Dai Ni",
+        "kataSlug": "gekisai-goju"
+      },
+      {
+        "name": "Saifa",
+        "kataSlug": "saifa-goju"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Seisan",
+        "kataSlug": "seisan-goju"
+      },
+      {
+        "name": "Seipai",
+        "kataSlug": "seipai-goju"
+      },
+      {
+        "name": "Seiyunchin",
+        "kataSlug": "seiyunchin-goju"
+      },
+      {
+        "name": "Shisōchin",
+        "kataSlug": "shisochin-goju"
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Kururunfa",
+        "kataSlug": "kururunfa-goju"
+      },
+      {
+        "name": "Suparinpei",
+        "kataSlug": "suparinpei-goju"
+      },
+      {
+        "name": "Sanseru",
+        "kataSlug": "sanseru-goju"
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 1"
+      }
+    ]
+  },
+  {
+    "id": "327fb05d-3bb3-5879-98e4-0bc7350f7d74",
+    "book": "wukf",
+    "styleSlug": "shito-ryu",
+    "order": 3,
+    "shitei": [
+      {
+        "name": "Pinan Shodan",
+        "kataSlug": "pinan-shito"
+      },
+      {
+        "name": "Pinan Nidan",
+        "kataSlug": "pinan-shito"
+      },
+      {
+        "name": "Pinan Sandan",
+        "kataSlug": "pinan-shito"
+      },
+      {
+        "name": "Pinan Yondan",
+        "kataSlug": "pinan-shito"
+      },
+      {
+        "name": "Pinan Godan",
+        "kataSlug": "pinan-shito"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Matsumura no Rōhai",
+        "kataSlug": null
+      },
+      {
+        "name": "Naifanchin Shodan",
+        "kataSlug": "naifanchin-shito"
+      },
+      {
+        "name": "Saifa",
+        "kataSlug": "saifa-shito"
+      },
+      {
+        "name": "Jūroku",
+        "kataSlug": "juroku-shito"
+      },
+      {
+        "name": "Bassai Dai",
+        "kataSlug": "bassai-dai-shito"
+      },
+      {
+        "name": "Kōsōkun Dai",
+        "kataSlug": "kosokun-dai-shito"
+      },
+      {
+        "name": "Tomari no Wanshū",
+        "kataSlug": null
+      },
+      {
+        "name": "Jiin",
+        "kataSlug": null
+      },
+      {
+        "name": "Seienchin",
+        "kataSlug": "seienchin-shito"
+      },
+      {
+        "name": "Wanshū",
+        "kataSlug": null
+      },
+      {
+        "name": "Aoyagi",
+        "kataSlug": null
+      },
+      {
+        "name": "Myōjō",
+        "kataSlug": null
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Jion",
+        "kataSlug": "jion-shito"
+      },
+      {
+        "name": "Kōsōkun Shō",
+        "kataSlug": null
+      },
+      {
+        "name": "Chatanyara no Kūshankū",
+        "kataSlug": null
+      },
+      {
+        "name": "Sōchin (linha Arakaki)",
+        "kataSlug": null
+      },
+      {
+        "name": "Matsumura no Bassai",
+        "kataSlug": null
+      },
+      {
+        "name": "Tomari Bassai",
+        "kataSlug": null
+      },
+      {
+        "name": "Niseishi",
+        "kataSlug": null
+      },
+      {
+        "name": "Sanseru",
+        "kataSlug": null
+      },
+      {
+        "name": "Chintō",
+        "kataSlug": "chinto-shito"
+      },
+      {
+        "name": "Shisōchin",
+        "kataSlug": null
+      },
+      {
+        "name": "Nipaipo",
+        "kataSlug": "nipaipo-shito"
+      },
+      {
+        "name": "Kururunfa",
+        "kataSlug": "kururunfa-shito"
+      },
+      {
+        "name": "Seipai",
+        "kataSlug": "seipai-shito"
+      },
+      {
+        "name": "Seisan",
+        "kataSlug": null
+      },
+      {
+        "name": "Gojūshiho",
+        "kataSlug": null
+      },
+      {
+        "name": "Unshu",
+        "kataSlug": "unshu-shito"
+      },
+      {
+        "name": "Suparinpei",
+        "kataSlug": "suparinpei-shito"
+      },
+      {
+        "name": "Anan",
+        "kataSlug": null
+      },
+      {
+        "name": "Jitte",
+        "kataSlug": "jitte-shito"
+      },
+      {
+        "name": "Pāchū",
+        "kataSlug": null
+      },
+      {
+        "name": "Heikū",
+        "kataSlug": null
+      },
+      {
+        "name": "Paikū",
+        "kataSlug": null
+      },
+      {
+        "name": "Papuren",
+        "kataSlug": null
+      },
+      {
+        "name": "Chibana no Kūshankū",
+        "kataSlug": null
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 1-2"
+      }
+    ]
+  },
+  {
+    "id": "dfc4e3f4-029d-5f2c-ba86-6908a083a136",
+    "book": "wukf",
+    "styleSlug": "wado-ryu",
+    "order": 4,
+    "shitei": [
+      {
+        "name": "Pinan Shodan",
+        "kataSlug": "pinan-wado"
+      },
+      {
+        "name": "Pinan Nidan",
+        "kataSlug": "pinan-wado"
+      },
+      {
+        "name": "Pinan Sandan",
+        "kataSlug": "pinan-wado"
+      },
+      {
+        "name": "Pinan Yondan",
+        "kataSlug": "pinan-wado"
+      },
+      {
+        "name": "Pinan Godan",
+        "kataSlug": "pinan-wado"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Kūshankū",
+        "kataSlug": "kushanku-wado"
+      },
+      {
+        "name": "Niseishi",
+        "kataSlug": "niseishi-wado"
+      },
+      {
+        "name": "Jion",
+        "kataSlug": "jion-wado"
+      },
+      {
+        "name": "Bassai",
+        "kataSlug": "bassai-wado"
+      },
+      {
+        "name": "Jitte",
+        "kataSlug": "jitte-wado"
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Chintō",
+        "kataSlug": "chinto-wado"
+      },
+      {
+        "name": "Naihanchi",
+        "kataSlug": "naihanchi-wado"
+      },
+      {
+        "name": "Rōhai",
+        "kataSlug": "rohai-wado"
+      },
+      {
+        "name": "Wanshū",
+        "kataSlug": "wanshu-wado"
+      },
+      {
+        "name": "Seishan",
+        "kataSlug": "seishan-wado"
+      },
+      {
+        "name": "Anan",
+        "kataSlug": null
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 1-2"
+      }
+    ]
+  },
+  {
+    "id": "21d152a2-eca3-5c1d-b549-095115d427aa",
+    "book": "wukf",
+    "styleSlug": "shorin-ryu",
+    "order": 5,
+    "shitei": [
+      {
+        "name": "Pinan Shodan",
+        "kataSlug": "pinan-shorin"
+      },
+      {
+        "name": "Pinan Nidan",
+        "kataSlug": "pinan-shorin"
+      },
+      {
+        "name": "Pinan Sandan",
+        "kataSlug": "pinan-shorin"
+      },
+      {
+        "name": "Pinan Yondan",
+        "kataSlug": "pinan-shorin"
+      },
+      {
+        "name": "Pinan Godan",
+        "kataSlug": "pinan-shorin"
+      },
+      {
+        "name": "Fukyūgata Shodan",
+        "kataSlug": null
+      },
+      {
+        "name": "Fukyūgata Nidan",
+        "kataSlug": null
+      },
+      {
+        "name": "Naihanchi Shodan",
+        "kataSlug": "naihanchi-shorin"
+      },
+      {
+        "name": "Naihanchi Nidan",
+        "kataSlug": "naihanchi-shorin"
+      },
+      {
+        "name": "Naihanchi Sandan",
+        "kataSlug": "naihanchi-shorin"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Wankan",
+        "kataSlug": null
+      },
+      {
+        "name": "Rōhai",
+        "kataSlug": null
+      },
+      {
+        "name": "Passai Shō",
+        "kataSlug": "passai-shorin"
+      },
+      {
+        "name": "Passai Dai",
+        "kataSlug": "passai-shorin"
+      },
+      {
+        "name": "Wanshū",
+        "kataSlug": null
+      },
+      {
+        "name": "Naihanchi Nidan",
+        "kataSlug": "naihanchi-shorin"
+      },
+      {
+        "name": "Naihanchi Sandan",
+        "kataSlug": "naihanchi-shorin"
+      },
+      {
+        "name": "Unsu",
+        "kataSlug": null
+      },
+      {
+        "name": "Niseishi",
+        "kataSlug": null
+      },
+      {
+        "name": "Jion",
+        "kataSlug": null
+      },
+      {
+        "name": "Jitte",
+        "kataSlug": null
+      },
+      {
+        "name": "Tomari Passai",
+        "kataSlug": null
+      },
+      {
+        "name": "Koryū Passai",
+        "kataSlug": null
+      },
+      {
+        "name": "Ananku",
+        "kataSlug": null
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Gojūshiho",
+        "kataSlug": "gojushiho-shorin"
+      },
+      {
+        "name": "Seisan",
+        "kataSlug": null
+      },
+      {
+        "name": "Kūsankū Shō",
+        "kataSlug": "kusanku-shorin"
+      },
+      {
+        "name": "Chintō",
+        "kataSlug": "chinto-shorin"
+      },
+      {
+        "name": "Kūsankū Dai",
+        "kataSlug": "kusanku-shorin"
+      },
+      {
+        "name": "Chinte",
+        "kataSlug": null
+      },
+      {
+        "name": "Sōchin",
+        "kataSlug": null
+      },
+      {
+        "name": "Chatanyara Kūsankū",
+        "kataSlug": null
+      },
+      {
+        "name": "Matsumura Kūsankū",
+        "kataSlug": null
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 1-2"
+      }
+    ]
+  },
+  {
+    "id": "c7c06889-44b3-5bf7-93fd-68144ad2795c",
+    "book": "wukf",
+    "styleSlug": "uechi-ryu",
+    "order": 6,
+    "shitei": [
+      {
+        "name": "Kanshiwa",
+        "kataSlug": "kanshiwa-uechi"
+      },
+      {
+        "name": "Seichin",
+        "kataSlug": "seichin-uechi"
+      },
+      {
+        "name": "Kanshū",
+        "kataSlug": "kanshu-uechi"
+      },
+      {
+        "name": "Seiryū",
+        "kataSlug": "seiryu-uechi"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Seisan",
+        "kataSlug": "seisan-uechi"
+      },
+      {
+        "name": "Kanchin",
+        "kataSlug": "kanchin-uechi"
+      },
+      {
+        "name": "Sanseiryū",
+        "kataSlug": "sanseiryu-uechi"
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Kanshiwa",
+        "kataSlug": "kanshiwa-uechi"
+      },
+      {
+        "name": "Seichin",
+        "kataSlug": "seichin-uechi"
+      },
+      {
+        "name": "Kanshū",
+        "kataSlug": "kanshu-uechi"
+      },
+      {
+        "name": "Seiryū",
+        "kataSlug": "seiryu-uechi"
+      },
+      {
+        "name": "Seisan",
+        "kataSlug": "seisan-uechi"
+      },
+      {
+        "name": "Kanchin",
+        "kataSlug": "kanchin-uechi"
+      },
+      {
+        "name": "Sanseiryū",
+        "kataSlug": "sanseiryu-uechi"
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 3"
+      }
+    ]
+  },
+  {
+    "id": "6a0f35a5-ff6a-558a-93a1-dab1e1d38cb2",
+    "book": "wukf",
+    "styleSlug": "isshin-ryu",
+    "order": 7,
+    "shitei": [
+      {
+        "name": "Wansū",
+        "kataSlug": "wansu-isshin"
+      },
+      {
+        "name": "Naihanchi",
+        "kataSlug": "naihanchi-isshin"
+      },
+      {
+        "name": "Seisan",
+        "kataSlug": "seisan-isshin"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Chintō",
+        "kataSlug": "chinto-isshin"
+      },
+      {
+        "name": "Seiunchin",
+        "kataSlug": "seiunchin-isshin"
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Sunsu",
+        "kataSlug": "sunsu-isshin"
+      },
+      {
+        "name": "Kūsankū",
+        "kataSlug": "kusanku-isshin"
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 4"
+      }
+    ]
+  },
+  {
+    "id": "963a1cdc-5d34-55aa-836f-71a6e3d1e75e",
+    "book": "wukf",
+    "styleSlug": "kyokushin",
+    "order": 8,
+    "shitei": [
+      {
+        "name": "Pinan Shodan",
+        "kataSlug": "pinan-kyokushin"
+      },
+      {
+        "name": "Pinan Nidan",
+        "kataSlug": "pinan-kyokushin"
+      },
+      {
+        "name": "Pinan Sandan",
+        "kataSlug": "pinan-kyokushin"
+      },
+      {
+        "name": "Pinan Yondan",
+        "kataSlug": "pinan-kyokushin"
+      },
+      {
+        "name": "Pinan Godan",
+        "kataSlug": "pinan-kyokushin"
+      }
+    ],
+    "sentei": [
+      {
+        "name": "Gekisai Dai",
+        "kataSlug": "gekisai-kyokushin"
+      },
+      {
+        "name": "Tsuki no Kata",
+        "kataSlug": "tsuki-no-kata-kyokushin"
+      },
+      {
+        "name": "Yantsu",
+        "kataSlug": "yantsu-kyokushin"
+      },
+      {
+        "name": "Tenshō",
+        "kataSlug": "tensho-kyokushin"
+      },
+      {
+        "name": "Saiha",
+        "kataSlug": "saiha-kyokushin"
+      },
+      {
+        "name": "Sanchin",
+        "kataSlug": "sanchin-kyokushin"
+      }
+    ],
+    "tokui": [
+      {
+        "name": "Seienchin",
+        "kataSlug": "seienchin-kyokushin"
+      },
+      {
+        "name": "Kankū",
+        "kataSlug": "kanku-kyokushin"
+      },
+      {
+        "name": "Gekisai Shō",
+        "kataSlug": "gekisai-kyokushin"
+      },
+      {
+        "name": "Sushiho",
+        "kataSlug": "sushiho-kyokushin"
+      },
+      {
+        "name": "Garyū",
+        "kataSlug": "garyu-kyokushin"
+      },
+      {
+        "name": "Seipai",
+        "kataSlug": "seipai-kyokushin"
+      }
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+        "locator": "Tabela 22, p. 3"
+      }
+    ]
+  }
+]

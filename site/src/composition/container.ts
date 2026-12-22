@@ -45,7 +45,7 @@ import { GetRoulettePool, GetStudyCards } from "@/application/use-cases/study";
 import { GetExamPrep, MarkExamItem } from "@/application/use-cases/exam-prep";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/training";
-import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
+import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { GradingRank, KihonDrill, KumiteForm, KumiteRequirement } from "@/domain/training/training";
 import { nextContentCache } from "@/infrastructure/cache/next-content-cache";
@@ -96,6 +96,7 @@ const kumiteForms = new DrizzleListRepository<KumiteForm>(getDatabase, tables.ku
 const kumiteRequirements = new DrizzleListRepository<KumiteRequirement>(getDatabase, tables.kumiteRequirements);
 const rules = new DrizzleListRepository<CompetitionRule>(getDatabase, tables.competitionRules);
 const comparisons = new DrizzleListRepository<RuleComparison>(getDatabase, tables.ruleComparisons);
+const kataLists = new DrizzleListRepository<CompetitionKataList>(getDatabase, tables.competitionKataLists);
 const citations = new CitationResolver(sources);
 const chatModel = new OpenAiCompatibleChatModel(chatOptionsFromEnv(process.env));
 
@@ -114,7 +115,7 @@ const examProgress = new DrizzleExamProgressRepository(getDatabase);
 
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
-  getKataDetails: new GetKataDetails(katas, techniques, styles, citations),
+  getKataDetails: new GetKataDetails(katas, techniques, styles, citations, kataLists),
   listTechniques: new ListTechniques(techniques),
   getTechniqueDetails: new GetTechniqueDetails(techniques, katas, citations),
   getGlossary: new GetGlossary(glossary, citations),
@@ -128,7 +129,7 @@ export const useCases = {
   getGrading: new GetGrading(grading, katas, citations),
   getKihon: new GetKihon(kihon, techniques, citations),
   getKumite: new GetKumite(kumiteForms, kumiteRequirements, citations),
-  getCompetitionRules: new GetCompetitionRules(rules, comparisons, citations),
+  getCompetitionRules: new GetCompetitionRules(rules, comparisons, kataLists, styles, citations),
   getBodyWeapons: new GetBodyWeapons(glossary, techniques, citations),
   getVitalPoints: new GetVitalPoints(glossary, citations),
   listSources: new ListSources(sources),
@@ -147,6 +148,7 @@ export const useCases = {
     kumiteRequirements,
     history,
     rules,
+    kataLists,
     precepts,
     philosophyTopics,
   }),
