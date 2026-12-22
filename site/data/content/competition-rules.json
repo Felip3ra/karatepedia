@@ -536,5 +536,102 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "aff84a56-3e65-5583-8d01-a1a5c0908036",
+    "slug": "wukf-modalidades",
+    "book": "wukf",
+    "topic": "general",
+    "order": 30,
+    "title": "Estilos e modalidades",
+    "summary": "Na WUKF, cada estilo principal disputa o kata na sua própria categoria, e há três formatos de kumite.",
+    "note": null,
+    "points": [
+      "Kata separado por estilo do Mini-Cadete (13 anos) ao Sênior: Shotokan, Wadō-ryū, Gōjū-ryū, Shitō-ryū e Shōrin-ryū. Os demais competem juntos, em “outros estilos”.",
+      "Crianças e veteranos fazem kata com todos os estilos juntos.",
+      "Kumite em shōbu ippon, shōbu nihon e shōbu sanbon.",
+      "Cada atleta compete em um só estilo de kata, que precisa estar na lista oficial."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0c3e14d2-9223-5983-8743-b104233a732a",
+        "locator": "Arts. 1.4 e 1.5"
+      }
+    ]
+  },
+  {
+    "id": "b39c65c3-95ad-5035-ac29-83ec52b02e48",
+    "slug": "wukf-shitei-sentei-tokui",
+    "book": "wukf",
+    "topic": "kata",
+    "order": 31,
+    "title": "Shitei, sentei e tokui",
+    "summary": "A lista oficial divide as katas de cada estilo em três níveis. Cada nível inclui os anteriores.",
+    "note": null,
+    "points": [
+      "Rodada de shitei: só katas da lista shitei.",
+      "Rodada de sentei: katas das listas shitei e sentei.",
+      "Rodada de tokui: qualquer kata das três listas."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0c3e14d2-9223-5983-8743-b104233a732a",
+        "locator": "Art. 1.4.7"
+      }
+    ]
+  },
+  {
+    "id": "05a634e1-57b1-5ac5-ae26-2c30db15a649",
+    "slug": "wukf-kata-rodadas",
+    "book": "wukf",
+    "topic": "kata",
+    "order": 32,
+    "title": "Que kata em cada rodada",
+    "summary": "As provas têm três rodadas, e a lista permitida depende da idade e da faixa.",
+    "note": null,
+    "points": [
+      "Crianças da faixa branca à laranja: só shitei, e podem repetir a kata.",
+      "Crianças da faixa verde à azul: shitei, shitei e sentei.",
+      "Crianças da faixa marrom à preta: shitei, sentei e sentei. Aos 12 anos, a final aceita tokui.",
+      "Dos 13 anos em diante: shitei ou sentei na primeira rodada; qualquer kata das três listas nas outras duas.",
+      "Fora da faixa branca à laranja, é proibido repetir uma kata, mesmo em desempate.",
+      "Até 30 atletas, passam 12 para a segunda rodada; com mais de 30, passam 18. A final tem 6."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0c3e14d2-9223-5983-8743-b104233a732a",
+        "locator": "Arts. 1.4.8 e 71 a 74"
+      }
+    ]
+  },
+  {
+    "id": "edc5c40a-ee5c-53ca-b3d3-a94a788dd872",
+    "slug": "wukf-kata-descontos",
+    "book": "wukf",
+    "topic": "penalties",
+    "order": 33,
+    "title": "Descontos e desclassificação no kata",
+    "summary": "Pequenas falhas custam 0,1 ponto; esquecer a kata ou cair desclassifica.",
+    "note": null,
+    "points": [
+      "Menos 0,1: pausa ou desequilíbrio leve e cada kiai que faltar.",
+      "Desclassifica: parar por mais de 5 segundos, esquecer ou acrescentar técnica, cair ou não fazer nenhum kiai.",
+      "Também desclassifica anunciar duas vezes uma kata que não vale naquela rodada.",
+      "Variações de técnica ou de base não desclassificam."
+    ],
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0c3e14d2-9223-5983-8743-b104233a732a",
+        "locator": "Arts. 76 e 77"
+      }
+    ]
   }
 ]

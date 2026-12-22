@@ -24,6 +24,7 @@ const FILES: readonly (readonly [string, PgTable])[] = [
   ["kumite-forms", schema.kumiteForms],
   ["kumite-requirements", schema.kumiteRequirements],
   ["competition-rules", schema.competitionRules],
+  ["competition-kata-lists", schema.competitionKataLists],
   ["rule-comparisons", schema.ruleComparisons],
 ];
 

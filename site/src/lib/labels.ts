@@ -2,7 +2,7 @@ import type { ExamScore, ExamSection, OrganizationRole } from "@/domain/organiza
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
 import type { PendingCheckKind } from "@/domain/editorial/pending-checks";
-import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
+import type { KataListLevel, RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { BodyRegion } from "@/domain/glossary/body";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
 import type { HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
@@ -139,6 +139,13 @@ export const lineageLabel: Record<StyleLineage, string> = {
 export const ruleBookLabel: Record<RuleBook, { name: string; description: string }> = {
   wkf: { name: "WKF", description: "World Karate Federation: o regulamento olímpico, por pontos." },
   jka: { name: "JKA", description: "Japan Karate Association: shōbu ippon, o combate decidido por um golpe." },
+  wukf: { name: "WUKF", description: "World Union of Karate-Do Federations: aqui, só a organização das provas e as regras de kata. Os pontos do kumite ficam para depois." },
+};
+
+export const kataListLevelLabel: Record<KataListLevel, { name: string; kanji: string; description: string }> = {
+  shitei: { name: "Shitei", kanji: "指定", description: "Designadas: valem em todas as rodadas." },
+  sentei: { name: "Sentei", kanji: "選定", description: "Selecionadas: entram a partir das rodadas de sentei." },
+  tokui: { name: "Tokui", kanji: "得意", description: "Livre escolha: só nas rodadas de tokui." },
 };
 
 export const ruleTopicLabel: Record<RuleTopic, { name: string; kanji: string }> = {

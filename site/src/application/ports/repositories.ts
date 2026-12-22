@@ -1,4 +1,4 @@
-import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
+import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { GlossaryCategory, GlossaryTerm } from "@/domain/glossary/glossary-term";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { Kata } from "@/domain/katas/kata";
@@ -52,6 +52,7 @@ export type KihonRepository = ListRepository<KihonDrill>;
 export type KumiteFormRepository = ListRepository<KumiteForm>;
 export type KumiteRequirementRepository = ListRepository<KumiteRequirement>;
 export type CompetitionRuleRepository = ListRepository<CompetitionRule>;
+export type CompetitionKataListRepository = ListRepository<CompetitionKataList>;
 export type RuleComparisonRepository = ListRepository<RuleComparison>;
 
 /** O que cada pessoa já marcou como dominado na preparação para exame. */

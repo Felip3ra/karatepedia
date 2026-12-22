@@ -11,7 +11,8 @@ import type { JapaneseTerm, Picture, Video } from "@/domain/shared/values";
 import type { Style } from "@/domain/styles/style";
 import type { Technique } from "@/domain/techniques/technique";
 import type { CitationResolver, CitationView } from "../citations";
-import type { KataRepository, StyleRepository, TechniqueRepository } from "../ports/repositories";
+import { levelsOf, type KataListLevel, type RuleBook } from "@/domain/competition/competition";
+import type { CompetitionKataListRepository, KataRepository, StyleRepository, TechniqueRepository } from "../ports/repositories";
 
 export interface KataSummary {
   readonly slug: string;
@@ -83,6 +84,8 @@ export interface KataDetails {
   readonly movements: readonly MovementView[];
   readonly kiai: readonly number[];
   readonly techniques: readonly { readonly slug: string; readonly name: string; readonly count: number }[];
+  /** Em que regulamentos a kata está listada e em que níveis. */
+  readonly competition: readonly { readonly book: RuleBook; readonly levels: readonly KataListLevel[] }[];
   readonly previous: KataSummary | null;
   readonly next: KataSummary | null;
   readonly citations: readonly CitationView[];
@@ -96,17 +99,19 @@ export class GetKataDetails {
     private readonly techniques: TechniqueRepository,
     private readonly styles: StyleRepository,
     private readonly citations: CitationResolver,
+    private readonly kataLists: CompetitionKataListRepository,
   ) {}
 
   async execute(slug: string): Promise<KataDetails | null> {
     const kata = await this.katas.findBySlug(slug);
     if (!kata) return null;
 
-    const [all, techniques, styles, citations] = await Promise.all([
+    const [all, techniques, styles, citations, kataLists] = await Promise.all([
       this.katas.list(),
       this.techniques.list(),
       this.styles.list(),
       this.citations.resolve(kata.citations),
+      this.kataLists.list(),
     ]);
     const techniqueById = new Map(techniques.map((t) => [t.id, t]));
     const styleById = new Map(styles.map((s) => [s.id, s]));
@@ -136,6 +141,7 @@ export class GetKataDetails {
       })),
       kiai: kiaiMovements(kata),
       techniques: countTechniques(kata, techniqueById),
+      competition: kataLists.map((l) => ({ book: l.book, levels: levelsOf(l, kata.slug) })).filter((c) => c.levels.length > 0),
       previous: index > 0 ? neighbour(index - 1) : null,
       next: neighbour(index + 1),
       citations,

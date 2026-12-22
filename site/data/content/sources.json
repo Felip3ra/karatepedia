@@ -669,5 +669,27 @@
     "publisher": null,
     "url": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%82%A4%E3%83%95%E3%82%A1%E3%83%B3%E3%83%81",
     "notes": "Verbetes ナイファンチ, パッサイ, 公相君 e チントウ."
+  },
+  {
+    "id": "f1abc6ac-4d31-5733-ad1f-d5f1c6d125d3",
+    "title": "Official WUKF Kata List (Table 22)",
+    "author": "World Union of Karate-Do Federations (WUKF)",
+    "kind": "officialDocument",
+    "reliability": "primary",
+    "year": 2026,
+    "publisher": "WUKF",
+    "url": "https://www.wukf-karate.org/wp-content/uploads/2026/10/OFFICIAL-WUKF-KATA-LIST-28-oct-2026.pdf",
+    "notes": "Arquivo publicado em 28/10/2026; o cabeçalho da primeira página traz a data 26/04/2024."
+  },
+  {
+    "id": "0c3e14d2-9223-5983-8743-b104233a732a",
+    "title": "WUKF Rules of Karate Competition (versão 28)",
+    "author": "World Union of Karate-Do Federations (WUKF)",
+    "kind": "officialDocument",
+    "reliability": "primary",
+    "year": 2024,
+    "publisher": "WUKF",
+    "url": "https://www.wukf-karate.org/wp-content/uploads/2024/05/WUKF-New-Competition-Rules-2023-ver-28-26.04.2024.pdf",
+    "notes": "Regulamento em vigor desde 03/05/2023, na versão de 26/04/2024."
   }
 ]

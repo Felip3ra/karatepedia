@@ -2,7 +2,7 @@ import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp } 
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
 import type { Invite, Member, Rank, Training } from "@/domain/organizations/organization";
-import type { RuleBook, RuleTopic } from "@/domain/competition/competition";
+import type { ListedKata, RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
 import type { BiographySection, HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
 import type { KataGroup, KataMovement } from "@/domain/katas/kata";
@@ -192,6 +192,16 @@ export const competitionRules = pgTable("competition_rules", {
   summary: text("summary").notNull(),
   points: jsonb("points").$type<string[]>().notNull().default([]),
   note: text("note"),
+});
+
+export const competitionKataLists = pgTable("competition_kata_lists", {
+  ...cited,
+  book: text("book").$type<RuleBook>().notNull(),
+  styleSlug: text("style_slug").notNull(),
+  order: integer("order").notNull(),
+  shitei: jsonb("shitei").$type<ListedKata[]>().notNull().default([]),
+  sentei: jsonb("sentei").$type<ListedKata[]>().notNull().default([]),
+  tokui: jsonb("tokui").$type<ListedKata[]>().notNull().default([]),
 });
 
 export const ruleComparisons = pgTable("rule_comparisons", {

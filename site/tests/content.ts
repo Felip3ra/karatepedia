@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { CompetitionRule, RuleComparison } from "@/domain/competition/competition";
+import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { GlossaryTerm } from "@/domain/glossary/glossary-term";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { Kata } from "@/domain/katas/kata";
@@ -29,5 +29,6 @@ export const content = {
   kumiteForms: load<KumiteForm>("kumite-forms"),
   kumiteRequirements: load<KumiteRequirement>("kumite-requirements"),
   rules: load<CompetitionRule>("competition-rules"),
+  kataLists: load<CompetitionKataList>("competition-kata-lists"),
   comparisons: load<RuleComparison>("rule-comparisons"),
 };

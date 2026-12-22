@@ -1,3 +1,4 @@
+import { KATA_LIST_LEVELS, type KataListLevel } from "@/domain/competition/competition";
 import {
   fallback,
   instructions,
@@ -10,6 +11,7 @@ import {
 } from "@/domain/chat/site-chat";
 import type { ChatModel } from "../ports/chat-model";
 import type {
+  CompetitionKataListRepository,
   CompetitionRuleRepository,
   GlossaryRepository,
   HistoryRepository,
@@ -61,6 +63,7 @@ export class GetChatDocuments {
       readonly kumiteRequirements: KumiteRequirementRepository;
       readonly history: HistoryRepository;
       readonly rules: CompetitionRuleRepository;
+      readonly kataLists: CompetitionKataListRepository;
       readonly precepts: PreceptRepository;
       readonly philosophyTopics: PhilosophyTopicRepository;
     },
@@ -68,7 +71,7 @@ export class GetChatDocuments {
 
   async execute(): Promise<readonly ChatDocument[]> {
     const r = this.repos;
-    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, precepts, topics] = await Promise.all([
+    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, kataLists, precepts, topics] = await Promise.all([
       r.katas.list(),
       r.techniques.list(),
       r.styles.list(),
@@ -79,6 +82,7 @@ export class GetChatDocuments {
       r.kumiteRequirements.list(),
       r.history.list(),
       r.rules.list(),
+      r.kataLists.list(),
       r.precepts.list(),
       r.philosophyTopics.list(),
     ]);
@@ -123,7 +127,12 @@ export class GetChatDocuments {
         return doc("kumite", f.name.romaji, join(f.name.kanji, f.name.translation), `/kumite#${f.slug}`, `${exams.join(" ")} ${f.summary} ${f.points.join(" ")}`);
       }),
       ...history.map((e) => doc("history", e.title, e.dateLabel ?? String(e.year), `/historia#evento-${e.id}`, `${e.year}. ${e.description}`)),
-      ...rules.map((q) => doc("competition", q.title, q.book === "wkf" ? "Regras WKF" : "Regras JKA", `/regras#${q.slug}`, `${q.summary} ${q.points.join(" ")}`)),
+      ...rules.map((q) => doc("competition", q.title, `Regras ${q.book.toUpperCase()}`, `/regras#${q.slug}`, `${q.summary} ${q.points.join(" ")}`)),
+      ...kataLists.map((l) => {
+        const style = styles.find((s) => s.slug === l.styleSlug)?.name.romaji ?? l.styleSlug;
+        const names = (level: KataListLevel) => `${level}: ${l[level].map((k) => k.name).join(", ")}.`;
+        return doc("competition", `Katas de competição: ${style}`, `Lista ${l.book.toUpperCase()}`, `/regras#katas-${l.book}-${l.styleSlug}`, KATA_LIST_LEVELS.map(names).join(" "));
+      }),
       ...precepts.map((p) =>
         doc("philosophy", p.translation, p.japanese, `/filosofia#${PRECEPT_ANCHORS[p.set]}`, `${p.romaji}. ${p.explanation}`),
       ),
