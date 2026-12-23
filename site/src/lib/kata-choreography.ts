@@ -8,7 +8,8 @@ import type { ArmsName, StanceName } from "./kata-poses";
  * Um texto por movimento: "braços/lado base/pé desloca corpo[:olhar][giro]"
  * - braços: nome em kata-poses (ou "=" para manter), com o lado que faz a técnica;
  * - base: com o pé da frente, o que cruza ou o que chuta;
- * - desloca: L, R, 0 (os pés só giram no lugar), S:N0.4 (desliza os dois pés) ou J:N1.2 (salto).
+ * - desloca: L, R, 0 (os pés só giram no lugar), S:N0.4 (desliza os dois pés), T:N0.9 (avança num
+ *   impulso, com o outro pé puxado atrás), J:S1.2 (salto) ou K:S1.3 (salto com dois chutes, nidan-geri).
  *   Com ^ no fim, o pé sobe antes de pisar (nami-gaeshi, fumikomi alto);
  * - giro: > pela direita ou < pela esquerda; sem sinal, pelo caminho mais curto.
  */
@@ -36,7 +37,7 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
   "heian-yondan": [
     "haiwanO/L kok/L L W", "haiwanO/R kok/R 0 E>", "juji/R zen/L L N", "morote/R kok/R R N",
     "koshi/R crane/L L N:W", "kickU/L keage/L L N:W", "empiM/R zen/L L W", "koshi/L crane/R R N:E", "kickU/R keage/R R N:E", "empiM/L zen/R R E",
-    "shutoU/R zen/L L N", "= maeJ/R R N", "uraF/R kosa/R J:N0.9 N",
+    "shutoU/R zen/L L N", "= maeJ/R R N", "uraF/R kosa/R T:N0.9 N",
     "kaki/R kok/L L SW<", "= maeJ/R R SW", "zuki/R zen/R R SW", "zuki/L zen/R 0 SW", "kaki/R kok/R R SE", "= maeJ/L L SE", "zuki/L zen/L L SE", "zuki/R zen/L 0 SE",
     "morote/L kok/L L S", "morote/R kok/R R S", "morote/L kok/L L S", "pull/R hiza/R R S", "shuto/L kok/L R N<", "shuto/R kok/R R N",
   ],
@@ -47,7 +48,7 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
     "juji/R kosa/R J:S1.2 S<", "morote/R zen/R R W", "manji/L kok/L 0 E<", "manji/L heis/R R N", "manji/R kok/R R W",
   ],
   "bassai-dai": [
-    "morote/R kosa/R J:N1.2 N", "uchi/L zen/L L S<", "uchi/R zen/L 0 S", "soto/L zen/R 0 N>", "uchi/R zen/R 0 N", "soto/R zen/R R E", "uchi/L zen/R 0 E",
+    "morote/R kosa/R T:N1.2 N", "uchi/L zen/L L S<", "uchi/R zen/L 0 S", "soto/L zen/R 0 N>", "uchi/R zen/R 0 N", "soto/R zen/R R E", "uchi/L zen/R 0 E",
     "koshi/R hachi/R R N", "tate/L hachi/L 0 N", "zuki/R hachi/R 0 N", "uchi/R hachi/R 0 N", "zuki/L hachi/L 0 N", "uchi/L hachi/L 0 N",
     "shuto/R kok/R R N", "shuto/L kok/L L N", "shuto/R kok/R R N", "shuto/L kok/L R N", "tsukamiB/R zen/L 0 N", "koshi/L kekomi/R R W:N",
     "shuto/L kok/L R S", "shuto/R kok/R R S", "ageB/R heis/R R N>", "hasami/R zen/R R N", "zuki/R zen/R S:N0.4 N", "manji/L heis/L L S<",
@@ -63,12 +64,12 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
     "shutoU/L zen/R R S>", "= maeJ/L L S", "manji/R kok/R L N>", "shutoL/L zen/R 0 N", "gedan/R reno/R R N",
     "koshi/R crane/L L N:W", "kickU/L keage/L L N:W", "empiM/R zen/L L W", "koshi/L crane/R R N:E", "kickU/R keage/R R N:E", "empiM/L zen/R R E",
     "shuto/L kok/L L S", "shuto/R kok/R R S", "shuto/L kok/L L S", "shuto/R kok/R R S",
-    "shutoU/R zen/L 0 N<", "= maeJ/R R N", "uraF/R kosa/R J:N1.1 N", "uchi/L zen/L R N", "zuki/R zen/L 0 N", "zuki/L zen/L 0 N",
+    "shutoU/R zen/L 0 N<", "= maeJ/R R N", "uraF/R kosa/R T:N1.1 N", "uchi/L zen/L R N", "zuki/R zen/L 0 N", "zuki/L zen/L 0 N",
     "uraZ/R hiza/R R S>", "floor/R fuse/R R S", "shutoG/R kok/R R N<", "shuto/L kok/L L N",
     "uchi/L zen/L L W", "zuki/R zen/L 0 W", "uchi/R zen/R R E>", "zuki/L zen/R 0 E", "zuki/R zen/R 0 E",
     "koshi/R crane/L L E:N", "kickU/L keage/L L E:N", "shuto/L kok/L L N", "nukite/R zen/R R N",
     "uraS/R kiba/R L N:E", "tettsuiS/R kiba/R S:E0.4 N:E", "empiX/L kiba/L 0 N:E", "koshi/R kiba/R 0 N:W", "gedanS/L kiba/L 0 N:W",
-    "furi/R kiba/R R^ S:W<", "down/L kiba/L 0 S:W", "jujiH/R hachi/L L N>", "jujiH/R zen/R 0 S>", "jujiC/R zen/R 0 S", "uraF/R zen/R J:S1.3^ S",
+    "furi/R kiba/R R^ S:W<", "down/L kiba/L 0 S:W", "jujiH/R hachi/L L N>", "jujiH/R zen/R 0 S>", "jujiC/R zen/R 0 S", "uraF/R zen/R K:S1.3 S",
   ],
   "tekki-shodan": [
     "= cross/L L N:E", "haishu/R kiba/R R^ N:E", "empiX/L kiba/L 0 N:E", "koshi/R kiba/R 0 N:W", "gedanS/L kiba/L 0 N:W", "kagi/R kiba/R 0 N:W",
@@ -102,7 +103,7 @@ export interface Cue {
   readonly arms: { readonly name: ArmsName; readonly side: Side } | null;
   readonly stance: StanceName;
   readonly foot: Side;
-  readonly moves: Side | "none" | { readonly kind: "slide" | "jump"; readonly toward: Direction; readonly distance: number };
+  readonly moves: Side | "none" | { readonly kind: "slide" | "lunge" | "jump" | "doubleKick"; readonly toward: Direction; readonly distance: number };
   /** O pé sobe antes de pisar. */
   readonly raise: boolean;
   readonly body: Direction;
@@ -112,18 +113,20 @@ export interface Cue {
 
 const sideOf = (letter: string): Side => (letter === "L" ? "left" : "right");
 
+const TRAVEL = { S: "slide", T: "lunge", J: "jump", K: "doubleKick" } as const;
+
 function parse(text: string): Cue {
   const [arms, stance, move, heading] = text.split(" ");
   const [armsName, armsSide] = arms.split("/");
   const [stanceName, foot] = stance.split("/");
-  const travel = /^([SJ]):([NESW]+)([\d.]+)/.exec(move);
+  const travel = /^([STJK]):([NESW]+)([\d.]+)/.exec(move);
   const [body, gaze = body] = heading.replace(/[<>]$/, "").split(":");
   return {
     arms: armsName === "=" ? null : { name: armsName as ArmsName, side: sideOf(armsSide) },
     stance: stanceName as StanceName,
     foot: sideOf(foot),
     moves: travel
-      ? { kind: travel[1] === "J" ? "jump" : "slide", toward: travel[2] as Direction, distance: Number(travel[3]) }
+      ? { kind: TRAVEL[travel[1] as keyof typeof TRAVEL], toward: travel[2] as Direction, distance: Number(travel[3]) }
       : move.startsWith("0")
         ? "none"
         : sideOf(move[0]),

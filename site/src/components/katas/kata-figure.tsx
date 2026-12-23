@@ -15,6 +15,9 @@ const VIEWS = [
   { label: "Frente", angle: 180 },
 ] as const;
 
+/** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. */
+export const movementMs = (stepMs: number) => Math.min(1300, stepMs * 0.7);
+
 /** Boneco que faz a kata, montado a partir da sequência cadastrada. Arraste para girar a câmera. */
 export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotion; index: number; stepMs: number; label: string }) {
   const [angle, setAngle] = useState<number>(-40);
@@ -29,7 +32,7 @@ export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotio
     angle,
     follow,
     label,
-    duration: Math.min(1300, stepMs * 0.7),
+    duration: movementMs(stepMs),
     className: cn("touch-pan-y select-none", drag ? "cursor-grabbing" : "cursor-grab"),
   };
   const pointer = {

@@ -1,6 +1,6 @@
 /**
  * As poses do boneco: onde ficam os pés em cada base e as mãos em cada técnica.
- * Medidas em metros, na direção do corpo: (à frente, para o lado da técnica, acima do quadril).
+ * Medidas em metros, no referencial do tronco: (à frente, para o lado da técnica, acima do quadril).
  */
 export type Local = readonly [forward: number, lead: number, up: number];
 
@@ -28,15 +28,27 @@ export interface Stance {
   /** O pé indicado na coreografia (da frente, que cruza ou que chuta) e o outro. */
   readonly lead: FootSpot;
   readonly rear: FootSpot;
-  /** Numa perna só: por onde o pé passa ao subir e ao descer. */
-  readonly chamber?: FootSpot;
+  /** Numa perna só: por onde o pé passa ao subir, com o instante de cada ponto (0 a 1). */
+  readonly path?: readonly (readonly [at: number, spot: FootSpot])[];
+  /** O instante em que o pé chega ao fim; no chute, é o impacto. */
+  readonly arrive?: number;
+  /** Para onde o joelho recolhe antes de o pé descer. */
+  readonly recoil?: FootSpot;
+  /** Inclinação do tronco para a frente, em graus. */
   readonly lean?: number;
+  /** Inclinação para o lado contrário ao da perna que chuta, em graus. */
+  readonly tilt?: number;
+  /** Quanto o quadril avança e gira junto com o chute, em metros e graus. */
+  readonly push?: number;
+  readonly pelvis?: number;
 }
 
 const support = (toe: number): FootSpot => ({ forward: -0.02, out: 0.04, toe });
 const same = (hip: number, foot: FootSpot): Stance => ({ hip, lead: foot, rear: foot });
-const kneeUp: FootSpot = { forward: 0.16, out: 0.07, toe: 0, height: 0.56, pitch: -25, knee: [0, 1] };
-const sideUp: FootSpot = { forward: 0.12, out: 0.04, toe: 10, height: 0.58, pitch: 0, knee: [45, 0.8] };
+/** Joelho alto à frente, com o calcanhar junto da coxa. */
+export const KNEE_UP: FootSpot = { forward: 0.17, out: 0.07, toe: 0, height: 0.6, pitch: -35, knee: [0, 1] };
+/** Pé junto ao joelho de apoio, com o joelho apontado para o lado do chute. */
+const sideUp: FootSpot = { forward: 0.13, out: 0.06, toe: 5, height: 0.6, pitch: 0, knee: [55, 1] };
 
 export const STANCES = {
   /** Zenkutsu-dachi. */
@@ -49,21 +61,81 @@ export const STANCES = {
   /** Kōsa-dachi com o outro pé cruzado por trás, na ponta. */
   kosa: { hip: 0.75, lead: { forward: 0.06, out: 0.03, toe: 8 }, rear: { forward: -0.2, out: -0.08, toe: 0, height: 0.15, pitch: -28 } },
   /** Passo cruzado das Tekki: o pé indicado passa à frente do outro. */
-  cross: { hip: 0.79, lead: { forward: 0.14, out: -0.14, toe: 0 }, rear: { forward: -0.06, out: 0.03, toe: 5 } },
+  cross: { hip: 0.79, lead: { forward: 0.17, out: -0.15, toe: 0 }, rear: { forward: -0.08, out: 0.04, toe: 5 } },
   reno: { hip: 0.91, lead: { forward: 0.2, out: 0.02, toe: 0 }, rear: { forward: -0.14, out: 0.02, toe: 50 } },
   /** Pé recolhido junto ao joelho de apoio (kata-ashi-dachi). */
-  crane: { hip: 0.86, lead: { forward: 0.12, out: -0.02, toe: 15, height: 0.52, pitch: -10, knee: [45, 0.6] }, rear: support(10), chamber: sideUp },
-  mae: { hip: 0.86, lead: { forward: 0.8, out: 0.02, toe: 0, height: 0.98, pitch: 50, knee: [0, 1] }, rear: support(15), chamber: kneeUp },
-  maeJ: { hip: 0.87, lead: { forward: 0.66, out: 0.02, toe: 0, height: 1.36, pitch: 60, knee: [0, 1] }, rear: support(20), chamber: kneeUp, lean: -8 },
-  keage: { hip: 0.86, lead: { forward: 0.04, out: 0.78, toe: 0, height: 1.08, pitch: 5, knee: [30, 1] }, rear: support(10), chamber: sideUp },
-  kekomi: { hip: 0.84, lead: { forward: 0.04, out: 0.76, toe: 0, height: 0.4, pitch: 0, knee: [30, 1] }, rear: support(10), chamber: sideUp },
-  mika: {
+  crane: {
     hip: 0.86,
-    lead: { forward: 0.66, out: -0.1, toe: 0, height: 1.18, pitch: 75, knee: [20, 1] },
-    rear: support(20),
-    chamber: { forward: 0.35, out: 0.4, toe: 10, height: 0.7, pitch: 30, knee: [30, 1] },
+    lead: { forward: 0.13, out: 0, toe: 15, height: 0.55, pitch: -10, knee: [50, 0.9] },
+    rear: support(10),
+    path: [],
+    arrive: 0.8,
   },
-  hiza: { hip: 0.88, lead: { forward: 0.2, out: 0.06, toe: 0, height: 0.68, pitch: -45, knee: [0, 1] }, rear: support(10), chamber: kneeUp },
+  mae: {
+    hip: 0.87,
+    lead: { forward: 0.93, out: 0.03, toe: 0, height: 1.02, pitch: 62, knee: [0, 4] },
+    rear: support(18),
+    path: [[0.42, KNEE_UP]],
+    arrive: 0.62,
+    recoil: KNEE_UP,
+    lean: -13,
+    push: 0.07,
+    pelvis: 22,
+  },
+  maeJ: {
+    hip: 0.88,
+    lead: { forward: 0.76, out: 0.03, toe: 0, height: 1.38, pitch: 72, knee: [0, 4] },
+    rear: support(22),
+    path: [[0.42, { ...KNEE_UP, height: 0.68 }]],
+    arrive: 0.62,
+    recoil: KNEE_UP,
+    lean: -17,
+    push: 0.07,
+    pelvis: 22,
+  },
+  keage: {
+    hip: 0.87,
+    lead: { forward: 0.08, out: 0.82, toe: 0, height: 1.16, pitch: 0, knee: [55, 1] },
+    rear: support(5),
+    path: [[0.42, sideUp]],
+    arrive: 0.62,
+    recoil: sideUp,
+    tilt: 14,
+  },
+  kekomi: {
+    hip: 0.84,
+    lead: { forward: 0.06, out: 0.76, toe: 0, height: 0.42, pitch: 0, knee: [30, 1] },
+    rear: support(5),
+    path: [[0.44, { ...sideUp, height: 0.66 }]],
+    arrive: 0.64,
+    recoil: sideUp,
+    tilt: 16,
+  },
+  /** O pé vem por fora, em arco, até a palma da mão. */
+  mika: {
+    hip: 0.87,
+    lead: { forward: 0.73, out: -0.1, toe: -10, height: 1.2, pitch: 80, knee: [15, 4] },
+    rear: support(25),
+    path: [
+      [0.3, { forward: 0, out: 0.36, toe: 25, height: 0.4, pitch: -10, knee: [50, 0.8] }],
+      [0.48, { forward: 0.4, out: 0.52, toe: 10, height: 0.92, pitch: 50, knee: [30, 1] }],
+    ],
+    arrive: 0.66,
+    recoil: { ...KNEE_UP, out: 0.03 },
+    lean: -10,
+    pelvis: 40,
+  },
+  hiza: {
+    hip: 0.89,
+    lead: { forward: 0.17, out: 0.06, toe: 0, height: 0.74, pitch: -50, knee: [0, 1] },
+    rear: support(10),
+    path: [[0.3, { forward: -0.12, out: 0.09, toe: 0, height: 0.36, pitch: -40, knee: [0, 0.6] }]],
+    arrive: 0.62,
+    recoil: KNEE_UP,
+    lean: 6,
+    push: 0.04,
+    pelvis: 15,
+  },
   /** Descida ao chão da Kankū Dai (ude-tate-fuse). */
   fuse: { hip: 0.4, lead: { forward: 0.3, out: 0.16, toe: 10 }, rear: { forward: -0.79, out: 0.1, toe: 0, height: 0.12, pitch: -25 }, lean: 74 },
 } as const satisfies Record<string, Stance>;
@@ -280,7 +352,7 @@ export const ARMS = {
   manji: {
     hanmi: 60,
     end: { lead: fist([0.38, 0.14, 0.02], [-0.2, 1, 0], [-1, -0.3, -0.3]), other: fist([-0.34, -0.2, 0.76], [-1, -0.4, -0.3], AWAY) },
-    prepare: { lead: fist([0.12, -0.16, 0.5], [1, 0.2, -0.4], SELF), other: fist([0.34, 0, 0.05], [0, -1, 0], DOWN) },
+    prepare: { lead: fist([0.12, -0.16, 0.5], [1, 0.2, -0.4], SELF), other: fist([0.32, -0.12, 0.3], [0, -1, -0.3], DOWN) },
     shows: ["manji-uke"],
   },
   sukui: single(["sukui-uke"], 30, fist([0.34, -0.02, 0], [0, 1, 0], [0, 0, 1]), { lead: fist([0.2, 0.42, 0.3], [0, 1, 0], DOWN) }),
@@ -354,7 +426,7 @@ export const ARMS = {
   shutoL: {
     hanmi: 20,
     end: { lead: hand([0.42, 0.02, 0.08], [0, 1, -0.2], [0, 0, 1]), other: hand([0.18, 0.12, 0.54], [0.5, -1, -0.3], SELF) },
-    prepare: { lead: hand([0.05, 0.36, 0.6], [-0.3, 1, 0], AWAY) },
+    prepare: { lead: hand([0.05, 0.36, 0.6], [-0.3, 1, 0], AWAY), other: hand([0.16, -0.3, 0.58], [0, -1, -0.3], AWAY) },
     shows: ["shuto-uchi"],
   },
   /** Cotovelada para o lado, com os punhos no quadril. */
@@ -382,7 +454,7 @@ export const ARMS = {
     shows: ["hiza-geri"],
   },
   /** A mão aberta serve de alvo para o mikazuki-geri. */
-  target: { hanmi: 0, end: { lead: hikite(1, 0), other: hand([0.5, -0.08, 0.4], [0, -1, -0.5], [0, 1, 0]) }, prepare: {}, shows: ["mikazuki-geri"] },
+  target: { hanmi: 0, end: { lead: hikite(1, 0), other: hand([0.52, -0.1, 0.42], [0, -1, -0.5], [0, 1, 0]) }, prepare: {}, shows: ["mikazuki-geri"] },
   sute: single(["gedan-furisute"], 20, fist([0.42, 0.24, 0.04], [0, 1, 0], [0, -1, 0]), { lead: fist([0.16, 0.04, 0.5], [1, 0.8, 0], SELF) }),
 
   // Posturas
@@ -396,7 +468,7 @@ export const ARMS = {
   hips: { hanmi: 0, end: both(fist([0.09, 0.2, 0.08], [-0.2, 1, 0], SELF)), prepare: {}, shows: ["koshi-gamae"] },
   suihei: { hanmi: 0, end: both(fist([0.26, 0.05, 0.42], [0.1, 1, 0], DOWN)), prepare: {}, shows: ["suihei-kamae"] },
   kensei: { hanmi: 0, end: { lead: fist([0.36, 0.14, 0.06], [0, 1, -0.2], SELF), other: shelf }, prepare: {}, shows: ["gedan-kensei", "uchi-otoshi"] },
-  floor: { hanmi: 0, end: both(hand([0.52, 0.2, -0.3], [-0.3, 1, 0], DOWN)), prepare: {}, shows: ["osae-uke"] },
+  floor: { hanmi: 0, end: both(hand([0.43, 0.2, 0.42], [0, 1, -0.5], AWAY)), prepare: {}, shows: ["osae-uke"] },
 } as const satisfies Record<string, Technique>;
 
 export type ArmsName = keyof typeof ARMS;

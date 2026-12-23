@@ -4,7 +4,7 @@ import { BrainIcon, ChevronLeftIcon, ChevronRightIcon, EyeIcon, PauseIcon, PlayI
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { MovementView } from "@/application/use-cases/katas";
-import { KataFigure } from "@/components/katas/kata-figure";
+import { KataFigure, movementMs } from "@/components/katas/kata-figure";
 import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
@@ -50,9 +50,11 @@ export function EmbusenPlayer({ kata, movements }: { kata: string; movements: re
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => setCurrent((c) => c + 1), current === 0 ? 300 : stepMs);
+    // Chute não fica parado no ar: a perna recolhe e o próximo movimento vem em seguida.
+    const pause = current === 0 ? 300 : motion?.[current].kick ? movementMs(stepMs) : stepMs;
+    const timer = setTimeout(() => setCurrent((c) => c + 1), pause);
     return () => clearTimeout(timer);
-  }, [playing, current, stepMs]);
+  }, [playing, current, stepMs, motion]);
 
   useEffect(() => {
     if (!prefs.voice || !speechAvailable || current === 0) return;

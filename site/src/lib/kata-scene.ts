@@ -77,13 +77,19 @@ function sample(table: readonly (readonly number[])[], at: number): number[] {
 }
 
 /** Tubo que acompanha um membro dobrado, com a dobra arredondada e pregas de tecido. */
-function updateTube(loft: Loft, limb: Limb, reference: V, profile: readonly (readonly number[])[], from: number, to: number, folds: number) {
+function updateTube(loft: Loft, limb: Limb, reference: V, profile: readonly (readonly number[])[], from: number, to: number, folds: number, anchor?: V) {
   const [a, j, b] = [world(limb.root), world(limb.joint), world(limb.end)];
   const upper = a.distanceTo(j);
   const total = upper + j.distanceTo(b);
   const straight = (d: number) => (d <= upper ? a.clone().lerp(j, d / upper) : j.clone().lerp(b, (d - upper) / (total - upper)));
   const round = 0.075;
+  const attach = 0.09;
   const point = (d: number) => {
+    // A manga sai de dentro do casaco e contorna o ombro, sem formar uma bola na junta.
+    if (anchor && d < attach) {
+      const k = (d + attach) / (2 * attach);
+      return anchor.clone().multiplyScalar((1 - k) ** 2).addScaledVector(a, 2 * k * (1 - k)).addScaledVector(straight(attach), k * k);
+    }
     if (Math.abs(d - upper) >= round) return straight(d);
     const k = (d - upper + round) / (2 * round);
     const [p, q] = [straight(upper - round), straight(upper + round)];
@@ -118,9 +124,9 @@ const TORSO = [
   [0.075, 0.153, 0.112, 0.25],
   [0.16, 0.162, 0.118, 0.5],
   [0.28, 0.182, 0.126, 0.85],
-  [0.38, 0.194, 0.122, 1],
-  [0.45, 0.194, 0.1, 1],
-  [0.5, 0.155, 0.08, 1],
+  [0.38, 0.196, 0.124, 1],
+  [0.45, 0.192, 0.106, 1],
+  [0.5, 0.15, 0.084, 1],
   [0.525, 0.088, 0.068, 1],
   [0.55, 0.066, 0.062, 1],
 ] as const;
@@ -290,7 +296,7 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
   const rig = new THREE.Group();
   scene.add(rig);
 
-  const key = new THREE.DirectionalLight(0xfff2e0, 2.6);
+  const key = new THREE.DirectionalLight(0xfff2e0, 2.9);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.radius = 5;
@@ -298,7 +304,7 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
   key.shadow.intensity = 0.75;
   Object.assign(key.shadow.camera, { left: -1.6, right: 1.6, top: 2, bottom: -1.2, near: 0.5, far: 9 });
   const rim = new THREE.DirectionalLight(0xa9c4ff, 0.9);
-  rig.add(new THREE.HemisphereLight(0xffffff, 0x9a7a5c, 1.25), key, key.target, rim, rim.target);
+  rig.add(new THREE.HemisphereLight(0xffffff, 0x8a6c52, 0.95), key, key.target, rim, rim.target);
 
   const { floor, planks } = buildFloor();
   rig.add(floor, buildFrontMark());
@@ -349,11 +355,24 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
   };
 
   const drawTorso = (body: Body) => {
-    const across = (l: Vec3, r: Vec3) => world(r).sub(world(l)).setY(0).normalize();
+    const across = (l: Vec3, r: Vec3) => world(r).sub(world(l)).normalize();
     const hipSide = across(body.legs.left.root, body.legs.right.root);
     const shoulderSide = across(body.arms.left.root, body.arms.right.root);
     const center = world(body.center);
     const spine = world(body.spine);
+    const thighs = [body.legs.left, body.legs.right].map((leg) => [world(leg.root), world(leg.joint)] as const);
+    /** A barra do casaco descansa sobre as coxas: onde a perna sobe, o tecido sobe junto. */
+    const drape = (point: V, offset: number) => {
+      for (const [root, knee] of thighs) {
+        const axis = knee.clone().sub(root);
+        const along = THREE.MathUtils.clamp(point.clone().sub(root).dot(axis) / axis.lengthSq(), 0, 1);
+        const nearest = root.clone().addScaledVector(axis, along);
+        const away = point.clone().sub(nearest);
+        const room = 0.112 + offset;
+        if (away.length() < room) point = nearest.add(away.setLength(room));
+      }
+      return point;
+    };
     /** Ponto na superfície do kimono: ângulo 0 é a frente e cresce para a direita do corpo. */
     const surface = (height: number, angle: number, offset = 0) => {
       const [w, d, k] = sample(TORSO, height);
@@ -361,11 +380,12 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
       const front = (height > WAIST ? spine : UP).clone().cross(side);
       const soft = (n: number) => Math.sign(n) * Math.abs(n) ** 0.86;
       const crease = height < WAIST ? 1 + 0.035 * Math.sin(angle * 7) * ((WAIST - height) / (WAIST - HEM)) : 1 + 0.012 * Math.sin(angle * 5 + height * 40);
-      return center
+      const point = center
         .clone()
         .addScaledVector(height > 0 ? spine : UP, height)
         .addScaledVector(side, soft(Math.sin(angle)) * (w * crease + offset))
         .addScaledVector(front, soft(Math.cos(angle)) * (d * crease + offset));
+      return height < WAIST ? drape(point, offset) : point;
     };
 
     torso.update((r, s) => surface(THREE.MathUtils.lerp(HEM, COLLAR, r), s * TAU));
@@ -439,7 +459,10 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
 
       for (const p of sides) {
         const [arm, leg] = [body.arms[p.side], body.legs[p.side]];
-        updateTube(p.sleeve, arm, armReference, [[0, 0.001], [0.05, 0.045], [0.12, 0.056], [0.28, 0.064], [0.55, 0.06], [0.8, 0.063], [1, 0.071]], -0.05, 0.8, 0.045);
+        const collarbone = world(arm.root)
+          .addScaledVector(shoulderSide, p.side === "right" ? -0.1 : 0.1)
+          .addScaledVector(world(body.spine), -0.015);
+        updateTube(p.sleeve, arm, armReference, [[0, 0.05], [0.12, 0.062], [0.3, 0.063], [0.55, 0.058], [0.8, 0.063], [1, 0.073]], -0.16, 0.8, 0.05, collarbone);
         updateTube(p.forearm, arm, armReference, [[0, 0.043], [0.5, 0.036], [1, 0.027]], 0.55, 1.02, 0);
         updateTube(p.trouser, leg, hipSide, [[0, 0.09], [0.12, 0.102], [0.5, 0.082], [0.75, 0.078], [1, 0.09]], 0, 0.88, 0.04);
         updateTube(p.shin, leg, hipSide, [[0, 0.05], [0.7, 0.034], [1, 0.036]], 0.7, 1.02, 0);
@@ -460,7 +483,10 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
       key.position.copy(look).multiplyScalar(-2.4).addScaledVector(right, -1.9).setY(4);
       rim.position.copy(look).multiplyScalar(3).addScaledVector(right, 2).setY(2.4);
       camera.position.copy(at).addScaledVector(look, -5.2).setY(2.05);
-      camera.lookAt(at.x, 0.83, at.z);
+      // Nos saltos, a câmera sobe um pouco com o corpo.
+      const rise = Math.max(0, body.center.z - 0.95) * 0.7;
+      camera.position.y += rise;
+      camera.lookAt(at.x, 0.83 + rise, at.z);
       renderer.render(scene, camera);
     },
 

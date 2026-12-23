@@ -72,6 +72,35 @@ describe.each(ANIMATED_KATAS)("boneco da kata %s", (slug) => {
     });
   });
 
+  it("nenhuma junta dá um tranco no meio do movimento", () => {
+    movements.forEach((m, i) => {
+      let previous = bodyAt(motion, i + 1, 0);
+      for (let frame = 1; frame <= 60; frame++) {
+        const body = bodyAt(motion, i + 1, frame / 60);
+        for (const side of SIDES) {
+          for (const limb of ["arms", "legs"] as const) {
+            const step = Math.max(distance(body[limb][side].joint, previous[limb][side].joint), distance(body[limb][side].end, previous[limb][side].end));
+            expect(step, `${slug} ${m.number}, ${limb} ${side}, quadro ${frame}`).toBeLessThan(0.25);
+          }
+        }
+        previous = body;
+      }
+    });
+  });
+
+  it("nos chutes, o joelho sobe dobrado antes de a perna esticar", () => {
+    movements.forEach((m, i) => {
+      const { kick } = motion[i + 1];
+      if (!kick) return;
+      const reach = (t: number) => {
+        const leg = bodyAt(motion, i + 1, t).legs[kick];
+        return distance(leg.root, leg.end);
+      };
+      expect(Math.min(...[0.3, 0.36, 0.42, 0.48].map(reach)), `${slug} ${m.number}`).toBeLessThan(0.6);
+      expect(reach(1), `${slug} ${m.number}`).toBeGreaterThan(0.75);
+    });
+  });
+
   it("na posição final, cada pé chega ao lugar e nada atravessa o chão", () => {
     movements.forEach((m, i) => {
       const body = bodyAt(motion, i + 1, 1);
