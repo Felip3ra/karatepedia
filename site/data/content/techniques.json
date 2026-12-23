@@ -2487,5 +2487,145 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "69deee94-f25b-5c1d-9e5a-5e76d6fe2f8a",
+    "slug": "ura-zuki",
+    "category": "tsuki",
+    "summary": "Soco de curta distância que chega com a palma do punho para cima e o cotovelo junto do corpo.",
+    "contactSurface": "Seiken",
+    "styleNote": null,
+    "commonErrors": [
+      "Abrir o cotovelo.",
+      "Tentar alcançar longe demais."
+    ],
+    "executionSteps": [
+      "Parta do quadril, com o cotovelo rente ao corpo.",
+      "Leve o punho à frente sem girar o antebraço.",
+      "Atinja de perto, com a palma para cima."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "裏突き",
+      "romaji": "Ura-zuki",
+      "translation": "Soco curto com a palma para cima"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "817afe8b-a9ac-5faf-9015-1681e6b5ab74",
+    "slug": "hasami-uke",
+    "category": "uke",
+    "summary": "Os dois antebraços se fecham juntos à frente do rosto. Na Nijūshihō e na Wankan, vem com o joelho erguido.",
+    "contactSurface": "Antebraços",
+    "styleNote": null,
+    "commonErrors": [
+      "Deixar os cotovelos abertos.",
+      "Perder o equilíbrio ao subir o joelho."
+    ],
+    "executionSteps": [
+      "Abra os antebraços à altura dos ombros.",
+      "Feche-os à frente do rosto, com os cotovelos para baixo.",
+      "Se houver joelho, suba-o ao mesmo tempo."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "挟み受け",
+      "romaji": "Hasami-uke",
+      "translation": "Defesa em tesoura"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "abfdc9fe-a361-5851-8018-cba3d219357c",
+    "slug": "teisho-uchi",
+    "category": "uchi",
+    "summary": "Golpe ou empurrão com a base da palma. Pode sair com as duas mãos, uma alta e outra baixa.",
+    "contactSurface": "Teishō (base da palma)",
+    "styleNote": null,
+    "commonErrors": [
+      "Dedos soltos.",
+      "Bater com os dedos em vez da base da palma."
+    ],
+    "executionSteps": [
+      "Dobre o pulso para trás, com os dedos recolhidos.",
+      "Parta do quadril ou do lado do corpo.",
+      "Atinja com a base da palma, com o cotovelo ainda flexionado."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "底掌打ち",
+      "romaji": "Teishō-uchi",
+      "translation": "Golpe com a base da palma"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "aff0ab9a-953d-5813-a523-5b3db90d813c",
+    "slug": "sanchin-dachi",
+    "category": "dachi",
+    "summary": "Base curta, com os joelhos apertando para dentro. O calcanhar do pé da frente fica na linha dos dedos do pé de trás, que aponta para a frente.",
+    "contactSurface": null,
+    "styleNote": null,
+    "commonErrors": [
+      "Pés afastados demais.",
+      "Joelhos soltos, abertos para fora."
+    ],
+    "executionSteps": [
+      "Deixe os pés na largura dos ombros.",
+      "Avance um pé até o calcanhar alinhar com os dedos do outro e vire-o um pouco para dentro.",
+      "Dobre os joelhos e aperte-os para dentro, com o quadril encaixado."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "三戦立ち",
+      "romaji": "Sanchin-dachi",
+      "translation": "Base dos três combates"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
   }
 ]

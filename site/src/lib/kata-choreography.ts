@@ -139,6 +139,42 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
     "shutoS/R kiba/R 0 W:N", "empiUp/L zen/R R N", "koshi/L zen/R 0 N", "koshi/R craneB/L L W:S>", "kickU/L keage/L L W:S",
     "= zen/L L S + zuki/R zen/R R S",
   ],
+  "bassai-sho": [
+    "awase/R kosa/R T:N1.1 N", "boK/L kok/L L S< + suiB/L kok/L 0 S", "sukui/R heis/R R E> + gedan/R heis/R 0 E", "boK/L kok/L L E + suiB/L kok/L 0 E",
+    "koshi/L heis/L L N:E", "kickH/R keage/R R N:E", "tate/L kiba/R R N", "zuki/R kiba/R 0 N", "zuki/L kiba/L 0 N", "manji/L kok/L 0 W",
+    "manji/R kok/R 0 E", "shuto/R kok/R R N", "shuto/L kok/L L N", "shuto/R kok/R R N", "shuto/L kok/L R N", "tsukamiB/R zen/L 0 N",
+    "koshi/R kekomi/R R W:N", "kaki/L kok/L R S", "uraB/L kok/L S:S0.25 S", "soto/R crane/R R S + morZ/R kiba/R R E:S", "tettsuiS/L kiba/L 0 E:N",
+    "zuki/R zen/R R N", "soto/R crane/R R S< + morZ/R kiba/R R E:S", "soto/L crane/L L S + morZ/L kiba/L L W:S",
+    "soto/R crane/R R S + morZ/R kiba/R R E:S", "tsukN/L neko/L L NW<", "= cross/L L NW:NE + tsukN/R neko/R R NE",
+  ],
+  "kanku-sho": [
+    "morote/L kok/L L W", "morote/R kok/R 0 E", "morote/L kok/L L N", "zuki/R zen/R R N + hineri/R zen/R 0 N", "zuki/L zen/L L N + hineri/L zen/L 0 N",
+    "zuki/R zen/R R N", "tsukamiB/R zen/L L S<", "kickP/R mae/R R S", "uraF/R kosa/R T:S0.9 S", "uchi/R zen/R L S", "zuki/L zen/R 0 S",
+    "zuki/R zen/R 0 S", "manji/L kok/L L N<", "gedan/L reno/L L N", "tsukamiB/R zen/L L N", "kickP/R mae/R R N", "uraF/R kosa/R T:N0.9 N",
+    "uchi/R zen/R L N", "zuki/L zen/R 0 N", "zuki/R zen/R 0 N", "manji/L kok/L L S<", "gedan/L reno/L L S", "manji/L kok/L L E",
+    "morZ/L kiba/L S:E0.35 S:E", "manji/R kok/R 0 W", "morZ/R kiba/R S:W0.35 S:W", "boK/R kok/R R S", "boP/R kok/R S:S0.25 S", "shuto/R kok/R J:S0.3 S<",
+    "koshi/R crane/L L S:E", "kickU/L keage/L L S:E", "empiM/R zen/L L E", "koshi/L crane/R R S:W", "kickU/R keage/R R S:W", "empiM/L zen/R R W",
+    "tsukamiB/R zen/L L S", "kickP/R mae/R R S", "uraF/R kosa/R T:S0.9 S", "uchi/R zen/R L S", "zuki/L zen/R 0 S", "zuki/R zen/R 0 S",
+    "haishuJ/L gyaku/L 0 E:N + floor/R fuse/R J:S0.4 S<", "shutoG/L kok/L L S", "shuto/R kok/R R S", "uchi/L zen/L L W<", "zuki/R zen/R R W",
+    "uchi/R zen/R R E>", "zuki/L zen/L L E",
+  ],
+  "sochin": [
+    "muso/R fud/R R N", "tate/R fud/L L N", "zuki/L fud/L 0 N", "zuki/R fud/L 0 N", "manji/L kok/L L W", "muso/R fud/R R W", "tate/R fud/L L W",
+    "zuki/L fud/L 0 W", "zuki/R fud/L 0 W", "manji/L kok/L L E<", "muso/R fud/R R E", "tate/R fud/L L E", "zuki/L fud/L 0 E", "zuki/R fud/L 0 E",
+    "koshi/R crane/L L N:W", "kickU/L keage/L L N:W", "empiM/R fud/L L W", "koshi/L crane/R R N:E", "kickU/R keage/R R N:E", "empiM/L fud/R R E",
+    "shuto/R kok/R R W>", "shuto/L kok/L L SW", "shuto/L kok/L L E<", "shuto/R kok/R R SE", "shuto/R kok/R R S", "shuto/L kok/L L S",
+    "nukite/R kok/L S:S0.2 S", "= mae/L L S", "uraN/L mae/R R S", "uraN/R fud/R R S", "target/R mika/R R N< + muso/R fud/R R N", "uchi/L fud/L L NW",
+    "zuki/R fud/R R NW", "uchi/R fud/R R NE>", "zuki/L fud/L L NE", "uchi/L fud/L L N", "uchi/R fud/L 0 N", "= mae/R R N", "yumiF/L fud/L R N",
+    "zuki/R fud/L 0 N", "zuki/L fud/L 0 N",
+  ],
+  "nijushiho": [
+    "osaeR/L kok/L R N", "zuki/R kok/L S:N0.2 N", "empiM/L zen/R R N", "hips/R san/R R S>", "yama/R san/R 0 S", "hasU/R hiza/R R S", "kaki/R zen/R R S",
+    "age/L zen/L L E", "empiUp/R zen/L 0 E", "haishu/R kiba/R R S:W", "koshi/R kekomiC/R R S:W", "kagi/L kiba/R R S:W", "haishu/L kiba/L 0 S:E",
+    "koshi/L kekomiC/L L S:E", "kagi/R kiba/L L S:E", "tsukamiB/R zen/L L E + teishoZ/R zen/R R SE", "haitoK/R zen/L L NW<", "haishuU/L heis/R R NW",
+    "kuz/R zen/R L NW", "yamaG/R zen/R 0 NW", "haishuF/L kok/L L E<", "empiUS/R kiba/R R N:E", "sokN/L kiba/R S:E0.3 N:E", "gedanS/R kiba/R S:W0.3 N:E",
+    "haishuF/L kok/L 0 W<", "empiM/R kiba/R R S:W", "gedanM/R kiba/R 0 S:W", "haishuF/L kok/L L SW", "empiUS/R kiba/R R SE:SW",
+    "sokN/L kiba/R S:SW0.3 SE:SW", "gedanS/R kiba/R S:NE0.3 SE:SW", "hips/R san/R R N<", "yama/R san/R 0 N", "kakiO/R san/R 0 N + teishoZ/R san/R 0 N",
+  ],
 };
 
 export type Side = "left" | "right";
