@@ -103,7 +103,7 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
             label={movement && !hidden ? `Boneco no movimento ${movement.number}: ${movement.technique?.name ?? ""}` : "Boneco da kata"}
           />
           <p className="px-4 pb-3 text-center text-[0.7rem] text-muted-foreground">
-            Desenho esquemático, feito a partir da sequência abaixo e ainda sem revisão. Para os detalhes, siga o vídeo e o seu sensei.
+            Modelo simplificado, feito a partir da sequência abaixo e ainda sem revisão. Para os detalhes, siga o vídeo e o seu sensei.
           </p>
         </div>
       )}

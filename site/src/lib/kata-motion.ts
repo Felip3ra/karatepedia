@@ -56,6 +56,8 @@ const STANCES: Readonly<Record<string, Stance>> = {
 interface ArmSpot {
   readonly wrist: Local;
   readonly elbow: Local;
+  /** Para onde a palma da mão aponta. */
+  readonly palm: Local;
   readonly open?: boolean;
 }
 
@@ -74,44 +76,44 @@ function hikite(side: 1 | -1, hanmi: number): ArmSpot {
     const a = hanmi * DEG;
     return [f * Math.cos(a) + s * Math.sin(a), s * Math.cos(a) - f * Math.sin(a), up];
   };
-  return { wrist: turn(0.05, side * 0.2, 0.17), elbow: turn(-1, side * 0.1, 0) };
+  return { wrist: turn(0.05, side * 0.2, 0.17), elbow: turn(-1, side * 0.1, 0), palm: [0, 0, 1] };
 }
 
 const TECHNIQUES: Readonly<Record<string, Technique>> = {
   "gedan-barai": {
     hanmi: 45,
-    end: { lead: { wrist: [0.34, 0.16, -0.01], elbow: [-0.2, 1, 0] }, other: hikite(-1, 45) },
-    prepare: { lead: { wrist: [0.12, -0.16, 0.54], elbow: [1, 0.2, -0.4] }, other: { wrist: [0.4, 0, 0.12], elbow: [0, -1, -0.3] } },
+    end: { lead: { wrist: [0.34, 0.16, -0.01], elbow: [-0.2, 1, 0], palm: [-1, -0.3, -0.3] }, other: hikite(-1, 45) },
+    prepare: { lead: { wrist: [0.12, -0.16, 0.54], elbow: [1, 0.2, -0.4], palm: [-1, 0, 0] }, other: { wrist: [0.4, 0, 0.12], elbow: [0, -1, -0.3], palm: [0, 0, -1] } },
   },
   "oi-zuki": {
     hanmi: 0,
-    end: { lead: { wrist: [0.49, 0, 0.4], elbow: [0, 0.6, -1] }, other: hikite(-1, 0) },
+    end: { lead: { wrist: [0.49, 0, 0.4], elbow: [0, 0.6, -1], palm: [0, 0, -1] }, other: hikite(-1, 0) },
     prepare: { lead: hikite(1, 0) },
   },
   "age-uke": {
     hanmi: 45,
-    end: { lead: { wrist: [0.25, -0.04, 0.88], elbow: [0.5, 1, 0.1] }, other: hikite(-1, 45) },
-    prepare: { lead: { wrist: [0.24, -0.04, 0.3], elbow: [0, 1, -0.6] }, other: { wrist: [0.32, -0.02, 0.66], elbow: [0.2, -1, -0.6], open: true } },
+    end: { lead: { wrist: [0.27, -0.04, 0.85], elbow: [0.5, 1, 0.1], palm: [1, 0, 0.1] }, other: hikite(-1, 45) },
+    prepare: { lead: { wrist: [0.24, -0.04, 0.3], elbow: [0, 1, -0.6], palm: [-1, 0, 0.3] }, other: { wrist: [0.32, -0.02, 0.66], elbow: [0.2, -1, -0.6], palm: [1, 0, -0.2], open: true } },
   },
   "tettsui-uchi": {
     hanmi: 20,
-    end: { lead: { wrist: [0.57, 0.13, 0.45], elbow: [0, 0.8, -1] }, other: hikite(-1, 20) },
-    prepare: { lead: { wrist: [0.14, -0.04, 0.8], elbow: [0.4, 1, 0.2] } },
+    end: { lead: { wrist: [0.57, 0.13, 0.45], elbow: [0, 0.8, -1], palm: [0, -1, 0] }, other: hikite(-1, 20) },
+    prepare: { lead: { wrist: [0.14, -0.04, 0.8], elbow: [0.4, 1, 0.2], palm: [0, -1, 0] } },
   },
   "shuto-uke": {
     hanmi: 45,
     end: {
-      lead: { wrist: [0.5, 0.13, 0.42], elbow: [-0.1, 0.25, -1], open: true },
-      other: { wrist: [0.17, -0.02, 0.26], elbow: [-0.7, -1, -0.5], open: true },
+      lead: { wrist: [0.5, 0.13, 0.42], elbow: [-0.1, 0.25, -1], palm: [0.7, -0.4, -0.7], open: true },
+      other: { wrist: [0.17, -0.02, 0.26], elbow: [-0.7, -1, -0.5], palm: [0, 0, 1], open: true },
     },
     prepare: {
-      lead: { wrist: [0.1, -0.15, 0.56], elbow: [1, 0.3, -0.5], open: true },
-      other: { wrist: [0.46, 0, 0.32], elbow: [0, -1, -0.6], open: true },
+      lead: { wrist: [0.1, -0.15, 0.56], elbow: [1, 0.3, -0.5], palm: [-1, 0, 0], open: true },
+      other: { wrist: [0.46, 0, 0.32], elbow: [0, -1, -0.6], palm: [0, 0, -1], open: true },
     },
   },
 };
 
-const yoiArm = (side: 1 | -1): ArmSpot => ({ wrist: [0.2, side * 0.13, -0.03], elbow: [-0.3, side, 0] });
+const yoiArm = (side: 1 | -1): ArmSpot => ({ wrist: [0.2, side * 0.13, -0.03], elbow: [-0.3, side, 0], palm: [-1, 0, 0] });
 
 // ── Sequência ────────────────────────────────────────────────────────────
 
@@ -151,6 +153,7 @@ const mirror = (arm: ArmSpot, sign: 1 | -1): ArmSpot => ({
   ...arm,
   wrist: [arm.wrist[0], arm.wrist[1] * sign, arm.wrist[2]],
   elbow: [arm.elbow[0], arm.elbow[1] * sign, arm.elbow[2]],
+  palm: [arm.palm[0], arm.palm[1] * sign, arm.palm[2]],
 });
 
 /**
@@ -234,6 +237,12 @@ export interface Limb {
   readonly tip: Vec3;
 }
 
+export interface Arm extends Limb {
+  readonly open: boolean;
+  /** Direção da palma da mão. */
+  readonly palm: Vec3;
+}
+
 export interface Body {
   readonly center: Vec3;
   readonly chest: Vec3;
@@ -241,7 +250,7 @@ export interface Body {
   /** Direção do olhar, em graus. */
   readonly yaw: number;
   readonly legs: Readonly<Record<Side, Limb>>;
-  readonly arms: Readonly<Record<Side, Limb & { readonly open: boolean }>>;
+  readonly arms: Readonly<Record<Side, Arm>>;
   /** O lado que executa a técnica; nulo em yoi. */
   readonly lead: Side | null;
 }
@@ -304,7 +313,7 @@ export function bodyAt(motion: KataMotion, index: number, t: number): Body {
     return { root, joint, end, tip: add(end, place(footYaw, [0.17, 0, -0.045])) };
   };
 
-  const arm = (side: Side): Limb & { open: boolean } => {
+  const arm = (side: Side): Arm => {
     const a = from.arms[side];
     const b = to.arms[side];
     const middle = to.prepare[side] ?? a;
@@ -313,7 +322,7 @@ export function bodyAt(motion: KataMotion, index: number, t: number): Body {
     const target = add(center, place(yaw, mix(start.wrist, finish.wrist, k)));
     const { joint, end } = bend(root, target, UPPER_ARM, FOREARM, place(yaw, mix(start.elbow, finish.elbow, k)));
     const open = Boolean((k > 0.5 ? finish : start).open);
-    return { root, joint, end, tip: add(end, unit(add(end, joint, -1)), open ? 0.17 : 0.08), open };
+    return { root, joint, end, tip: add(end, unit(add(end, joint, -1)), open ? 0.17 : 0.08), open, palm: unit(place(yaw, mix(start.palm, finish.palm, k))) };
   };
 
   return {

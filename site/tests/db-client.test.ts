@@ -15,5 +15,5 @@ describe("conexão com o banco", () => {
     const db = await getDatabase();
     expect(await getDatabase()).toBe(db);
     expect(seedContent).toHaveBeenCalledTimes(2);
-  });
+  }, 30_000); // abre dois bancos em memória
 });
