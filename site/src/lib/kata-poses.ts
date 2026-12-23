@@ -178,13 +178,27 @@ export const STANCES = {
   bow: { hip: 0.9, lead: { forward: 0, out: 0.17, toe: 25 }, rear: { forward: 0, out: 0.17, toe: 25 }, lean: 55 },
   /** Mawashi-geri do chão, na Unsu: o corpo cai para o lado do apoio. */
   yuka: {
-    hip: 0.36,
-    lead: { forward: 0.42, out: 0.42, toe: 0, height: 1.02, pitch: 60, knee: [20, 2] },
-    rear: { forward: 0.08, out: 0.32, toe: 60, height: 0.12, pitch: -30, knee: [30, 0] },
-    path: [[0.5, { forward: 0.3, out: 0.24, toe: 0, height: 0.46, pitch: 0, knee: [20, 1] }]],
-    arrive: 0.72,
-    recoil: { forward: 0.3, out: 0.24, toe: 0, height: 0.46, pitch: 0, knee: [20, 1] },
-    tilt: 58,
+    hip: 0.22,
+    lead: { forward: 0.14, out: 0.46, toe: 0, height: 1.0, pitch: 40, knee: [0, 1] },
+    rear: { forward: -0.06, out: -0.3, toe: -70, height: 0.09, pitch: 0, knee: [0, 0.05] },
+    path: [[0.42, { forward: 0.22, out: 0.22, toe: 0, height: 0.42, pitch: 0, knee: [0, 1] }]],
+    arrive: 0.66,
+    recoil: { forward: 0.22, out: 0.22, toe: 0, height: 0.42, pitch: 0, knee: [0, 1] },
+    tilt: 64,
+  },
+  /** Agachado, com as mãos no chão: a descida e a passagem de um chute a outro na Unsu. */
+  crouch: { hip: 0.42, lead: { forward: -0.1, out: 0.13, toe: 10, height: 0.2, pitch: -50, knee: [18, 0.2] }, rear: { forward: -0.1, out: 0.13, toe: 10, height: 0.2, pitch: -50, knee: [18, 0.2] }, lean: 66 },
+  /** Neko-ashi-dachi depois do ashi-gake: os dedos varrem o chão à frente, em arco, e voltam. */
+  nekoG: {
+    hip: 0.75,
+    lead: { forward: 0.24, out: 0.02, toe: 0, height: 0.14, pitch: -30 },
+    rear: { forward: -0.12, out: 0.04, toe: 40 },
+    path: [
+      [0.3, { forward: 0.34, out: -0.12, toe: -10, height: 0.12, pitch: -16 }],
+      [0.48, { forward: 0.56, out: 0.04, toe: 5, height: 0.12, pitch: -14 }],
+      [0.66, { forward: 0.46, out: 0.24, toe: 20, height: 0.12, pitch: -14 }],
+    ],
+    arrive: 0.86,
   },
 } as const satisfies Record<string, Stance>;
 
@@ -199,6 +213,8 @@ export interface ArmSpot {
   /** Para onde a palma da mão aponta. */
   readonly palm: Local;
   readonly open?: boolean;
+  /** Para onde os dedos apontam, quando o punho dobra. Sem isso, a mão segue o antebraço. */
+  readonly fingers?: Local;
 }
 
 export interface Technique {
@@ -213,12 +229,13 @@ export interface Technique {
 }
 
 const fist = (wrist: Local, elbow: Local, palm: Local): ArmSpot => ({ wrist, elbow, palm });
-const hand = (wrist: Local, elbow: Local, palm: Local): ArmSpot => ({ wrist, elbow, palm, open: true });
-const across = ({ wrist, elbow, palm, open }: ArmSpot): ArmSpot => ({
+const hand = (wrist: Local, elbow: Local, palm: Local, fingers?: Local): ArmSpot => ({ wrist, elbow, palm, open: true, ...(fingers && { fingers }) });
+const across = ({ wrist, elbow, palm, open, fingers }: ArmSpot): ArmSpot => ({
   wrist: [wrist[0], -wrist[1], wrist[2]],
   elbow: [elbow[0], -elbow[1], elbow[2]],
   palm: [palm[0], -palm[1], palm[2]],
   open,
+  ...(fingers && { fingers: [fingers[0], -fingers[1], fingers[2]] as const }),
 });
 /** As duas mãos na mesma posição, espelhadas. */
 const both = (lead: ArmSpot) => ({ lead, other: across(lead) });
@@ -240,6 +257,8 @@ const single = (shows: readonly string[], hanmi: number, lead: ArmSpot, prepare:
   shows,
 });
 
+/** Mão em keitō à altura do ombro, com o punho dobrado e os dedos à frente. */
+const KEITO = hand([0.33, 0.17, 0.5], [0, 0.3, -1], [-0.4, 0, -1], [1, 0, -0.5]);
 const DOWN: Local = [0, 0, -1];
 const SELF: Local = [-1, 0, 0];
 const AWAY: Local = [1, 0, 0];
@@ -378,7 +397,7 @@ export const ARMS = {
     shows: ["shuto-uke"],
   },
   /** Tate-shutō-uke: braço estendido e mão aberta na vertical. */
-  tate: single(["shuto-uke"], 0, hand([0.48, 0.05, 0.46], [0, 0.6, -1], [0.3, -1, 0]), { lead: hand([0.2, -0.16, 0.35], [0.4, 1, -0.2], SELF) }),
+  tate: single(["shuto-uke"], 0, hand([0.48, 0.05, 0.46], [0, 0.6, -1], [1, -0.4, 0], [0.12, 0, 1]), { lead: hand([0.2, -0.16, 0.35], [0.4, 1, -0.2], SELF) }),
   haishu: single(["haishu-uke"], 0, hand([0.16, 0.56, 0.45], [0.2, 0, -1], [0.7, 0, 0.7]), { lead: hand([0.2, -0.14, 0.36], [0.4, 1, -0.2], SELF) }),
   juji: {
     hanmi: 0,
@@ -739,6 +758,20 @@ export const ARMS = {
     prepare: { lead: hand([0.14, 0.18, 0.44], [-0.5, 1, 0], AWAY), other: hand([0.12, -0.18, 0.16], [-1, -0.4, 0], AWAY) },
     shows: ["teisho-uchi"],
   },
+  /** Mawashi-uke: as mãos giram como uma roda, uma desce ao quadril e a outra sobe ao ombro. */
+  mawaK: {
+    hanmi: 0,
+    end: { lead: hand([0.2, 0.26, 0.14], [-0.6, 1, 0], AWAY, [0.2, 0.5, -1]), other: hand([0.24, -0.26, 0.48], [-0.3, -0.8, -1], AWAY, [0.1, -0.2, 1]) },
+    prepare: { lead: hand([0.32, -0.16, 0.5], [0, 1, -0.5], [0, 1, 0]), other: hand([0.28, 0.14, 0.2], [0, -1, -0.3], [0, -1, 0]) },
+    shows: ["kakiwake-uke"],
+  },
+  /** As duas bases da palma empurram: uma no rosto, a outra no tronco. */
+  teishoM: {
+    hanmi: 0,
+    end: { lead: hand([0.46, 0.07, 0.62], [0, 0.6, -1], AWAY, [0.1, 0, 1]), other: hand([0.44, -0.09, 0.26], [0, -0.7, -0.8], AWAY, [0.1, -0.7, -0.7]) },
+    prepare: {},
+    shows: ["teisho-uchi"],
+  },
   /** Haitō à frente, no alto, e a outra mão embaixo, atrás. */
   haitoK: {
     hanmi: 0,
@@ -777,25 +810,27 @@ export const ARMS = {
   },
 
   // Unsu, Chinte, Meikyō, Wankan, Jiin e Gojūshiho
-  unJ: { hanmi: 0, end: both(hand([0.26, 0.05, 0.64], [0.2, 0.4, -1], SELF)), prepare: both(hand([0.28, 0.08, 0.16], [0, 1, -0.3], [0, 0, 1])), shows: ["shuto-uke"] },
+  unJ: { hanmi: 0, end: both(hand([0.27, 0.05, 0.6], [0.2, 0.3, -1], SELF, [-0.1, 0, 1])), prepare: both(hand([0.28, 0.08, 0.16], [0, 1, -0.3], [0, 0, 1])), shows: ["shuto-uke"] },
   /** As mãos que separam as nuvens. */
-  unO: { hanmi: 0, end: both(hand([0.1, 0.6, 0.5], [0, 0, -1], [0, 1, 0])), prepare: both(hand([0.2, 0.3, 0.56], [-0.2, 1, -0.4], [0, 1, 0])), shows: ["shuto-uke"] },
+  unO: { hanmi: 0, end: both(hand([0.08, 0.7, 0.48], [0, 0, -1], [0, 1, 0], [0, 0.15, 1])), prepare: both(hand([0.2, 0.3, 0.56], [-0.2, 1, -0.4], [0, 1, 0])), shows: ["shuto-uke"] },
   /** As duas mãos à frente do peito, com os pulsos dobrados. */
   keitoM: {
     hanmi: 0,
-    end: both(hand([0.36, 0.17, 0.5], [0, 0.3, -1], [0.2, 0, -1])),
+    end: both(KEITO),
     prepare: both(hand([0.2, 0.36, 0.06], [-0.2, 1, 0], DOWN)),
     shows: ["keito-uke", "ashi-gake"],
   },
+  /** A mão volta da estocada para a guarda em keitō. */
+  keitoR: { hanmi: 0, end: both(KEITO), prepare: {}, shows: ["ippon-nukite"] },
   ipN: {
     hanmi: 15,
-    end: { lead: hand([0.52, 0.08, 0.3], [0, 0.6, -1], [0, 0, 1]), other: hand([0.34, -0.17, 0.5], [0, -0.3, -1], [0.2, 0, -1]) },
+    end: { lead: hand([0.52, 0.08, 0.3], [0, 0.6, -1], [0, 0, 1]), other: across(KEITO) },
     prepare: { lead: hand([0.26, 0.2, 0.4], [-0.4, 0.6, -0.8], [0, 0, 1]) },
     shows: ["ippon-nukite"],
   },
   keitoB: {
     hanmi: 30,
-    end: { lead: hand([0.46, 0.16, 0.5], [0, 0.3, -1], [0.2, 0, -1]), other: hand([-0.16, -0.42, 0.04], [-0.3, -1, 0], [-0.8, 0, -0.6]) },
+    end: { lead: hand([0.44, 0.14, 0.54], [0, 0.3, -1], [-0.4, 0, -1], [1, 0, -0.5]), other: hand([-0.2, -0.44, 0.06], [-0.3, -1, 0], [-1, 0, -0.3], [0.1, -0.5, -1]) },
     prepare: { lead: hand([0.2, -0.16, 0.2], [0.4, 1, 0], DOWN) },
     shows: ["keito-uke"],
   },
@@ -918,10 +953,13 @@ export const ARMS = {
   },
   nukS: single(["nukite"], 0, hand([0.5, 0, 0.42], [0, 0.6, -1], [0, -1, 0]), { lead: { ...hikite(1, 0), open: true } }),
   /** As mãos apoiam no chão durante o chute. */
-  yukaA: { hanmi: 0, end: { lead: hand([0.2, 0.36, 0.12], [0, 1, 0], DOWN), other: hand([0.34, 0.06, 0.18], [0, -1, 0], DOWN) }, prepare: {}, shows: ["mawashi-geri"] },
+  yukaA: { hanmi: -25, end: { lead: hand([0.36, 0.36, 0.39], [-0.5, 0.7, 0], [0, 1, 0]), other: hand([0.2, 0.26, 0.27], [0.2, -1, 0.4], [0, -1, 0]) }, prepare: {}, shows: ["mawashi-geri"] },
+  handsD: { hanmi: 0, end: both(hand([0.43, 0.2, 0.36], [0, 1, -0.5], AWAY)), prepare: {}, shows: [] },
+  /** As mãos junto ao peito durante o giro no ar, e depois no chão. */
+  floorW: { hanmi: 0, end: both(hand([0.43, 0.2, 0.42], [0, 1, -0.5], AWAY)), prepare: both(hand([0.24, 0.1, 0.36], [-0.2, 1, -0.5], SELF)), shows: ["mikazuki-geri"] },
 } as const satisfies Record<string, Technique>;
 
 export type ArmsName = keyof typeof ARMS;
 
 /** Técnicas em que os braços continuam como estavam. */
-export const HOLD_SHOWS: readonly string[] = ["jotai-sonomama", "kao-muki", "mae-geri"];
+export const HOLD_SHOWS: readonly string[] = ["jotai-sonomama", "kao-muki", "mae-geri", "ashi-gake"];

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
 import { hasJapaneseVoice, speakJapanese, subscribeVoices } from "@/lib/japanese-voice";
-import { beatsOf, paceOf, planKata } from "@/lib/kata-motion";
+import { flowsOn, paceOf, planKata } from "@/lib/kata-motion";
 import { levelLabel, sideLabel } from "@/lib/labels";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
@@ -50,9 +50,9 @@ export function EmbusenPlayer({ kata, movements }: { kata: string; movements: re
 
   useEffect(() => {
     if (!playing) return;
-    // Chute não fica parado no ar: a perna recolhe e o próximo movimento vem em seguida.
-    const secondBeat = motion ? movementMs(stepMs, beatsOf(motion, current)) - movementMs(stepMs) : 0;
-    const pause = current === 0 ? 300 : motion?.[current].kick ? movementMs(stepMs, paceOf(motion, current)) : stepMs + secondBeat;
+    const pace = motion ? paceOf(motion, current) : 1;
+    // Chutes e técnicas rápidas emendam no movimento seguinte; os demais fazem uma pausa.
+    const pause = current === 0 ? 300 : motion && flowsOn(motion, current) ? movementMs(stepMs, pace) : stepMs + movementMs(stepMs, Math.max(0, pace - 1));
     const timer = setTimeout(() => setCurrent((c) => c + 1), pause);
     return () => clearTimeout(timer);
   }, [playing, current, stepMs, motion]);

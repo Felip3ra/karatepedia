@@ -1,5 +1,5 @@
 import { directionAngle } from "@/domain/katas/kata";
-import { choreographyOf, type Cue, type Side } from "./kata-choreography";
+import { choreographyOf, type Cue, type Side, type Tempo } from "./kata-choreography";
 import { ARMS, HOLD_SHOWS, KNEE_UP, STANCES, type ArmSpot, type FootSpot, type Local, type Stance, type Technique } from "./kata-poses";
 
 /**
@@ -66,8 +66,9 @@ interface Keyframe {
   readonly tracks: Readonly<Record<"x" | "y" | "yaw" | "hip" | "lean" | "roll" | "twist" | "hips" | "pelvis", Track>>;
   /** O caminho de cada pé; um pé de apoio não tem pontos no meio. */
   readonly steps: Readonly<Record<Side, readonly FootKey[]>>;
-  /** Num movimento de dois tempos, a posição no fim do primeiro. */
-  readonly first?: Keyframe;
+  readonly tempo: Tempo;
+  /** Num movimento de mais de um tempo, as posições no fim de cada um dos anteriores. */
+  readonly stages?: readonly Keyframe[];
 }
 
 export type KataMotion = readonly Keyframe[];
@@ -82,6 +83,7 @@ const mirror = (arm: ArmSpot, sign: 1 | -1): ArmSpot => ({
   wrist: [arm.wrist[0], arm.wrist[1] * sign, arm.wrist[2]],
   elbow: [arm.elbow[0], arm.elbow[1] * sign, arm.elbow[2]],
   palm: [arm.palm[0], arm.palm[1] * sign, arm.palm[2]],
+  ...(arm.fingers && { fingers: [arm.fingers[0], arm.fingers[1] * sign, arm.fingers[2]] as const }),
 });
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -151,6 +153,7 @@ const YOI: Keyframe = {
   kick: null,
   tracks: { x: still(0), y: still(0), yaw: still(0), hip: still(HACHIJI.hip), lean: still(0), roll: still(0), twist: still(0), hips: still(0), pelvis: still(0) },
   steps: { left: [[0, YOI_FEET.left]], right: [[0, YOI_FEET.right]] },
+  tempo: "normal",
 };
 
 /** Onde o quadril termina: é o pé de apoio, que não sai do lugar, que diz isso. */
@@ -235,9 +238,22 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     pelvis: bow("pelvis"),
   };
 
+  if (travel === "whirl") {
+    // O corpo sobe girando, deita no ar com o ushiro-geri e desce sobre as mãos.
+    Object.assign(tracks, {
+      x: between("x", 0.14, 0.82),
+      y: between("y", 0.14, 0.82),
+      yaw: between("yaw", 0.05, 0.62),
+      hip: [[0, previous.hip], [0.12, previous.hip - 0.1], [0.4, 1.22], [0.66, 1.06], [0.86, stance.hip + 0.02], [0.92, stance.hip - 0.05], [1, stance.hip]],
+      lean: [[0, previous.lean], [0.12, 8], [0.42, 14], [0.66, 66], [0.84, end.lean]],
+      roll: between("roll", 0, 0.3),
+      pelvis: between("pelvis", 0, 0.3),
+    } satisfies Partial<Keyframe["tracks"]>);
+  }
+
   /** Um pé em relação ao quadril no instante `at`, no meio do movimento. */
   const during = (spot: FootSpot, of: Side, at: number): FootKey => {
-    const lift = airborne ? follow(tracks.hip, at) - 0.86 : 0;
+    const lift = airborne || travel === "whirl" ? follow(tracks.hip, at) - 0.86 : 0;
     const foot = footAt(spot, of, follow(tracks.x, at), follow(tracks.y, at), follow(tracks.yaw, at));
     return [at, { ...foot, z: foot.z + lift }];
   };
@@ -283,6 +299,12 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
       const tuck: FootSpot = { forward: -0.06, out: 0.1, toe: 0, height: 0.42, pitch: -30, knee: [25, 0.7] };
       return [[0.18, a], during(tuck, of, 0.48), [0.8, b]];
     }
+    if (travel === "whirl") {
+      const tuck: FootSpot = { forward: 0.12, out: 0.1, toe: 0, height: 0.42, pitch: -30, knee: [15, 1] };
+      return own
+        ? [[0, a], during(KNEE_UP, of, 0.16), during(tuck, of, 0.42), during({ ...tuck, forward: 0.16, height: 0.3 }, of, 0.64), [0.84, b]]
+        : [[0.15, a], during(tuck, of, 0.4), during({ ...tuck, forward: 0.02, height: 0.56, pitch: 0 }, of, 0.52), during({ forward: -0.84, out: 0.08, toe: 0, height: 0.84, pitch: -70, knee: [0, -1] }, of, 0.68), [0.88, b]];
+    }
     if (travel === "doubleKick") {
       // Nidan-geri: a perna de trás puxa o salto e a outra chuta no alto.
       return own
@@ -324,9 +346,10 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
           ...(pose.prepare.other && { [opposite(hand!)]: placed(pose.prepare.other) }),
         }
       : {},
-    strike: kicking ? [0.36, arrive] : moves === "none" ? [0.36, 0.78] : [0.5, 0.9],
-    // Na joelhada, nem a mão nem o pé são a arma.
-    hand: cue.stance === "hiza" ? null : hand,
+    tempo: cue.tempo,
+    strike: travel === "whirl" ? [0.4, 0.8] : kicking ? [0.36, arrive] : moves === "none" ? [0.36, 0.78] : [0.5, 0.9],
+    // Na joelhada e com as mãos apoiadas no chão, nem a mão nem o pé são a arma.
+    hand: cue.stance === "hiza" || cue.stance === "crouch" ? null : hand,
     kick: kicking && cue.stance !== "hiza" ? cue.foot : null,
     tracks,
     steps: { left: pathOf("left"), right: pathOf("right") },
@@ -352,14 +375,13 @@ export function planKata(kataSlug: string, movements: readonly Animatable[]): Ka
   let before: Stance = HACHIJI;
   for (const cue of cues) {
     const previous = frames[frames.length - 1];
-    if (cue.first) {
-      const first = clearestFrame(previous, before, cue.first);
-      before = STANCES[cue.first.stance];
-      frames.push({ ...clearestFrame(first, before, cue), first });
-    } else {
-      frames.push(clearestFrame(previous, before, cue));
+    const stages: Keyframe[] = [];
+    for (const beat of [...(cue.stages ?? []), cue]) {
+      stages.push(clearestFrame(stages[stages.length - 1] ?? previous, before, beat));
+      before = STANCES[beat.stance];
     }
-    before = STANCES[cue.stance];
+    const last = stages.pop()!;
+    frames.push(stages.length > 0 ? { ...last, stages } : last);
   }
   return frames;
 }
@@ -378,7 +400,7 @@ function clearestFrame(previous: Keyframe, before: Stance, cue: Cue): Keyframe {
 }
 
 /** Quantos tempos tem o movimento `index`. */
-export const beatsOf = (motion: KataMotion, index: number): number => (motion[index]?.first ? 2 : 1);
+export const beatsOf = (motion: KataMotion, index: number): number => 1 + (motion[index]?.stages?.length ?? 0);
 
 /** Quanto tempo o movimento pede em relação a um passo comum: parado é mais curto; giro grande e salto, mais longos. */
 export function paceOf(motion: KataMotion, index: number): number {
@@ -391,9 +413,14 @@ export function paceOf(motion: KataMotion, index: number): number {
     const turn = Math.abs(b.yaw - a.yaw);
     return 0.74 + 0.26 * Math.min(1, travel / 0.7) + 0.12 * Math.max(0, Math.min(1, (turn - 90) / 180));
   };
-  // Os dois tempos dividem o movimento ao meio, então vale o mais demorado.
-  return to.first ? 2 * Math.max(beat(from, to.first), beat(to.first, to)) : beat(from, to);
+  // Os tempos dividem o movimento em partes iguais, então vale o mais demorado.
+  const poses = [from, ...(to.stages ?? []), to];
+  const longest = Math.max(...poses.slice(1).map((pose, i) => beat(poses[i], pose)));
+  return beatsOf(motion, index) * longest * (to.tempo === "slow" ? 1.6 : 1);
 }
+
+/** O movimento emenda no seguinte: chute não fica parado no ar, e uma técnica rápida puxa a próxima. */
+export const flowsOn = (motion: KataMotion, index: number): boolean => motion[index]?.kick !== null || motion[index]?.tempo === "quick";
 
 // ── Corpo em um instante ─────────────────────────────────────────────────
 
@@ -519,8 +546,10 @@ function legRoom(from: Keyframe, to: Keyframe): number {
 export function bodyAt(motion: KataMotion, index: number, t: number): Body {
   const to = motion[Math.max(0, Math.min(motion.length - 1, index))];
   const from = motion[Math.max(0, Math.min(motion.length - 1, index - 1))];
-  if (!to.first) return bodyBetween(from, to, t);
-  return t < 0.5 ? bodyBetween(from, to.first, t * 2) : bodyBetween(to.first, to, t * 2 - 1);
+  const poses = [from, ...(to.stages ?? []), to];
+  const beats = poses.length - 1;
+  const beat = Math.min(beats - 1, Math.floor(t * beats));
+  return bodyBetween(poses[beat], poses[beat + 1], t * beats - beat);
 }
 
 function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
@@ -636,7 +665,10 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     const [root, joint, end] = [bones.root, bones.joint, bones.end].map((p) => add(center, inTorso(local(p))));
     const open = Boolean((k > 0.5 ? finish : start).open);
     const reach = open ? 0.17 : 0.08;
-    let fingers = unit(add(end, joint, -1));
+    // A mão segue o antebraço, a não ser que a técnica dobre o punho.
+    const straight = unit(add(end, joint, -1));
+    const handOf = (spot: ArmSpot) => (spot.fingers ? unit(inTorso(spot.fingers)) : straight);
+    let fingers = start.fingers || finish.fingers ? unit(add(handOf(start), add(handOf(finish), handOf(start), -1), k)) : straight;
     // Com a mão no chão, o punho dobra e os dedos ficam apoiados.
     const drop = Math.min(0, Math.max(-1, (0.02 - end.z) / reach));
     if (fingers.z < drop) {

@@ -3988,9 +3988,9 @@
         "level": "jodan",
         "facing": "S",
         "x": -1.0,
-        "y": 1.5,
+        "y": 1.0,
         "isKiai": false,
-        "notes": "Caia sobre o lado direito, com as mãos no chão, e chute para cima com a esquerda."
+        "notes": "Recue o pé direito, desça e deite sobre o lado direito, apoiado nas palmas e no antebraço; chute para cima com a esquerda."
       },
       {
         "number": 17,
@@ -3999,10 +3999,10 @@
         "side": "right",
         "level": "jodan",
         "facing": "S",
-        "x": -1.0,
-        "y": 2.0,
+        "x": 0.0,
+        "y": 1.0,
         "isKiai": false,
-        "notes": "Role para o outro lado e chute para cima com a direita."
+        "notes": "Recolha as pernas sob o corpo, role para o lado esquerdo sem se levantar e chute para cima com a direita."
       },
       {
         "number": 18,
@@ -4012,9 +4012,9 @@
         "level": "chudan",
         "facing": "N",
         "x": -0.5,
-        "y": 2.5,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "Dois tempos: levante-se com os pés juntos e as mãos unidas; depois, lento, abra kiba-dachi e afaste as mãos."
+        "notes": "Levante-se com os pés juntos e as mãos unidas; depois, lento, abra kiba-dachi e afaste as mãos."
       },
       {
         "number": 19,
@@ -4024,7 +4024,7 @@
         "level": "chudan",
         "facing": "N",
         "x": -0.5,
-        "y": 3.5,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Avance o pé esquerdo com keitō-uke da esquerda, enquanto a base da palma direita varre atrás."
       },
@@ -4036,7 +4036,7 @@
         "level": "chudan",
         "facing": "N",
         "x": -0.5,
-        "y": 4.0,
+        "y": 3.5,
         "isKiai": false,
         "notes": "O mesmo com o pé e a mão direitos."
       },
@@ -4048,7 +4048,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -0.5,
-        "y": 4.0,
+        "y": 3.5,
         "isKiai": false,
         "notes": "No lugar: golpe do haitō da esquerda, em arco."
       },
@@ -4060,7 +4060,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -0.5,
-        "y": 4.5,
+        "y": 4.0,
         "isKiai": false,
         "notes": "Mae-geri alto da esquerda, sem mexer os braços."
       },
@@ -4072,7 +4072,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -0.5,
-        "y": 4.5,
+        "y": 4.0,
         "isKiai": false,
         "notes": "Sem pousar o pé, gire 180° pela direita, com soto-uke da direita e o joelho erguido."
       },
@@ -4084,7 +4084,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -0.5,
-        "y": 5.0,
+        "y": 4.0,
         "isKiai": false,
         "notes": "Pouse o pé esquerdo atrás, com gyaku-zuki da esquerda."
       },
@@ -4096,7 +4096,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -0.5,
-        "y": 5.0,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Gire 180° pela esquerda, com golpe do haitō da direita, em arco."
       },
@@ -4108,7 +4108,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -0.5,
-        "y": 5.5,
+        "y": 5.0,
         "isKiai": false,
         "notes": "Mae-geri alto da direita, sem mexer os braços."
       },
@@ -4120,7 +4120,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -1.0,
-        "y": 5.5,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Sem pousar o pé, gire 180° pela esquerda, com soto-uke da esquerda e o joelho erguido."
       },
@@ -4132,7 +4132,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -1.0,
-        "y": 6.0,
+        "y": 5.0,
         "isKiai": false,
         "notes": "Pouse o pé direito atrás, com gyaku-zuki da direita."
       },
@@ -4144,7 +4144,7 @@
         "level": "gedan",
         "facing": "SE",
         "x": -1.0,
-        "y": 6.0,
+        "y": 5.5,
         "isKiai": false,
         "notes": "Lento: junte os pés, cruze os braços e abra-os para baixo, olhando 45° para a esquerda."
       },
@@ -4156,7 +4156,7 @@
         "level": "gedan",
         "facing": "SE",
         "x": 0.0,
-        "y": 5.5,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Dois tempos: distraia com a mão esquerda no alto e, em seguida, avance com soco baixo da direita."
       },
@@ -4168,7 +4168,7 @@
         "level": "gedan",
         "facing": "NW",
         "x": 0.0,
-        "y": 5.5,
+        "y": 5.0,
         "isKiai": false,
         "notes": "Sem tirar os pés do lugar, gire para trás com soco baixo da esquerda."
       },
@@ -4180,7 +4180,7 @@
         "level": "gedan",
         "facing": "SE",
         "x": 0.0,
-        "y": 5.5,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Volte para o outro lado, com soco baixo da direita."
       },
@@ -4192,7 +4192,7 @@
         "level": "chudan",
         "facing": "NW",
         "x": 0.0,
-        "y": 5.0,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Lento: gire 180° pela esquerda, com tate-shutō-uke da esquerda."
       },
@@ -4204,7 +4204,7 @@
         "level": "chudan",
         "facing": "NW",
         "x": 0.0,
-        "y": 5.0,
+        "y": 4.5,
         "isKiai": false,
         "notes": "A base da palma direita sobe e fecha contra a mão esquerda, como uma tesoura."
       },
@@ -4216,7 +4216,7 @@
         "level": "chudan",
         "facing": "NW",
         "x": -0.5,
-        "y": 5.5,
+        "y": 5.0,
         "isKiai": true,
         "notes": "Chute de calcanhar com a direita (kekomi), puxando as mãos ao peito. Kiai."
       },
@@ -4228,7 +4228,7 @@
         "level": "chudan",
         "facing": "NW",
         "x": -1.0,
-        "y": 6.0,
+        "y": 5.0,
         "isKiai": false,
         "notes": "Pouse à frente, com gyaku-zuki da esquerda."
       },
@@ -4240,7 +4240,7 @@
         "level": "chudan",
         "facing": "NW",
         "x": -1.0,
-        "y": 6.0,
+        "y": 5.0,
         "isKiai": false,
         "notes": "No lugar: soco da direita."
       },
@@ -4252,7 +4252,7 @@
         "level": "gedan",
         "facing": "S",
         "x": -0.5,
-        "y": 5.0,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Cruze o pé direito e gire pela esquerda até kiba-dachi, com gedan-barai da direita."
       },
@@ -4264,7 +4264,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -0.5,
-        "y": 5.5,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Deslize para o outro lado, com haitō-uke da esquerda."
       },
@@ -4276,7 +4276,7 @@
         "level": "gedan",
         "facing": "S",
         "x": -0.5,
-        "y": 4.5,
+        "y": 4.0,
         "isKiai": false,
         "notes": "Gire 180° pela direita, com a mão esquerda aberta varrendo embaixo."
       },
@@ -4288,7 +4288,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -0.5,
-        "y": 5.0,
+        "y": 4.0,
         "isKiai": false,
         "notes": "Deslize para o outro lado, com haitō-uke da direita."
       },
@@ -4300,7 +4300,7 @@
         "level": "chudan",
         "facing": "N",
         "x": -0.5,
-        "y": 5.0,
+        "y": 4.0,
         "isKiai": false,
         "notes": "No lugar: soco da esquerda para o mesmo lado, girando o tronco."
       },
@@ -4312,7 +4312,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -0.5,
-        "y": 5.0,
+        "y": 4.5,
         "isKiai": false,
         "notes": "Lento: vire para trás, com haishu-uke da esquerda."
       },
@@ -4324,9 +4324,9 @@
         "level": "chudan",
         "facing": "S",
         "x": -0.5,
-        "y": 3.5,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "Dois tempos: chute a palma esquerda, salte girando 360° pela esquerda e caia com as mãos no chão. No ar, a perna solta um ushiro-geri antes do pouso."
+        "notes": "Dois tempos: chute a palma esquerda e salte, girando 360° pela esquerda. No fim do giro, ainda no ar, a perna esquerda solta um ushiro-geri; caia com as duas mãos no chão. As fontes divergem sobre a perna desse chute: o esquema seguido indica a esquerda, e uma descrição escrita, a direita."
       },
       {
         "number": 45,
@@ -4336,7 +4336,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -0.5,
-        "y": 3.0,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Dois tempos: levante-se em sanchin-dachi com as mãos circulando à frente (mawashi-uke) e, lento, empurre com as bases da palma, a direita no alto."
       },
@@ -4348,7 +4348,7 @@
         "level": "chudan",
         "facing": "S",
         "x": -0.5,
-        "y": 3.0,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Avance o pé direito e repita, com a esquerda no alto."
       },
@@ -4360,7 +4360,7 @@
         "level": "jodan",
         "facing": "N",
         "x": -1.0,
-        "y": 3.0,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Gire 180° pela esquerda, com age-uke da esquerda."
       },
@@ -4372,7 +4372,7 @@
         "level": "chudan",
         "facing": "N",
         "x": -1.0,
-        "y": 3.0,
+        "y": 2.5,
         "isKiai": true,
         "notes": "No lugar: gyaku-zuki da direita. Kiai."
       }

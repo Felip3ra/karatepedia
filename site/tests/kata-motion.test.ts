@@ -40,6 +40,8 @@ const STANCE_SLUGS: Record<keyof typeof STANCES, readonly string[]> = {
   half: ["zenkutsu-dachi"],
   bow: ["hachiji-dachi"],
   yuka: ["hiza-dachi"],
+  crouch: ["hiza-dachi"],
+  nekoG: ["neko-ashi-dachi"],
   fud: ["fudo-dachi"],
   san: ["sanchin-dachi"],
   kekomiC: ["kata-ashi-dachi"],
@@ -56,11 +58,8 @@ describe.each(ANIMATED_KATAS)("boneco da kata %s", (slug) => {
   const beats = movements.flatMap((m, i) => {
     const [from, to, cue] = [motion[i], motion[i + 1], cues[i]];
     const where = `${slug} ${m.number}`;
-    if (!to.first || !cue.first) return [{ where, cue, pair: [from, to] }];
-    return [
-      { where: `${where}a`, cue: cue.first, pair: [from, to.first] },
-      { where: `${where}b`, cue, pair: [to.first, { ...to, first: undefined }] },
-    ];
+    const poses = [from, ...(to.stages ?? []), { ...to, stages: undefined }];
+    return [...(cue.stages ?? []), cue].map((beat, b) => ({ where: poses.length > 2 ? `${where}${"abcd"[b]}` : where, cue: beat, pair: [poses[b], poses[b + 1]] }));
   });
 
   it("tem uma pose por movimento, com a técnica, a base, o lado e a direção cadastrados", () => {
@@ -69,7 +68,7 @@ describe.each(ANIMATED_KATAS)("boneco da kata %s", (slug) => {
       const where = `${slug} ${m.number}`;
       expect(STANCE_SLUGS[cues[i].stance], where).toContain(m.stance);
       if (!DIRECTION_EXCEPTIONS.includes(where)) expect([cues[i].body, cues[i].gaze], where).toContain(m.facing);
-      const kick = motion[i + 1].kick ?? motion[i + 1].first?.kick;
+      const kick = motion[i + 1].kick ?? motion[i + 1].stages?.[0].kick;
       if (m.side === "left" || m.side === "right") expect([cues[i].arms?.side, cues[i].foot, kick], where).toContain(m.side);
     });
   });
@@ -159,11 +158,21 @@ describe("giros e limites do boneco", () => {
     expect(hips[1][0]).toBeLessThan(twist[1][0]);
   });
 
+  it("na Unsu, os chutes do chão não se levantam entre um e outro e o salto termina com ushiro-geri", () => {
+    const motion = planKata("unsu", sequence("unsu"))!;
+    for (let t = 0; t <= 1; t += 0.05) expect(bodyAt(motion, 17, t).head.z, `t=${t.toFixed(2)}`).toBeLessThan(0.9);
+    const { legs, center } = bodyAt(motion, 44, 0.84);
+    expect(legs.left.end.z).toBeGreaterThan(0.6);
+    expect(distance(legs.left.root, legs.left.end)).toBeGreaterThan(0.75);
+    expect(center.z).toBeGreaterThan(0.6);
+    expect(motion[44].yaw - motion[43].yaw).toBe(-360);
+  });
+
   it("o tempo de cada movimento cabe no intervalo da reprodução", () => {
     for (const slug of ANIMATED_KATAS) {
       const motion = planKata(slug, sequence(slug))!;
       motion.slice(1).forEach((_, i) => {
-        const pace = paceOf(motion, i + 1) / beatsOf(motion, i + 1);
+        const pace = paceOf(motion, i + 1) / beatsOf(motion, i + 1) / (motion[i + 1].tempo === "slow" ? 1.6 : 1);
         expect(pace, `${slug} ${i + 1}`).toBeGreaterThan(0.7);
         expect(pace, `${slug} ${i + 1}`).toBeLessThan(1.2);
       });
@@ -180,7 +189,7 @@ describe("giros e limites do boneco", () => {
     const motion = planKata("heian-godan", sequence("heian-godan"))!;
     expect(motion.map((_, i) => i).filter((i) => beatsOf(motion, i) === 2)).toEqual([21, 23]);
     const middle = bodyAt(motion, 21, 0.5);
-    expect(distance(middle.legs.left.end, motion[21].first!.feet.left)).toBeLessThan(0.05);
+    expect(distance(middle.legs.left.end, motion[21].stages![0].feet.left)).toBeLessThan(0.05);
     expect(distance(bodyAt(motion, 21, 0.4999).arms.right.end, middle.arms.right.end)).toBeLessThan(0.02);
   });
 

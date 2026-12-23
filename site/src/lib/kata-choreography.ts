@@ -9,9 +9,11 @@ import type { ArmsName, StanceName } from "./kata-poses";
  * - braços: nome em kata-poses (ou "=" para manter), com o lado que faz a técnica;
  * - base: com o pé da frente, o que cruza ou o que chuta;
  * - desloca: L, R, 0 (os pés só giram no lugar), S:N0.4 (desliza os dois pés), T:N0.9 (avança num
- *   impulso, com o outro pé puxado atrás), J:S1.2 (salto) ou K:S1.3 (salto com dois chutes, nidan-geri).
+ *   impulso, com o outro pé puxado atrás), J:S1.2 (salto), K:S1.3 (salto com dois chutes, nidan-geri) ou
+ *   W:S0.7 (salto com giro completo, ushiro-geri no ar e queda sobre as mãos, na Unsu).
  *   Com ^ no fim, o pé sobe antes de pisar (nami-gaeshi, fumikomi alto);
- * Dois tempos de um mesmo movimento são separados por " + ".
+ * Os tempos de um mesmo movimento são separados por " + ". No começo do texto, ~ marca um movimento lento e
+ * ! um rápido, que emenda no seguinte.
  * - giro: > pela direita ou < pela esquerda; sem sinal, pelo caminho mais curto.
  */
 const KATAS: Readonly<Record<string, readonly string[]>> = {
@@ -176,15 +178,16 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
     "sokN/L kiba/R S:SW0.3 SE:SW", "gedanS/R kiba/R S:NE0.3 SE:SW", "hips/R san/R R N<", "yama/R san/R 0 N", "kakiO/R san/R 0 N + teishoZ/R san/R 0 N",
   ],
   "unsu": [
-    "unJ/R heis/R R N + unO/R heis/R 0 N", "keitoM/R neko/R R N", "ipN/R neko/R 0 N", "keitoM/L neko/L L N", "ipN/L neko/L 0 N", "keitoM/R neko/R R N",
-    "ipN/R neko/R 0 N", "tate/L fud/L L W", "zuki/R zen/L 0 W", "tate/R fud/R R E>", "zuki/L zen/R 0 E", "tate/L fud/L L N", "zuki/R zen/L 0 N",
-    "tate/R fud/R R S>", "zuki/L zen/R 0 S", "yukaA/R yuka/L R S", "yukaA/L yuka/R L S", "unJ/R heis/R R W + unO/R kiba/R R W:N", "keitoB/L zen/L L N",
-    "keitoB/R zen/R R N", "haitoF/L zen/R 0 N", "= mae/L L N", "soto/R crane/L L S>", "zuki/L zen/R L S", "haitoF/R zen/L L N<", "= mae/R R N",
-    "soto/L crane/R R S<", "zuki/R zen/L R S", "sides/L heis/L L S:SE", "fint/L zen/L L SE + zukiG/R zen/R R SE", "zukiG/L zen/L 0 NW<",
-    "zukiG/R zen/R 0 SE>", "tate/L fud/L L NW<", "teiH/R zen/L 0 NW", "pullC/R mae/R R NW", "zuki/L zen/R R NW", "zuki/R zen/R 0 NW",
-    "gedanS/R kiba/R R E:S<", "haitoU/L kiba/L S:N0.35 E:N", "gedO/L kiba/L L W:S>", "haitoU/R kiba/R S:N0.35 W:N", "sokuZ/L kiba/R 0 W:N",
-    "haishuF/L kok/L 0 S", "target/R mika/R R S + floor/R fuse/R J:S0.9 S<", "kakiO/R san/L L S + teishoZ/R san/L 0 S",
-    "kakiO/L san/R R S + teishoZ/L san/R 0 S", "age/L zen/L L N<", "zuki/R zen/L 0 N",
+    "~unJ/R heis/R R N + unO/R heis/R 0 N", "keitoM/R neko/R R N", "ipN/R neko/R 0 N + keitoR/R neko/R 0 N", "= nekoG/L L N",
+    "ipN/L neko/L 0 N + keitoR/L neko/L 0 N", "= nekoG/R R N", "ipN/R neko/R 0 N + keitoR/R neko/R 0 N", "!tate/L fud/L L W", "!zuki/R zen/L 0 W",
+    "!tate/R fud/R R E>", "!zuki/L zen/R 0 E", "!tate/L fud/L L N", "!zuki/R zen/L 0 N", "!tate/R fud/R R S>", "!zuki/L zen/R 0 S",
+    "handsD/R crouch/L R S + yukaA/R yuka/L L S", "handsD/R crouch/R L S + yukaA/L yuka/R R S",
+    "~handsD/R crouch/R R S + unJ/R heis/R R W + unO/R kiba/R R W:N", "keitoB/L zen/L L N", "keitoB/R zen/R R N", "haitoF/L zen/R 0 N", "= maeJ/L L N",
+    "soto/R crane/L L S>", "zuki/L zen/R L S", "haitoF/R zen/L L N<", "= maeJ/R R N", "soto/L crane/R R S<", "zuki/R zen/L R S", "~sides/L heis/L L S:SE",
+    "fint/L zen/L L SE + zukiG/R zen/R R SE", "zukiG/L zen/L 0 NW<", "zukiG/R zen/R 0 SE>", "~tate/L fud/L L NW<", "teiH/R zen/L 0 NW",
+    "pullC/R mae/R R NW", "zuki/L zen/R R NW", "zuki/R zen/R 0 NW", "gedanS/R kiba/R R E:S<", "haitoU/L kiba/L S:N0.35 E:N", "gedO/L kiba/L L W:S>",
+    "haitoU/R kiba/R S:N0.35 W:N", "sokuZ/L kiba/R 0 W:N", "~haishuF/L kok/L 0 S", "target/R mika/R R S + floorW/R fuse/R W:S0.7 S<",
+    "~mawaK/R san/L L S + teishoM/R san/L 0 S", "~mawaK/L san/R R S + teishoM/L san/R 0 S", "age/L zen/L L N<", "zuki/R zen/L 0 N",
   ],
   "chinte": [
     "tettsuiS/R heis/R R N:E", "tettsuiS/L heis/R 0 N:W", "tri/R kiba/L L E", "tate/R fud/R R S", "tateZ/L zen/R 0 S", "tate/L fud/L L S",
@@ -247,35 +250,41 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
 
 export type Side = "left" | "right";
 
+/** Lento, rápido (emenda no seguinte) ou comum. */
+export type Tempo = "slow" | "quick" | "normal";
+
 export interface Cue {
   /** Nulo mantém os braços como estavam. */
   readonly arms: { readonly name: ArmsName; readonly side: Side } | null;
   readonly stance: StanceName;
   readonly foot: Side;
-  readonly moves: Side | "none" | { readonly kind: "slide" | "lunge" | "jump" | "doubleKick"; readonly toward: Direction; readonly distance: number };
+  readonly moves: Side | "none" | { readonly kind: "slide" | "lunge" | "jump" | "doubleKick" | "whirl"; readonly toward: Direction; readonly distance: number };
   /** O pé sobe antes de pisar. */
   readonly raise: boolean;
   readonly body: Direction;
   readonly gaze: Direction;
   readonly turn: "right" | "left" | "shortest";
-  /** O primeiro tempo, quando o movimento tem dois. */
-  readonly first?: Cue;
+  readonly tempo: Tempo;
+  /** Os tempos anteriores ao final, quando o movimento tem mais de um. */
+  readonly stages?: readonly Cue[];
 }
 
 const sideOf = (letter: string): Side => (letter === "L" ? "left" : "right");
 
-const TRAVEL = { S: "slide", T: "lunge", J: "jump", K: "doubleKick" } as const;
+const TRAVEL = { S: "slide", T: "lunge", J: "jump", K: "doubleKick", W: "whirl" } as const;
 
 function parse(text: string): Cue {
-  const [opening, closing] = text.split(" + ");
-  return closing ? { ...parseBeat(closing), first: parseBeat(opening) } : parseBeat(text);
+  const tempo: Tempo = text.startsWith("~") ? "slow" : text.startsWith("!") ? "quick" : "normal";
+  const beats = text.replace(/^[~!]/, "").split(" + ").map((beat) => parseBeat(beat, tempo));
+  const last = beats[beats.length - 1];
+  return beats.length > 1 ? { ...last, stages: beats.slice(0, -1) } : last;
 }
 
-function parseBeat(text: string): Cue {
+function parseBeat(text: string, tempo: Tempo): Cue {
   const [arms, stance, move, heading] = text.split(" ");
   const [armsName, armsSide] = arms.split("/");
   const [stanceName, foot] = stance.split("/");
-  const travel = /^([STJK]):([NESW]+)([\d.]+)/.exec(move);
+  const travel = /^([STJKW]):([NESW]+)([\d.]+)/.exec(move);
   const [body, gaze = body] = heading.replace(/[<>]$/, "").split(":");
   return {
     arms: armsName === "=" ? null : { name: armsName as ArmsName, side: sideOf(armsSide) },
@@ -290,6 +299,7 @@ function parseBeat(text: string): Cue {
     body: body as Direction,
     gaze: gaze as Direction,
     turn: heading.endsWith(">") ? "right" : heading.endsWith("<") ? "left" : "shortest",
+    tempo,
   };
 }
 
