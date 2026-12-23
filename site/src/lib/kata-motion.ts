@@ -62,8 +62,8 @@ interface Keyframe {
   /** A mão que faz a técnica e o pé que chuta. */
   readonly hand: Side | null;
   readonly kick: Side | null;
-  /** Como o corpo chega até aqui. */
-  readonly tracks: Readonly<Record<"x" | "y" | "yaw" | "hip" | "lean" | "roll" | "twist" | "pelvis", Track>>;
+  /** Como o corpo chega até aqui. Em `hips`, o quadril gira um pouco antes dos ombros (`twist`) e os puxa. */
+  readonly tracks: Readonly<Record<"x" | "y" | "yaw" | "hip" | "lean" | "roll" | "twist" | "hips" | "pelvis", Track>>;
   /** O caminho de cada pé; um pé de apoio não tem pontos no meio. */
   readonly steps: Readonly<Record<Side, readonly FootKey[]>>;
   /** Num movimento de dois tempos, a posição no fim do primeiro. */
@@ -149,7 +149,7 @@ const YOI: Keyframe = {
   strike: [0.5, 0.9],
   hand: null,
   kick: null,
-  tracks: { x: still(0), y: still(0), yaw: still(0), hip: still(HACHIJI.hip), lean: still(0), roll: still(0), twist: still(0), pelvis: still(0) },
+  tracks: { x: still(0), y: still(0), yaw: still(0), hip: still(HACHIJI.hip), lean: still(0), roll: still(0), twist: still(0), hips: still(0), pelvis: still(0) },
   steps: { left: [[0, YOI_FEET.left]], right: [[0, YOI_FEET.right]] },
 };
 
@@ -215,17 +215,23 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
   const leave = airborne ? 0.16 : before.recoil ? 0.12 : 0;
   const settle = stance.path ? stance.path[0]?.[0] ?? 0.5 : airborne ? 0.8 : arrive;
   const between = (key: keyof typeof end, from: number, to: number): Track => [[from, previous[key]], [to, end[key]]];
+  const opens = kicking || moves === "none" ? 0.32 : 0.44;
+  const opened = kicking ? arrive : moves === "none" ? 0.78 : 0.9;
   const bow = (key: "lean" | "roll" | "pelvis") => (kicking ? between(key, 0.3, arrive) : before.recoil ? between(key, 0, 0.36) : between(key, leave, settle));
   const tracks: Keyframe["tracks"] = {
     x: between("x", leave, kicking ? arrive : settle),
     y: between("y", leave, kicking ? arrive : settle),
     yaw: between("yaw", leave, Math.min(0.78, settle)),
     hip: airborne
-      ? [[0, previous.hip], [0.16, previous.hip - 0.12], [0.48, travel === "jump" ? 1.2 : 1.27], [0.8, stance.hip - 0.05], [1, stance.hip]]
-      : between("hip", leave, settle),
+      ? [[0, previous.hip], [0.16, previous.hip - 0.12], [0.48, travel === "jump" ? 1.2 : 1.27], [0.8, stance.hip - 0.02], [0.88, stance.hip - 0.08], [1, stance.hip]]
+      : kicking || moves === "none"
+        ? between("hip", leave, settle)
+        : // O peso assenta na base logo depois de o pé chegar.
+          [...between("hip", leave, settle), [settle + (1 - settle) * 0.4, stance.hip - 0.014], [1, stance.hip]],
     lean: bow("lean"),
     roll: bow("roll"),
-    twist: between("twist", kicking || moves === "none" ? 0.3 : 0.42, kicking ? arrive : moves === "none" ? 0.78 : 0.9),
+    twist: between("twist", opens, opened),
+    hips: between("twist", opens - 0.12, opened - 0.1),
     pelvis: bow("pelvis"),
   };
 
@@ -238,6 +244,9 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
   const low = (a: FootState, b: FootState, k: number, z: number): FootState => ({
     x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z, yaw: lerp(a.yaw, b.yaw, k), pitch: -8, knee: lerp(a.knee, b.knee, k), kneeUp: 0.3,
   });
+
+  /** No começo do passo, o calcanhar sai primeiro e a ponta do pé ainda empurra o chão. */
+  const heelOff = (a: FootState, b: FootState): FootKey => [0.13, { ...a, x: lerp(a.x, b.x, 0.05), y: lerp(a.y, b.y, 0.05), z: ANKLE + 0.055, pitch: -20, kneeUp: 0.2 }];
 
   /** Desvia o pé da perna de apoio, pelo lado em que o caminho já passa. */
   const around = (keys: readonly FootKey[], of: Side): readonly FootKey[] => {
@@ -290,7 +299,7 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     const [f, r] = [forwardOf(middle), rightOf(middle)];
     const passing = low(a, b, 0.5, ANKLE + 0.04);
     if (cue.stance === "cross" || before === STANCES.cross) {
-      return [[0, a], [0.44, { ...passing, x: post.x + f.x * 0.26 + r.x * signOf(of) * 0.1, y: post.y + f.y * 0.26 + r.y * signOf(of) * 0.1 }], [arrive, b]];
+      return [[0, a], heelOff(a, b), [0.44, { ...passing, x: post.x + f.x * 0.26 + r.x * signOf(of) * 0.1, y: post.y + f.y * 0.26 + r.y * signOf(of) * 0.1 }], [arrive, b]];
     }
     // Os pés se juntam no meio do passo, passando ao lado da perna de apoio.
     const [dx, dy] = [b.x - a.x, b.y - a.y];
@@ -300,8 +309,8 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     const side = distance > 0.05 ? { x: near.x / distance, y: near.y / distance } : { x: r.x * signOf(of), y: r.y * signOf(of) };
     const gather = detour.flip ? -detour.room : detour.room;
     // Num passo curto para o lado, o pé vai direto.
-    if (k < 0.1 || k > 0.9) return [[0, a], [0.44, passing], [arrive, b]];
-    return [[0, a], [0.44, { ...passing, x: post.x + side.x * gather, y: post.y + side.y * gather }], [arrive, b]];
+    if (k < 0.1 || k > 0.9) return [[0, a], heelOff(a, b), [0.44, passing], [arrive, b]];
+    return [[0, a], heelOff(a, b), [0.44, { ...passing, x: post.x + side.x * gather, y: post.y + side.y * gather }], [arrive, b]];
   };
 
   return {
@@ -371,6 +380,21 @@ function clearestFrame(previous: Keyframe, before: Stance, cue: Cue): Keyframe {
 /** Quantos tempos tem o movimento `index`. */
 export const beatsOf = (motion: KataMotion, index: number): number => (motion[index]?.first ? 2 : 1);
 
+/** Quanto tempo o movimento pede em relação a um passo comum: parado é mais curto; giro grande e salto, mais longos. */
+export function paceOf(motion: KataMotion, index: number): number {
+  const to = motion[index];
+  const from = motion[index - 1];
+  if (!to || !from) return 1;
+  const beat = (a: Keyframe, b: Keyframe) => {
+    if (b.kick || b.tracks.hip.some(([, height]) => height > 1.1)) return 1.12;
+    const travel = Math.max(...(["left", "right"] as const).map((side) => Math.hypot(b.feet[side].x - a.feet[side].x, b.feet[side].y - a.feet[side].y)));
+    const turn = Math.abs(b.yaw - a.yaw);
+    return 0.74 + 0.26 * Math.min(1, travel / 0.7) + 0.12 * Math.max(0, Math.min(1, (turn - 90) / 180));
+  };
+  // Os dois tempos dividem o movimento ao meio, então vale o mais demorado.
+  return to.first ? 2 * Math.max(beat(from, to.first), beat(to.first, to)) : beat(from, to);
+}
+
 // ── Corpo em um instante ─────────────────────────────────────────────────
 
 export interface Limb {
@@ -403,6 +427,9 @@ export interface Body {
 }
 
 const ease = (t: number) => t * t * (3 - 2 * t);
+/** A técnica sai devagar, acelera e chega no máximo, em vez de frear desde a metade do caminho. */
+const snap = (t: number) => ease(t ** 1.4);
+const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
 const mix = (a: Local, b: Local, t: number): Local => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const add = (a: Vec3, b: Vec3, k = 1): Vec3 => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 const dot = (a: Vec3, b: Vec3) => a.x * b.x + a.y * b.y + a.z * b.z;
@@ -500,8 +527,14 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
   const now = (key: keyof Keyframe["tracks"]) => follow(to.tracks[key], t);
   const yaw = now("yaw");
   // Ao chegar, o olhar anterior passa a contar a partir da mesma volta do novo.
-  const gaze = yaw + lerp(wrap(from.gaze - from.yaw), wrap(to.gaze - to.yaw), ease(Math.min(1, t * 1.7)));
-  const twist = now("twist");
+  const glance = lerp(wrap(from.gaze - from.yaw), wrap(to.gaze - to.yaw), ease(Math.min(1, t * 1.7)));
+  // Nos giros, a cabeça vai na frente e o corpo a segue.
+  const spotting = clamp(to.yaw - yaw, 60) * ease(Math.min(1, t / 0.3));
+  const gaze = yaw + clamp(glance + spotting, Math.max(85, Math.abs(glance)));
+  const [load, hit] = to.strike;
+  // No kime, o corpo passa um pouco do ponto e volta.
+  const kime = to.hand && t > hit ? 1 + 0.06 * Math.sin((Math.PI * (t - hit)) / (1 - hit)) : 1;
+  const twist = now("twist") * kime;
   const [lean, roll] = [now("lean") * DEG, now("roll") * DEG];
 
   // O referencial do tronco: braços e ombros acompanham a inclinação da coluna.
@@ -516,10 +549,12 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
   const footOf = (side: Side) => {
     const keys = to.steps[side];
     const [x, y, z, footYaw, pitch, knee, kneeUp] = FOOT_KEYS.map((key) => follow(keys.map(([at, foot]) => [at, foot[key]] as const), t));
-    return { ankle: { x, y, z: Math.max(ANKLE, z) }, yaw: footYaw, pitch, pole: place(knee, [1, 0, kneeUp]), planted: keys.length < 3 };
+    // Com a ponta para baixo, o calcanhar sobe o bastante para os dedos não entrarem no chão.
+    const tiptoe = 0.15 * Math.sin(Math.max(0, -pitch) * DEG);
+    return { ankle: { x, y, z: Math.max(ANKLE + tiptoe, z) }, yaw: footYaw, pitch, pole: place(knee, [1, 0, kneeUp]), planted: keys.length < 3 };
   };
   const feet = { left: footOf("left"), right: footOf("right") };
-  const hipYaw = yaw + twist * 0.6 + now("pelvis");
+  const hipYaw = yaw + now("hips") * 0.6 + now("pelvis");
   const hipOffset = (side: Side) => place(hipYaw, [0, signOf(side) * HIP_HALF, -signOf(side) * HIP_HALF * Math.sin(roll)]);
 
   // Se o passo é longo, o quadril baixa o necessário para o pé de apoio continuar no chão.
@@ -542,7 +577,6 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     return { root, joint, end, tip: add(end, place(foot.yaw, [0.17 * Math.cos(pitch), 0, 0.17 * Math.sin(pitch)])) };
   };
 
-  const [load, hit] = to.strike;
   const loaded = follow(to.tracks.twist, load);
   /** O braço no referencial do tronco: (à frente, à direita, acima do quadril). */
   const poseArm = (side: Side, shift: Vec3) => {
@@ -550,7 +584,7 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     const a = from.arms[side];
     const b = to.arms[side];
     const middle = to.prepare[side] ?? a;
-    const [start, finish, k] = t < load ? [a, middle, ease(t / load)] : [middle, b, ease(Math.min(1, (t - load) / (hit - load)))];
+    const [start, finish, k] = t < load ? [a, middle, ease(t / load)] : [middle, b, snap(Math.min(1, (t - load) / (hit - load)))];
     const shoulderAt = (angle: number): Vec3 => ({ x: -Math.sin(angle * DEG) * sign * SHOULDER_HALF, y: Math.cos(angle * DEG) * sign * SHOULDER_HALF, z: SHOULDER_UP });
     const shoulder = shoulderAt(twist);
     const reachOf = (spot: ArmSpot) => add(vec(spot.wrist), shoulder, -1);

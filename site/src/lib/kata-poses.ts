@@ -147,7 +147,7 @@ export const STANCES = {
   /** Neko-ashi-dachi: o pé indicado só apoia a ponta. */
   neko: { hip: 0.75, lead: { forward: 0.24, out: 0.02, toe: 0, height: 0.14, pitch: -30 }, rear: { forward: -0.12, out: 0.04, toe: 40 } },
   /** Com o joelho de trás no chão. */
-  knee: { hip: 0.52, lead: { forward: 0.34, out: 0.12, toe: 0 }, rear: { forward: -0.4, out: 0.1, toe: 0, height: 0.12, pitch: -60, knee: [0, -1] } },
+  knee: { hip: 0.52, lead: { forward: 0.34, out: 0.12, toe: 0 }, rear: { forward: -0.4, out: 0.1, toe: 0, height: 0.2, pitch: -60, knee: [0, -1] } },
   /** O peso vai para a perna do outro lado, e a indicada fica esticada. */
   gyaku: { hip: 0.7, lead: { forward: -0.05, out: 0.7, toe: 10 }, rear: { forward: 0.05, out: 0.16, toe: 35 }, tilt: -14 },
   /** Pé preso atrás do joelho de apoio (tsuru-ashi-dachi). */

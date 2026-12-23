@@ -3,7 +3,7 @@
 import { RotateCcwIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ComponentProps, type PointerEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { beatsOf, bodyAt, type KataMotion } from "@/lib/kata-motion";
+import { bodyAt, paceOf, type KataMotion } from "@/lib/kata-motion";
 import type { KataScene } from "@/lib/kata-scene";
 import { cn } from "@/lib/utils";
 import { FlatFigure } from "./kata-figure-flat";
@@ -15,8 +15,8 @@ const VIEWS = [
   { label: "Frente", angle: 180 },
 ] as const;
 
-/** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. Um movimento de dois tempos leva o dobro. */
-export const movementMs = (stepMs: number, beats = 1) => Math.min(1300, stepMs * 0.7) * beats;
+/** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. O ritmo vem de `paceOf`. */
+export const movementMs = (stepMs: number, pace = 1) => Math.min(1300, stepMs * 0.7) * pace;
 
 /** Boneco que faz a kata, montado a partir da sequência cadastrada. Arraste para girar a câmera. */
 export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotion; index: number; stepMs: number; label: string }) {
@@ -32,7 +32,7 @@ export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotio
     angle,
     follow,
     label,
-    duration: movementMs(stepMs, beatsOf(motion, index)),
+    duration: movementMs(stepMs, paceOf(motion, index)),
     className: cn("touch-pan-y select-none", drag ? "cursor-grabbing" : "cursor-grab"),
   };
   const pointer = {
@@ -142,8 +142,8 @@ function Figure3d({ motion, index, replays, duration, angle, follow, dragging, l
       const away = state.camera === null ? 0 : ((((target - state.camera) % 360) + 540) % 360) - 180;
       const settled = state.camera === null || dragging || still || Math.abs(away) < 0.2;
       state.camera = settled ? target : state.camera! + away * 0.14;
-      scene.draw(body, state.camera);
-      if (t < 1 || !settled) frame = requestAnimationFrame(tick);
+      const moving = scene.draw(body, state.camera, still ? undefined : now);
+      if (t < 1 || !settled || moving) frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);
   }, [scene, size, motion, index, replays, duration, angle, follow, dragging]);

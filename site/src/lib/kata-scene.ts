@@ -8,8 +8,11 @@ import type { Arm, Body, Limb, Vec3 } from "./kata-motion";
  */
 export interface KataScene {
   resize(width: number, height: number): void;
-  /** Desenha o corpo com a câmera olhando na direção `azimuth`, em graus. */
-  draw(body: Body, azimuth: number): void;
+  /**
+   * Desenha o corpo com a câmera olhando na direção `azimuth`, em graus. Com `now`, em milissegundos, a câmera e o
+   * tecido acompanham o corpo com um pequeno atraso; sem ele, aparecem já parados. Diz se ainda há algo se mexendo.
+   */
+  draw(body: Body, azimuth: number, now?: number): boolean;
   dispose(): void;
 }
 
@@ -114,6 +117,40 @@ function updateTube(loft: Loft, limb: Limb, reference: V, profile: readonly (rea
     const fold = 1 + folds * ((0.35 + near) * Math.sin(d * 95 + Math.sin(angle) * 1.6) * 0.5 + 0.35 * Math.sin(angle * 3 + d * 14));
     return center.clone().addScaledVector(side, Math.cos(angle) * radius * fold).addScaledVector(normal, Math.sin(angle) * radius * fold);
   });
+}
+
+/** Balanço do tecido preso à cintura: um pêndulo amortecido, empurrado pelo movimento do corpo. */
+class Sway {
+  /** Quanto a ponta do tecido está longe do lugar de repouso, em metros, na horizontal. */
+  readonly offset = v(0, 0, 0);
+  private readonly speed = v(0, 0, 0);
+  private readonly velocity = v(0, 0, 0);
+  private last: V | null = null;
+
+  rest() {
+    this.offset.set(0, 0, 0);
+    this.speed.set(0, 0, 0);
+    this.velocity.set(0, 0, 0);
+    this.last = null;
+  }
+
+  update(anchor: V, seconds: number) {
+    const moved = this.last ? anchor.clone().sub(this.last).divideScalar(seconds).setY(0).clampLength(0, 4) : v(0, 0, 0);
+    this.last = anchor.clone();
+    // O tecido fica para trás quando o corpo arranca e segue adiante quando ele para.
+    this.speed.sub(moved.clone().sub(this.velocity).multiplyScalar(0.5));
+    this.velocity.copy(moved);
+    const steps = Math.ceil(seconds / 0.008);
+    const dt = seconds / steps;
+    for (let i = 0; i < steps; i++) {
+      this.speed.addScaledVector(this.offset, -95 * dt).multiplyScalar(Math.exp(-8 * dt));
+      this.offset.addScaledVector(this.speed, dt).clampLength(0, 0.13);
+    }
+  }
+
+  get moving() {
+    return this.offset.length() > 0.002 || this.speed.length() > 0.02;
+  }
 }
 
 /** Contorno do tronco: [altura sobre o quadril, meia largura, meia profundidade, quanto segue os ombros]. */
@@ -324,10 +361,13 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
   const head = buildHead(skin, hair, dark);
   const knot = new THREE.Group();
   knot.add(mesh(new RoundedBoxGeometry(0.062, 0.044, 0.034, 3, 0.012), belt));
+  /** As pontas da faixa giram em torno do nó. */
+  const tails = new THREE.Group();
+  knot.add(tails);
   for (const side of [-1, 1]) {
     const tail = mesh(new RoundedBoxGeometry(0.036, 0.25, 0.008, 2, 0.003), belt, v(side * 0.034, -0.125, 0.004));
     tail.rotation.set(-0.12, 0, side * 0.2);
-    knot.add(tail);
+    tails.add(tail);
   }
   scene.add(torso.mesh, beltBand.mesh, chest.mesh, lapels[0].mesh, lapels[1].mesh, neck, seat, head, knot);
 
@@ -354,7 +394,11 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
     material.emissive.set(active ? 0x5a0d04 : 0x000000);
   };
 
-  const drawTorso = (body: Body) => {
+  const sway = new Sway();
+  const focus = v(0, 0, 0);
+  let previous: number | null = null;
+
+  const drawTorso = (body: Body, seconds: number) => {
     const across = (l: Vec3, r: Vec3) => world(r).sub(world(l)).normalize();
     const hipSide = across(body.legs.left.root, body.legs.right.root);
     const shoulderSide = across(body.arms.left.root, body.arms.right.root);
@@ -385,8 +429,15 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
         .addScaledVector(height > 0 ? spine : UP, height)
         .addScaledVector(side, soft(Math.sin(angle)) * (w * crease + offset))
         .addScaledVector(front, soft(Math.cos(angle)) * (d * crease + offset));
-      return height < WAIST ? drape(point, offset) : point;
+      if (height >= WAIST) return point;
+      const loose = ((WAIST - height) / (WAIST - HEM)) ** 1.5;
+      return drape(point.addScaledVector(sway.offset, 0.3 * loose), offset);
     };
+
+    const front = UP.clone().cross(hipSide.clone().lerp(shoulderSide, 0.25).normalize());
+    // A frente da cintura arrasta a faixa também quando o corpo só gira.
+    if (seconds > 0) sway.update(center.clone().addScaledVector(front, 0.13), seconds);
+    else sway.rest();
 
     torso.update((r, s) => surface(THREE.MathUtils.lerp(HEM, COLLAR, r), s * TAU));
     beltBand.update((r, s) => surface(WAIST - 0.022 + r * 0.044, s * TAU, r === 0 || r === 1 ? 0.004 : 0.014));
@@ -404,9 +455,11 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
       return surface(collarHeight(u * crossing), (1 - w * 2) * half, 0.005);
     }, false);
 
-    const front = UP.clone().cross(hipSide.clone().lerp(shoulderSide, 0.25).normalize());
     knot.position.copy(surface(WAIST, 0, 0.022));
     knot.rotation.y = Math.atan2(front.x, front.z);
+    // Para trás o corpo segura a faixa; para a frente e para os lados, ela balança solta.
+    const [out, aside] = [Math.max(-0.01, sway.offset.dot(front)), sway.offset.dot(UP.clone().cross(front))];
+    tails.rotation.set(-Math.atan2(out, 0.2), 0, Math.atan2(aside, 0.2));
     seat.position.copy(center).addScaledVector(UP, -0.03);
     seat.rotation.y = Math.atan2(-hipSide.z, hipSide.x);
     neck.position.copy(center).addScaledVector(spine, 0.565);
@@ -452,8 +505,11 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
       camera.updateProjectionMatrix();
     },
 
-    draw(body, azimuth) {
-      const { hipSide, shoulderSide } = drawTorso(body);
+    draw(body, azimuth, now) {
+      // Depois de uma pausa na animação, o tempo parado não conta.
+      const seconds = now === undefined ? 0 : previous === null || now - previous > 100 ? 1 / 60 : Math.max(0.001, (now - previous) / 1000);
+      previous = now ?? null;
+      const { hipSide, shoulderSide } = drawTorso(body, seconds);
       const shoulderFront = UP.clone().cross(shoulderSide);
       const armReference = shoulderSide.clone().multiplyScalar(0.55).addScaledVector(shoulderFront, -0.35).addScaledVector(UP, 0.75).normalize();
 
@@ -472,7 +528,12 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
         highlight(p.footSkin, body.kick === p.side);
       }
 
-      const at = world(body.center).setY(0);
+      // A câmera desliza atrás do boneco, para o deslocamento aparecer; num salto de um ponto a outro da kata, vai direto.
+      const target = world(body.center).setY(0);
+      const away = focus.distanceTo(target);
+      if (seconds === 0 || away > 1.2 || away < 0.002) focus.copy(target);
+      else focus.lerp(target, 1 - Math.exp(-seconds / 0.16));
+      const at = focus.clone();
       rig.position.copy(at);
       planks.offset.set((at.x / FLOOR) * planks.repeat.x, (-at.z / FLOOR) * planks.repeat.y);
 
@@ -488,6 +549,7 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
       camera.position.y += rise;
       camera.lookAt(at.x, 0.83 + rise, at.z);
       renderer.render(scene, camera);
+      return seconds > 0 && (sway.moving || focus.distanceTo(target) > 0);
     },
 
     dispose() {

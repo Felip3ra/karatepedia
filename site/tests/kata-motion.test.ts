@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ANIMATED_KATAS, choreographyOf } from "@/lib/kata-choreography";
-import { beatsOf, bodyAt, planKata, type Vec3 } from "@/lib/kata-motion";
+import { beatsOf, bodyAt, paceOf, planKata, type Vec3 } from "@/lib/kata-motion";
 import { STANCES } from "@/lib/kata-poses";
 import { content } from "./content";
 
@@ -136,6 +136,40 @@ describe.each(ANIMATED_KATAS)("boneco da kata %s", (slug) => {
 });
 
 describe("giros e limites do boneco", () => {
+  it("a ponta do pé não entra no chão durante o movimento", () => {
+    for (const slug of ANIMATED_KATAS) {
+      const motion = planKata(slug, sequence(slug))!;
+      motion.slice(1).forEach((_, i) => {
+        for (let t = 0; t <= 1; t += 0.05) {
+          const { legs } = bodyAt(motion, i + 1, t);
+          // A sola fica 7 cm abaixo do tornozelo; a folga é a grossura dos dedos.
+          for (const side of SIDES) expect(legs[side].tip.z, `${slug} ${i + 1}, pé ${side}, t=${t.toFixed(2)}`).toBeGreaterThan(0.035);
+        }
+      });
+    }
+  });
+
+  it("num giro, a cabeça chega antes do corpo e o quadril vai antes dos ombros", () => {
+    const motion = planKata("heian-shodan", sequence("heian-shodan"))!;
+    const { yaw, gaze } = bodyAt(motion, 3, 0.3);
+    expect(gaze - yaw).toBeGreaterThan(30);
+    expect(bodyAt(motion, 3, 1).gaze).toBeCloseTo(motion[3].yaw);
+    const { hips, twist } = motion[2].tracks;
+    expect(hips[0][0]).toBeLessThan(twist[0][0]);
+    expect(hips[1][0]).toBeLessThan(twist[1][0]);
+  });
+
+  it("o tempo de cada movimento cabe no intervalo da reprodução", () => {
+    for (const slug of ANIMATED_KATAS) {
+      const motion = planKata(slug, sequence(slug))!;
+      motion.slice(1).forEach((_, i) => {
+        const pace = paceOf(motion, i + 1) / beatsOf(motion, i + 1);
+        expect(pace, `${slug} ${i + 1}`).toBeGreaterThan(0.7);
+        expect(pace, `${slug} ${i + 1}`).toBeLessThan(1.2);
+      });
+    }
+  });
+
   it("a Heian Shodan gira para o lado que as notas descrevem", () => {
     const motion = planKata("heian-shodan", sequence("heian-shodan"))!;
     const turns = [1, 3, 6, 10, 12, 14, 18, 19, 20, 21].map((n) => Math.round(motion[n].yaw - motion[n - 1].yaw));
