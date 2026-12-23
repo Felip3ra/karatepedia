@@ -779,5 +779,49 @@
     "publisher": "GitHub Pages",
     "url": "https://zeppe.github.io/karate/",
     "notes": "Tabelas com técnica, base e nível de cada movimento. Usadas para conferir a numeração."
+  },
+  {
+    "id": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+    "title": "Seienchin",
+    "author": "M. Loftus",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Kata Step by Step",
+    "url": "https://katastepbystep.com/seienchin/",
+    "notes": "Esquema da versão Gōjū-ryū, com uma tabela de técnica, base e direção de cada passo."
+  },
+  {
+    "id": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+    "title": "Suparinpei",
+    "author": "M. Loftus",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Kata Step by Step",
+    "url": "https://katastepbystep.com/31-suparinpei/",
+    "notes": "Esquema da versão Gōjū-ryū, com uma tabela de técnica e base de cada passo."
+  },
+  {
+    "id": "9d6914ef-1e91-5ee3-8ab9-2f39bf27db0b",
+    "title": "Suparinpei",
+    "author": "Conrad Jones Karate Archive",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Conrad Jones Karate Archive",
+    "url": "https://sites.google.com/site/conradjoneskaratearchive/our-syllabus/katas/suparinpei",
+    "notes": "Descrição por escrito da versão do Wadō-ryū, próxima da do Shitō-ryū. Usada para conferir giros e direções."
+  },
+  {
+    "id": "ea49ffee-4953-537b-9618-ba24855e55e1",
+    "title": "Isshinryu Karate: Seiuchin Kata",
+    "author": "Isshinryu Karate",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Página pessoal hospedada no MIT",
+    "url": "https://www.mit.edu/~dcltdw/Isshinryu/seiuchin.html",
+    "notes": "Descrição por escrito da versão do Isshin-ryū, vinda da do Gōjū-ryū. Usada para conferir giros e direções."
   }
 ]

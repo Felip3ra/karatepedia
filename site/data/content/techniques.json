@@ -2867,5 +2867,167 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "6e05ac37-8f5d-50d9-bab7-3d18594db77f",
+    "slug": "shiko-dachi",
+    "category": "dachi",
+    "summary": "Base larga e baixa, com o peso no meio e as pontas dos pés abertas em 45°. É a base principal da Seiyunchin.",
+    "contactSurface": null,
+    "styleNote": "Lembra a kiba-dachi do Shōtōkan, em que os pés ficam paralelos.",
+    "commonErrors": [
+      "Deixar os joelhos caírem para dentro.",
+      "Inclinar o tronco à frente."
+    ],
+    "executionSteps": [
+      "Abra os pés em cerca de duas larguras de ombro.",
+      "Vire as pontas dos pés para fora, a 45°.",
+      "Desça o quadril com os joelhos na direção dos pés."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "四股立ち",
+      "romaji": "Shiko-dachi",
+      "translation": "Base quadrada"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+        "locator": null
+      },
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a48e9d46-5a79-5acc-8b92-f764099a1fc5",
+    "slug": "mawashi-uke",
+    "category": "uke",
+    "summary": "Defesa com as duas mãos abertas, que giram à frente do corpo como uma roda e terminam empurrando com as bases da palma, uma no alto e outra embaixo.",
+    "contactSurface": "Shutō e teishō (borda e base da palma)",
+    "styleNote": null,
+    "commonErrors": [
+      "Girar só os braços, sem o tronco.",
+      "Empurrar com os cotovelos abertos."
+    ],
+    "executionSteps": [
+      "Cruze as mãos abertas à frente do corpo.",
+      "Gire as duas, uma por cima e outra por baixo.",
+      "Recolha as mãos junto ao tronco e empurre à frente."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "回し受け",
+      "romaji": "Mawashi-uke",
+      "translation": "Defesa circular"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d80c9760-2135-5b78-874e-60e1a9f70fe4",
+    "slug": "kake-uke",
+    "category": "uke",
+    "summary": "Defesa com a mão aberta, que encosta no braço do oponente e gira para prender e puxar.",
+    "contactSurface": "Pulso e borda da mão",
+    "styleNote": null,
+    "commonErrors": [
+      "Bater no braço em vez de encostar e prender.",
+      "Afastar o cotovelo do corpo."
+    ],
+    "executionSteps": [
+      "Leve a mão aberta por dentro, com a palma para você.",
+      "Gire o antebraço ao encostar no braço do oponente.",
+      "Dobre o pulso para prender e puxe."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "掛け受け",
+      "romaji": "Kake-uke",
+      "translation": "Defesa em gancho"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+        "locator": null
+      },
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6c511256-32b3-5478-a182-63310cb76269",
+    "slug": "yama-uke",
+    "category": "uke",
+    "summary": "Na Seiyunchin, as duas mãos abertas sobem e se juntam em ponta à frente do peito, com os cotovelos para fora, como o contorno de uma montanha.",
+    "contactSurface": null,
+    "styleNote": "Em outros estilos, o nome yama-uke também indica a defesa com os dois braços erguidos aos lados da cabeça.",
+    "commonErrors": [
+      "Subir os ombros.",
+      "Juntar as mãos coladas ao peito."
+    ],
+    "executionSteps": [
+      "Suba as duas mãos abertas pelo centro do corpo.",
+      "Aproxime as pontas dos dedos à frente do peito.",
+      "Abra os cotovelos para os lados."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "山受け",
+      "romaji": "Yama-uke",
+      "translation": "Defesa em montanha"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "7ac5a23b-475f-547e-9853-ca4cc459c67b",
+    "slug": "koken-uke",
+    "category": "uke",
+    "summary": "Defesa com o dorso do pulso dobrado, que sobe com os dedos caídos. Fecha a Suparinpei.",
+    "contactSurface": "Koken (dorso do pulso dobrado)",
+    "styleNote": null,
+    "commonErrors": [
+      "Pulso reto.",
+      "Levantar o ombro."
+    ],
+    "executionSteps": [
+      "Relaxe a mão e dobre o pulso, com os dedos para baixo.",
+      "Suba o braço levado pelo pulso.",
+      "Pare com o dorso do pulso no ponto de contato."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "弧拳受け",
+      "romaji": "Koken-uke",
+      "translation": "Defesa com o dorso do pulso"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      },
+      {
+        "sourceId": "9d6914ef-1e91-5ee3-8ab9-2f39bf27db0b",
+        "locator": null
+      }
+    ]
   }
 ]

@@ -17,6 +17,7 @@ const STANCE_SLUGS: Record<keyof typeof STANCES, readonly string[]> = {
   zen: ["zenkutsu-dachi"],
   kok: ["kokutsu-dachi"],
   kiba: ["kiba-dachi"],
+  shiko: ["shiko-dachi"],
   hachi: ["hachiji-dachi"],
   kutsu: ["hachiji-dachi"],
   kutsuW: ["hachiji-dachi"],
