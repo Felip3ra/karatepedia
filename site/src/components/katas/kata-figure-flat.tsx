@@ -72,7 +72,7 @@ const GI = "stroke-[#f7f3ea]";
 const SKIN = "stroke-[#d9a47c]";
 const EDGE = 0.022;
 
-/** Desenha o corpo do ponto mais distante ao mais próximo. A mão que faz a técnica fica em vermelho. */
+/** Desenha o corpo do ponto mais distante ao mais próximo. A mão ou o pé da técnica fica em vermelho. */
 function Karateka({ body, azimuth }: { body: Body; azimuth: number }) {
   const at = (p: Vec3) => project(p, body.center, azimuth);
   const parts: { depth: number; node: React.ReactNode }[] = [];
@@ -94,11 +94,11 @@ function Karateka({ body, azimuth }: { body: Body; azimuth: number }) {
   for (const side of ["left", "right"] as const) {
     const leg = body.legs[side];
     bone(`coxa-${side}`, leg.root, leg.joint, 0.17, GI);
-    bone(`pe-${side}`, leg.end, leg.tip, 0.07, SKIN);
+    bone(`pe-${side}`, leg.end, leg.tip, 0.07, body.kick === side ? "stroke-shu-500" : SKIN);
     bone(`canela-${side}`, leg.joint, leg.end, 0.13, GI);
     const arm = body.arms[side];
     bone(`braco-${side}`, arm.root, arm.joint, 0.115, GI);
-    bone(`mao-${side}`, arm.end, arm.tip, arm.open ? 0.055 : 0.09, body.lead === side ? "stroke-shu-500" : SKIN);
+    bone(`mao-${side}`, arm.end, arm.tip, arm.open ? 0.055 : 0.09, body.hand === side && !body.kick ? "stroke-shu-500" : SKIN);
     bone(`antebraco-${side}`, arm.joint, arm.end, 0.095, GI);
   }
 
@@ -116,7 +116,7 @@ function Karateka({ body, azimuth }: { body: Body; azimuth: number }) {
     ),
   });
 
-  const look = { x: Math.sin((body.yaw * Math.PI) / 180), y: Math.cos((body.yaw * Math.PI) / 180) };
+  const look = { x: Math.sin((body.gaze * Math.PI) / 180), y: Math.cos((body.gaze * Math.PI) / 180) };
   const right = { x: look.y, y: -look.x };
   const onHead = (forward: number, side: number, up: number) =>
     at({ x: body.head.x + look.x * forward + right.x * side, y: body.head.y + look.y * forward + right.y * side, z: body.head.z + up });

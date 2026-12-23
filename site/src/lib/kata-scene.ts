@@ -327,35 +327,43 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
 
   const sides = (["left", "right"] as const).map((side) => {
     const handSkin = skin.clone();
+    const footSkin = skin.clone();
     const parts = {
       side,
       handSkin,
+      footSkin,
       sleeve: new Loft(34, 20, gi),
       forearm: new Loft(16, 14, skin),
       trouser: new Loft(38, 24, gi),
       shin: new Loft(12, 14, skin),
-      foot: new Loft(16, 16, skin),
+      foot: new Loft(16, 16, footSkin),
       hand: buildHand(handSkin, side === "right" ? 1 : -1),
     };
     scene.add(parts.sleeve.mesh, parts.forearm.mesh, parts.trouser.mesh, parts.shin.mesh, parts.foot.mesh, parts.hand.group);
     return parts;
   });
 
+  const highlight = (material: THREE.MeshStandardMaterial, active: boolean) => {
+    material.color.set(active ? COLORS.accent : COLORS.skin);
+    material.emissive.set(active ? 0x5a0d04 : 0x000000);
+  };
+
   const drawTorso = (body: Body) => {
     const across = (l: Vec3, r: Vec3) => world(r).sub(world(l)).setY(0).normalize();
     const hipSide = across(body.legs.left.root, body.legs.right.root);
     const shoulderSide = across(body.arms.left.root, body.arms.right.root);
     const center = world(body.center);
+    const spine = world(body.spine);
     /** Ponto na superfície do kimono: ângulo 0 é a frente e cresce para a direita do corpo. */
     const surface = (height: number, angle: number, offset = 0) => {
       const [w, d, k] = sample(TORSO, height);
       const side = hipSide.clone().lerp(shoulderSide, k).normalize();
-      const front = UP.clone().cross(side);
+      const front = (height > WAIST ? spine : UP).clone().cross(side);
       const soft = (n: number) => Math.sign(n) * Math.abs(n) ** 0.86;
       const crease = height < WAIST ? 1 + 0.035 * Math.sin(angle * 7) * ((WAIST - height) / (WAIST - HEM)) : 1 + 0.012 * Math.sin(angle * 5 + height * 40);
       return center
         .clone()
-        .addScaledVector(UP, height)
+        .addScaledVector(height > 0 ? spine : UP, height)
         .addScaledVector(side, soft(Math.sin(angle)) * (w * crease + offset))
         .addScaledVector(front, soft(Math.cos(angle)) * (d * crease + offset));
     };
@@ -381,9 +389,10 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
     knot.rotation.y = Math.atan2(front.x, front.z);
     seat.position.copy(center).addScaledVector(UP, -0.03);
     seat.rotation.y = Math.atan2(-hipSide.z, hipSide.x);
-    neck.position.copy(center).addScaledVector(UP, 0.565);
+    neck.position.copy(center).addScaledVector(spine, 0.565);
+    neck.quaternion.setFromUnitVectors(UP, spine);
     head.position.copy(world(body.head));
-    head.rotation.y = Math.PI - THREE.MathUtils.degToRad(body.yaw);
+    head.rotation.y = Math.PI - THREE.MathUtils.degToRad(body.gaze);
     return { hipSide, shoulderSide };
   };
 
@@ -399,15 +408,18 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
 
   const drawFoot = (foot: Loft, leg: Limb) => {
     const ankle = world(leg.end);
-    const ahead = world(leg.tip).sub(ankle).setY(0).normalize();
-    const side = ahead.clone().cross(UP);
-    const sole = ankle.y - 0.068;
+    const ahead = world(leg.tip).sub(ankle).normalize();
+    // No chão, a sola fica na horizontal; no ar, o pé acompanha a canela.
+    const shin = world(leg.joint).sub(ankle).normalize();
+    const upright = UP.clone().lerp(shin, THREE.MathUtils.smoothstep(ankle.y, 0.16, 0.35));
+    const top = upright.addScaledVector(ahead, -upright.dot(ahead)).normalize();
+    const side = ahead.clone().cross(top);
     foot.update((r, s) => {
       const [halfWidth, height] = sample([[0, 0.004, 0.02], [0.1, 0.03, 0.062], [0.32, 0.034, 0.08], [0.6, 0.041, 0.05], [0.85, 0.045, 0.03], [1, 0.012, 0.012]], r);
       const angle = s * TAU;
       return ankle
         .clone()
-        .setY(sole + (Math.sin(angle) * 0.5 + 0.5) * height)
+        .addScaledVector(top, -0.068 + (Math.sin(angle) * 0.5 + 0.5) * height)
         .addScaledVector(ahead, -0.062 + r * 0.245)
         .addScaledVector(side, Math.cos(angle) * halfWidth);
     });
@@ -433,9 +445,8 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
         updateTube(p.shin, leg, hipSide, [[0, 0.05], [0.7, 0.034], [1, 0.036]], 0.7, 1.02, 0);
         drawFoot(p.foot, leg);
         drawHand(p.hand, arm);
-        const active = body.lead === p.side;
-        p.handSkin.color.set(active ? COLORS.accent : COLORS.skin);
-        p.handSkin.emissive.set(active ? 0x5a0d04 : 0x000000);
+        highlight(p.handSkin, body.hand === p.side && body.kick === null);
+        highlight(p.footSkin, body.kick === p.side);
       }
 
       const at = world(body.center).setY(0);

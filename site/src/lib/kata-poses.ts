@@ -1,0 +1,405 @@
+/**
+ * As poses do boneco: onde ficam os pés em cada base e as mãos em cada técnica.
+ * Medidas em metros, na direção do corpo: (à frente, para o lado da técnica, acima do quadril).
+ */
+export type Local = readonly [forward: number, lead: number, up: number];
+
+const DEG = Math.PI / 180;
+
+// ── Bases ────────────────────────────────────────────────────────────────
+
+/** Um pé em relação ao quadril. `out` é a distância da linha central para o lado do próprio pé. */
+export interface FootSpot {
+  readonly forward: number;
+  readonly out: number;
+  /** Quanto a ponta abre para fora, em graus. */
+  readonly toe: number;
+  /** Altura do tornozelo; 0,07 é o pé inteiro no chão. */
+  readonly height?: number;
+  /** Inclinação da ponta do pé, em graus: positiva para cima. */
+  readonly pitch?: number;
+  /** Para onde o joelho aponta: graus para fora e quanto sobe. Sem isso, acompanha a ponta do pé. */
+  readonly knee?: readonly [out: number, up: number];
+}
+
+export interface Stance {
+  /** Altura do quadril. */
+  readonly hip: number;
+  /** O pé indicado na coreografia (da frente, que cruza ou que chuta) e o outro. */
+  readonly lead: FootSpot;
+  readonly rear: FootSpot;
+  /** Numa perna só: por onde o pé passa ao subir e ao descer. */
+  readonly chamber?: FootSpot;
+  readonly lean?: number;
+}
+
+const support = (toe: number): FootSpot => ({ forward: -0.02, out: 0.04, toe });
+const same = (hip: number, foot: FootSpot): Stance => ({ hip, lead: foot, rear: foot });
+const kneeUp: FootSpot = { forward: 0.16, out: 0.07, toe: 0, height: 0.56, pitch: -25, knee: [0, 1] };
+const sideUp: FootSpot = { forward: 0.12, out: 0.04, toe: 10, height: 0.58, pitch: 0, knee: [45, 0.8] };
+
+export const STANCES = {
+  /** Zenkutsu-dachi. */
+  zen: { hip: 0.79, lead: { forward: 0.38, out: 0.13, toe: 0 }, rear: { forward: -0.47, out: 0.13, toe: 30 } },
+  /** Kōkutsu-dachi. */
+  kok: { hip: 0.74, lead: { forward: 0.52, out: 0, toe: 0 }, rear: { forward: -0.25, out: 0, toe: 90 } },
+  kiba: same(0.74, { forward: 0, out: 0.42, toe: 0, knee: [38, 0] }),
+  hachi: same(0.93, { forward: 0, out: 0.17, toe: 25 }),
+  heis: same(0.93, { forward: 0, out: 0.05, toe: 0 }),
+  /** Kōsa-dachi com o outro pé cruzado por trás, na ponta. */
+  kosa: { hip: 0.75, lead: { forward: 0.06, out: 0.03, toe: 8 }, rear: { forward: -0.2, out: -0.08, toe: 0, height: 0.15, pitch: -28 } },
+  /** Passo cruzado das Tekki: o pé indicado passa à frente do outro. */
+  cross: { hip: 0.79, lead: { forward: 0.14, out: -0.14, toe: 0 }, rear: { forward: -0.06, out: 0.03, toe: 5 } },
+  reno: { hip: 0.91, lead: { forward: 0.2, out: 0.02, toe: 0 }, rear: { forward: -0.14, out: 0.02, toe: 50 } },
+  /** Pé recolhido junto ao joelho de apoio (kata-ashi-dachi). */
+  crane: { hip: 0.86, lead: { forward: 0.12, out: -0.02, toe: 15, height: 0.52, pitch: -10, knee: [45, 0.6] }, rear: support(10), chamber: sideUp },
+  mae: { hip: 0.86, lead: { forward: 0.8, out: 0.02, toe: 0, height: 0.98, pitch: 50, knee: [0, 1] }, rear: support(15), chamber: kneeUp },
+  maeJ: { hip: 0.87, lead: { forward: 0.66, out: 0.02, toe: 0, height: 1.36, pitch: 60, knee: [0, 1] }, rear: support(20), chamber: kneeUp, lean: -8 },
+  keage: { hip: 0.86, lead: { forward: 0.04, out: 0.78, toe: 0, height: 1.08, pitch: 5, knee: [30, 1] }, rear: support(10), chamber: sideUp },
+  kekomi: { hip: 0.84, lead: { forward: 0.04, out: 0.76, toe: 0, height: 0.4, pitch: 0, knee: [30, 1] }, rear: support(10), chamber: sideUp },
+  mika: {
+    hip: 0.86,
+    lead: { forward: 0.66, out: -0.1, toe: 0, height: 1.18, pitch: 75, knee: [20, 1] },
+    rear: support(20),
+    chamber: { forward: 0.35, out: 0.4, toe: 10, height: 0.7, pitch: 30, knee: [30, 1] },
+  },
+  hiza: { hip: 0.88, lead: { forward: 0.2, out: 0.06, toe: 0, height: 0.68, pitch: -45, knee: [0, 1] }, rear: support(10), chamber: kneeUp },
+  /** Descida ao chão da Kankū Dai (ude-tate-fuse). */
+  fuse: { hip: 0.4, lead: { forward: 0.3, out: 0.16, toe: 10 }, rear: { forward: -0.79, out: 0.1, toe: 0, height: 0.12, pitch: -25 }, lean: 74 },
+} as const satisfies Record<string, Stance>;
+
+export type StanceName = keyof typeof STANCES;
+
+// ── Braços ───────────────────────────────────────────────────────────────
+
+export interface ArmSpot {
+  readonly wrist: Local;
+  /** Para que lado o cotovelo dobra. */
+  readonly elbow: Local;
+  /** Para onde a palma da mão aponta. */
+  readonly palm: Local;
+  readonly open?: boolean;
+}
+
+export interface Technique {
+  /** Quanto o tronco abre (hanmi), em graus: o ombro do lado da técnica vai à frente. */
+  readonly hanmi: number;
+  /** Braço do lado da técnica e o outro, na posição final. */
+  readonly end: { readonly lead: ArmSpot; readonly other: ArmSpot };
+  /** A preparação, no meio do movimento; o braço sem preparação fica onde estava até a técnica sair. */
+  readonly prepare: { readonly lead?: ArmSpot; readonly other?: ArmSpot };
+  /** Verbetes de técnica que esta pose representa. */
+  readonly shows: readonly string[];
+}
+
+const fist = (wrist: Local, elbow: Local, palm: Local): ArmSpot => ({ wrist, elbow, palm });
+const hand = (wrist: Local, elbow: Local, palm: Local): ArmSpot => ({ wrist, elbow, palm, open: true });
+const across = ({ wrist, elbow, palm, open }: ArmSpot): ArmSpot => ({
+  wrist: [wrist[0], -wrist[1], wrist[2]],
+  elbow: [elbow[0], -elbow[1], elbow[2]],
+  palm: [palm[0], -palm[1], palm[2]],
+  open,
+});
+/** As duas mãos na mesma posição, espelhadas. */
+const both = (lead: ArmSpot) => ({ lead, other: across(lead) });
+
+/** Punho recolhido ao quadril do lado `side` (+1 é o lado da técnica), acompanhando a abertura do tronco. */
+function hikite(side: 1 | -1, hanmi: number): ArmSpot {
+  const turn = (f: number, s: number, up: number): Local => {
+    const a = hanmi * DEG;
+    return [f * Math.cos(a) + s * Math.sin(a), s * Math.cos(a) - f * Math.sin(a), up];
+  };
+  return { wrist: turn(0.05, side * 0.2, 0.17), elbow: turn(-1, side * 0.1, 0), palm: [0, 0, 1] };
+}
+
+/** Técnica com a outra mão recolhida ao quadril. */
+const single = (shows: readonly string[], hanmi: number, lead: ArmSpot, prepare: Technique["prepare"] = {}): Technique => ({
+  hanmi,
+  end: { lead, other: hikite(-1, hanmi) },
+  prepare,
+  shows,
+});
+
+const DOWN: Local = [0, 0, -1];
+const SELF: Local = [-1, 0, 0];
+const AWAY: Local = [1, 0, 0];
+const reach = fist([0.4, 0, 0.32], [0, -1, -0.5], DOWN);
+/** Antebraço na horizontal, à frente do peito. */
+const shelf = fist([0.24, 0.12, 0.38], [0.3, -1, 0], DOWN);
+/** Antebraço na horizontal, sob o cotovelo do outro braço. */
+const prop = fist([0.26, 0.14, 0.24], [0.2, -1, -0.1], DOWN);
+
+const uchi = fist([0.48, 0.2, 0.44], [0.1, 0.3, -1], SELF);
+const uchiPrepare = { lead: fist([0.12, -0.22, 0.16], [0.4, 1, 0], DOWN), other: reach };
+const palmTarget = (wrist: Local): ArmSpot => hand(wrist, [0, -1, -0.5], [-0.8, 0.6, 0]);
+
+export const ARMS = {
+  yoi: { hanmi: 0, end: both(fist([0.2, 0.13, -0.03], [-0.3, 1, 0], SELF)), prepare: {}, shows: [] },
+
+  // Socos
+  zuki: single(["oi-zuki", "gyaku-zuki", "choku-zuki"], 0, fist([0.49, 0, 0.4], [0, 0.6, -1], DOWN), { lead: hikite(1, 0) }),
+  jab: single(["yoko-zuki"], 45, fist([0.62, 0.1, 0.42], [0, 0.6, -1], DOWN), { lead: hikite(1, 0) }),
+  kagi: single(["kagi-zuki"], 0, fist([0.27, -0.14, 0.3], [0.2, 1, -0.1], DOWN), { lead: hikite(1, 0) }),
+  down: single(["choku-zuki"], 20, fist([0.32, 0.02, 0.06], [0, 1, -0.4], DOWN), { lead: hikite(1, 0) }),
+  /** Soco por cima do ombro oposto, com o outro cotovelo para trás. */
+  over: single(["tsukiage"], 0, fist([0.12, -0.25, 0.62], [1, 0.4, -0.2], SELF), { lead: hikite(1, 0) }),
+  rising: {
+    hanmi: 25,
+    end: { lead: fist([0.26, 0.02, 0.82], [0.6, 0.6, -0.5], SELF), other: fist([0.24, 0.08, 0.42], [0, -1, -0.4], SELF) },
+    prepare: { lead: fist([0.2, 0.12, 0.15], [-0.5, 1, 0], [0, 0, 1]) },
+    shows: ["tsukiage"],
+  },
+  /** Soco duplo das Tekki: um para o lado, o outro em gancho. */
+  double: {
+    hanmi: 0,
+    end: { lead: fist([0.12, 0.68, 0.42], [0, 0, -1], DOWN), other: fist([0.27, 0.12, 0.42], [0.3, -1, 0], DOWN) },
+    prepare: {},
+    shows: ["yoko-zuki"],
+  },
+  yama: {
+    hanmi: 0,
+    end: { lead: fist([0.46, 0.05, 0.7], [0, 0.7, -0.6], DOWN), other: fist([0.44, -0.06, 0.2], [0, -0.7, -1], [0, 0, 1]) },
+    prepare: {},
+    shows: ["yama-zuki"],
+  },
+  nukite: {
+    hanmi: 0,
+    end: { lead: hand([0.5, 0, 0.42], [0, 0.5, -1], [0, -1, 0]), other: hand([0.28, 0.08, 0.25], [0, -1, -0.2], DOWN) },
+    prepare: { lead: { ...hikite(1, 0), open: true }, other: hand([0.4, 0, 0.4], [0, -1, -0.5], DOWN) },
+    shows: ["nukite"],
+  },
+
+  // Defesas
+  gedan: single(["gedan-barai"], 45, fist([0.34, 0.16, -0.01], [-0.2, 1, 0], [-1, -0.3, -0.3]), {
+    lead: fist([0.12, -0.16, 0.54], [1, 0.2, -0.4], SELF),
+    other: fist([0.4, 0, 0.12], [0, -1, -0.3], DOWN),
+  }),
+  /** Gedan-barai para o lado, em kiba-dachi. */
+  gedanS: single(["gedan-barai"], 0, fist([0.12, 0.42, 0.02], [0, 1, 0.2], [-0.6, -1, -0.2]), {
+    lead: fist([0.16, -0.14, 0.52], [1, 0.4, -0.4], SELF),
+    other: reach,
+  }),
+  gedanM: {
+    hanmi: 0,
+    end: { lead: fist([0.12, 0.42, 0.02], [0, 1, 0.2], [-0.6, -1, -0.2]), other: shelf },
+    prepare: { lead: fist([0.18, 0, 0.5], [1, 0.8, -0.3], SELF) },
+    shows: ["gedan-barai", "oshi-uke"],
+  },
+  furi: {
+    hanmi: 15,
+    end: { lead: fist([0.16, 0.4, 0.04], [0, 1, 0.2], [-0.6, -1, -0.2]), other: fist([0.08, -0.26, 0.78], [0, -1, 0], AWAY) },
+    prepare: {},
+    shows: ["gedan-barai"],
+  },
+  age: single(["age-uke"], 45, fist([0.27, -0.04, 0.85], [0.5, 1, 0.1], [1, 0, 0.1]), {
+    lead: fist([0.24, -0.04, 0.3], [0, 1, -0.6], [-1, 0, 0.3]),
+    other: hand([0.32, -0.02, 0.66], [0.2, -1, -0.6], [1, 0, -0.2]),
+  }),
+  ageB: { hanmi: 0, end: both(fist([0.24, 0.13, 0.8], [0.5, 1, 0.1], AWAY)), prepare: both(hand([0.3, 0.04, 0.35], [0, 1, -0.6], SELF)), shows: ["age-uke"] },
+  /** A abertura da Kankū Dai: as mãos sobem juntas e o olhar passa entre elas. */
+  sky: { hanmi: 0, end: both(hand([0.26, 0.09, 0.82], [0.3, 1, 0], AWAY)), prepare: both(hand([0.36, 0.08, 0.3], [0, 1, -0.4], DOWN)), shows: ["age-uke"] },
+  skyDown: { hanmi: 0, end: both(hand([0.24, 0.05, 0.02], [0, 1, 0], SELF)), prepare: both(hand([0.06, 0.66, 0.5], [0, 0, -1], AWAY)), shows: ["osae-uke"] },
+  uchi: single(["uchi-uke"], 45, uchi, uchiPrepare),
+  /** Uchi-uke de frente, em kiba-dachi. */
+  uchiF: single(["uchi-uke"], 0, fist([0.38, 0.2, 0.46], [0.1, 0.4, -1], SELF), uchiPrepare),
+  uchiS: {
+    hanmi: 0,
+    end: { lead: fist([0.36, 0.24, 0.46], [0.1, 0.4, -1], SELF), other: hand([0.28, 0.16, 0.34], [0, -1, -0.4], AWAY) },
+    prepare: { lead: fist([0.12, -0.18, 0.18], [0.4, 1, 0], DOWN) },
+    shows: ["uchi-uke"],
+  },
+  uchiGedan: {
+    hanmi: 0,
+    end: { lead: fist([0.4, 0.16, 0.45], [0.1, 0.4, -1], SELF), other: fist([0.3, -0.21, -0.02], [-0.2, -1, 0], SELF) },
+    prepare: { lead: fist([0.26, -0.1, 0.06], [0.2, 1, 0], SELF), other: fist([0.24, 0.1, 0.5], [0.4, -1, -0.3], SELF) },
+    shows: ["uchi-uke"],
+  },
+  soto: single(["soto-uke"], 45, fist([0.48, 0.08, 0.43], [0.1, 0.2, -1], SELF), { lead: fist([0.02, 0.4, 0.66], [-0.4, 1, 0], AWAY), other: reach }),
+  morote: {
+    hanmi: 45,
+    end: { lead: uchi, other: fist([0.32, 0.12, 0.22], [-0.2, -1, -0.5], [0, 0, 1]) },
+    prepare: { lead: fist([0.12, -0.2, 0.18], [0.4, 1, 0], DOWN), other: fist([-0.02, -0.26, 0.2], [-1, -0.4, 0], [0, 0, 1]) },
+    shows: ["morote-uke"],
+  },
+  haiwan: {
+    hanmi: 45,
+    end: { lead: fist([0.42, 0.15, 0.7], [1, 0.1, -1], SELF), other: fist([0.18, -0.1, 0.78], [0, -1, 0.1], AWAY) },
+    prepare: both(fist([0.14, -0.05, 0.2], [0, 1, -0.2], SELF)),
+    shows: ["haiwan-uke"],
+  },
+  haiwanO: {
+    hanmi: 45,
+    end: { lead: hand([0.42, 0.15, 0.66], [1, 0.1, -1], [0.3, -1, 0]), other: hand([0.18, -0.1, 0.78], [0, -1, 0.1], AWAY) },
+    prepare: both(hand([0.14, -0.05, 0.2], [0, 1, -0.2], DOWN)),
+    shows: ["haiwan-uke"],
+  },
+  /** Defesa que recolhe junto ao rosto, nas Tekki. */
+  nagashi: { hanmi: 0, end: { lead: fist([0.14, 0.24, 0.74], [0.6, 1, -0.6], SELF), other: prop }, prepare: {}, shows: ["haiwan-uke"] },
+  shuto: {
+    hanmi: 45,
+    end: { lead: hand([0.5, 0.13, 0.42], [-0.1, 0.25, -1], [0.7, -0.4, -0.7]), other: hand([0.17, -0.02, 0.26], [-0.7, -1, -0.5], [0, 0, 1]) },
+    prepare: { lead: hand([0.1, -0.15, 0.56], [1, 0.3, -0.5], SELF), other: hand([0.46, 0, 0.32], [0, -1, -0.6], DOWN) },
+    shows: ["shuto-uke"],
+  },
+  shutoG: {
+    hanmi: 45,
+    end: { lead: hand([0.44, 0.15, 0.1], [-0.2, 1, -0.2], [0.3, -0.4, -1]), other: hand([0.17, -0.02, 0.26], [-0.7, -1, -0.5], [0, 0, 1]) },
+    prepare: { lead: hand([0.1, -0.15, 0.56], [1, 0.3, -0.5], SELF) },
+    shows: ["shuto-uke"],
+  },
+  /** Tate-shutō-uke: braço estendido e mão aberta na vertical. */
+  tate: single(["shuto-uke"], 0, hand([0.48, 0.05, 0.46], [0, 0.6, -1], [0.3, -1, 0]), { lead: hand([0.2, -0.16, 0.35], [0.4, 1, -0.2], SELF) }),
+  haishu: single(["haishu-uke"], 0, hand([0.16, 0.56, 0.45], [0.2, 0, -1], [0.7, 0, 0.7]), { lead: hand([0.2, -0.14, 0.36], [0.4, 1, -0.2], SELF) }),
+  juji: {
+    hanmi: 0,
+    end: { lead: fist([0.3, -0.05, 0.1], [0, 1, -0.2], [0, -1, 0]), other: fist([0.27, 0.05, 0.08], [0, -1, -0.2], [0, 1, 0]) },
+    prepare: { lead: hikite(1, 0), other: hikite(-1, 0) },
+    shows: ["juji-uke"],
+  },
+  jujiH: {
+    hanmi: 0,
+    end: { lead: hand([0.3, -0.05, 0.76], [0.2, 1, -0.4], AWAY), other: hand([0.27, 0.05, 0.74], [0.2, -1, -0.4], AWAY) },
+    prepare: { lead: hand([0.28, -0.05, 0.35], [0, 1, -0.4], AWAY), other: hand([0.25, 0.05, 0.33], [0, -1, -0.4], AWAY) },
+    shows: ["juji-uke", "kao-muki"],
+  },
+  jujiC: {
+    hanmi: 0,
+    end: { lead: fist([0.3, -0.07, 0.46], [0, 1, -0.6], SELF), other: fist([0.27, 0.07, 0.44], [0, -1, -0.6], SELF) },
+    prepare: {},
+    shows: ["juji-uke"],
+  },
+  /** As mãos cruzadas giram e descem ao quadril. */
+  press: { hanmi: 15, end: { lead: hand([0.16, 0.18, 0.2], [-0.6, 1, 0], DOWN), other: hand([0.2, 0.1, 0.25], [0, -1, 0], DOWN) }, prepare: {}, shows: ["osae-uke"] },
+  kaki: {
+    hanmi: 0,
+    end: both(fist([0.42, 0.19, 0.46], [0, 0.5, -1], [1, -0.3, 0])),
+    prepare: both(fist([0.32, -0.05, 0.42], [0, 1, -0.5], SELF)),
+    shows: ["kakiwake-uke"],
+  },
+  /** Manji-uke: um braço embaixo, à frente; o outro erguido atrás. */
+  manji: {
+    hanmi: 60,
+    end: { lead: fist([0.38, 0.14, 0.02], [-0.2, 1, 0], [-1, -0.3, -0.3]), other: fist([-0.34, -0.2, 0.76], [-1, -0.4, -0.3], AWAY) },
+    prepare: { lead: fist([0.12, -0.16, 0.5], [1, 0.2, -0.4], SELF), other: fist([0.34, 0, 0.05], [0, -1, 0], DOWN) },
+    shows: ["manji-uke"],
+  },
+  sukui: single(["sukui-uke"], 30, fist([0.34, -0.02, 0], [0, 1, 0], [0, 0, 1]), { lead: fist([0.2, 0.42, 0.3], [0, 1, 0], DOWN) }),
+  tsukamiS: single(["tsukami-uke"], 0, hand([0.18, 0.54, 0.44], [0.2, 0, -1], [0.3, 0, -1]), { lead: hand([0.2, -0.12, 0.34], [0.4, 1, -0.2], SELF) }),
+  tsukamiB: {
+    hanmi: 20,
+    end: { lead: hand([0.52, 0, 0.48], [0, 0.6, -1], [0.5, 0, -1]), other: hand([0.36, 0.06, 0.4], [0, -1, -0.5], [0.4, 0, -1]) },
+    prepare: { lead: hand([0.25, 0.1, 0.15], [0, 1, 0], DOWN) },
+    shows: ["tsukami-uke"],
+  },
+  otoshi: {
+    hanmi: 0,
+    end: { lead: fist([0.42, 0.14, 0.26], [0, 0.5, -1], [0, 0, 1]), other: hand([0.26, 0.1, 0.24], [0, -1, -0.2], DOWN) },
+    prepare: { lead: fist([0.2, 0.24, 0.72], [0.6, 0.8, -0.6], SELF) },
+    shows: ["uchi-otoshi"],
+  },
+  sokumen: {
+    hanmi: 0,
+    end: { lead: fist([0.2, 0.42, 0.62], [0.2, 1, -1], SELF), other: shelf },
+    prepare: {},
+    shows: ["sokumen-uke"],
+  },
+  nami: {
+    hanmi: 0,
+    end: { lead: fist([0.2, 0.42, 0.58], [0.2, 0.8, -1], SELF), other: fist([0.24, 0.24, 0.26], [0.3, -1, 0], DOWN) },
+    prepare: {},
+    shows: ["nami-gaeshi"],
+  },
+  /** O mesmo antebraço defende o lado oposto. */
+  namiX: {
+    hanmi: 25,
+    end: { lead: fist([0.36, -0.12, 0.6], [0.6, -0.1, -1], SELF), other: fist([0.24, -0.02, 0.26], [0, -1, 0], DOWN) },
+    prepare: {},
+    shows: ["nami-gaeshi"],
+  },
+  hineri: {
+    hanmi: 0,
+    end: { lead: fist([0.38, 0.1, 0.36], [0, 0.4, -1], [0, 0, 1]), other: hand([0.24, 0.1, 0.28], [0, -1, -0.3], DOWN) },
+    prepare: {},
+    shows: ["zenwan-hineri"],
+  },
+
+  // Golpes
+  tettsui: single(["tettsui-uchi"], 20, fist([0.57, 0.13, 0.45], [0, 0.8, -1], [0, -1, 0]), { lead: fist([0.14, -0.04, 0.8], [0.4, 1, 0.2], [0, -1, 0]) }),
+  /** O golpe da Heian Nidan: a outra mão desvia junto ao ombro. */
+  tettsuiN: {
+    hanmi: 10,
+    end: { lead: fist([0.5, 0.02, 0.56], [0, 0.8, -1], [0, -1, 0]), other: fist([0.16, 0.12, 0.54], [0.6, -1, -0.3], SELF) },
+    prepare: { lead: fist([0.12, 0.3, 0.6], [0, 1, 0], AWAY) },
+    shows: ["tettsui-uchi"],
+  },
+  tettsuiS: single(["tettsui-uchi"], 0, fist([0.1, 0.68, 0.45], [0.2, 0, -1], [1, 0, 0]), { lead: fist([0.18, -0.2, 0.42], [0.6, 1, 0], DOWN) }),
+  hasami: { hanmi: 0, end: both(fist([0.44, 0.09, 0.28], [0, 1, -0.4], [0, 0, 1])), prepare: both(fist([0.12, 0.5, 0.45], [0, 1, 0], [0, 0, 1])), shows: ["tettsui-uchi"] },
+  /** Uraken para o lado. */
+  uraS: single(["uraken-uchi"], 0, fist([0.16, 0.52, 0.58], [0.2, 0.2, -1], [0.3, -1, 0.3]), { lead: fist([0.18, -0.06, 0.5], [0.8, 1, 0], SELF) }),
+  uraF: single(["uraken-uchi"], 20, fist([0.46, 0.08, 0.58], [0, 0.4, -1], [-1, 0, 0.3]), { lead: fist([0.16, 0, 0.62], [1, 0.8, 0], SELF) }),
+  /** Uraken das Tekki, com o outro antebraço sob o cotovelo. */
+  uraT: {
+    hanmi: 0,
+    end: { lead: fist([0.36, 0.16, 0.6], [0.2, 0.3, -1], SELF), other: prop },
+    prepare: { lead: fist([0.08, 0.24, 0.74], [0.4, 1, -0.4], SELF), other: fist([0.32, -0.12, 0.02], [0, -1, 0], DOWN) },
+    shows: ["uraken-uchi"],
+  },
+  kickU: single(["yoko-geri-keage"], 0, fist([0.16, 0.6, 0.52], [0.2, 0.2, -1], [0.3, -1, 0.3]), { lead: fist([0.18, -0.1, 0.4], [0.8, 1, 0], SELF) }),
+  shutoU: {
+    hanmi: 20,
+    end: { lead: hand([0.52, 0, 0.58], [0, 1, -0.6], [0, 0, 1]), other: hand([0.24, -0.1, 0.8], [0.1, -1, 0], AWAY) },
+    prepare: { lead: hand([0, 0.38, 0.66], [-0.3, 1, 0], AWAY), other: hand([0.34, -0.1, 0.05], [0, -1, 0], DOWN) },
+    shows: ["shuto-uchi"],
+  },
+  shutoL: {
+    hanmi: 20,
+    end: { lead: hand([0.42, 0.02, 0.08], [0, 1, -0.2], [0, 0, 1]), other: hand([0.18, 0.12, 0.54], [0.5, -1, -0.3], SELF) },
+    prepare: { lead: hand([0.05, 0.36, 0.6], [-0.3, 1, 0], AWAY) },
+    shows: ["shuto-uchi"],
+  },
+  /** Cotovelada para o lado, com os punhos no quadril. */
+  empiS: { hanmi: 0, end: both(fist([0.09, 0.2, 0.1], [0.1, 1, 0.2], SELF)), prepare: {}, shows: ["empi-uchi"] },
+  /** Cotovelada para a frente, na palma da outra mão. */
+  empiM: {
+    hanmi: 45,
+    end: { lead: fist([0.2, -0.05, 0.44], [1, 0.1, 0.1], DOWN), other: palmTarget([0.32, -0.12, 0.42]) },
+    prepare: { lead: hikite(1, 0), other: palmTarget([0.42, -0.12, 0.42]) },
+    shows: ["empi-uchi", "mikazuki-geri"],
+  },
+  /** Cotovelada para o lado oposto, na palma da outra mão. */
+  empiX: {
+    hanmi: 60,
+    end: { lead: fist([0.1, -0.18, 0.44], [0.8, -0.8, 0.1], DOWN), other: palmTarget([0.26, -0.3, 0.42]) },
+    prepare: { lead: hikite(1, 0), other: palmTarget([0.2, -0.52, 0.42]) },
+    shows: ["empi-uchi"],
+  },
+  /** Joelhada: as mãos agarram no alto e puxam para baixo. */
+  pull: { hanmi: 0, end: both(fist([0.32, 0.21, 0.12], [0, 1, 0], DOWN)), prepare: both(hand([0.44, 0.1, 0.66], [0, 1, -0.6], [0, -1, 0])), shows: ["hiza-geri"] },
+  uraZ: {
+    hanmi: 0,
+    end: { lead: fist([0.38, 0.04, 0.5], [0, 0.4, -1], SELF), other: hand([0.24, 0.08, 0.34], [0, -1, -0.4], AWAY) },
+    prepare: { lead: hikite(1, 0) },
+    shows: ["hiza-geri"],
+  },
+  /** A mão aberta serve de alvo para o mikazuki-geri. */
+  target: { hanmi: 0, end: { lead: hikite(1, 0), other: hand([0.5, -0.08, 0.4], [0, -1, -0.5], [0, 1, 0]) }, prepare: {}, shows: ["mikazuki-geri"] },
+  sute: single(["gedan-furisute"], 20, fist([0.42, 0.24, 0.04], [0, 1, 0], [0, -1, 0]), { lead: fist([0.16, 0.04, 0.5], [1, 0.8, 0], SELF) }),
+
+  // Posturas
+  /** Punhos empilhados no quadril do lado indicado. */
+  koshi: {
+    hanmi: 0,
+    end: { lead: fist([0.07, 0.21, 0.14], [-1, 0.3, 0], [0, 0, 1]), other: fist([0.18, 0.13, 0.22], [0.2, -1, 0], SELF) },
+    prepare: {},
+    shows: ["koshi-gamae", "yoko-geri-kekomi"],
+  },
+  hips: { hanmi: 0, end: both(fist([0.09, 0.2, 0.08], [-0.2, 1, 0], SELF)), prepare: {}, shows: ["koshi-gamae"] },
+  suihei: { hanmi: 0, end: both(fist([0.26, 0.05, 0.42], [0.1, 1, 0], DOWN)), prepare: {}, shows: ["suihei-kamae"] },
+  kensei: { hanmi: 0, end: { lead: fist([0.36, 0.14, 0.06], [0, 1, -0.2], SELF), other: shelf }, prepare: {}, shows: ["gedan-kensei", "uchi-otoshi"] },
+  floor: { hanmi: 0, end: both(hand([0.52, 0.2, -0.3], [-0.3, 1, 0], DOWN)), prepare: {}, shows: ["osae-uke"] },
+} as const satisfies Record<string, Technique>;
+
+export type ArmsName = keyof typeof ARMS;
+
+/** Técnicas em que os braços continuam como estavam. */
+export const HOLD_SHOWS: readonly string[] = ["jotai-sonomama", "kao-muki", "mae-geri"];

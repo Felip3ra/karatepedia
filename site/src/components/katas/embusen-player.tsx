@@ -35,9 +35,9 @@ export const DEFAULT_PREFS: PlayerPrefs = { speed: "normal", voice: false, memor
  * Embusen interativo: o traçado da kata visto de cima, movimento a movimento.
  * Avance, volte, toque a sequência ou clique num ponto. A frente do dojo fica no alto.
  */
-export function EmbusenPlayer({ movements }: { movements: readonly MovementView[] }) {
+export function EmbusenPlayer({ kata, movements }: { kata: string; movements: readonly MovementView[] }) {
   const layout = useMemo(() => layoutEmbusen(movements), [movements]);
-  const motion = useMemo(() => planKata(movements), [movements]);
+  const motion = useMemo(() => planKata(kata, movements), [kata, movements]);
   const [current, setCurrent] = useState(0); // 0 = visão geral
   const [autoplay, setAutoplay] = useState(false);
   const [revealed, setRevealed] = useState(0); // último movimento já revelado no modo memorizar
@@ -95,7 +95,7 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
     >
       {motion && (
         <div className="pt-3">
-          <p className="px-4 text-center text-xs text-muted-foreground">Arraste para girar. Em vermelho, a mão que faz a técnica.</p>
+          <p className="px-4 text-center text-xs text-muted-foreground">Arraste para girar. Em vermelho, a mão ou o pé da técnica.</p>
           <KataFigure
             motion={motion}
             index={hidden ? current - 1 : current}

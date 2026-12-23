@@ -144,7 +144,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
               <h2 id="passo-a-passo" className="section-title">
                 Passo a passo
               </h2>
-              <EmbusenPlayer movements={kata.movements} />
+              <EmbusenPlayer kata={kata.slug} movements={kata.movements} />
               <SequenceGuard>
                 <MovementList movements={kata.movements} />
               </SequenceGuard>
