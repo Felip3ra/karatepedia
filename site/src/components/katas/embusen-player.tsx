@@ -4,10 +4,12 @@ import { BrainIcon, ChevronLeftIcon, ChevronRightIcon, EyeIcon, PauseIcon, PlayI
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { MovementView } from "@/application/use-cases/katas";
+import { KataFigure } from "@/components/katas/kata-figure";
 import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
 import { hasJapaneseVoice, speakJapanese, subscribeVoices } from "@/lib/japanese-voice";
+import { planKata } from "@/lib/kata-motion";
 import { levelLabel, sideLabel } from "@/lib/labels";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
@@ -35,6 +37,7 @@ export const DEFAULT_PREFS: PlayerPrefs = { speed: "normal", voice: false, memor
  */
 export function EmbusenPlayer({ movements }: { movements: readonly MovementView[] }) {
   const layout = useMemo(() => layoutEmbusen(movements), [movements]);
+  const motion = useMemo(() => planKata(movements), [movements]);
   const [current, setCurrent] = useState(0); // 0 = visão geral
   const [autoplay, setAutoplay] = useState(false);
   const [revealed, setRevealed] = useState(0); // último movimento já revelado no modo memorizar
@@ -82,7 +85,7 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
 
   return (
     <figure
-      className="glass overflow-hidden rounded-2xl"
+      className="glass flex flex-col overflow-hidden rounded-2xl"
       tabIndex={0}
       aria-label="Embusen interativo. Use as setas do teclado para avançar e voltar."
       onKeyDown={(e) => {
@@ -90,7 +93,27 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
         if (e.key === "ArrowLeft") go(current - 1);
       }}
     >
-      <div className="relative bg-[radial-gradient(circle,var(--color-border)_1px,transparent_1px)] [background-size:22px_22px] p-4">
+      {motion && (
+        <div className="pt-3">
+          <p className="px-4 text-center text-xs text-muted-foreground">Arraste para girar. Em vermelho, a mão que faz a técnica.</p>
+          <KataFigure
+            motion={motion}
+            index={hidden ? current - 1 : current}
+            stepMs={stepMs}
+            label={movement && !hidden ? `Boneco no movimento ${movement.number}: ${movement.technique?.name ?? ""}` : "Boneco da kata"}
+          />
+          <p className="px-4 pb-3 text-center text-[0.7rem] text-muted-foreground">
+            Desenho esquemático, feito a partir da sequência abaixo e ainda sem revisão. Para os detalhes, siga o vídeo e o seu sensei.
+          </p>
+        </div>
+      )}
+      {/* Com o boneco, os controles ficam logo abaixo dele e o embusen vem depois. */}
+      <div
+        className={cn(
+          "relative bg-[radial-gradient(circle,var(--color-border)_1px,transparent_1px)] [background-size:22px_22px] p-4",
+          motion && "order-last border-t border-border/60",
+        )}
+      >
         <span className="absolute left-1/2 top-2 -translate-x-1/2 rounded-full bg-background/80 px-2 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
           Shōmen · frente
         </span>
