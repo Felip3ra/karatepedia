@@ -746,5 +746,38 @@
     "publisher": "André Bertel's Karate-Dō",
     "url": "https://andrebertel.blogspot.com/2021/06/tekki-sandan-part-one.html",
     "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "83457158-9e43-5818-bb98-4d49d60c0f99",
+    "title": "Les Katas",
+    "author": "École de Karaté Shotokan Chagny",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "École de Karaté Shotokan Chagny",
+    "url": "https://ecoledekarateshotokanchagny.e-monsite.com/pages/la-technique/les-katas/",
+    "notes": "Descrição de cada movimento das katas do Shōtōkan, em francês, feita por uma escola. A numeração às vezes difere da usada no site."
+  },
+  {
+    "id": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+    "title": "Kata",
+    "author": "The Martial Way",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": 2016,
+    "publisher": "The Martial Way",
+    "url": "https://www.themartialway.com.au/category/kata/",
+    "notes": "Descrição de cada movimento de várias katas do Shōtōkan, em inglês."
+  },
+  {
+    "id": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+    "title": "Karate notes",
+    "author": "zeppe",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "GitHub Pages",
+    "url": "https://zeppe.github.io/karate/",
+    "notes": "Tabelas com técnica, base e nível de cada movimento. Usadas para conferir a numeração."
   }
 ]

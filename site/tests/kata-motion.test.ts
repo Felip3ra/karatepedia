@@ -32,6 +32,11 @@ const STANCE_SLUGS: Record<keyof typeof STANCES, readonly string[]> = {
   mika: ["kata-ashi-dachi"],
   hiza: ["kata-ashi-dachi"],
   fuse: ["zenkutsu-dachi"],
+  gyaku: ["zenkutsu-dachi"],
+  han: ["hangetsu-dachi"],
+  neko: ["neko-ashi-dachi"],
+  knee: ["hiza-dachi"],
+  craneB: ["kata-ashi-dachi"],
 };
 
 /** Onde a direção cadastrada não é a do olhar nem a do corpo do boneco: o boneco segue a nota do movimento. */
