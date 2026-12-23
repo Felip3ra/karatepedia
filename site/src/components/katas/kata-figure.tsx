@@ -3,7 +3,7 @@
 import { RotateCcwIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ComponentProps, type PointerEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { bodyAt, type KataMotion } from "@/lib/kata-motion";
+import { beatsOf, bodyAt, type KataMotion } from "@/lib/kata-motion";
 import type { KataScene } from "@/lib/kata-scene";
 import { cn } from "@/lib/utils";
 import { FlatFigure } from "./kata-figure-flat";
@@ -15,8 +15,8 @@ const VIEWS = [
   { label: "Frente", angle: 180 },
 ] as const;
 
-/** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. */
-export const movementMs = (stepMs: number) => Math.min(1300, stepMs * 0.7);
+/** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. Um movimento de dois tempos leva o dobro. */
+export const movementMs = (stepMs: number, beats = 1) => Math.min(1300, stepMs * 0.7) * beats;
 
 /** Boneco que faz a kata, montado a partir da sequência cadastrada. Arraste para girar a câmera. */
 export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotion; index: number; stepMs: number; label: string }) {
@@ -32,7 +32,7 @@ export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotio
     angle,
     follow,
     label,
-    duration: movementMs(stepMs),
+    duration: movementMs(stepMs, beatsOf(motion, index)),
     className: cn("touch-pan-y select-none", drag ? "cursor-grabbing" : "cursor-grab"),
   };
   const pointer = {

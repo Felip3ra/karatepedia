@@ -4254,6 +4254,10 @@
       {
         "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
+      },
+      {
+        "sourceId": "8e9045f0-dc5e-59a9-ab7e-3c4e5d06e05c",
+        "locator": null
       }
     ],
     "movements": [
@@ -4335,11 +4339,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "right",
         "level": "chudan",
-        "facing": "E",
-        "x": 0.5,
+        "facing": "S",
+        "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Punhos no quadril esquerdo (koshi-gamae); depois chute lateral com a direita e uraken direito ao mesmo tempo."
+        "notes": "Recolha o pé direito com os punhos no quadril esquerdo (koshi-gamae), olhando para trás; depois chute lateral com a direita e uraken direito ao mesmo tempo, em direção oposta ao shōmen."
       },
       {
         "number": 8,
@@ -4351,7 +4355,7 @@
         "x": 0.0,
         "y": 0.5,
         "isKiai": false,
-        "notes": "Após o chute, vire 90° para a esquerda, de frente para o shōmen."
+        "notes": "Após o chute, volte-se para o lado contrário, de frente para o shōmen."
       },
       {
         "number": 9,
@@ -4543,7 +4547,7 @@
         "x": -1.2,
         "y": 0.7,
         "isKiai": false,
-        "notes": "Passo a 45°. Conferir: uma das fontes descreve antes um age-uke com a mão esquerda aberta."
+        "notes": "Antes, a mão esquerda aberta sobe em age-uke; depois avance a 45° com o age-uke da direita."
       },
       {
         "number": 25,
@@ -4628,6 +4632,10 @@
       },
       {
         "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+        "locator": null
+      },
+      {
+        "sourceId": "7fe15d6e-2cb4-5ea3-baac-a690e3e09215",
         "locator": null
       }
     ],
@@ -4846,7 +4854,7 @@
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Antes, a mão direita faz tate-shutō-uke lentamente; depois avance com oi-zuki esquerdo. Conferir: uma das fontes conta isso como dois movimentos."
+        "notes": "Dois tempos: a mão direita aberta defende para o lado, em kiba-dachi (tsukami-uke; uma variação usa tate-shutō-uke); depois avance com oi-zuki esquerdo."
       },
       {
         "number": 19,
@@ -4931,6 +4939,10 @@
       },
       {
         "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
+        "locator": null
+      },
+      {
+        "sourceId": "12b52e41-ca8e-5ee4-b716-f5163d930695",
         "locator": null
       }
     ],
@@ -5097,11 +5109,11 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "both",
         "level": "chudan",
-        "facing": "SW",
-        "x": -0.7,
+        "facing": "SE",
+        "x": 0.7,
         "y": 3.3,
         "isKiai": false,
-        "notes": "Lento. Giro de 135° pela esquerda."
+        "notes": "Lento. Gire pela esquerda, por trás, até a diagonal do outro lado (225°). Conferir: uma das fontes escreve 135°, mas esse ângulo não combina com os giros seguintes."
       },
       {
         "number": 15,
@@ -5109,8 +5121,8 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "right",
         "level": "jodan",
-        "facing": "SW",
-        "x": -0.7,
+        "facing": "SE",
+        "x": 0.7,
         "y": 3.3,
         "isKiai": false,
         "notes": null
@@ -5121,8 +5133,8 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "right",
         "level": "chudan",
-        "facing": "SW",
-        "x": -1.4,
+        "facing": "SE",
+        "x": 1.4,
         "y": 2.6,
         "isKiai": false,
         "notes": null
@@ -5133,8 +5145,8 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "left",
         "level": "chudan",
-        "facing": "SW",
-        "x": -1.4,
+        "facing": "SE",
+        "x": 1.4,
         "y": 2.6,
         "isKiai": false,
         "notes": null
@@ -5145,11 +5157,11 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "both",
         "level": "chudan",
-        "facing": "SE",
-        "x": 0.7,
+        "facing": "SW",
+        "x": -0.7,
         "y": 3.3,
         "isKiai": false,
-        "notes": "Lento. Gire para a outra diagonal."
+        "notes": "Lento. Gire 90° pela direita, para a outra diagonal."
       },
       {
         "number": 19,
@@ -5157,8 +5169,8 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "left",
         "level": "jodan",
-        "facing": "SE",
-        "x": 0.7,
+        "facing": "SW",
+        "x": -0.7,
         "y": 3.3,
         "isKiai": false,
         "notes": null
@@ -5169,8 +5181,8 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "left",
         "level": "chudan",
-        "facing": "SE",
-        "x": 1.4,
+        "facing": "SW",
+        "x": -1.4,
         "y": 2.6,
         "isKiai": false,
         "notes": null
@@ -5181,8 +5193,8 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "right",
         "level": "chudan",
-        "facing": "SE",
-        "x": 1.4,
+        "facing": "SW",
+        "x": -1.4,
         "y": 2.6,
         "isKiai": false,
         "notes": null
@@ -5197,7 +5209,7 @@
         "x": 0.0,
         "y": 1.5,
         "isKiai": false,
-        "notes": "Vire em direção ao ponto de partida."
+        "notes": "Vire 45° pela esquerda, em direção ao ponto de partida."
       },
       {
         "number": 23,
@@ -5319,6 +5331,10 @@
       {
         "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
+      },
+      {
+        "sourceId": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+        "locator": null
       }
     ],
     "movements": [
@@ -5350,13 +5366,13 @@
         "number": 3,
         "techniqueId": "54a45a7c-2535-fe6a-4530-0c26a65d930e",
         "stanceId": "808c3408-0b3c-c226-3a1e-a11250d52eeb",
-        "side": "right",
+        "side": "left",
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Lento: traga o pé esquerdo para junto do direito e leve o punho direito à frente do corpo, olhando para a direita. Conferir: uma das fontes descreve como postura (mizu-nagare-no-kamae)."
+        "notes": "Lento: traga o pé esquerdo para junto do direito e leve o antebraço esquerdo à frente do corpo, olhando para a direita; o punho direito vai ao quadril. Outras fontes descrevem como postura (mizu-nagare-no-kamae)."
       },
       {
         "number": 4,
@@ -5386,13 +5402,13 @@
         "number": 6,
         "techniqueId": "54a45a7c-2535-fe6a-4530-0c26a65d930e",
         "stanceId": "808c3408-0b3c-c226-3a1e-a11250d52eeb",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Lento: traga o pé direito para junto do esquerdo; espelho do movimento 3."
+        "notes": "Lento: traga o pé direito para junto do esquerdo; espelho do movimento 3, com o antebraço direito à frente e o olhar para a esquerda."
       },
       {
         "number": 7,
@@ -5440,7 +5456,7 @@
         "x": 0.0,
         "y": 1.5,
         "isKiai": false,
-        "notes": "Gire as mãos cruzadas e traga-as ao quadril direito, pressionando."
+        "notes": "Gire as mãos, ainda cruzadas, e pressione para baixo à frente do peito. Conferir: uma das fontes leva as mãos ao quadril direito."
       },
       {
         "number": 11,
@@ -5532,11 +5548,11 @@
         "stanceId": "a1c7af9a-ecd1-8ade-bee6-bbe3bcb20682",
         "side": "right",
         "level": "jodan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
         "y": 2.5,
         "isKiai": false,
-        "notes": "Soco ascendente com a direita, preparando o salto. Conferir: uma das fontes indica chūdan."
+        "notes": "Vire a cabeça e o quadril pela esquerda, com o pé esquerdo à frente, e soque para cima e para trás, à direita, com a direita (uhō tsukiage). Conferir: uma das fontes indica chūdan."
       },
       {
         "number": 19,
@@ -5544,11 +5560,11 @@
         "stanceId": "85403ee5-8e0d-e03e-9e3a-7707ee1fe153",
         "side": "both",
         "level": "gedan",
-        "facing": "S",
+        "facing": "E",
         "x": 0.0,
         "y": 1.0,
         "isKiai": true,
-        "notes": "Gire sobre o pé esquerdo e salte (tobikomi) em direção ao ponto de partida, aterrissando em kōsa-dachi com defesa em X para baixo. Conferir: uma das fontes põe o kiai no movimento 20."
+        "notes": "Salte (tobikomi) em direção ao ponto de partida, girando pela esquerda, e aterrisse em kōsa-dachi com defesa em X para baixo. Conferir: uma das fontes põe o kiai no movimento 20."
       },
       {
         "number": 20,
@@ -5556,11 +5572,11 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "right",
         "level": "chudan",
-        "facing": "W",
-        "x": -0.5,
-        "y": 1.0,
+        "facing": "S",
+        "x": 0.0,
+        "y": 0.5,
         "isKiai": false,
-        "notes": "Avance o pé direito para o lado, 90° em relação ao salto."
+        "notes": "Avance o pé direito, 90° para a direita em relação à aterrissagem."
       },
       {
         "number": 21,
@@ -5568,11 +5584,11 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "both",
         "level": "none",
-        "facing": "E",
-        "x": -0.5,
-        "y": 1.0,
+        "facing": "N",
+        "x": 0.0,
+        "y": 0.5,
         "isKiai": false,
-        "notes": "Gire 180°: nagashi-uke e shutō-uchikomi, terminando em manji-uke (gedan-barai à frente e defesa alta atrás). As fontes descrevem esta passagem de formas diferentes: conferir."
+        "notes": "Dois tempos. Gire 180° pela esquerda em zenkutsu-dachi, com nagashi-uke da esquerda e shutō baixo da direita; depois puxe o peso para kōkutsu-dachi em manji-uke: gedan-uke da esquerda à frente e o braço direito erguido atrás."
       },
       {
         "number": 22,
@@ -5581,10 +5597,10 @@
         "side": "both",
         "level": "none",
         "facing": "N",
-        "x": -1.0,
-        "y": 1.0,
+        "x": 0.0,
+        "y": 0.0,
         "isKiai": false,
-        "notes": "Lento: una os pés mantendo o tronco como está (jōtai sonomama)."
+        "notes": "Lento: junte o pé esquerdo ao direito mantendo os braços como estão (jōtai sonomama). O corpo fica de lado e o olhar continua no shōmen."
       },
       {
         "number": 23,
@@ -5592,11 +5608,11 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "both",
         "level": "none",
-        "facing": "W",
-        "x": -1.5,
-        "y": 1.0,
+        "facing": "N",
+        "x": 0.0,
+        "y": 0.5,
         "isKiai": false,
-        "notes": "Mesmo movimento do 21, para o outro lado. Depois, yame."
+        "notes": "Espelho do 21: avance o pé direito, com nagashi-uke da direita e shutō baixo da esquerda, e termine em manji-uke. Depois, yame."
       }
     ],
     "formerName": "Pinan Godan (outros estilos)",
@@ -5682,7 +5698,7 @@
         "x": 0.0,
         "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: gire 180° pela esquerda e avance o pé esquerdo para trás do embusen, com uchi-uke da esquerda."
+        "notes": "Gire 180° pela esquerda e leve o pé esquerdo para trás do embusen, com uchi-uke da esquerda."
       },
       {
         "number": 3,
@@ -5706,7 +5722,7 @@
         "x": 0.0,
         "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: gire 180° e volte para a frente; soto-uke da esquerda em gyaku-hanmi."
+        "notes": "Gire 180° de volta para a frente, com o pé esquerdo de pivô; soto-uke da esquerda em gyaku-hanmi."
       },
       {
         "number": 5,
@@ -5730,7 +5746,7 @@
         "x": 0.5,
         "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: recolha o pé direito olhando para a direita, com sukui-uke baixo em velocidade natural; avance o pé direito para a direita com soto-uke da direita."
+        "notes": "Dois tempos: recolha o pé direito olhando para a direita, com sukui-uke baixo em velocidade natural; depois avance o pé direito para a direita com soto-uke da direita."
       },
       {
         "number": 7,
@@ -5754,7 +5770,7 @@
         "x": 0.0,
         "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: recolha o pé direito e fique de frente em hachiji-dachi, com os punhos no quadril (ryōken koshi-gamae)."
+        "notes": "Recolha o pé e fique de frente em hachiji-dachi, com os punhos no quadril direito (ryōken koshi-gamae)."
       },
       {
         "number": 9,
@@ -5884,9 +5900,9 @@
         "level": "gedan",
         "facing": "N",
         "x": 0.0,
-        "y": 3.0,
+        "y": 3.5,
         "isKiai": true,
-        "notes": "Puxe as mãos fechadas ao quadril (ryōshō tsukami-yose) enquanto o pé direito chuta baixo com o cutelo (gedan sokutō kekomi)."
+        "notes": "Erga o joelho direito e chute baixo com o cutelo do pé (gedan sokutō kekomi), enquanto as mãos se fecham e puxam para o quadril direito (ryōshō tsukami-yose)."
       },
       {
         "number": 20,
@@ -5896,9 +5912,9 @@
         "level": "chudan",
         "facing": "S",
         "x": 0.0,
-        "y": 3.0,
+        "y": 4.0,
         "isKiai": false,
-        "notes": "A conferir: pouse o pé direito e gire 180° pela esquerda, com shutō-uke da esquerda."
+        "notes": "Recolha a perna e gire 180° pela esquerda, com shutō-uke da esquerda."
       },
       {
         "number": 21,
@@ -5908,9 +5924,9 @@
         "level": "chudan",
         "facing": "S",
         "x": 0.0,
-        "y": 2.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: avance o pé direito, ainda de costas para o shōmen."
+        "notes": "Avance o pé direito, ainda de costas para o shōmen."
       },
       {
         "number": 22,
@@ -5918,11 +5934,11 @@
         "stanceId": "808c3408-0b3c-c226-3a1e-a11250d52eeb",
         "side": "both",
         "level": "jodan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 2.0,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "A conferir: vire para a frente juntando os pés (heisoku-dachi) e erga as duas mãos abertas acima da cabeça (morote age-uke)."
+        "notes": "Ainda de costas para o shōmen: junte o pé direito ao esquerdo (heisoku-dachi) e erga os dois antebraços acima da cabeça (morote age-uke)."
       },
       {
         "number": 23,
@@ -5930,11 +5946,11 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "both",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
         "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: avance o pé direito; os dois punhos em martelo golpeiam dos lados para o centro (ryō-kentsui hasami-uchi)."
+        "notes": "Avance o pé direito; os dois punhos em martelo golpeiam dos lados para o centro (ryō-kentsui hasami-uchi)."
       },
       {
         "number": 24,
@@ -5942,9 +5958,9 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "right",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 3.5,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Soco da direita deslizando os dois pés à frente (yori-ashi), sem trocar a perna da frente."
       },
@@ -5954,11 +5970,11 @@
         "stanceId": "808c3408-0b3c-c226-3a1e-a11250d52eeb",
         "side": "both",
         "level": "gedan",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
-        "y": 3.5,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: gire 180° pela esquerda com nagashi-uke da esquerda e shutō baixo da direita (velocidade natural); depois, lento, junte os pés em heisoku-dachi com manji-uke."
+        "notes": "Dois tempos. Gire 180° pela esquerda em zenkutsu-dachi, com nagashi-uke da esquerda e shutō baixo da direita (velocidade natural); depois, lento, junte o pé esquerdo ao direito em manji-uke, com o corpo de lado e o olhar no shōmen."
       },
       {
         "number": 26,
@@ -5966,23 +5982,23 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "gedan",
-        "facing": "E",
-        "x": -0.5,
-        "y": 3.5,
+        "facing": "N",
+        "x": 0.0,
+        "y": 2.5,
         "isKiai": false,
-        "notes": "A conferir: erga o joelho direito e pise de lado (fumikomi) em kiba-dachi, com gedan-barai da direita."
+        "notes": "Gire 180° pela esquerda erguendo o joelho direito e pise de lado (fumikomi) em kiba-dachi, com gedan-barai da direita."
       },
       {
         "number": 27,
         "techniqueId": "6760a0b9-be43-9f2e-1298-47b71866b2b9",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
+        "side": "left",
         "level": "chudan",
-        "facing": "E",
-        "x": -0.5,
-        "y": 3.5,
+        "facing": "S",
+        "x": 0.0,
+        "y": 2.5,
         "isKiai": false,
-        "notes": "Lento: kake-uke da direita. A tabela indica variação com haishu."
+        "notes": "Lento: olhe para a esquerda, com kake-uke da esquerda. Uma variação usa haishu-uke."
       },
       {
         "number": 28,
@@ -5990,11 +6006,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "chudan",
-        "facing": "E",
-        "x": 0.5,
-        "y": 3.5,
+        "facing": "S",
+        "x": 0.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "Mikazuki-geri do pé direito na palma da mão esquerda e, ao pousar em kiba-dachi, empi da direita na palma esquerda (mae-empi)."
+        "notes": "Dois tempos: mikazuki-geri do pé direito na palma da mão esquerda e, ao pousar em kiba-dachi, cotovelada da direita na mesma palma (mae-empi)."
       },
       {
         "number": 29,
@@ -6002,9 +6018,9 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "gedan",
-        "facing": "E",
-        "x": 0.5,
-        "y": 3.5,
+        "facing": "S",
+        "x": 0.0,
+        "y": 1.5,
         "isKiai": false,
         "notes": "Gedan-uke da direita com o antebraço esquerdo à frente do peito (zenwan mune-kamae)."
       },
@@ -6014,11 +6030,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "gedan",
-        "facing": "W",
-        "x": 0.5,
-        "y": 3.5,
+        "facing": "N",
+        "x": 0.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: olhe para a esquerda; gedan-uke da esquerda com o antebraço direito à frente do peito."
+        "notes": "No lugar: gedan-uke da esquerda com o antebraço direito à frente do peito. Conferir para onde vai o olhar."
       },
       {
         "number": 31,
@@ -6026,11 +6042,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "gedan",
-        "facing": "E",
-        "x": 0.5,
-        "y": 3.5,
+        "facing": "S",
+        "x": 0.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: olhe para a direita; gedan-uke da direita com o antebraço esquerdo à frente do peito."
+        "notes": "Gedan-uke da direita com o antebraço esquerdo à frente do peito."
       },
       {
         "number": 32,
@@ -6040,9 +6056,9 @@
         "level": "none",
         "facing": "S",
         "x": 0.0,
-        "y": 3.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: punhos no quadril (ryōken koshi-gamae), preparando o yama-zuki."
+        "notes": "Vire para a direita, com o pé direito à frente, e recolha os punhos ao quadril esquerdo, preparando o yama-zuki."
       },
       {
         "number": 33,
@@ -6052,9 +6068,9 @@
         "level": "jodan",
         "facing": "S",
         "x": 0.0,
-        "y": 2.5,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: yama-zuki, um punho em jōdan e o outro em gedan."
+        "notes": "Yama-zuki: a esquerda em jōdan e a direita embaixo, com os punhos na mesma linha vertical."
       },
       {
         "number": 34,
@@ -6066,7 +6082,7 @@
         "x": 0.0,
         "y": 2.0,
         "isKiai": false,
-        "notes": "Lento: junte os pés em heisoku-dachi, com os punhos no quadril."
+        "notes": "Lento: junte o pé direito ao esquerdo (heisoku-dachi), com os punhos no quadril direito."
       },
       {
         "number": 35,
@@ -6078,7 +6094,7 @@
         "x": 0.0,
         "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: yama-zuki para o outro lado do corpo."
+        "notes": "Avance o pé esquerdo em yama-zuki: a direita em jōdan e a esquerda embaixo."
       },
       {
         "number": 36,
@@ -6088,9 +6104,9 @@
         "level": "none",
         "facing": "S",
         "x": 0.0,
-        "y": 1.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "Lento: junte os pés em heisoku-dachi, com os punhos no quadril."
+        "notes": "Lento: junte o pé esquerdo ao direito (heisoku-dachi), com os punhos no quadril esquerdo."
       },
       {
         "number": 37,
@@ -6100,9 +6116,9 @@
         "level": "jodan",
         "facing": "S",
         "x": 0.0,
-        "y": 0.5,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: terceiro yama-zuki."
+        "notes": "Avance o pé direito em yama-zuki, como no 33."
       },
       {
         "number": 38,
@@ -6110,11 +6126,11 @@
         "stanceId": "0ae55745-751b-b22c-649d-08ecd22862f1",
         "side": "right",
         "level": "gedan",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
-        "y": 0.5,
+        "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: sukui-uke da direita com o joelho dobrado para dentro (hiza-kutsu)."
+        "notes": "Gire pela esquerda sobre o pé direito até ficar de frente para o shōmen, com sukui-uke da direita e o joelho dobrado para dentro (hiza-kutsu). Conferir: uma das fontes descreve um giro de 90°."
       },
       {
         "number": 39,
@@ -6122,11 +6138,11 @@
         "stanceId": "0ae55745-751b-b22c-649d-08ecd22862f1",
         "side": "left",
         "level": "gedan",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
-        "y": 0.5,
+        "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: espelho do 38, com a esquerda."
+        "notes": "No lugar: espelho do 38, com a esquerda."
       },
       {
         "number": 40,
@@ -6136,9 +6152,9 @@
         "level": "chudan",
         "facing": "NE",
         "x": 0.5,
-        "y": 0.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: recue em diagonal e faça shutō-uke da direita na diagonal."
+        "notes": "Aproxime o pé esquerdo e avance o direito em diagonal, com shutō-uke da direita."
       },
       {
         "number": 41,
@@ -6146,11 +6162,11 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "none",
         "level": "chudan",
-        "facing": "NE",
+        "facing": "SE",
         "x": 0.5,
-        "y": 0.0,
+        "y": 0.5,
         "isKiai": false,
-        "notes": "Lento: mude os pés sem mexer o tronco (jōtai sonomama), em kōkutsu-dachi invertido."
+        "notes": "Lento: leve o pé direito 90° para trás sem mexer os braços (jōtai sonomama), em kōkutsu-dachi, com a cabeça voltada para a esquerda."
       },
       {
         "number": 42,
@@ -6160,9 +6176,9 @@
         "level": "chudan",
         "facing": "NW",
         "x": -0.5,
-        "y": 0.0,
+        "y": 1.5,
         "isKiai": true,
-        "notes": "A conferir: shutō-uke da esquerda na outra diagonal. Depois, yame."
+        "notes": "Recolha o pé direito e avance o esquerdo na outra diagonal, com shutō-uke da esquerda. Depois, yame."
       }
     ],
     "formerName": "Passai Dai",
@@ -6267,10 +6283,10 @@
         "side": "left",
         "level": "jodan",
         "facing": "W",
-        "x": -1.0,
+        "x": -0.5,
         "y": 0.0,
         "isKiai": false,
-        "notes": "A conferir: olhe e vire para a esquerda, com haiwan-uke da esquerda."
+        "notes": "Olhe e vire para a esquerda, com haiwan-uke da esquerda; a mão direita fica à frente do plexo."
       },
       {
         "number": 4,
@@ -6279,10 +6295,10 @@
         "side": "right",
         "level": "jodan",
         "facing": "E",
-        "x": 1.0,
+        "x": 0.5,
         "y": 0.0,
         "isKiai": false,
-        "notes": "A conferir: vire para a direita, com haiwan-uke da direita."
+        "notes": "Vire para a direita, com haiwan-uke da direita; a mão esquerda fica à frente do plexo."
       },
       {
         "number": 5,
@@ -6350,11 +6366,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "both",
         "level": "none",
-        "facing": "E",
+        "facing": "S",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "A conferir: punhos no quadril esquerdo (ryōken koshi-gamae), pé direito erguido, olhando para a direita."
+        "notes": "Olhe para trás pela direita: punhos no quadril esquerdo (ryōken koshi-gamae) e pé direito erguido."
       },
       {
         "number": 11,
@@ -6362,11 +6378,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "right",
         "level": "chudan",
-        "facing": "E",
-        "x": 1.0,
+        "facing": "S",
+        "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "A conferir: yoko-geri-keage da direita com uraken lateral da direita, ao mesmo tempo."
+        "notes": "Yoko-geri-keage da direita com uraken lateral da direita, ao mesmo tempo, na direção oposta ao shōmen."
       },
       {
         "number": 12,
@@ -6376,9 +6392,9 @@
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
-        "y": 1.0,
+        "y": 0.0,
         "isKiai": false,
-        "notes": "A conferir: pouse o pé e vire para a frente, com shutō-uke da esquerda."
+        "notes": "Pouse o pé atrás e vire para a frente, com shutō-uke da esquerda."
       },
       {
         "number": 13,
@@ -6388,7 +6404,7 @@
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
-        "y": 3.0,
+        "y": 1.0,
         "isKiai": false,
         "notes": "Avance o pé direito."
       },
@@ -6400,7 +6416,7 @@
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
-        "y": 5.0,
+        "y": 2.0,
         "isKiai": false,
         "notes": "Avance o pé esquerdo."
       },
@@ -6412,7 +6428,7 @@
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
-        "y": 7.0,
+        "y": 3.0,
         "isKiai": true,
         "notes": "Avance o pé direito: shihon-nukite da direita, com a mão esquerda pressionando para baixo (osae-uke)."
       },
@@ -6424,7 +6440,7 @@
         "level": "jodan",
         "facing": "S",
         "x": 0.0,
-        "y": 6.0,
+        "y": 2.5,
         "isKiai": false,
         "notes": "A conferir: gire 180° pela esquerda; a mão esquerda faz shutō gedan-barai e sobe em jōdan-uke, e a direita golpeia com shutō de fora para dentro (soto-mawashi), em gyaku-hanmi."
       },
@@ -6436,7 +6452,7 @@
         "level": "jodan",
         "facing": "S",
         "x": 0.0,
-        "y": 6.0,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Mae-geri jōdan da direita."
       },
@@ -6448,9 +6464,9 @@
         "level": "gedan",
         "facing": "N",
         "x": 0.0,
-        "y": 5.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: ao pousar, gire 180° pela esquerda com manji-uke (uchi-uke jōdan e gedan-uke ao mesmo tempo)."
+        "notes": "Ao pousar, gire 180° pela esquerda com manji-uke: gedan-uke da esquerda à frente e o braço direito erguido atrás."
       },
       {
         "number": 19,
@@ -6460,9 +6476,9 @@
         "level": "gedan",
         "facing": "N",
         "x": 0.0,
-        "y": 6.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: avance com nagashi-uke da esquerda e shutō baixo da direita (shutō-uchikomi)."
+        "notes": "Avance o peso, com nagashi-uke da esquerda e shutō baixo da direita (shutō-uchikomi)."
       },
       {
         "number": 20,
@@ -6472,7 +6488,7 @@
         "level": "gedan",
         "facing": "N",
         "x": 0.0,
-        "y": 6.0,
+        "y": 2.0,
         "isKiai": false,
         "notes": "Lento: recolha para renoji-dachi com gedan-barai da esquerda."
       },
@@ -6480,61 +6496,61 @@
         "number": 21,
         "techniqueId": "560d5134-5733-ea18-e420-3c67f886710c",
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
-        "side": "left",
+        "side": "right",
         "level": "jodan",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
-        "y": 5.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: espelho do 16, girando pela direita."
+        "notes": "Como o 16, agora para a frente: avance o pé esquerdo, com jōdan-uke da esquerda e shutō da direita."
       },
       {
         "number": 22,
         "techniqueId": "032b55d8-63c7-8ef5-d0e4-5bc164a525df",
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
-        "side": "left",
+        "side": "right",
         "level": "jodan",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
-        "y": 5.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "Mae-geri jōdan da esquerda."
+        "notes": "Mae-geri jōdan da direita."
       },
       {
         "number": 23,
         "techniqueId": "9946296c-5690-49b7-54c4-b02909494efc",
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
-        "side": "right",
+        "side": "left",
         "level": "gedan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 4.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: espelho do 18."
+        "notes": "Como o 18: gire 180° pela esquerda e faça manji-uke, agora de costas para o shōmen."
       },
       {
         "number": 24,
         "techniqueId": "560d5134-5733-ea18-e420-3c67f886710c",
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
-        "side": "left",
+        "side": "right",
         "level": "gedan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 5.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: espelho do 19."
+        "notes": "Como o 19: nagashi-uke da esquerda e shutō baixo da direita."
       },
       {
         "number": 25,
         "techniqueId": "3a25393f-9363-1220-50b6-c003d94bd74b",
         "stanceId": "a1c7af9a-ecd1-8ade-bee6-bbe3bcb20682",
-        "side": "right",
+        "side": "left",
         "level": "gedan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 5.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "Lento: espelho do 20, com a direita."
+        "notes": "Lento: como o 20, com a esquerda."
       },
       {
         "number": 26,
@@ -6542,11 +6558,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "both",
         "level": "none",
-        "facing": "W",
+        "facing": "E",
         "x": 0.0,
-        "y": 5.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: punhos no quadril direito, pé esquerdo erguido, olhando para a esquerda."
+        "notes": "Punhos no quadril direito e pé esquerdo erguido, olhando para a esquerda."
       },
       {
         "number": 27,
@@ -6554,11 +6570,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "left",
         "level": "chudan",
-        "facing": "W",
-        "x": -1.0,
-        "y": 5.0,
+        "facing": "E",
+        "x": 0.5,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: yoko-geri-keage e uraken da esquerda."
+        "notes": "Yoko-geri-keage e uraken da esquerda."
       },
       {
         "number": 28,
@@ -6566,11 +6582,11 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "right",
         "level": "chudan",
-        "facing": "W",
-        "x": -2.0,
-        "y": 5.0,
+        "facing": "E",
+        "x": 1.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: pouse à frente e golpeie com o cotovelo direito na palma da mão esquerda (mae-empi)."
+        "notes": "Pouse à frente e golpeie com o cotovelo direito na palma da mão esquerda (mae-empi)."
       },
       {
         "number": 29,
@@ -6578,11 +6594,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "both",
         "level": "none",
-        "facing": "E",
-        "x": -2.0,
-        "y": 5.0,
+        "facing": "W",
+        "x": 0.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: vire para a direita, punhos no quadril esquerdo, pé direito erguido."
+        "notes": "Olhe para o lado contrário, com os punhos no quadril esquerdo e o pé direito erguido."
       },
       {
         "number": 30,
@@ -6590,11 +6606,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "right",
         "level": "chudan",
-        "facing": "E",
-        "x": -1.0,
-        "y": 5.0,
+        "facing": "W",
+        "x": -0.5,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: yoko-geri-keage e uraken da direita."
+        "notes": "Yoko-geri-keage e uraken da direita."
       },
       {
         "number": 31,
@@ -6602,11 +6618,11 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "left",
         "level": "chudan",
-        "facing": "E",
-        "x": 0.0,
-        "y": 5.0,
+        "facing": "W",
+        "x": -1.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: mae-empi da esquerda na palma da mão direita."
+        "notes": "Mae-empi da esquerda na palma da mão direita."
       },
       {
         "number": 32,
@@ -6614,11 +6630,11 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "left",
         "level": "chudan",
-        "facing": "S",
-        "x": 0.0,
-        "y": 4.0,
+        "facing": "E",
+        "x": 0.5,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "A conferir: vire para trás do embusen com shutō-uke da esquerda."
+        "notes": "Gire 180° pela esquerda, com shutō-uke da esquerda."
       },
       {
         "number": 33,
@@ -6626,35 +6642,35 @@
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
         "side": "right",
         "level": "chudan",
-        "facing": "S",
-        "x": 0.0,
-        "y": 3.0,
+        "facing": "SE",
+        "x": 1.2,
+        "y": 2.8,
         "isKiai": false,
-        "notes": "A conferir: avance com shutō-uke da direita."
+        "notes": "Avance o pé direito a 45°, com shutō-uke da direita."
       },
       {
         "number": 34,
         "techniqueId": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
-        "facing": "S",
-        "x": 0.0,
-        "y": 2.0,
+        "facing": "W",
+        "x": -0.5,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "A conferir: avance com shutō-uke da esquerda."
+        "notes": "Gire 135° pela direita, com shutō-uke da direita."
       },
       {
         "number": 35,
         "techniqueId": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
-        "side": "right",
+        "side": "left",
         "level": "chudan",
-        "facing": "S",
-        "x": 0.0,
-        "y": 1.0,
+        "facing": "SW",
+        "x": -1.2,
+        "y": 2.8,
         "isKiai": false,
-        "notes": "A conferir: avance com shutō-uke da direita."
+        "notes": "Avance o pé esquerdo a 45°, com shutō-uke da esquerda."
       },
       {
         "number": 36,
@@ -6662,11 +6678,11 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "right",
         "level": "jodan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 1.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: gire para a frente; como o 16 (shutō gedan-barai e jōdan-uke com a esquerda, shutō soto-mawashi da direita)."
+        "notes": "Vire 45° pela esquerda, de costas para o shōmen; como o 16."
       },
       {
         "number": 37,
@@ -6674,9 +6690,9 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "right",
         "level": "jodan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 1.0,
+        "y": 3.0,
         "isKiai": false,
         "notes": "Mae-geri jōdan da direita."
       },
@@ -6686,47 +6702,47 @@
         "stanceId": "85403ee5-8e0d-e03e-9e3a-7707ee1fe153",
         "side": "right",
         "level": "jodan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 3.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: salte à frente e pouse em kōsa-dachi com uraken vertical (tate-mawashi) da direita."
+        "notes": "Avance num impulso e pouse em kōsa-dachi com uraken vertical (tate-mawashi) da direita."
       },
       {
         "number": 39,
         "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
         "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: recue o pé direito para zenkutsu-dachi, com uchi-uke da esquerda."
+        "notes": "Recue o pé esquerdo para zenkutsu-dachi, com uchi-uke da direita."
       },
       {
         "number": 40,
         "techniqueId": "322a9520-77c1-4106-c69a-c5ec48a9bf95",
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
-        "side": "right",
+        "side": "left",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
         "y": 2.0,
         "isKiai": false,
-        "notes": "Gyaku-zuki da direita."
+        "notes": "Gyaku-zuki da esquerda."
       },
       {
         "number": 41,
         "techniqueId": "6382ab49-dc30-873f-389e-b569f2acabba",
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
         "y": 2.0,
         "isKiai": false,
-        "notes": "Soco da esquerda, sem passo."
+        "notes": "Soco da direita, sem passo."
       },
       {
         "number": 42,
@@ -6734,11 +6750,11 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "right",
         "level": "jodan",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
         "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: gire para trás; ura-zuki apoiado (soete ura-zuki) e joelhada da direita (hiza-zuchi) ao mesmo tempo."
+        "notes": "Gire 180° pela esquerda sobre o pé esquerdo; ura-zuki apoiado (soete ura-zuki) e joelhada da direita (hiza-zuchi) ao mesmo tempo."
       },
       {
         "number": 43,
@@ -6746,35 +6762,35 @@
         "stanceId": "99f2fd92-4cc7-8572-ee06-4e842c01e1f2",
         "side": "both",
         "level": "none",
-        "facing": "S",
+        "facing": "N",
         "x": 0.0,
-        "y": 1.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: desça ao chão apoiando as mãos (ude-tate-fuse), com a perna estendida para trás. Sem verbete próprio."
+        "notes": "Pouse o pé direito à frente e desça ao chão apoiando as mãos (ude-tate-fuse), com a perna esquerda estendida para trás. Sem verbete próprio."
       },
       {
         "number": 44,
         "techniqueId": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
-        "side": "right",
+        "side": "left",
         "level": "gedan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 1.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: levante-se virando para a frente, com shutō-uke gedan da direita."
+        "notes": "Levante-se girando 180° pela esquerda em kōkutsu-dachi bem baixo, com shutō-uke gedan da esquerda."
       },
       {
         "number": 45,
         "techniqueId": "8f2c057b-a5f3-4f92-84fe-d3e6e69c3fa8",
         "stanceId": "306ce8fd-1509-bc02-c177-5ac0c5b0e56c",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 3.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: avance com shutō-uke chūdan da esquerda."
+        "notes": "Avance com shutō-uke chūdan da direita."
       },
       {
         "number": 46,
@@ -6783,10 +6799,10 @@
         "side": "left",
         "level": "chudan",
         "facing": "W",
-        "x": -1.0,
-        "y": 3.0,
+        "x": -0.5,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: vire para a esquerda com uchi-uke da esquerda."
+        "notes": "Gire 270° pela esquerda, com uchi-uke da esquerda."
       },
       {
         "number": 47,
@@ -6795,8 +6811,8 @@
         "side": "right",
         "level": "chudan",
         "facing": "W",
-        "x": -1.0,
-        "y": 3.0,
+        "x": -0.5,
+        "y": 2.0,
         "isKiai": false,
         "notes": "Gyaku-zuki da direita."
       },
@@ -6807,10 +6823,10 @@
         "side": "right",
         "level": "chudan",
         "facing": "E",
-        "x": 1.0,
-        "y": 3.0,
+        "x": 0.5,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: gire 180° para a direita com uchi-uke da direita."
+        "notes": "Gire 180° pela direita, com uchi-uke da direita."
       },
       {
         "number": 49,
@@ -6819,8 +6835,8 @@
         "side": "left",
         "level": "chudan",
         "facing": "E",
-        "x": 1.0,
-        "y": 3.0,
+        "x": 0.5,
+        "y": 2.0,
         "isKiai": false,
         "notes": "Gyaku-zuki da esquerda."
       },
@@ -6831,8 +6847,8 @@
         "side": "right",
         "level": "chudan",
         "facing": "E",
-        "x": 1.0,
-        "y": 3.0,
+        "x": 0.5,
+        "y": 2.0,
         "isKiai": false,
         "notes": "Soco da direita, sem passo."
       },
@@ -6842,23 +6858,23 @@
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
         "side": "both",
         "level": "none",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 3.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: punhos no quadril direito, pé esquerdo erguido, olhando para a frente."
+        "notes": "Olhe para trás pela direita: punhos no quadril esquerdo e pé direito erguido, como no 10."
       },
       {
         "number": 52,
         "techniqueId": "efcd1984-305d-007b-f003-6afa3ba1f4d9",
         "stanceId": "73333b1a-602f-ff1f-28f8-8ba946587733",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
-        "facing": "N",
+        "facing": "S",
         "x": 0.0,
-        "y": 4.0,
+        "y": 1.5,
         "isKiai": false,
-        "notes": "A conferir: yoko-geri-keage e uraken da esquerda."
+        "notes": "Yoko-geri-keage e uraken da direita, como no 11."
       },
       {
         "number": 53,
@@ -6868,9 +6884,9 @@
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
-        "y": 5.0,
+        "y": 1.0,
         "isKiai": false,
-        "notes": "A conferir: pouse e faça shutō-uke da esquerda."
+        "notes": "Pouse o pé atrás e vire para a frente, com shutō-uke da esquerda."
       },
       {
         "number": 54,
@@ -6880,45 +6896,45 @@
         "level": "chudan",
         "facing": "N",
         "x": 0.0,
-        "y": 7.0,
+        "y": 2.0,
         "isKiai": false,
-        "notes": "A conferir: avance com shihon-nukite da direita e osae-uke da esquerda, como no 15."
+        "notes": "Avance com shihon-nukite da direita e osae-uke da esquerda, como no 15."
       },
       {
         "number": 55,
         "techniqueId": "d9e081d5-4fcd-7335-6768-08465d7bb907",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
+        "side": "left",
         "level": "jodan",
-        "facing": "E",
+        "facing": "N",
         "x": 0.0,
-        "y": 7.0,
+        "y": 3.0,
         "isKiai": false,
-        "notes": "A conferir: gire para kiba-dachi olhando para a direita, com uraken vertical da direita."
+        "notes": "Gire pela esquerda, passando a mão direita por trás da cabeça, e pise com o pé esquerdo à frente em kiba-dachi, com uraken vertical da esquerda."
       },
       {
         "number": 56,
         "techniqueId": "81283d3b-dba7-bb5f-14a2-8a0a61fba634",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
+        "side": "left",
         "level": "chudan",
-        "facing": "E",
-        "x": 1.0,
-        "y": 7.0,
+        "facing": "N",
+        "x": 0.0,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "A conferir: deslize os pés para a direita (yori-ashi) com kentsui da direita em arco."
+        "notes": "Deslize os pés para a esquerda (yori-ashi), em direção ao shōmen, com kentsui da esquerda em arco."
       },
       {
         "number": 57,
         "techniqueId": "839f4f78-33b4-80ee-95f6-6b47efe17b53",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
-        "facing": "E",
-        "x": 1.0,
-        "y": 7.0,
+        "facing": "N",
+        "x": 0.0,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "Empi lateral da esquerda na palma da mão direita (sokumen mae-empi)."
+        "notes": "Empi lateral da direita na palma da mão esquerda (sokumen mae-empi)."
       },
       {
         "number": 58,
@@ -6926,47 +6942,47 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "both",
         "level": "none",
-        "facing": "W",
-        "x": 1.0,
-        "y": 7.0,
+        "facing": "S",
+        "x": 0.0,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "A conferir: punhos no quadril direito, olhando para a esquerda."
+        "notes": "Punhos no quadril esquerdo, olhando para trás pela direita."
       },
       {
         "number": 59,
         "techniqueId": "3a25393f-9363-1220-50b6-c003d94bd74b",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "left",
+        "side": "right",
         "level": "gedan",
-        "facing": "W",
-        "x": 1.0,
-        "y": 7.0,
+        "facing": "S",
+        "x": 0.0,
+        "y": 3.5,
         "isKiai": false,
-        "notes": "Gedan-barai da esquerda."
+        "notes": "Gedan-barai da direita."
       },
       {
         "number": 60,
         "techniqueId": "3a25393f-9363-1220-50b6-c003d94bd74b",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
+        "side": "left",
         "level": "gedan",
-        "facing": "W",
+        "facing": "S",
         "x": 0.0,
-        "y": 7.0,
+        "y": 2.5,
         "isKiai": false,
-        "notes": "A conferir: passo cruzado com gedan-uke do antebraço e o braço subindo (furiage). A tabela cita variação com pisada (fumikomi)."
+        "notes": "Gire 180° pela direita erguendo o pé esquerdo e pise em kiba-dachi: gedan-uke da esquerda com o braço direito subindo (furiage)."
       },
       {
         "number": 61,
         "techniqueId": "6382ab49-dc30-873f-389e-b569f2acabba",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "left",
+        "side": "right",
         "level": "gedan",
-        "facing": "W",
+        "facing": "S",
         "x": 0.0,
-        "y": 7.0,
+        "y": 2.5,
         "isKiai": false,
-        "notes": "Soco descendente da esquerda (otoshi-zuki)."
+        "notes": "Soco descendente da direita (otoshi-zuki)."
       },
       {
         "number": 62,
@@ -6974,11 +6990,11 @@
         "stanceId": "0ae55745-751b-b22c-649d-08ecd22862f1",
         "side": "both",
         "level": "jodan",
-        "facing": "N",
+        "facing": "W",
         "x": 0.0,
-        "y": 7.0,
+        "y": 2.5,
         "isKiai": false,
-        "notes": "A conferir: de frente, mãos abertas cruzadas em jōdan (kaishō kōsa-uke)."
+        "notes": "Junte os pés até a largura dos ombros e erga as mãos abertas, cruzadas em jōdan (kaishō kōsa-uke)."
       },
       {
         "number": 63,
@@ -6988,9 +7004,9 @@
         "level": "none",
         "facing": "S",
         "x": 0.0,
-        "y": 7.0,
+        "y": 2.5,
         "isKiai": false,
-        "notes": "A conferir: gire sobre os pés (ashi-jiku-mawari) para trás, em velocidade natural. Sem verbete próprio: usamos kao-muki."
+        "notes": "Gire 270° pela direita sobre o pé direito (ashi-jiku-mawari), em velocidade natural, com as mãos ainda cruzadas no alto. Sem verbete próprio: usamos kao-muki."
       },
       {
         "number": 64,
@@ -7000,7 +7016,7 @@
         "level": "none",
         "facing": "S",
         "x": 0.0,
-        "y": 7.0,
+        "y": 2.5,
         "isKiai": false,
         "notes": "Lento: punhos cruzados à frente do peito (ryōken mune-mae kōsa)."
       },
@@ -7012,9 +7028,9 @@
         "level": "jodan",
         "facing": "S",
         "x": 0.0,
-        "y": 5.0,
+        "y": 1.0,
         "isKiai": true,
-        "notes": "A conferir: salte com nidan-geri (dois mae-geri no ar) e pouse em zenkutsu-dachi com uraken vertical da direita. Depois, yame."
+        "notes": "Salte com nidan-geri (dois mae-geri no ar) e pouse em zenkutsu-dachi com uraken vertical da direita. Depois, yame."
       }
     ],
     "formerName": "Kūsankū, Kūshankū; Kōsōkun (Shitō-ryū)",
@@ -8107,23 +8123,15 @@
       {
         "sourceId": "5d26349c-339f-519e-bd1b-ab4af66f306c",
         "locator": null
+      },
+      {
+        "sourceId": "4521ee93-5c31-5d7d-9ae0-dfe41e9afbf6",
+        "locator": null
       }
     ],
     "movements": [
       {
         "number": 1,
-        "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
-        "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
-        "level": "chudan",
-        "facing": "N",
-        "x": 0.0,
-        "y": 0.0,
-        "isKiai": false,
-        "notes": "Abra para kiba-dachi, de frente para o shōmen. A Sandan começa olhando para a frente e tem poucos deslocamentos."
-      },
-      {
-        "number": 2,
         "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
@@ -8132,7 +8140,19 @@
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Uchi-uke com uma mão e gedan-uke com a outra, ao mesmo tempo."
+        "notes": "Abra o pé direito para kiba-dachi, de frente para o shōmen, com uchi-uke da esquerda. A Sandan começa olhando para a frente e tem poucos deslocamentos."
+      },
+      {
+        "number": 2,
+        "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
+        "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
+        "side": "right",
+        "level": "chudan",
+        "facing": "N",
+        "x": 0.0,
+        "y": 0.0,
+        "isKiai": false,
+        "notes": "Uchi-uke da direita e gedan-uke da esquerda, ao mesmo tempo."
       },
       {
         "number": 3,
@@ -8200,11 +8220,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "chudan",
-        "facing": "N",
+        "facing": "E",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": null
+        "notes": "Gire o antebraço direito olhando para a direita."
       },
       {
         "number": 9,
@@ -8252,55 +8272,55 @@
         "x": 1.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": null
+        "notes": "Punho direito no quadril direito, com o esquerdo por cima; volte a olhar para a frente."
       },
       {
         "number": 13,
         "techniqueId": "6382ab49-dc30-873f-389e-b569f2acabba",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "left",
+        "side": "right",
         "level": "chudan",
         "facing": "N",
         "x": 1.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": null
+        "notes": "Soco da direita, com a mão esquerda junto ao cotovelo."
       },
       {
         "number": 14,
         "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
+        "side": "right",
+        "level": "chudan",
+        "facing": "N",
+        "x": 1.0,
+        "y": 0.0,
+        "isKiai": false,
+        "notes": "Uchi-uke da direita. Uma das fontes acrescenta gedan-uke da esquerda ao mesmo tempo."
+      },
+      {
+        "number": 15,
+        "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
+        "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "chudan",
         "facing": "N",
         "x": 1.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Uchi-uke e gedan-uke ao mesmo tempo."
-      },
-      {
-        "number": 15,
-        "techniqueId": "d6b68e61-9cfe-081e-b5b2-772fc204b003",
-        "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
-        "level": "chudan",
-        "facing": "N",
-        "x": 1.0,
-        "y": 0.0,
-        "isKiai": false,
-        "notes": "Inverta os braços."
+        "notes": "Inverta: uchi-uke da esquerda e gedan-uke da direita."
       },
       {
         "number": 16,
         "techniqueId": "d9e081d5-4fcd-7335-6768-08465d7bb907",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
+        "side": "left",
         "level": "jodan",
         "facing": "N",
         "x": 1.0,
         "y": 0.0,
         "isKiai": true,
-        "notes": "Haiwan nagashi-uke e uraken vertical. Conferir a posição do kiai no Best Karate."
+        "notes": "Haiwan nagashi-uke e uraken vertical da esquerda. Conferir a posição do kiai no Best Karate."
       },
       {
         "number": 17,
@@ -8332,11 +8352,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "gedan",
-        "facing": "W",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Pisada (fumikomi) para kiba-dachi."
+        "notes": "Pisada (fumikomi) do pé esquerdo para kiba-dachi, olhando para a frente."
       },
       {
         "number": 20,
@@ -8344,7 +8364,7 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "chudan",
-        "facing": "W",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
@@ -8356,7 +8376,7 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "jodan",
-        "facing": "W",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
@@ -8368,7 +8388,7 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "jodan",
-        "facing": "W",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
@@ -8404,11 +8424,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "chudan",
-        "facing": "N",
+        "facing": "W",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": null
+        "notes": "Gire o antebraço esquerdo olhando para a esquerda."
       },
       {
         "number": 26,
@@ -8456,19 +8476,19 @@
         "x": -1.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": null
+        "notes": "Punho esquerdo no quadril esquerdo, com a mão direita por cima; volte a olhar para a frente."
       },
       {
         "number": 30,
         "techniqueId": "6382ab49-dc30-873f-389e-b569f2acabba",
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
-        "side": "right",
+        "side": "left",
         "level": "chudan",
         "facing": "N",
         "x": -1.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": null
+        "notes": "Soco da esquerda, com a mão direita junto ao cotovelo."
       },
       {
         "number": 31,
@@ -8512,11 +8532,11 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "left",
         "level": "chudan",
-        "facing": "E",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
-        "notes": "Pisada (fumikomi) com uchi-uke."
+        "notes": "Pisada (fumikomi) do pé direito, com uchi-uke da esquerda, olhando para a frente."
       },
       {
         "number": 35,
@@ -8524,7 +8544,7 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "chudan",
-        "facing": "E",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": false,
@@ -8536,7 +8556,7 @@
         "stanceId": "ce1df0b6-483f-c0c4-e4e7-d7205b313d66",
         "side": "right",
         "level": "jodan",
-        "facing": "E",
+        "facing": "N",
         "x": 0.0,
         "y": 0.0,
         "isKiai": true,

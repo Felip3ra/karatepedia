@@ -691,5 +691,60 @@
     "publisher": "WUKF",
     "url": "https://www.wukf-karate.org/wp-content/uploads/2024/05/WUKF-New-Competition-Rules-2023-ver-28-26.04.2024.pdf",
     "notes": "Regulamento em vigor desde 03/05/2023, na versão de 26/04/2024."
+  },
+  {
+    "id": "8e9045f0-dc5e-59a9-ab7e-3c4e5d06e05c",
+    "title": "平安二段 (Heian Nidan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/01/heian-nidan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "7fe15d6e-2cb4-5ea3-baac-a690e3e09215",
+    "title": "平安三段 (Heian Sandan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/02/heian-sandan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "12b52e41-ca8e-5ee4-b716-f5163d930695",
+    "title": "平安四段 (Heian Yondan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/02/heian-yondan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+    "title": "平安五段 (Heian Godan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/02/heian-godan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "4521ee93-5c31-5d7d-9ae0-dfe41e9afbf6",
+    "title": "鉄騎三段 (Tekki Sandan): Part One",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2021,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2021/06/tekki-sandan-part-one.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
   }
 ]

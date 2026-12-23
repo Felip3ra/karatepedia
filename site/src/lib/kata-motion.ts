@@ -66,6 +66,8 @@ interface Keyframe {
   readonly tracks: Readonly<Record<"x" | "y" | "yaw" | "hip" | "lean" | "roll" | "twist" | "pelvis", Track>>;
   /** O caminho de cada pé; um pé de apoio não tem pontos no meio. */
   readonly steps: Readonly<Record<Side, readonly FootKey[]>>;
+  /** Num movimento de dois tempos, a posição no fim do primeiro. */
+  readonly first?: Keyframe;
 }
 
 export type KataMotion = readonly Keyframe[];
@@ -341,20 +343,33 @@ export function planKata(kataSlug: string, movements: readonly Animatable[]): Ka
   let before: Stance = HACHIJI;
   for (const cue of cues) {
     const previous = frames[frames.length - 1];
-    // Fica o primeiro caminho em que uma perna não atravessa a outra ou, na falta dele, o mais folgado.
-    let best = nextFrame(previous, before, cue, DETOURS[0]);
-    let room = legRoom(previous, best);
-    for (const detour of DETOURS.slice(1)) {
-      if (room > 0.085) break;
-      const other = nextFrame(previous, before, cue, detour);
-      const otherRoom = legRoom(previous, other);
-      if (otherRoom > room + 0.005) [best, room] = [other, otherRoom];
+    if (cue.first) {
+      const first = clearestFrame(previous, before, cue.first);
+      before = STANCES[cue.first.stance];
+      frames.push({ ...clearestFrame(first, before, cue), first });
+    } else {
+      frames.push(clearestFrame(previous, before, cue));
     }
-    frames.push(best);
     before = STANCES[cue.stance];
   }
   return frames;
 }
+
+/** Fica o primeiro caminho em que uma perna não atravessa a outra ou, na falta dele, o mais folgado. */
+function clearestFrame(previous: Keyframe, before: Stance, cue: Cue): Keyframe {
+  let best = nextFrame(previous, before, cue, DETOURS[0]);
+  let room = legRoom(previous, best);
+  for (const detour of DETOURS.slice(1)) {
+    if (room > 0.085) break;
+    const other = nextFrame(previous, before, cue, detour);
+    const otherRoom = legRoom(previous, other);
+    if (otherRoom > room + 0.005) [best, room] = [other, otherRoom];
+  }
+  return best;
+}
+
+/** Quantos tempos tem o movimento `index`. */
+export const beatsOf = (motion: KataMotion, index: number): number => (motion[index]?.first ? 2 : 1);
 
 // ── Corpo em um instante ─────────────────────────────────────────────────
 
@@ -467,7 +482,7 @@ function gap(a: Vec3, b: Vec3, c: Vec3, d: Vec3): number {
 function legRoom(from: Keyframe, to: Keyframe): number {
   let least = Infinity;
   for (let t = 0.1; t < 0.95; t += 0.06) {
-    const { left, right } = bodyAt([from, to], 1, t).legs;
+    const { left, right } = bodyBetween(from, to, t).legs;
     least = Math.min(least, gap(left.joint, left.end, right.joint, right.end), gap(left.joint, left.end, right.root, right.joint), gap(left.root, left.joint, right.joint, right.end));
   }
   return least;
@@ -477,6 +492,11 @@ function legRoom(from: Keyframe, to: Keyframe): number {
 export function bodyAt(motion: KataMotion, index: number, t: number): Body {
   const to = motion[Math.max(0, Math.min(motion.length - 1, index))];
   const from = motion[Math.max(0, Math.min(motion.length - 1, index - 1))];
+  if (!to.first) return bodyBetween(from, to, t);
+  return t < 0.5 ? bodyBetween(from, to.first, t * 2) : bodyBetween(to.first, to, t * 2 - 1);
+}
+
+function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
   const now = (key: keyof Keyframe["tracks"]) => follow(to.tracks[key], t);
   const yaw = now("yaw");
   // Ao chegar, o olhar anterior passa a contar a partir da mesma volta do novo.
