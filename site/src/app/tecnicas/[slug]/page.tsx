@@ -8,6 +8,7 @@ import { CitationList } from "@/components/content/citation-list";
 import { CreditedPicture } from "@/components/content/credited-picture";
 import { PageHero } from "@/components/content/page-hero";
 import { OnThisPage } from "@/components/content/on-this-page";
+import { TechniqueFigure } from "@/components/techniques/technique-figure";
 import { ReviewBadge } from "@/components/content/review-badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { getTechnique, getTechniqueCatalog } from "@/lib/content";
@@ -85,6 +86,8 @@ async function TechniqueDetailsView({ params }: { params: Promise<{ slug: string
       <div className="container-page grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-12">
           <p className="text-lg leading-relaxed">{t.summary}</p>
+
+          <TechniqueFigure slug={t.slug} name={t.name.romaji} />
 
           {t.picture && <CreditedPicture picture={t.picture} alt={t.picture.caption || t.name.romaji} paper className="max-w-md" />}
 

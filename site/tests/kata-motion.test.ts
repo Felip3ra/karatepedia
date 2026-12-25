@@ -46,6 +46,9 @@ const STANCE_SLUGS: Record<keyof typeof STANCES, readonly string[]> = {
   fud: ["fudo-dachi"],
   san: ["sanchin-dachi"],
   kekomiC: ["kata-ashi-dachi"],
+  musu: ["musubi-dachi"],
+  mawa: ["kata-ashi-dachi"],
+  ushi: ["kata-ashi-dachi"],
 };
 
 /** Onde a direção cadastrada não é a do olhar nem a do corpo do boneco: o boneco segue a nota do movimento. */

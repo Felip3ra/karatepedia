@@ -305,7 +305,8 @@ const sideOf = (letter: string): Side => (letter === "L" ? "left" : "right");
 
 const TRAVEL = { S: "slide", T: "lunge", J: "jump", K: "doubleKick", W: "whirl" } as const;
 
-function parse(text: string): Cue {
+/** Lê um movimento escrito na linguagem descrita no alto do arquivo. */
+export function parseCue(text: string): Cue {
   const tempo: Tempo = text.startsWith("~") ? "slow" : text.startsWith("!") ? "quick" : "normal";
   const beats = text.replace(/^[~!]/, "").split(" + ").map((beat) => parseBeat(beat, tempo));
   const last = beats[beats.length - 1];
@@ -337,7 +338,7 @@ function parseBeat(text: string, tempo: Tempo): Cue {
 
 /** A coreografia da kata, ou nulo se ela ainda não tem boneco. */
 export function choreographyOf(kataSlug: string): readonly Cue[] | null {
-  return KATAS[kataSlug]?.map(parse) ?? null;
+  return KATAS[kataSlug]?.map(parseCue) ?? null;
 }
 
 export const ANIMATED_KATAS: readonly string[] = Object.keys(KATAS);

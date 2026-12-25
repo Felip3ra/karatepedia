@@ -533,6 +533,7 @@ export function createKataScene(canvas: HTMLCanvasElement, figure: KataFigure3d 
   scene.add(figure.object);
 
   const focus = v(0, 0, 0);
+  const last = v(0, 0, 0);
   let previous: number | null = null;
 
   return {
@@ -546,12 +547,15 @@ export function createKataScene(canvas: HTMLCanvasElement, figure: KataFigure3d 
       // Depois de uma pausa na animação, o tempo parado não conta.
       const seconds = now === undefined ? 0 : previous === null || now - previous > 100 ? 1 / 60 : Math.max(0.001, (now - previous) / 1000);
       previous = now ?? null;
-      const swinging = figure.update(body, seconds);
+      const target = world(body.center).setY(0);
+      // De um ponto a outro do tatame sem passar pelo meio, o kimono vai junto, já assentado.
+      const leapt = last.distanceTo(target) > 0.4;
+      last.copy(target);
+      const swinging = figure.update(body, leapt ? 0 : seconds);
 
       // A câmera desliza atrás do boneco, para o deslocamento aparecer; num salto de um ponto a outro da kata, vai direto.
-      const target = world(body.center).setY(0);
       const away = focus.distanceTo(target);
-      if (seconds === 0 || away > 1.2 || away < 0.002) focus.copy(target);
+      if (seconds === 0 || leapt || away > 1.2 || away < 0.002) focus.copy(target);
       else focus.lerp(target, 1 - Math.exp(-seconds / 0.16));
       const at = focus.clone();
       rig.position.copy(at);

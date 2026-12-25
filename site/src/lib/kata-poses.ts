@@ -178,6 +178,33 @@ export const STANCES = {
   },
   /** Zenkutsu-dachi curta, dos passos macios da Wankan. */
   half: { hip: 0.84, lead: { forward: 0.24, out: 0.12, toe: 0 }, rear: { forward: -0.28, out: 0.12, toe: 25 } },
+  /** Musubi-dachi: os calcanhares juntos e as pontas abertas. */
+  musu: same(0.93, { forward: 0, out: 0.06, toe: 35 }),
+  /** Mawashi-geri: o joelho sobe pelo lado, o pé de apoio gira e a perna chega em arco. */
+  mawa: {
+    hip: 0.91,
+    lead: { forward: 0.76, out: -0.02, toe: -45, height: 1.12, pitch: 8, knee: [60, 1] },
+    rear: support(75),
+    path: [
+      [0.34, { forward: -0.22, out: 0.36, toe: 10, height: 0.72, pitch: -25, knee: [80, 0.9] }],
+      [0.48, { forward: 0.22, out: 0.6, toe: -20, height: 0.96, pitch: -5, knee: [55, 1] }],
+    ],
+    arrive: 0.66,
+    recoil: { forward: 0.12, out: 0.3, toe: 0, height: 0.7, pitch: -20, knee: [50, 1] },
+    tilt: 20,
+    push: 0.05,
+    pelvis: 50,
+  },
+  /** Ushiro-geri: o calcanhar sai reto para trás, com o tronco à frente. */
+  ushi: {
+    hip: 0.86,
+    lead: { forward: -0.87, out: 0.06, toe: 0, height: 0.94, pitch: -72, knee: [0, -1] },
+    rear: support(10),
+    path: [[0.42, { forward: 0.12, out: 0.07, toe: 0, height: 0.52, pitch: -5, knee: [0, 1] }]],
+    arrive: 0.64,
+    recoil: { forward: 0.08, out: 0.07, toe: 0, height: 0.5, pitch: -5, knee: [0, 1] },
+    lean: 42,
+  },
   /** Hachiji-dachi com o tronco inclinado à frente. */
   bow: { hip: 0.9, lead: { forward: 0, out: 0.17, toe: 25 }, rear: { forward: 0, out: 0.17, toe: 25 }, lean: 55 },
   /** Mawashi-geri do chão, na Unsu: o corpo cai para o lado do apoio. */
@@ -306,6 +333,23 @@ export const ARMS = {
   yoi: { hanmi: 0, end: both(fist([0.2, 0.13, -0.03], [-0.3, 1, 0], SELF)), prepare: {}, shows: [] },
 
   // Socos
+  /** Os dois punhos no quadril, para mostrar só a base. */
+  waist: { hanmi: 0, end: both(hikite(1, 0)), prepare: {}, shows: [] },
+  /** Guarda de kumite. */
+  guard: {
+    hanmi: 40,
+    end: { lead: fist([0.46, 0.06, 0.44], [0, 0.6, -1], [0, -1, -0.3]), other: fist([0.22, -0.04, 0.26], [-0.3, -1, -0.5], [0, 1, 0.3]) },
+    prepare: {},
+    shows: [],
+  },
+  kiz: single(["kizami-zuki"], 50, fist([0.64, 0.04, 0.5], [0, 0.6, -1], DOWN)),
+  side: single(["yoko-zuki"], 0, fist([0.08, 0.68, 0.44], [0.2, 0, -1], DOWN), { lead: hikite(1, 0) }),
+  /** Soco em gancho, de baixo para cima, até o queixo. */
+  upper: single(["tsukiage"], 0, fist([0.32, 0.02, 0.62], [0, 0.3, -1], SELF), { lead: hikite(1, 0) }),
+  /** Soco curto, com a palma para cima e o cotovelo junto do corpo. */
+  ura: single(["ura-zuki"], 0, fist([0.36, 0.06, 0.36], [-0.2, 0.4, -1], [0, 0, 1]), { lead: hikite(1, 0) }),
+  /** A palma vem do alto, por fora, e desvia o soco junto ao rosto. */
+  nagP: single(["nagashi-uke"], 20, hand([0.26, -0.08, 0.6], [0, 0.5, -1], [0, -1, 0]), { lead: hand([0.2, 0.26, 0.62], [-0.2, 1, -0.6], [0, -1, 0]) }),
   zuki: single(["oi-zuki", "gyaku-zuki", "choku-zuki"], 0, fist([0.49, 0, 0.4], [0, 0.6, -1], DOWN), { lead: hikite(1, 0) }),
   jab: single(["yoko-zuki"], 45, fist([0.62, 0.1, 0.42], [0, 0.6, -1], DOWN), { lead: hikite(1, 0) }),
   kagi: single(["kagi-zuki"], 0, fist([0.27, -0.14, 0.3], [0.2, 1, -0.1], DOWN), { lead: hikite(1, 0) }),
@@ -898,6 +942,7 @@ export const ARMS = {
   kenO: single(["ippon-ken-zuki"], 10, fist([0.48, 0.04, 0.36], [0, 1, -0.4], [0, -1, 0]), { lead: fist([0.08, 0.26, 0.92], [0, 1, 0], [0, -1, 0]) }),
   uchN: single(["uchi-uke"], 30, hand([0.46, 0.18, 0.46], [0.1, 0.3, -1], SELF), { lead: hand([0.12, -0.2, 0.18], [0.4, 1, 0], DOWN) }),
   niN: single(["nihon-nukite"], 0, hand([0.46, 0.02, 0.64], [0, 0.6, -1], SELF), { lead: hand([0.28, 0.18, 0.12], [-0.4, 1, 0], [0, 0, 1]) }),
+  teiS: single(["teisho-uchi"], 0, hand([0.5, 0.03, 0.46], [0, 0.5, -1], [1, 0, 0], [-0.2, 0, 1]), { lead: { ...hikite(1, 0), open: true } }),
   teiF: {
     hanmi: 0,
     end: { lead: hand([0.42, 0.05, 0.42], [0, 1, -0.4], [0, -1, 0]), other: hand([0.42, -0.07, 0.42], [0, -1, -0.4], [0, 1, 0]) },
