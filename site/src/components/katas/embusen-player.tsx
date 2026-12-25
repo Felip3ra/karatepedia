@@ -100,6 +100,7 @@ export function EmbusenPlayer({ kata, movements }: { kata: string; movements: re
         <div className="pt-3">
           <p className="px-4 text-center text-xs text-muted-foreground">Arraste para girar. Em vermelho, a mão ou o pé da técnica.</p>
           <KataFigure
+            kata={kata}
             motion={motion}
             index={hidden ? current - 1 : current}
             stepMs={stepMs}

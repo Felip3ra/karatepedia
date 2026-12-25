@@ -13,8 +13,8 @@ export interface Vec3 {
   readonly z: number;
 }
 
-const THIGH = 0.45;
-const SHANK = 0.44;
+export const THIGH = 0.45;
+export const SHANK = 0.44;
 const UPPER_ARM = 0.28;
 const FOREARM = 0.26;
 const ANKLE = 0.07;
@@ -434,6 +434,8 @@ export interface Limb {
 
 export interface Arm extends Limb {
   readonly open: boolean;
+  /** Quanto o punho está fechado: 0 é a mão aberta; no golpe, só chega a 1 no fim. */
+  readonly grip: number;
   /** Direção da palma da mão. */
   readonly palm: Vec3;
 }
@@ -448,6 +450,8 @@ export interface Body {
   readonly gaze: number;
   readonly legs: Readonly<Record<Side, Limb>>;
   readonly arms: Readonly<Record<Side, Arm>>;
+  /** Ar no peito: 0 é o repouso, 1 é cheio e negativo é o fim da expiração. */
+  readonly breath: number;
   /** A mão que faz a técnica e o pé que chuta, se houver. */
   readonly hand: Side | null;
   readonly kick: Side | null;
@@ -471,7 +475,7 @@ const place = (deg: number, [f, r, up]: Local): Vec3 => {
 };
 
 /** Cinemática inversa de dois ossos: acha a dobra (joelho ou cotovelo) entre a raiz e a ponta. */
-function bend(root: Vec3, target: Vec3, upper: number, lower: number, pole: Vec3): { joint: Vec3; end: Vec3 } {
+export function bend(root: Vec3, target: Vec3, upper: number, lower: number, pole: Vec3): { joint: Vec3; end: Vec3 } {
   const delta = add(target, root, -1);
   const axis = unit(delta);
   const distance = Math.min(Math.hypot(delta.x, delta.y, delta.z), upper + lower - 0.002);
@@ -664,6 +668,8 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     const { start, finish, k, ...bones } = side === leading ? ahead : behind;
     const [root, joint, end] = [bones.root, bones.joint, bones.end].map((p) => add(center, inTorso(local(p))));
     const open = Boolean((k > 0.5 ? finish : start).open);
+    const closed = (spot: ArmSpot) => (spot.open ? 0 : 1);
+    const grip = lerp(closed(start), closed(finish), ease(k));
     const reach = open ? 0.17 : 0.08;
     // A mão segue o antebraço, a não ser que a técnica dobre o punho.
     const straight = unit(add(end, joint, -1));
@@ -677,7 +683,7 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
       const rest = Math.sqrt(1 - drop ** 2);
       fingers = { x: along.x * rest, y: along.y * rest, z: drop };
     }
-    return { root, joint, end, tip: add(end, fingers, reach), open, palm: unit(inTorso(mix(start.palm, finish.palm, k))) };
+    return { root, joint, end, tip: add(end, fingers, reach), open, grip, palm: unit(inTorso(mix(start.palm, finish.palm, k))) };
   };
 
   return {
@@ -686,6 +692,7 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     spine,
     yaw,
     gaze,
+    breath: 0,
     legs: { left: leg("left"), right: leg("right") },
     arms: { left: arm("left"), right: arm("right") },
     hand: to.hand,

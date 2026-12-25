@@ -2,10 +2,14 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import type { Arm, Body, Limb, Vec3 } from "./kata-motion";
 
-/**
- * O boneco em 3D: veste com kimono, faixa, mãos e rosto as posições calculadas em kata-motion.
- * Tudo é modelado por código, sem arquivos de modelo de terceiros.
- */
+/** Um corpo que segue as posições calculadas em kata-motion. */
+export interface KataFigure3d {
+  readonly object: THREE.Object3D;
+  /** Passa para a pose dada, `seconds` depois da anterior (0 = já parado nela). Diz se ainda há algo se mexendo. */
+  update(body: Body, seconds: number): boolean;
+}
+
+/** O lugar onde o boneco faz a kata: piso, luz e câmera. */
 export interface KataScene {
   resize(width: number, height: number): void;
   /**
@@ -320,32 +324,11 @@ function buildFrontMark() {
   return mark;
 }
 
-export function createKataScene(canvas: HTMLCanvasElement): KataScene {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
-  renderer.shadowMap.enabled = true;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 30);
-  /** Luz, piso e câmera andam com o boneco. */
-  const rig = new THREE.Group();
-  scene.add(rig);
-
-  const key = new THREE.DirectionalLight(0xfff2e0, 2.9);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
-  key.shadow.radius = 5;
-  key.shadow.normalBias = 0.035;
-  key.shadow.intensity = 0.75;
-  Object.assign(key.shadow.camera, { left: -1.6, right: 1.6, top: 2, bottom: -1.2, near: 0.5, far: 9 });
-  const rim = new THREE.DirectionalLight(0xa9c4ff, 0.9);
-  rig.add(new THREE.HemisphereLight(0xffffff, 0x8a6c52, 0.95), key, key.target, rim, rim.target);
-
-  const { floor, planks } = buildFloor();
-  rig.add(floor, buildFrontMark());
-
+/**
+ * O boneco desenhado: kimono, faixa, mãos e rosto modelados por código, sem arquivos de modelo.
+ */
+export function drawnFigure(): KataFigure3d {
+  const scene = new THREE.Group();
   const cloth = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.92, side: THREE.DoubleSide });
   const [gi, trim, belt] = [cloth(COLORS.gi), cloth(COLORS.giShade), cloth(COLORS.belt)];
   const skin = new THREE.MeshStandardMaterial({ color: COLORS.skin, roughness: 0.65, side: THREE.DoubleSide });
@@ -395,9 +378,6 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
   };
 
   const sway = new Sway();
-  const focus = v(0, 0, 0);
-  let previous: number | null = null;
-
   const drawTorso = (body: Body, seconds: number) => {
     const across = (l: Vec3, r: Vec3) => world(r).sub(world(l)).normalize();
     const hipSide = across(body.legs.left.root, body.legs.right.root);
@@ -499,16 +479,8 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
   };
 
   return {
-    resize(width, height) {
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    },
-
-    draw(body, azimuth, now) {
-      // Depois de uma pausa na animação, o tempo parado não conta.
-      const seconds = now === undefined ? 0 : previous === null || now - previous > 100 ? 1 / 60 : Math.max(0.001, (now - previous) / 1000);
-      previous = now ?? null;
+    object: scene,
+    update(body, seconds) {
       const { hipSide, shoulderSide } = drawTorso(body, seconds);
       const shoulderFront = UP.clone().cross(shoulderSide);
       const armReference = shoulderSide.clone().multiplyScalar(0.55).addScaledVector(shoulderFront, -0.35).addScaledVector(UP, 0.75).normalize();
@@ -527,6 +499,54 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
         highlight(p.handSkin, body.hand === p.side && body.kick === null);
         highlight(p.footSkin, body.kick === p.side);
       }
+      return sway.moving;
+    },
+  };
+}
+
+export function createKataScene(canvas: HTMLCanvasElement, figure: KataFigure3d = drawnFigure()): KataScene {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+  renderer.shadowMap.enabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 30);
+  /** Luz, piso e câmera andam com o boneco. */
+  const rig = new THREE.Group();
+  scene.add(rig);
+
+  const key = new THREE.DirectionalLight(0xfff2e0, 2.9);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 5;
+  key.shadow.normalBias = 0.035;
+  key.shadow.intensity = 0.75;
+  Object.assign(key.shadow.camera, { left: -1.6, right: 1.6, top: 2, bottom: -1.2, near: 0.5, far: 9 });
+  const rim = new THREE.DirectionalLight(0xa9c4ff, 0.9);
+  rig.add(new THREE.HemisphereLight(0xffffff, 0x8a6c52, 0.95), key, key.target, rim, rim.target);
+
+  const { floor, planks } = buildFloor();
+  rig.add(floor, buildFrontMark());
+
+  scene.add(figure.object);
+
+  const focus = v(0, 0, 0);
+  let previous: number | null = null;
+
+  return {
+    resize(width, height) {
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    },
+
+    draw(body, azimuth, now) {
+      // Depois de uma pausa na animação, o tempo parado não conta.
+      const seconds = now === undefined ? 0 : previous === null || now - previous > 100 ? 1 / 60 : Math.max(0.001, (now - previous) / 1000);
+      previous = now ?? null;
+      const swinging = figure.update(body, seconds);
 
       // A câmera desliza atrás do boneco, para o deslocamento aparecer; num salto de um ponto a outro da kata, vai direto.
       const target = world(body.center).setY(0);
@@ -549,13 +569,14 @@ export function createKataScene(canvas: HTMLCanvasElement): KataScene {
       camera.position.y += rise;
       camera.lookAt(at.x, 0.83 + rise, at.z);
       renderer.render(scene, camera);
-      return seconds > 0 && (sway.moving || focus.distanceTo(target) > 0);
+      return seconds > 0 && (swinging || focus.distanceTo(target) > 0);
     },
 
     dispose() {
       scene.traverse((o) => {
         if (!(o instanceof THREE.Mesh)) return;
         o.geometry.dispose();
+        if (o instanceof THREE.SkinnedMesh) o.skeleton.dispose();
         for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) {
           m.map?.dispose();
           m.alphaMap?.dispose();
