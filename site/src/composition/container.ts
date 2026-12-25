@@ -28,6 +28,14 @@ import {
   ListReviewQueue,
   ReviewContent,
 } from "@/application/use-cases/editorial";
+import {
+  AcceptReviewerInvite,
+  CreateReviewerInvite,
+  GetReviewerInvite,
+  ListErrorReports,
+  ReportError,
+  ResolveErrorReport,
+} from "@/application/use-cases/reviewing";
 import { AskSite, GetChatDocuments } from "@/application/use-cases/chat";
 import { GetGlossary } from "@/application/use-cases/glossary";
 import {
@@ -73,6 +81,7 @@ import {
   DrizzleEditorialStore,
   DrizzleSourceWriter,
 } from "@/infrastructure/repositories/editorial-repositories";
+import { DrizzleErrorReportRepository, DrizzleReviewerInviteStore } from "@/infrastructure/repositories/reviewing-repositories";
 import { DrizzleOrganizationRepository } from "@/infrastructure/repositories/organization-repository";
 import { DrizzleExamProgressRepository } from "@/infrastructure/repositories/exam-progress-repository";
 import { nodeTokens, ScryptPasswordHasher, systemClock } from "@/infrastructure/security/node-security";
@@ -110,6 +119,8 @@ const google = new GoogleIdentityProvider(googleOptionsFromEnv(process.env));
 const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").filter((e) => e.trim());
 const editorial = new DrizzleEditorialStore(getDatabase);
 const editor = new DrizzleContentEditor(getDatabase);
+const errorReports = new DrizzleErrorReportRepository(getDatabase);
+const reviewerInvites = new DrizzleReviewerInviteStore(getDatabase);
 const organizations = new DrizzleOrganizationRepository(getDatabase);
 const examProgress = new DrizzleExamProgressRepository(getDatabase);
 
@@ -172,6 +183,13 @@ export const useCases = {
   getContentForEdit: new GetContentForEdit(editor, sources),
   saveContent: new SaveContent(editor, sources, nextContentCache, nodeTokens, systemClock),
   createSource: new CreateSource(new DrizzleSourceWriter(getDatabase), nextContentCache, nodeTokens),
+
+  reportError: new ReportError(editor, errorReports, nodeTokens, systemClock),
+  listErrorReports: new ListErrorReports(errorReports),
+  resolveErrorReport: new ResolveErrorReport(errorReports, systemClock),
+  createReviewerInvite: new CreateReviewerInvite(reviewerInvites, nodeTokens, systemClock),
+  getReviewerInvite: new GetReviewerInvite(reviewerInvites, nodeTokens, systemClock),
+  acceptReviewerInvite: new AcceptReviewerInvite(reviewerInvites, users, nodeTokens, systemClock),
 
   listOrganizations: new ListOrganizations(organizations),
   createOrganization: new CreateOrganization(organizations, users, nodeTokens, systemClock),

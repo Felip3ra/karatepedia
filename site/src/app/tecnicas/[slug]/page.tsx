@@ -9,6 +9,7 @@ import { CreditedPicture } from "@/components/content/credited-picture";
 import { PageHero } from "@/components/content/page-hero";
 import { OnThisPage } from "@/components/content/on-this-page";
 import { TechniqueFigure } from "@/components/techniques/technique-figure";
+import { ReviewCallout } from "@/components/review/review-callout";
 import { ReviewBadge } from "@/components/content/review-badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { getTechnique, getTechniqueCatalog } from "@/lib/content";
@@ -130,6 +131,7 @@ async function TechniqueDetailsView({ params }: { params: Promise<{ slug: string
           )}
 
           <CitationList citations={t.citations} status={t.reviewStatus} />
+          <ReviewCallout type="technique" slug={t.slug} title={t.name.romaji} status={t.reviewStatus} />
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

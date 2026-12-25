@@ -1,6 +1,7 @@
 import type { ExamScore, ExamSection, OrganizationRole } from "@/domain/organizations/organization";
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
+import type { ReportStatus } from "@/domain/editorial/error-report";
 import type { PendingCheckKind } from "@/domain/editorial/pending-checks";
 import type { KataListLevel, RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { BodyRegion } from "@/domain/glossary/body";
@@ -206,6 +207,12 @@ export const roleDescription: Record<Role, string> = {
   admin: "Gerencia usuários e papéis.",
   reviewer: "Faixa preta que aprova ou devolve conteúdo.",
   editor: "Escreve conteúdo e envia para revisão.",
+};
+
+export const reportStatusLabel: Record<ReportStatus, string> = {
+  open: "Para conferir",
+  fixed: "Corrigido",
+  dismissed: "Não era erro",
 };
 
 export const contentTypeLabel: Record<ContentType, string> = {

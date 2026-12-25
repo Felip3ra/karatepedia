@@ -45,6 +45,7 @@ export const footerNav: readonly { readonly title: string; readonly items: reado
       { href: "/armas-naturais", label: "Armas naturais", kanji: "拳" },
       { href: "/kyusho", label: "Kyūsho", kanji: "急" },
       { href: "/fontes", label: "Fontes", kanji: "典" },
+      { href: "/revisores", label: "Para instrutores", kanji: "校" },
     ],
   },
   {

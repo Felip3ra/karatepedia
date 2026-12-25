@@ -8,6 +8,7 @@ import { DetailSkeleton } from "@/components/content/detail-skeleton";
 import { Callout } from "@/components/content/callout";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
+import { ReviewCallout } from "@/components/review/review-callout";
 import { ReviewBadge } from "@/components/content/review-badge";
 import { VideoEmbed } from "@/components/content/video-embed";
 import { EmbusenPlayer } from "@/components/katas/embusen-player";
@@ -146,7 +147,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
               </h2>
               <EmbusenPlayer kata={kata.slug} movements={kata.movements} />
               <SequenceGuard>
-                <MovementList movements={kata.movements} />
+                <MovementList kata={{ slug: kata.slug, name: kata.name.romaji }} movements={kata.movements} />
               </SequenceGuard>
             </section>
           ) : (
@@ -156,6 +157,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
           )}
 
           <CitationList citations={kata.citations} status={kata.reviewStatus} />
+          <ReviewCallout type="kata" slug={kata.slug} title={kata.name.romaji} status={kata.reviewStatus} />
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
