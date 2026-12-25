@@ -426,6 +426,9 @@ function clearestFrame(previous: Keyframe, before: Stance, cue: Cue): Keyframe {
 /** Quantos tempos tem o movimento `index`. */
 export const beatsOf = (motion: KataMotion, index: number): number => 1 + (motion[index]?.stages?.length ?? 0);
 
+/** Quanto um movimento lento demora a mais que um comum. */
+export const SLOW = 1.9;
+
 /** Quanto tempo o movimento pede em relação a um passo comum: parado é mais curto; giro grande e salto, mais longos. */
 export function paceOf(motion: KataMotion, index: number): number {
   const to = motion[index];
@@ -440,8 +443,11 @@ export function paceOf(motion: KataMotion, index: number): number {
   // Os tempos dividem o movimento em partes iguais, então vale o mais demorado.
   const poses = [from, ...(to.stages ?? []), to];
   const longest = Math.max(...poses.slice(1).map((pose, i) => beat(poses[i], pose)));
-  return beatsOf(motion, index) * longest * (to.tempo === "slow" ? 1.6 : 1);
+  return beatsOf(motion, index) * longest * (to.tempo === "slow" ? SLOW : 1);
 }
+
+/** Lento, emendado no seguinte ou comum: o que mostrar ao lado do movimento. */
+export const tempoOf = (motion: KataMotion, index: number): Tempo => motion[index]?.tempo ?? "normal";
 
 /** O movimento emenda no seguinte: chute não fica parado no ar, e uma técnica rápida puxa a próxima. */
 export const flowsOn = (motion: KataMotion, index: number): boolean => motion[index]?.kick !== null || motion[index]?.tempo === "quick";

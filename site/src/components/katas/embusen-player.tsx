@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
 import { hasJapaneseVoice, speakJapanese, subscribeVoices } from "@/lib/japanese-voice";
-import { flowsOn, paceOf, planKata } from "@/lib/kata-motion";
+import { flowsOn, paceOf, planKata, tempoOf } from "@/lib/kata-motion";
 import { levelLabel, sideLabel } from "@/lib/labels";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
@@ -81,6 +81,7 @@ export function EmbusenPlayer({ kata, movements }: { kata: string; movements: re
 
   const movement = current > 0 ? movements[current - 1] : null;
   const count = japaneseCount(current);
+  const tempo = motion ? tempoOf(motion, current) : "normal";
   // No modo memorizar, o movimento fica escondido até a pessoa pedir; na reprodução automática, tudo aparece.
   const hidden = prefs.memorize && !playing && current > revealed;
   const path = [layout.start, ...layout.movements.map((m) => m.anchor)];
@@ -269,6 +270,11 @@ export function EmbusenPlayer({ kata, movements }: { kata: string; movements: re
                     </span>
                   )}
                   {movement.isKiai && <span className="rounded-full bg-shu-500/10 px-2 text-xs font-bold text-shu-600 dark:text-shu-400">Kiai!</span>}
+                  {tempo !== "normal" && (
+                    <span className="rounded-full bg-muted px-2 text-xs font-medium text-muted-foreground">
+                      {tempo === "slow" ? "Lento" : "Emenda no seguinte"}
+                    </span>
+                  )}
                   <span className="text-xs font-normal text-muted-foreground">
                     {[sideLabel[movement.side], levelLabel[movement.level], `olhando ${movement.facing}`].filter(Boolean).join(" · ")}
                   </span>

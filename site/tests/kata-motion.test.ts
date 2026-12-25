@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ANIMATED_KATAS, choreographyOf } from "@/lib/kata-choreography";
-import { beatsOf, bodyAt, paceOf, planKata, type Vec3 } from "@/lib/kata-motion";
+import { beatsOf, bodyAt, paceOf, planKata, SLOW, tempoOf, type Vec3 } from "@/lib/kata-motion";
 import { STANCES } from "@/lib/kata-poses";
 import { content } from "./content";
 
@@ -183,7 +183,7 @@ describe("giros e limites do boneco", () => {
     for (const slug of ANIMATED_KATAS) {
       const motion = planKata(slug, sequence(slug))!;
       motion.slice(1).forEach((_, i) => {
-        const pace = paceOf(motion, i + 1) / beatsOf(motion, i + 1) / (motion[i + 1].tempo === "slow" ? 1.6 : 1);
+        const pace = paceOf(motion, i + 1) / beatsOf(motion, i + 1) / (motion[i + 1].tempo === "slow" ? SLOW : 1);
         expect(pace, `${slug} ${i + 1}`).toBeGreaterThan(0.7);
         expect(pace, `${slug} ${i + 1}`).toBeLessThan(1.2);
       });
@@ -194,6 +194,15 @@ describe("giros e limites do boneco", () => {
     const motion = planKata("heian-shodan", sequence("heian-shodan"))!;
     const turns = [1, 3, 6, 10, 12, 14, 18, 19, 20, 21].map((n) => Math.round(motion[n].yaw - motion[n - 1].yaw));
     expect(turns).toEqual([-90, 180, -90, -270, 180, -90, -270, 45, 135, -45]);
+  });
+
+  it.each(ANIMATED_KATAS)("%s é lenta onde a nota da sequência diz que é lenta, e só ali", (slug) => {
+    const movements = sequence(slug);
+    const motion = planKata(slug, movements)!;
+    movements.forEach((m, i) => {
+      if (/^(Dois tempos, )?lento/i.test(m.notes ?? "")) expect(tempoOf(motion, i + 1), `movimento ${m.number}`).toBe("slow");
+      if (tempoOf(motion, i + 1) === "slow") expect(m.notes ?? "", `movimento ${m.number}`).toMatch(/lento|dois tempos|repita|soco da esquerda e, em seguida/i);
+    });
   });
 
   it("um movimento de dois tempos passa pela primeira posição na metade", () => {
