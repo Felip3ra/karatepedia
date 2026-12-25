@@ -46,6 +46,7 @@ import {
   ListMasters,
   ListStyles,
 } from "@/application/use-cases/heritage";
+import { GetBunkaiPage, GetKataBunkai } from "@/application/use-cases/bunkai";
 import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
 import { GetBodyWeapons, GetCompetitionRules, GetVitalPoints, ListSources } from "@/application/use-cases/reference";
 import { GetSearchIndex } from "@/application/use-cases/search";
@@ -54,6 +55,7 @@ import { GetExamPrep, MarkExamItem } from "@/application/use-cases/exam-prep";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/training";
 import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
+import type { Bunkai } from "@/domain/katas/bunkai";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { GradingRank, KihonDrill, KumiteForm, KumiteRequirement } from "@/domain/training/training";
 import { nextContentCache } from "@/infrastructure/cache/next-content-cache";
@@ -99,6 +101,7 @@ const masters = new DrizzleSlugRepository<Master>(getDatabase, tables.masters);
 const history = new DrizzleListRepository<HistoryEvent>(getDatabase, tables.historyEvents);
 const precepts = new DrizzleListRepository<Precept>(getDatabase, tables.precepts);
 const philosophyTopics = new DrizzleListRepository<PhilosophyTopic>(getDatabase, tables.philosophyTopics);
+const bunkai = new DrizzleListRepository<Bunkai>(getDatabase, tables.bunkai);
 const grading = new DrizzleListRepository<GradingRank>(getDatabase, tables.gradingRanks);
 const kihon = new DrizzleListRepository<KihonDrill>(getDatabase, tables.kihonDrills);
 const kumiteForms = new DrizzleListRepository<KumiteForm>(getDatabase, tables.kumiteForms);
@@ -127,6 +130,8 @@ const examProgress = new DrizzleExamProgressRepository(getDatabase);
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
   getKataDetails: new GetKataDetails(katas, techniques, styles, citations, kataLists),
+  getKataBunkai: new GetKataBunkai(bunkai, citations),
+  getBunkaiPage: new GetBunkaiPage(bunkai, katas, citations),
   listTechniques: new ListTechniques(techniques),
   getTechniqueDetails: new GetTechniqueDetails(techniques, katas, citations),
   getGlossary: new GetGlossary(glossary, citations),
@@ -151,6 +156,7 @@ export const useCases = {
   getChatDocuments: new GetChatDocuments({
     katas,
     techniques,
+    bunkai,
     styles,
     masters,
     glossary,

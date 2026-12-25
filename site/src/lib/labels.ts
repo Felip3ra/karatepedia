@@ -1,5 +1,6 @@
 import type { ExamScore, ExamSection, OrganizationRole } from "@/domain/organizations/organization";
 import type { Role } from "@/domain/accounts/account";
+import type { BunkaiKind } from "@/domain/katas/bunkai";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
 import type { ReportStatus } from "@/domain/editorial/error-report";
 import type { PendingCheckKind } from "@/domain/editorial/pending-checks";
@@ -215,9 +216,16 @@ export const reportStatusLabel: Record<ReportStatus, string> = {
   dismissed: "Não era erro",
 };
 
+export const bunkaiKindLabel: Record<BunkaiKind, { name: string; description: string }> = {
+  principle: { name: "Princípio", description: "Ideia geral para ler qualquer kata." },
+  analysis: { name: "Análise", description: "Explicação de treino, para aprender o movimento (bunkai)." },
+  application: { name: "Aplicação", description: "Uso real do movimento, como a fonte descreve (ōyō)." },
+};
+
 export const contentTypeLabel: Record<ContentType, string> = {
   kata: "Kata",
   technique: "Técnica",
+  bunkai: "Bunkai",
   kihon: "Kihon",
   master: "Mestre",
   style: "Estilo",

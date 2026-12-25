@@ -6,6 +6,7 @@ import type { Invite, Member, Rank, Training } from "@/domain/organizations/orga
 import type { ListedKata, RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
 import type { BiographySection, HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
+import type { BunkaiKind } from "@/domain/katas/bunkai";
 import type { KataGroup, KataMovement } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { Citation, JapaneseTerm, Picture, Video } from "@/domain/shared/values";
@@ -141,6 +142,20 @@ export const philosophyTopics = pgTable("philosophy_topics", {
   term: jsonb("term").$type<JapaneseTerm>().notNull(),
   summary: text("summary").notNull(),
   paragraphs: jsonb("paragraphs").$type<string[]>().notNull(),
+});
+
+export const bunkai = pgTable("bunkai", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  kind: text("kind").$type<BunkaiKind>().notNull(),
+  order: integer("order").notNull(),
+  kataSlug: text("kata_slug"),
+  movements: jsonb("movements").$type<number[]>().notNull().default([]),
+  title: text("title").notNull(),
+  author: text("author").notNull(),
+  situation: text("situation"),
+  paragraphs: jsonb("paragraphs").$type<string[]>().notNull(),
+  note: text("note"),
 });
 
 export const gradingRanks = pgTable("grading_ranks", {

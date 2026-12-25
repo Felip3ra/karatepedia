@@ -823,5 +823,38 @@
     "publisher": "Página pessoal hospedada no MIT",
     "url": "https://www.mit.edu/~dcltdw/Isshinryu/seiuchin.html",
     "notes": "Descrição por escrito da versão do Isshin-ryū, vinda da do Gōjū-ryū. Usada para conferir giros e direções."
+  },
+  {
+    "id": "831048a9-d2e1-532d-a527-404d97b9c524",
+    "title": "The Basics of Bunkai (partes 1 a 8)",
+    "author": "Iain Abernethy",
+    "kind": "article",
+    "reliability": "technicalReference",
+    "year": 2010,
+    "publisher": "iainabernethy.com",
+    "url": "https://iainabernethy.com/article/basics-bunkai-part-1",
+    "notes": "Série de oito artigos sobre a aplicação das katas a curta distância, com exemplos das Pinan/Heian."
+  },
+  {
+    "id": "0e23e481-c28d-5b56-9e88-bac8c19244b0",
+    "title": "壮鎮 (Sochin)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2023,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2023/08/sochin.html",
+    "notes": "Sequência comentada da Sōchin, com a diferença entre bunkai (análise) e ōyō (aplicação)."
+  },
+  {
+    "id": "f8c2ba11-6352-5391-85a6-81bdede56412",
+    "title": "鉄騎三段 (Tekki Sandan): Part Two",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2021,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2021/07/tekki-sandan-part-two.html",
+    "notes": "Aplicações de movimentos da Tekki Sandan."
   }
 ]

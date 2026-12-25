@@ -23,6 +23,7 @@ export const footerNav: readonly { readonly title: string; readonly items: reado
     items: [
       { href: "/katas", label: "Katas", kanji: "型" },
       { href: "/tecnicas", label: "Técnicas", kanji: "技" },
+      { href: "/bunkai", label: "Bunkai", kanji: "分" },
       { href: "/kihon", label: "Kihon", kanji: "基" },
       { href: "/kumite", label: "Kumite", kanji: "組" },
       { href: "/graduacao", label: "Graduação", kanji: "級" },

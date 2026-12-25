@@ -19,6 +19,20 @@ export async function getKata(slug: string) {
   return useCases.getKataDetails.execute(slug);
 }
 
+export async function getKataBunkai(slug: string) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getKataBunkai.execute(slug);
+}
+
+export async function getBunkaiPage() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("content");
+  return useCases.getBunkaiPage.execute();
+}
+
 export async function getTechniqueCatalog() {
   "use cache";
   cacheLife("days");
