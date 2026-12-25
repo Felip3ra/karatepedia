@@ -856,5 +856,71 @@
     "publisher": "André Bertel's Karate-Dō",
     "url": "https://andrebertel.blogspot.com/2021/07/tekki-sandan-part-two.html",
     "notes": "Aplicações de movimentos da Tekki Sandan."
+  },
+  {
+    "id": "0f27e2bc-3348-589b-905a-7ef5fdc84adb",
+    "title": "Gekisai Dai Ichi (vídeo)",
+    "author": "Tetsuji Nakamura",
+    "kind": "video",
+    "reliability": "technicalReference",
+    "year": null,
+    "publisher": "IOGKF International",
+    "url": "https://www.youtube.com/watch?v=QjffSHmAzsc",
+    "notes": "Usado para conferir base, lado e direção de cada movimento, quadro a quadro."
+  },
+  {
+    "id": "c127745f-99dc-562d-af95-e33c9f7fe34b",
+    "title": "Goju-Ryu Karate – Canada (LaSalle/Vollmer)",
+    "author": "Sherri Wheeler",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Blog pessoal",
+    "url": "https://blog.sherriw.com/life-and-everything/goju%E2%80%90ryu-karate-lasalle-vollmer/",
+    "notes": "Anotações de aula de uma praticante, por escrito. A autora avisa que pode haver erros; por isso cada movimento foi conferido no vídeo da IOGKF."
+  },
+  {
+    "id": "54110caa-cfd2-51cc-9c63-ce1e0b17cfca",
+    "title": "Seishan (Wadō-ryū), manual de katas designadas (vídeo)",
+    "author": "全日本空手道連盟 [Japan Karatedo Federation]",
+    "kind": "video",
+    "reliability": "technicalReference",
+    "year": null,
+    "publisher": "JKF Channel",
+    "url": "https://www.youtube.com/watch?v=VqsNgb-qUk0",
+    "notes": "Usado para conferir base, lado e direção de cada movimento, quadro a quadro."
+  },
+  {
+    "id": "66b654e0-f3a1-573e-9ff0-6d978e0825b8",
+    "title": "Seisan",
+    "author": "Conrad Jones Karate Archive",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Conrad Jones Karate (Wadō-ryū, Tennessee)",
+    "url": "https://sites.google.com/site/conradjoneskaratearchive/our-syllabus/katas/seisan",
+    "notes": "Descrição por escrito da versão do Wadō-ryū, movimento por movimento."
+  },
+  {
+    "id": "cfcbca8d-96ac-5d09-bcfd-43be82ae0502",
+    "title": "Pinan Nidan (Wadō-ryū), manual de katas básicas (vídeo)",
+    "author": "全日本空手道連盟 [Japan Karatedo Federation]",
+    "kind": "video",
+    "reliability": "technicalReference",
+    "year": null,
+    "publisher": "JKF Channel",
+    "url": "https://www.youtube.com/watch?v=ElyBTjulkgE",
+    "notes": "Usado para conferir base, lado e direção de cada movimento, quadro a quadro."
+  },
+  {
+    "id": "fee0b3e7-3318-57be-8b70-dc800bddf267",
+    "title": "Pinan Nidan",
+    "author": "Conrad Jones Karate Archive",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Conrad Jones Karate (Wadō-ryū, Tennessee)",
+    "url": "https://sites.google.com/site/conradjoneskaratearchive/our-syllabus/katas/pinannidan",
+    "notes": "Descrição por escrito da versão do Wadō-ryū, movimento por movimento."
   }
 ]

@@ -43,6 +43,7 @@ const STANCE_SLUGS: Record<keyof typeof STANCES, readonly string[]> = {
   yuka: ["hiza-dachi"],
   crouch: ["hiza-dachi"],
   nekoG: ["neko-ashi-dachi"],
+  mah: ["neko-ashi-dachi"],
   fud: ["fudo-dachi"],
   san: ["sanchin-dachi"],
   kekomiC: ["kata-ashi-dachi"],

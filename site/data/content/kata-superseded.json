@@ -139,5 +139,35 @@
     "movements": [
       "0c86397d08e335b6"
     ]
+  },
+  "seishan-wado": {
+    "movements": [
+      "4f53cda18c2baa0c"
+    ],
+    "movementCount": [
+      "5feceb66ffc86f38"
+    ]
+  },
+  "pinan-wado": {
+    "movements": [
+      "4f53cda18c2baa0c"
+    ],
+    "movementCount": [
+      "5feceb66ffc86f38"
+    ],
+    "description": [
+      "27fead3d07dcd41c"
+    ]
+  },
+  "gekisai-goju": {
+    "movements": [
+      "4f53cda18c2baa0c"
+    ],
+    "movementCount": [
+      "5feceb66ffc86f38"
+    ],
+    "description": [
+      "f313d34c37aff0ff"
+    ]
   }
 }

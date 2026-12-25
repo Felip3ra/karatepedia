@@ -283,6 +283,27 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
     "target/R mika/R R N + target/R crane/R R S< + hookF/L san/R R N<", "empiY/R shiko/R K:N0.8 W:N", "uraY/R shiko/R 0 W:N", "teishoD/L san/L L S<",
     "hookD/L shiko/L L SW:S + nukH/R shiko/L 0 SW:S", "koken/R shiko/R L NW:N",
   ],
+  "gekisai-goju": [
+    "age/L san/L R W", "zukiJ/R zen/R R W", "gedanS/L shiko/L R N:W", "age/R san/R L E>", "zukiJ/L zen/L L E", "gedanS/R shiko/R L N:E", "uchi/L san/L L N",
+    "uchi/R san/R R N", "= mae/L L N", "empiUp/L zen/L L N", "uraF/L zen/L 0 N", "gedan/L zen/L 0 N", "zuki/R zen/L 0 N", "shutoK/R hachi/R R E:S>", "uchi/L san/L L S>",
+    "= mae/R R S", "empiUp/R zen/R R S", "uraF/R zen/R 0 S", "gedan/R zen/R 0 S", "zuki/L zen/R 0 S", "shutoK/L hachi/L L E:N<", "awaseZ/R zen/R L N",
+    "hips/L heis/L L N + awaseZ/L zen/L R N",
+  ],
+  "seishan-wado": [
+    "~uchi/L han/L L N", "~zuki/R han/L 0 N", "~uchi/R han/R R N", "~zuki/L han/R 0 N", "~uchi/L han/L L N", "~zuki/R han/L 0 N",
+    "~fistsM/R han/L 0 N + fistsH/R han/L 0 N + fistsL/R han/L 0 N", "~yamaO/R han/L 0 N", "~sidesO/R han/L 0 N", "~uchiO/L han/L R S<",
+    "~scoop/R han/L 0 S + pullG/R han/L 0 S", "~uchiO/R han/R R S", "~scoop/L han/R 0 S + pullG/L han/R 0 S", "~uchiO/L han/L L S",
+    "~scoop/R han/L 0 S + pullG/R han/L 0 S", "uchi/R half/R R W>", "!zuki/L half/R 0 W", "zuki/R half/R 0 W", "uchi/L half/L L E<", "!zuki/R half/L 0 E",
+    "zuki/L half/L 0 E", "uchi/R half/R R S>", "!zuki/L half/R 0 S", "zuki/R half/R 0 S", "uraS/L shiko/L L^ E:N<", "= cross/R R E:N + kataUe/L mae/L L N",
+    "zukiG/L half/L L N", "zuki/R half/L 0 N", "age/L half/L 0 N", "uraS/R shiko/R R^ E:S>", "= cross/L L E:S + kataUe/R mae/R R S", "zukiG/R half/R R S",
+    "zuki/L half/R 0 S", "age/R half/R 0 S", "uraS/L shiko/L L^ E:N<", "target/R mika/R R N", "zuki/R half/L R N", "teishoA/R neko/L S:S0.15 N",
+  ],
+  "pinan-wado": [
+    "tettsui/L mah/L L W", "zuki/R zen/R R W", "gedan/R zen/R R E>", "tettsui/R neko/R R E", "zuki/L zen/L L E", "gedan/L zen/L L N", "age/R zen/R R N",
+    "age/L zen/L L N", "age/R zen/R R N", "gedan/L zen/L L SE<", "zuki/R zen/R R SE", "gedan/R zen/R R SW>", "zuki/L zen/L L SW", "gedan/L zen/L L S<",
+    "zuki/R zen/R R S", "zuki/L zen/L L S", "zuki/R zen/R R S", "palmsU/L neko/L L W< + shutoGS/L shiko/L L N:W", "shutoGS/R shiko/R R S:W<",
+    "palmsU/R neko/R R E> + shutoGS/R shiko/R R N:E", "shutoGS/L shiko/L L S:E>",
+  ],
 };
 
 export type Side = "left" | "right";
