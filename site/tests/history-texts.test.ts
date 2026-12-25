@@ -52,4 +52,20 @@ describe("história das katas e biografias dos mestres", () => {
     expect((await db.select().from(masters).where(eq(masters.slug, "itosu-anko")))[0].biography.length).toBeGreaterThan(0);
     expect((await db.select().from(masters).where(eq(masters.slug, "asato-anko")))[0].biography).toHaveLength(1);
   });
+
+  it("num banco antigo, troca a sequência que ninguém editou e respeita a editada e a revisada", async () => {
+    const find = async (slug: string) => (await db.select().from(katas).where(eq(katas.slug, slug)))[0];
+    const set = (slug: string, values: Partial<typeof katas.$inferInsert>) => db.update(katas).set(values).where(eq(katas.slug, slug));
+    const [sochin, wankan] = [await find("sochin"), await find("wankan")];
+    const edited = wankan.movements.slice(0, 3);
+    await set("sochin", { movements: [], citations: [] });
+    await set("wankan", { movements: edited });
+    await set("meikyo", { movements: [], reviewStatus: "reviewed" });
+
+    await seedContent(db);
+
+    expect(await find("sochin")).toMatchObject({ movements: sochin.movements, citations: sochin.citations });
+    expect((await find("wankan")).movements).toEqual(edited);
+    expect((await find("meikyo")).movements).toEqual([]);
+  });
 });

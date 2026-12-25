@@ -41,6 +41,8 @@ O seed só insere o que falta, sem sobrescrever o que foi editado no banco.
 
 O seed só insere registros novos (pelo id): mudanças em registros que já estão no banco não são reaplicadas. Por isso, publique o conteúdo
 que já está pronto antes do primeiro deploy; depois, as correções de conteúdo passam pelo editor do site.
+A exceção é o passo a passo das katas: `data/content/kata-superseded.json` guarda a impressão digital das versões já publicadas, e uma
+sequência igual a uma delas é trocada pela nova. Kata editada no site ou já revisada não é tocada.
 
 ## Chat "Pergunte ao Karatepedia"
 
