@@ -4,10 +4,12 @@ import { BrainIcon, ChevronLeftIcon, ChevronRightIcon, EyeIcon, PauseIcon, PlayI
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { MovementView } from "@/application/use-cases/katas";
+import { KataFigure, movementMs } from "@/components/katas/kata-figure";
 import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
 import { layoutEmbusen } from "@/lib/embusen-layout";
 import { hasJapaneseVoice, speakJapanese, subscribeVoices } from "@/lib/japanese-voice";
+import { flowsOn, paceOf, planKata } from "@/lib/kata-motion";
 import { levelLabel, sideLabel } from "@/lib/labels";
 import { useLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
@@ -33,8 +35,9 @@ export const DEFAULT_PREFS: PlayerPrefs = { speed: "normal", voice: false, memor
  * Embusen interativo: o traçado da kata visto de cima, movimento a movimento.
  * Avance, volte, toque a sequência ou clique num ponto. A frente do dojo fica no alto.
  */
-export function EmbusenPlayer({ movements }: { movements: readonly MovementView[] }) {
+export function EmbusenPlayer({ kata, movements }: { kata: string; movements: readonly MovementView[] }) {
   const layout = useMemo(() => layoutEmbusen(movements), [movements]);
+  const motion = useMemo(() => planKata(kata, movements), [kata, movements]);
   const [current, setCurrent] = useState(0); // 0 = visão geral
   const [autoplay, setAutoplay] = useState(false);
   const [revealed, setRevealed] = useState(0); // último movimento já revelado no modo memorizar
@@ -47,9 +50,12 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => setCurrent((c) => c + 1), current === 0 ? 300 : stepMs);
+    const pace = motion ? paceOf(motion, current) : 1;
+    // Chutes e técnicas rápidas emendam no movimento seguinte; os demais fazem uma pausa.
+    const pause = current === 0 ? 300 : motion && flowsOn(motion, current) ? movementMs(stepMs, pace) : stepMs + movementMs(stepMs, Math.max(0, pace - 1));
+    const timer = setTimeout(() => setCurrent((c) => c + 1), pause);
     return () => clearTimeout(timer);
-  }, [playing, current, stepMs]);
+  }, [playing, current, stepMs, motion]);
 
   useEffect(() => {
     if (!prefs.voice || !speechAvailable || current === 0) return;
@@ -82,7 +88,7 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
 
   return (
     <figure
-      className="glass overflow-hidden rounded-2xl"
+      className="glass flex flex-col overflow-hidden rounded-2xl"
       tabIndex={0}
       aria-label="Embusen interativo. Use as setas do teclado para avançar e voltar."
       onKeyDown={(e) => {
@@ -90,7 +96,27 @@ export function EmbusenPlayer({ movements }: { movements: readonly MovementView[
         if (e.key === "ArrowLeft") go(current - 1);
       }}
     >
-      <div className="relative bg-[radial-gradient(circle,var(--color-border)_1px,transparent_1px)] [background-size:22px_22px] p-4">
+      {motion && (
+        <div className="pt-3">
+          <p className="px-4 text-center text-xs text-muted-foreground">Arraste para girar. Em vermelho, a mão ou o pé da técnica.</p>
+          <KataFigure
+            motion={motion}
+            index={hidden ? current - 1 : current}
+            stepMs={stepMs}
+            label={movement && !hidden ? `Boneco no movimento ${movement.number}: ${movement.technique?.name ?? ""}` : "Boneco da kata"}
+          />
+          <p className="px-4 pb-3 text-center text-[0.7rem] text-muted-foreground">
+            Modelo simplificado, feito a partir da sequência abaixo e ainda sem revisão. Para os detalhes, siga o vídeo e o seu sensei.
+          </p>
+        </div>
+      )}
+      {/* Com o boneco, os controles ficam logo abaixo dele e o embusen vem depois. */}
+      <div
+        className={cn(
+          "relative bg-[radial-gradient(circle,var(--color-border)_1px,transparent_1px)] [background-size:22px_22px] p-4",
+          motion && "order-last border-t border-border/60",
+        )}
+      >
         <span className="absolute left-1/2 top-2 -translate-x-1/2 rounded-full bg-background/80 px-2 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
           Shōmen · frente
         </span>

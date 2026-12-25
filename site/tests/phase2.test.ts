@@ -122,7 +122,7 @@ describe("casos de uso da fase 2", () => {
   it("ordena as fontes da mais próxima da origem à complementar", async () => {
     const sources = await new ListSources(repo.sources).execute();
     expect(sources.groups[0].reliability).toBe("primary");
-    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(63);
+    expect(sources.groups.flatMap((g) => g.sources)).toHaveLength(75);
   });
 
   it("inclui estilos e mestres na busca", async () => {

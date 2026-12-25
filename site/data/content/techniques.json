@@ -2165,5 +2165,869 @@
         "locator": null
       }
     ]
+  },
+  {
+    "id": "0b60ce29-a3c4-5417-8d90-cf4032bd037f",
+    "slug": "teisho-uke",
+    "category": "uke",
+    "summary": "Defesa com a base da palma, para o lado, para cima ou para baixo. Aparece na Jion, na Jitte e na Empi.",
+    "contactSurface": "Teishō (base da palma)",
+    "styleNote": null,
+    "commonErrors": [
+      "Dobrar o pulso só no fim, sem firmeza.",
+      "Empurrar com o braço, sem usar o quadril."
+    ],
+    "executionSteps": [
+      "Leve a mão aberta ao quadril.",
+      "Dobre o pulso para trás, com os dedos recolhidos.",
+      "Gire o quadril e leve a base da palma ao encontro do ataque."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "底掌受け",
+      "romaji": "Teishō-uke",
+      "translation": "Defesa com a base da palma"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "3356a494-771d-51b3-87b1-9acdfe4ea1e3",
+    "slug": "koko-uke",
+    "category": "uke",
+    "summary": "As duas mãos abertas, uma no alto e outra embaixo, recebem o ataque como uma boca de tigre. Está no fim da Empi, antes do salto.",
+    "contactSurface": "Kokō (entre o polegar e o indicador)",
+    "styleNote": null,
+    "commonErrors": [
+      "Fechar os cotovelos.",
+      "Subir o quadril durante o deslize."
+    ],
+    "executionSteps": [
+      "Abra bem o polegar das duas mãos.",
+      "Deslize à frente com uma mão baixa, de palma para cima, e a outra acima da testa.",
+      "Mantenha o quadril baixo."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "虎口受け",
+      "romaji": "Kokō-uke",
+      "translation": "Defesa em boca de tigre"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "b98f9ac0-6524-590e-b6f8-d5010019d071",
+    "slug": "age-zuki",
+    "category": "tsuki",
+    "summary": "Soco que sobe em arco até o rosto. É a marca da Empi.",
+    "contactSurface": "Seiken",
+    "styleNote": null,
+    "commonErrors": [
+      "Parar o quadril antes do soco.",
+      "Levantar o ombro."
+    ],
+    "executionSteps": [
+      "Parta do quadril, com o punho para cima.",
+      "Suba o punho em arco, girando o antebraço.",
+      "Termine à altura do rosto, com o outro punho no quadril."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "揚げ突き",
+      "romaji": "Age-zuki",
+      "translation": "Soco ascendente"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "bef2e57d-3ec0-5c10-b1ff-570303159355",
+    "slug": "ippon-ken-zuki",
+    "category": "tsuki",
+    "summary": "Soco com o nó do meio do dedo indicador saliente, para pontos pequenos. Na Hangetsu, sai com as duas mãos.",
+    "contactSurface": "Ippon-ken",
+    "styleNote": null,
+    "commonErrors": [
+      "Soltar o polegar, que firma o indicador.",
+      "Dobrar o pulso."
+    ],
+    "executionSteps": [
+      "Feche a mão com o nó do indicador para fora, apoiado pelo polegar.",
+      "Leve os punhos ao peito.",
+      "Estenda os braços com o pulso reto."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "一本拳突き",
+      "romaji": "Ippon-ken-zuki",
+      "translation": "Soco com um nó de dedo"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "3872d7c6-1be0-5b6d-b233-d32754b67a11",
+    "slug": "awase-uke",
+    "category": "uke",
+    "summary": "Defesa com as duas mãos juntas, dorso com dorso ou palma com dorso. Abre a Gankaku e a Bassai Shō.",
+    "contactSurface": "Haishu (dorso da mão)",
+    "styleNote": null,
+    "commonErrors": [
+      "Separar as mãos no caminho.",
+      "Defender só com os braços."
+    ],
+    "executionSteps": [
+      "Junte as mãos ao lado do corpo.",
+      "Varra em arco com as duas ao mesmo tempo.",
+      "Termine à altura do rosto, com o tronco semilateral."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "合わせ受け",
+      "romaji": "Awase-uke",
+      "translation": "Defesa com as mãos juntas"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "e82f0c63-ff7b-52a1-b678-cd592e8a858d",
+    "slug": "bo-uke",
+    "category": "uke",
+    "summary": "As duas mãos recebem, seguram e empurram um bastão. A tradição a explica assim na Jitte, na Bassai Shō, na Kankū Shō e na Meikyō.",
+    "contactSurface": "Palmas",
+    "styleNote": "Também descrita como jō-uke ou tate-bō-uke.",
+    "commonErrors": [
+      "Fechar as mãos antes de receber.",
+      "Empurrar sem o apoio do quadril."
+    ],
+    "executionSteps": [
+      "Leve uma mão ao alto e a outra à altura do quadril.",
+      "Feche as mãos como em torno de um bastão.",
+      "Puxe ou empurre com as duas ao mesmo tempo."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "棒受け",
+      "romaji": "Bō-uke",
+      "translation": "Defesa contra bastão"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "c6a188d5-8c84-548a-acae-47900dfdd904",
+    "slug": "haito-uchi",
+    "category": "uchi",
+    "summary": "Golpe circular com a borda da mão do lado do polegar.",
+    "contactSurface": "Haitō",
+    "styleNote": null,
+    "commonErrors": [
+      "Deixar o polegar para fora.",
+      "Esticar o cotovelo com força no fim."
+    ],
+    "executionSteps": [
+      "Recolha o polegar sob a palma.",
+      "Leve a mão em arco, com o cotovelo quase estendido.",
+      "Atinja com a borda do lado do indicador."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "背刀打ち",
+      "romaji": "Haitō-uchi",
+      "translation": "Golpe com a borda interna da mão"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "f9c490f0-3d81-5b30-ba7e-c3060c3cff6e",
+    "slug": "hangetsu-dachi",
+    "category": "dachi",
+    "summary": "Parecida com a sanchin-dachi, porém mais longa. Os pés avançam em meia-lua, e os joelhos apertam para dentro.",
+    "contactSurface": null,
+    "styleNote": null,
+    "commonErrors": [
+      "Abrir os joelhos.",
+      "Fazer a base longa como zenkutsu-dachi."
+    ],
+    "executionSteps": [
+      "Passe o pé de trás junto do outro e avance em arco.",
+      "Vire as pontas dos pés levemente para dentro.",
+      "Aperte os joelhos para dentro, com o quadril baixo."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "半月立ち",
+      "romaji": "Hangetsu-dachi",
+      "translation": "Base da meia-lua"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "2c94e3ac-9821-5686-bb69-ad49ae57108d",
+    "slug": "hiza-dachi",
+    "category": "dachi",
+    "summary": "Base baixa, com o joelho de trás no chão ou quase. Aparece na Empi e na Gankaku.",
+    "contactSurface": null,
+    "styleNote": "Também chamada de ashi-orishiki ou katahiza-dachi.",
+    "commonErrors": [
+      "Bater o joelho no chão.",
+      "Inclinar o tronco."
+    ],
+    "executionSteps": [
+      "Afaste um pé.",
+      "Desça na vertical até o joelho de trás chegar perto do chão.",
+      "Mantenha as costas retas."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "膝立ち",
+      "romaji": "Hiza-dachi",
+      "translation": "Base de joelho"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "69deee94-f25b-5c1d-9e5a-5e76d6fe2f8a",
+    "slug": "ura-zuki",
+    "category": "tsuki",
+    "summary": "Soco de curta distância que chega com a palma do punho para cima e o cotovelo junto do corpo.",
+    "contactSurface": "Seiken",
+    "styleNote": null,
+    "commonErrors": [
+      "Abrir o cotovelo.",
+      "Tentar alcançar longe demais."
+    ],
+    "executionSteps": [
+      "Parta do quadril, com o cotovelo rente ao corpo.",
+      "Leve o punho à frente sem girar o antebraço.",
+      "Atinja de perto, com a palma para cima."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "裏突き",
+      "romaji": "Ura-zuki",
+      "translation": "Soco curto com a palma para cima"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "817afe8b-a9ac-5faf-9015-1681e6b5ab74",
+    "slug": "hasami-uke",
+    "category": "uke",
+    "summary": "Os dois antebraços se fecham juntos à frente do rosto. Na Nijūshihō e na Wankan, vem com o joelho erguido.",
+    "contactSurface": "Antebraços",
+    "styleNote": null,
+    "commonErrors": [
+      "Deixar os cotovelos abertos.",
+      "Perder o equilíbrio ao subir o joelho."
+    ],
+    "executionSteps": [
+      "Abra os antebraços à altura dos ombros.",
+      "Feche-os à frente do rosto, com os cotovelos para baixo.",
+      "Se houver joelho, suba-o ao mesmo tempo."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "挟み受け",
+      "romaji": "Hasami-uke",
+      "translation": "Defesa em tesoura"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "abfdc9fe-a361-5851-8018-cba3d219357c",
+    "slug": "teisho-uchi",
+    "category": "uchi",
+    "summary": "Golpe ou empurrão com a base da palma. Pode sair com as duas mãos, uma alta e outra baixa.",
+    "contactSurface": "Teishō (base da palma)",
+    "styleNote": null,
+    "commonErrors": [
+      "Dedos soltos.",
+      "Bater com os dedos em vez da base da palma."
+    ],
+    "executionSteps": [
+      "Dobre o pulso para trás, com os dedos recolhidos.",
+      "Parta do quadril ou do lado do corpo.",
+      "Atinja com a base da palma, com o cotovelo ainda flexionado."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "底掌打ち",
+      "romaji": "Teishō-uchi",
+      "translation": "Golpe com a base da palma"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "aff0ab9a-953d-5813-a523-5b3db90d813c",
+    "slug": "sanchin-dachi",
+    "category": "dachi",
+    "summary": "Base curta, com os joelhos apertando para dentro. O calcanhar do pé da frente fica na linha dos dedos do pé de trás, que aponta para a frente.",
+    "contactSurface": null,
+    "styleNote": null,
+    "commonErrors": [
+      "Pés afastados demais.",
+      "Joelhos soltos, abertos para fora."
+    ],
+    "executionSteps": [
+      "Deixe os pés na largura dos ombros.",
+      "Avance um pé até o calcanhar alinhar com os dedos do outro e vire-o um pouco para dentro.",
+      "Dobre os joelhos e aperte-os para dentro, com o quadril encaixado."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "三戦立ち",
+      "romaji": "Sanchin-dachi",
+      "translation": "Base dos três combates"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      },
+      {
+        "sourceId": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d274f051-d1cd-562c-84d2-de43f7641e44",
+    "slug": "keito-uke",
+    "category": "uke",
+    "summary": "Defesa com a parte externa do pulso, junto à base do polegar, com a mão dobrada para fora como a cabeça de um galo.",
+    "contactSurface": "Keitō (lado do pulso, na base do polegar)",
+    "styleNote": null,
+    "commonErrors": [
+      "Pulso reto.",
+      "Cotovelo afastado do corpo."
+    ],
+    "executionSteps": [
+      "Abaixe a mão aberta à frente do corpo.",
+      "Suba com o pulso dobrado, levado pelo cotovelo.",
+      "Pare à altura do peito, com o cotovelo para baixo."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "鶏頭受け",
+      "romaji": "Keitō-uke",
+      "translation": "Defesa com o punho dobrado"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "bb901bb5-e42b-5657-82b5-53ede5557386",
+    "slug": "ippon-nukite",
+    "category": "uchi",
+    "summary": "Ataque com a ponta de um só dedo, o indicador esticado e os outros dobrados. Sai e volta rápido.",
+    "contactSurface": "Ponta do indicador",
+    "styleNote": null,
+    "commonErrors": [
+      "Dedo mole.",
+      "Deixar o braço esticado depois do golpe."
+    ],
+    "executionSteps": [
+      "Dobre os outros dedos e firme o indicador.",
+      "Estenda o antebraço num estalo.",
+      "Volte logo à posição de partida."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "一本貫手",
+      "romaji": "Ippon-nukite",
+      "translation": "Ataque com a ponta do indicador"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "54434929-3b2e-52b5-b985-e315ee7f3e26",
+    "slug": "nihon-nukite",
+    "category": "uchi",
+    "summary": "Ataque aos olhos com o indicador e o médio esticados. Aparece na Chinte.",
+    "contactSurface": "Pontas do indicador e do médio",
+    "styleNote": null,
+    "commonErrors": [
+      "Dedos esticados e rígidos demais.",
+      "Subir o ombro."
+    ],
+    "executionSteps": [
+      "Estique o indicador e o médio e dobre os outros dedos.",
+      "Suba o braço em arco até a altura dos olhos.",
+      "Mantenha os dedos levemente flexionados."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "二本貫手",
+      "romaji": "Nihon-nukite",
+      "translation": "Ataque com a ponta de dois dedos"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "8a2fbb98-0ccf-5728-8d90-5f8943616a37",
+    "slug": "ashi-gake",
+    "category": "geri",
+    "summary": "O pé desliza em arco rente ao chão e engancha a perna do adversário por trás. Aparece na Unsu.",
+    "contactSurface": "Parte de trás do pé",
+    "styleNote": null,
+    "commonErrors": [
+      "Tirar o pé do chão.",
+      "Subir o quadril durante o arco."
+    ],
+    "executionSteps": [
+      "Passe o peso para a perna de apoio.",
+      "Deslize a ponta do outro pé à frente, em arco.",
+      "Puxe de volta em neko-ashi-dachi."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "足掛け",
+      "romaji": "Ashi-gake",
+      "translation": "Gancho com o pé"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4eb3b3ab-25b0-55d3-b325-c23697d72717",
+    "slug": "haito-uke",
+    "category": "uke",
+    "summary": "Defesa com o haitō, a borda da mão do lado do polegar, erguida para o lado.",
+    "contactSurface": "Haitō (borda do lado do polegar)",
+    "styleNote": null,
+    "commonErrors": [
+      "Polegar aberto.",
+      "Defender só com o braço, sem o quadril."
+    ],
+    "executionSteps": [
+      "Passe a mão aberta por baixo, à frente do corpo.",
+      "Suba em arco para o lado da defesa.",
+      "Pare à altura da cabeça, com o cotovelo dobrado."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "背刀受け",
+      "romaji": "Haitō-uke",
+      "translation": "Defesa com o lado interno da mão"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "4deff199-5ad0-5d24-9dd0-d1c204484136",
+    "slug": "ryuun-no-uke",
+    "category": "uke",
+    "summary": "Defesa lenta com a mão da frente aberta, com o dorso da outra apoiado sob o cotovelo. É própria da Gojūshiho Shō.",
+    "contactSurface": "Shutō",
+    "styleNote": null,
+    "commonErrors": [
+      "Fazer depressa.",
+      "Soltar a mão de apoio."
+    ],
+    "executionSteps": [
+      "Estenda a mão à frente, com a palma para cima.",
+      "Vire a palma e conduza para fora, lento.",
+      "Assente o peso atrás, em kōkutsu-dachi."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "流雲の受け",
+      "romaji": "Ryūun-no-uke",
+      "translation": "Defesa da nuvem que passa"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "c720682e-ff9d-50bc-958b-62f05077f354",
+    "slug": "seiryuto-uchi",
+    "category": "uchi",
+    "summary": "Golpe com a base da mão do lado do dedo mínimo, com o pulso dobrado. Fecha a Gojūshiho Shō com as duas mãos.",
+    "contactSurface": "Seiryūtō (base do shutō)",
+    "styleNote": null,
+    "commonErrors": [
+      "Pulso reto.",
+      "Cotovelos abertos."
+    ],
+    "executionSteps": [
+      "Dobre o pulso para o lado do polegar.",
+      "Leve as duas mãos à frente com o quadril.",
+      "Atinja com a base das mãos."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "青竜刀打ち",
+      "romaji": "Seiryūtō-uchi",
+      "translation": "Golpe com a base da mão"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "01c75447-70b2-5e20-afb8-f3fdc4b42f28",
+    "slug": "washide-uchi",
+    "category": "uchi",
+    "summary": "Golpe com as pontas dos cinco dedos unidas, de cima para baixo ou de baixo para cima. Aparece na Gojūshiho Dai.",
+    "contactSurface": "Washide (pontas dos dedos unidas)",
+    "styleNote": null,
+    "commonErrors": [
+      "Dedos separados.",
+      "Pulso mole."
+    ],
+    "executionSteps": [
+      "Junte as pontas dos dedos com o pulso dobrado.",
+      "Suba o braço em arco.",
+      "Desça sobre o alvo ou suba girando o pulso."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "鷲手打ち",
+      "romaji": "Washide-uchi",
+      "translation": "Golpe do bico de águia"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "83457158-9e43-5818-bb98-4d49d60c0f99",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6e05ac37-8f5d-50d9-bab7-3d18594db77f",
+    "slug": "shiko-dachi",
+    "category": "dachi",
+    "summary": "Base larga e baixa, com o peso no meio e as pontas dos pés abertas em 45°. É a base principal da Seiyunchin.",
+    "contactSurface": null,
+    "styleNote": "Lembra a kiba-dachi do Shōtōkan, em que os pés ficam paralelos.",
+    "commonErrors": [
+      "Deixar os joelhos caírem para dentro.",
+      "Inclinar o tronco à frente."
+    ],
+    "executionSteps": [
+      "Abra os pés em cerca de duas larguras de ombro.",
+      "Vire as pontas dos pés para fora, a 45°.",
+      "Desça o quadril com os joelhos na direção dos pés."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "四股立ち",
+      "romaji": "Shiko-dachi",
+      "translation": "Base quadrada"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+        "locator": null
+      },
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "a48e9d46-5a79-5acc-8b92-f764099a1fc5",
+    "slug": "mawashi-uke",
+    "category": "uke",
+    "summary": "Defesa com as duas mãos abertas, que giram à frente do corpo como uma roda e terminam empurrando com as bases da palma, uma no alto e outra embaixo.",
+    "contactSurface": "Shutō e teishō (borda e base da palma)",
+    "styleNote": null,
+    "commonErrors": [
+      "Girar só os braços, sem o tronco.",
+      "Empurrar com os cotovelos abertos."
+    ],
+    "executionSteps": [
+      "Cruze as mãos abertas à frente do corpo.",
+      "Gire as duas, uma por cima e outra por baixo.",
+      "Recolha as mãos junto ao tronco e empurre à frente."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "回し受け",
+      "romaji": "Mawashi-uke",
+      "translation": "Defesa circular"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "d80c9760-2135-5b78-874e-60e1a9f70fe4",
+    "slug": "kake-uke",
+    "category": "uke",
+    "summary": "Defesa com a mão aberta, que encosta no braço do oponente e gira para prender e puxar.",
+    "contactSurface": "Pulso e borda da mão",
+    "styleNote": null,
+    "commonErrors": [
+      "Bater no braço em vez de encostar e prender.",
+      "Afastar o cotovelo do corpo."
+    ],
+    "executionSteps": [
+      "Leve a mão aberta por dentro, com a palma para você.",
+      "Gire o antebraço ao encostar no braço do oponente.",
+      "Dobre o pulso para prender e puxe."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "掛け受け",
+      "romaji": "Kake-uke",
+      "translation": "Defesa em gancho"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+        "locator": null
+      },
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "6c511256-32b3-5478-a182-63310cb76269",
+    "slug": "yama-uke",
+    "category": "uke",
+    "summary": "Na Seiyunchin, as duas mãos abertas sobem e se juntam em ponta à frente do peito, com os cotovelos para fora, como o contorno de uma montanha.",
+    "contactSurface": null,
+    "styleNote": "Em outros estilos, o nome yama-uke também indica a defesa com os dois braços erguidos aos lados da cabeça.",
+    "commonErrors": [
+      "Subir os ombros.",
+      "Juntar as mãos coladas ao peito."
+    ],
+    "executionSteps": [
+      "Suba as duas mãos abertas pelo centro do corpo.",
+      "Aproxime as pontas dos dedos à frente do peito.",
+      "Abra os cotovelos para os lados."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "山受け",
+      "romaji": "Yama-uke",
+      "translation": "Defesa em montanha"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "7ac5a23b-475f-547e-9853-ca4cc459c67b",
+    "slug": "koken-uke",
+    "category": "uke",
+    "summary": "Defesa com o dorso do pulso dobrado, que sobe com os dedos caídos. Fecha a Suparinpei.",
+    "contactSurface": "Koken (dorso do pulso dobrado)",
+    "styleNote": null,
+    "commonErrors": [
+      "Pulso reto.",
+      "Levantar o ombro."
+    ],
+    "executionSteps": [
+      "Relaxe a mão e dobre o pulso, com os dedos para baixo.",
+      "Suba o braço levado pelo pulso.",
+      "Pare com o dorso do pulso no ponto de contato."
+    ],
+    "reviewStatus": "pendingReview",
+    "name": {
+      "kanji": "弧拳受け",
+      "romaji": "Koken-uke",
+      "translation": "Defesa com o dorso do pulso"
+    },
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+        "locator": null
+      },
+      {
+        "sourceId": "9d6914ef-1e91-5ee3-8ab9-2f39bf27db0b",
+        "locator": null
+      }
+    ]
   }
 ]

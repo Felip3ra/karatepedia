@@ -691,5 +691,137 @@
     "publisher": "WUKF",
     "url": "https://www.wukf-karate.org/wp-content/uploads/2024/05/WUKF-New-Competition-Rules-2023-ver-28-26.04.2024.pdf",
     "notes": "Regulamento em vigor desde 03/05/2023, na versão de 26/04/2024."
+  },
+  {
+    "id": "8e9045f0-dc5e-59a9-ab7e-3c4e5d06e05c",
+    "title": "平安二段 (Heian Nidan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/01/heian-nidan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "7fe15d6e-2cb4-5ea3-baac-a690e3e09215",
+    "title": "平安三段 (Heian Sandan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/02/heian-sandan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "12b52e41-ca8e-5ee4-b716-f5163d930695",
+    "title": "平安四段 (Heian Yondan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/02/heian-yondan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+    "title": "平安五段 (Heian Godan)",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2022,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2022/02/heian-godan.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "4521ee93-5c31-5d7d-9ae0-dfe41e9afbf6",
+    "title": "鉄騎三段 (Tekki Sandan): Part One",
+    "author": "André Bertel",
+    "kind": "website",
+    "reliability": "technicalReference",
+    "year": 2021,
+    "publisher": "André Bertel's Karate-Dō",
+    "url": "https://andrebertel.blogspot.com/2021/06/tekki-sandan-part-one.html",
+    "notes": "Sequência com lado, base e técnica de cada movimento, descrita por um instrutor de Shōtōkan."
+  },
+  {
+    "id": "83457158-9e43-5818-bb98-4d49d60c0f99",
+    "title": "Les Katas",
+    "author": "École de Karaté Shotokan Chagny",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "École de Karaté Shotokan Chagny",
+    "url": "https://ecoledekarateshotokanchagny.e-monsite.com/pages/la-technique/les-katas/",
+    "notes": "Descrição de cada movimento das katas do Shōtōkan, em francês, feita por uma escola. A numeração às vezes difere da usada no site."
+  },
+  {
+    "id": "22bed57c-ffb7-5611-8756-8b39fbcaf9ab",
+    "title": "Kata",
+    "author": "The Martial Way",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": 2016,
+    "publisher": "The Martial Way",
+    "url": "https://www.themartialway.com.au/category/kata/",
+    "notes": "Descrição de cada movimento de várias katas do Shōtōkan, em inglês."
+  },
+  {
+    "id": "1dc0ddd7-7146-580f-a821-dc4b026b0138",
+    "title": "Karate notes",
+    "author": "zeppe",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "GitHub Pages",
+    "url": "https://zeppe.github.io/karate/",
+    "notes": "Tabelas com técnica, base e nível de cada movimento. Usadas para conferir a numeração."
+  },
+  {
+    "id": "fa929073-0dd4-536a-8f3a-b43b46bb00d0",
+    "title": "Seienchin",
+    "author": "M. Loftus",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Kata Step by Step",
+    "url": "https://katastepbystep.com/seienchin/",
+    "notes": "Esquema da versão Gōjū-ryū, com uma tabela de técnica, base e direção de cada passo."
+  },
+  {
+    "id": "5f1e7a6b-3605-5b44-80aa-60527cf3df5d",
+    "title": "Suparinpei",
+    "author": "M. Loftus",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Kata Step by Step",
+    "url": "https://katastepbystep.com/31-suparinpei/",
+    "notes": "Esquema da versão Gōjū-ryū, com uma tabela de técnica e base de cada passo."
+  },
+  {
+    "id": "9d6914ef-1e91-5ee3-8ab9-2f39bf27db0b",
+    "title": "Suparinpei",
+    "author": "Conrad Jones Karate Archive",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Conrad Jones Karate Archive",
+    "url": "https://sites.google.com/site/conradjoneskaratearchive/our-syllabus/katas/suparinpei",
+    "notes": "Descrição por escrito da versão do Wadō-ryū, próxima da do Shitō-ryū. Usada para conferir giros e direções."
+  },
+  {
+    "id": "ea49ffee-4953-537b-9618-ba24855e55e1",
+    "title": "Isshinryu Karate: Seiuchin Kata",
+    "author": "Isshinryu Karate",
+    "kind": "website",
+    "reliability": "complementary",
+    "year": null,
+    "publisher": "Página pessoal hospedada no MIT",
+    "url": "https://www.mit.edu/~dcltdw/Isshinryu/seiuchin.html",
+    "notes": "Descrição por escrito da versão do Isshin-ryū, vinda da do Gōjū-ryū. Usada para conferir giros e direções."
   }
 ]
