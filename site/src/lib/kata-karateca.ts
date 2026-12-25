@@ -65,9 +65,11 @@ class Trim {
  * poucos milímetros umas das outras; com isso, a de dentro nunca fura a de fora.
  */
 const LAYERS: Readonly<Record<string, (height: number) => number>> = {
-  trousers: (y) => 0.03 * THREE.MathUtils.smoothstep(y, -0.42, -0.2),
+  trousers: (y) => 0.05 * THREE.MathUtils.smoothstep(y, -0.42, -0.2),
   jacket: () => 0.006,
   tails: () => -0.03,
+  belt: () => -0.016,
+  collar: () => -0.006,
   head: (y) => 0.012 * (1 - THREE.MathUtils.smoothstep(y, 0.5, 0.58)),
 };
 const recede = (geometry: THREE.BufferGeometry, material: THREE.Material, depth: (height: number) => number) => {
@@ -175,9 +177,13 @@ export function karateca(model: THREE.Object3D): KataFigure3d {
     update(body: Body, seconds: number) {
       rig.pose(body);
       rig.matrices.forEach((m, i) => bones[i].matrixWorld.copy(m));
-      const obstacles: Capsule[] = (["left", "right"] as const).map((side) => ({ from: world(body.legs[side].root), to: world(body.legs[side].joint), radius: [0.158, 0.118] }));
+      const obstacles: Capsule[] = (["left", "right"] as const).map((side) => {
+        const [hip, knee] = [world(body.legs[side].root), world(body.legs[side].joint)];
+        return { from: hip.lerp(knee, 0.15), to: knee, radius: [0.15, 0.118] };
+      });
       const began = performance.now();
       for (const cloth of cloths.values()) cloth.update(rig.matrices, obstacles, seconds, cost > SLOW_MS);
+      cloths.get("tails")!.lie(jacket);
       // A conta mais leve custa cerca de metade; dobrada aqui, a comparação continua valendo e o modo não fica alternando.
       if (seconds > 0) cost += ((performance.now() - began) * (cost > SLOW_MS ? 2 : 1) - cost) * 0.05;
       for (const trim of trims) trim.update(rig.matrices);

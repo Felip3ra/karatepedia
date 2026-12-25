@@ -102,7 +102,10 @@ export class Life {
     this.breath += (wanted - this.breath) * (1 - Math.exp(-passed / (since >= 0 && since < 0.3 ? 0.05 : 0.18)));
 
     // No meio do passo, o peso fica sobre o pé que não se move.
-    const planted = (["left", "right"] as const).filter((side) => pose.steps[side].length < 3);
+    const planted = (["left", "right"] as const).filter((side) => {
+      const [[, from], [, to]] = [pose.steps[side][0], pose.steps[side].at(-1)!];
+      return pose.steps[side].length < 3 && Math.hypot(to.x - from.x, to.y - from.y) < 0.1 && Math.max(from.z, to.z) < 0.2;
+    });
     let weight: Vec3 = { x: 0, y: 0, z: 0 };
     if (index > 0 && t < 1 && planted.length === 1) {
       const foot = body.legs[planted[0]].end;

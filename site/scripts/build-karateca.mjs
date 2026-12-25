@@ -262,6 +262,7 @@ const divide = (quads) => {
 };
 const tights = divide(faces["helper-tights"]);
 const BELT = hips[1] + 0.78;
+const WAIST = new Map([[names.indexOf("pelvis"), 0.8], [names.indexOf("spine"), 0.2]]);
 /** Contorno do corpo na altura da faixa. */
 const beltShape = (angle, wide = 0, deep = wide) => [Math.sin(angle) * (1.52 + wide), 0, hips[2] + 0.08 + Math.cos(angle) * (1.1 + deep)];
 const SLEEVE_END = 1.72;
@@ -423,6 +424,13 @@ const cuff = (p, from, to, t) => {
   return add(p, axis, t - dot(sub(p, from), axis) / dot(axis, axis));
 };
 
+/** Espalha a influência dos ossos pelos pontos vizinhos: o tecido dobra no joelho e no cotovelo em curva, não em quina. */
+const soften = (m, rounds) => {
+  const near = m.position.map(() => new Set());
+  for (const q of m.quads) q.forEach((a, k) => (near[a].add(q[(k + 1) % 4]), near[q[(k + 1) % 4]].add(a)));
+  for (let n = 0; n < rounds; n++) m.influence = m.influence.map((own, i) => blend([[own, 0.4], ...[...near[i]].map((j) => [m.influence[j], 0.6 / near[i].size])]));
+};
+
 /** Contornos abertos de uma malha, cada um em ordem. */
 const loopsOf = (quads) => {
   const next = new Map();
@@ -445,6 +453,11 @@ const loopsOf = (quads) => {
   return loops;
 };
 const height = (loop, m) => loop.reduce((s, i) => s + m.position[i][1], 0) / loop.length;
+soften(jacket, 5);
+jacket.influence = jacket.influence.map((own, i) => {
+  const free = smooth(jacket.position[i][1], BELT + 0.1, BELT + 1.2);
+  return armPull(jacket.used[i]) > 0.3 ? own : blend([[own, free], [WAIST, 1 - free]]);
+});
 straighten(jacket, jacket.used, (i, p) => {
   const s = sideOf(i);
   if (armPull(i) > 0.5) return cuff(p, fitted[`foreA${s}`], fitted[`hand${s}`], SLEEVE_END - 1);
@@ -464,6 +477,8 @@ for (const i of waist) {
   jacket.body[i] = add(beltShape(angle, -0.06), [0, BELT, 0]);
   jacket.normal[i] = unit(beltShape(angle));
   jacket.slack[i] = 0;
+  // A faixa prende o casaco na cintura: ali só a bacia e a coluna mandam.
+  jacket.influence[i] = WAIST;
 }
 {
   const RINGS = 12;
@@ -480,7 +495,7 @@ for (const i of waist) {
       const [wide, deep] = [0.66 * k ** 0.55 + wave, 0.42 * k ** 0.6 + wave];
       const position = add(beltShape(angle, wide, deep), [0, lerp(BELT, HEM, k), 0]);
       // A frente da saia acompanha a coxa que sobe; a de trás quase não.
-      const leg = lerp(0.15, 0.8, smooth(Math.cos(angle), -0.3, 0.5)) * smooth(k, 0, 0.8) * smooth(Math.abs(position[0]), 0.05, 0.8);
+      const leg = lerp(0.1, 0.6, smooth(Math.cos(angle), -0.3, 0.5)) * smooth(k, 0, 0.8) * smooth(Math.abs(position[0]), 0.05, 0.8);
       list.push(
         push(jacket, {
           position,
@@ -517,6 +532,7 @@ const trousers = compact(
     slack: (i) => (vertices[i][1] > hips[1] + 0.3 ? 0.03 : table([[0, 0.04], [0.35, 0.08], [0.6, 0.13], [1, 0.2], [1.4, 0.28], [1.9, 0.5]], legT(i).t)[0]),
   },
 );
+soften(trousers, 12);
 straighten(trousers, trousers.used, (i, p) => (legPull(i) > 0.5 && legT(i).t > 1.6 ? cuff(p, fitted[`shinA${sideOf(i)}`], fitted[`foot${sideOf(i)}`], LEG_END - 1) : null));
 
 /** As pontas da faixa: duas tiras soltas a partir do nó. */
@@ -546,8 +562,8 @@ const attach = (p, m) => {
   const total = near.reduce((sum, n) => sum + weight(n), 0);
   return { influence: blend(near.map((n) => [m.influence[n[1]], weight(n) / total])), follow: near.slice(0, 4).map(([, i]) => i) };
 };
-const trimMesh = (name, tint, position, quads) => {
-  const held = position.map((p) => attach(p, jacket));
+const trimMesh = (name, tint, position, quads, influence) => {
+  const held = position.map((p) => ({ ...attach(p, jacket), ...(influence && { influence, follow: [0, 0, 0, 0].map(() => waist[0]) }) }));
   meshes.push({ name, tint, position, quads, normal: normalsOf(position, quads), influence: held.map((h) => h.influence), follow: held.map((h) => h.follow) });
 };
 
@@ -567,7 +583,24 @@ const band = (path, width, thick) => {
   });
   return { position, quads };
 };
-const lapel = band(collar((k) => lerp(0.12, 0.02, smooth(k, 0.2, 0.75))), 0.5, 0.05);
+const lapel = band(collar((k) => lerp(0.12, 0.03, smooth(k, 0.78, 0.88))), 0.5, 0.05);
+{
+  // A gola assenta por cima do casaco: cada ponto que ficou enterrado sobe até a superfície, junto com os vizinhos.
+  const ROW = 6;
+  const cloth = [...new Set(whole.quads.flat())].map((i) => ({ at: whole.position[i], normal: tightNormals[i] }));
+  let rise = lapel.position.map((p, i) => {
+    const near = cloth.map((c) => ({ ...c, d: len(sub(p, c.at)) })).sort((a, b) => a.d - b.d).slice(0, 8);
+    const weights = near.map(({ d }) => Math.exp(-((d / 0.25) ** 2)) + 1e-5);
+    const total = weights.reduce((a, b) => a + b, 0);
+    const up = unit(near.reduce((sum, { normal }, k) => add(sum, normal, weights[k] / total), [0, 0, 0]));
+    const above = near.reduce((sum, { at }, k) => sum + (dot(sub(p, at), up) * weights[k]) / total, 0);
+    const edge = i % ROW === 0 || i % ROW === ROW - 1;
+    return { up, by: Math.max(0, (edge ? 0.02 : 0.09) - above) };
+  });
+  const by = (i) => rise[i]?.by ?? 0;
+  for (let n = 0; n < 6; n++) rise = rise.map((r, i) => ({ up: r.up, by: Math.max(r.by, 0.9 * (by(i - ROW) + by(i + ROW)) / 2) }));
+  lapel.position = lapel.position.map((p, i) => add(p, rise[i].up, rise[i].by));
+}
 trimMesh("collar", 0xe9e4d8, lapel.position, lapel.quads);
 {
   const ring = (wide, y) => Array.from({ length: 73 }, (_, i) => {
@@ -576,7 +609,7 @@ trimMesh("collar", 0xe9e4d8, lapel.position, lapel.quads);
   });
   const [under, over] = [band(ring(0.13, 0.03), 0.44, 0.06), band(ring(0.19, -0.03), 0.42, 0.06)];
   const n = under.position.length;
-  trimMesh("belt", 0x17151a, [...under.position, ...over.position], [...under.quads, ...over.quads.map((q) => q.map((i) => i + n))]);
+  trimMesh("belt", 0x17151a, [...under.position, ...over.position], [...under.quads, ...over.quads.map((q) => q.map((i) => i + n))], WAIST);
 }
 
 // ── Olhos, sobrancelhas, cílios e cabelo: presos à cabeça ────────────────

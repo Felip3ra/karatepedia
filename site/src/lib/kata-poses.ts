@@ -48,6 +48,8 @@ const same = (hip: number, foot: FootSpot): Stance => ({ hip, lead: foot, rear: 
 /** Joelho alto à frente, com o calcanhar junto da coxa. */
 export const KNEE_UP: FootSpot = { forward: 0.17, out: 0.07, toe: 0, height: 0.6, pitch: -35, knee: [0, 1] };
 /** Pé junto ao joelho de apoio, com o joelho apontado para o lado do chute. */
+/** Joelho aberto para o lado, com o pé atrás: a preparação do mawashi-geri no chão, sem a coxa cruzar o tronco dobrado. */
+const floorUp: FootSpot = { forward: -0.16, out: 0.42, toe: 20, height: 0.4, pitch: -20, knee: [80, 0.35] };
 const sideUp: FootSpot = { forward: 0.13, out: 0.06, toe: 5, height: 0.6, pitch: 0, knee: [55, 1] };
 
 export const STANCES = {
@@ -183,9 +185,9 @@ export const STANCES = {
     hip: 0.22,
     lead: { forward: 0.14, out: 0.46, toe: 0, height: 1.0, pitch: 40, knee: [0, 1] },
     rear: { forward: -0.06, out: -0.3, toe: -70, height: 0.09, pitch: 0, knee: [0, 0.05] },
-    path: [[0.42, { forward: 0.22, out: 0.22, toe: 0, height: 0.42, pitch: 0, knee: [0, 1] }]],
+    path: [[0.42, floorUp]],
     arrive: 0.66,
-    recoil: { forward: 0.22, out: 0.22, toe: 0, height: 0.42, pitch: 0, knee: [0, 1] },
+    recoil: floorUp,
     tilt: 64,
   },
   /** Agachado, com as mãos no chão: a descida e a passagem de um chute a outro na Unsu. */

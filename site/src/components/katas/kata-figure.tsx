@@ -16,26 +16,19 @@ const VIEWS = [
   { label: "Frente", angle: 180 },
 ] as const;
 
-/** Katas em que o boneco novo está em teste, ao lado do atual. */
-const TRIAL: readonly string[] = ["heian-shodan"];
-const MODELS = [
-  { id: "novo", label: "Novo (em teste)" },
-  { id: "atual", label: "Atual" },
-] as const;
-type Model = (typeof MODELS)[number]["id"];
+/** O karateca, o boneco de formas simples e o desenho plano: cada um cobre a falha do anterior. */
+type Model = "karateca" | "simples" | "plano";
 
 /** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. O ritmo vem de `paceOf`. */
 export const movementMs = (stepMs: number, pace = 1) => Math.min(1300, stepMs * 0.7) * pace;
 
 /** Boneco que faz a kata, montado a partir da sequência cadastrada. Arraste para girar a câmera. */
-export function KataFigure({ kata, motion, index, stepMs, label }: { kata: string; motion: KataMotion; index: number; stepMs: number; label: string }) {
-  const trial = TRIAL.includes(kata);
-  const [model, setModel] = useState<Model>(trial ? "novo" : "atual");
+export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotion; index: number; stepMs: number; label: string }) {
+  const [model, setModel] = useState<Model>("karateca");
   const [angle, setAngle] = useState<number>(-40);
   const [follow, setFollow] = useState(false);
   const [replays, setReplays] = useState(0);
   const [drag, setDrag] = useState<{ x: number; angle: number } | null>(null);
-  const [flat, setFlat] = useState(false);
 
   const figure = {
     motion,
@@ -58,26 +51,36 @@ export function KataFigure({ kata, motion, index, stepMs, label }: { kata: strin
 
   return (
     <div className="flex flex-col">
-      {trial && !flat && (
-        <div className="flex justify-center pt-2 text-xs">
-          <Choice label="Boneco" options={MODELS.map((m) => ({ value: m.id, label: m.label }))} value={model} onChange={setModel} />
-        </div>
-      )}
-      {flat ? (
+      {model === "plano" ? (
         <FlatFigure key={`${index}-${replays}`} {...figure} {...pointer} />
       ) : (
         <Figure3d
           key={model}
           {...figure}
           {...pointer}
-          realistic={model === "novo"}
+          realistic={model === "karateca"}
           replays={replays}
           dragging={drag !== null}
-          onUnavailable={() => (model === "novo" ? setModel("atual") : setFlat(true))}
+          onUnavailable={() => setModel(model === "karateca" ? "simples" : "plano")}
         />
       )}
       <div className="flex flex-wrap items-center justify-center gap-2 px-3 py-3 text-xs">
-        <Choice label="Câmera" options={VIEWS.map((v) => ({ value: v.angle, label: v.label }))} value={angle} onChange={setAngle} />
+        <div role="group" aria-label="Câmera" className="inline-flex rounded-lg bg-muted p-0.5">
+          {VIEWS.map((view) => (
+            <button
+              key={view.label}
+              type="button"
+              onClick={() => setAngle(view.angle)}
+              aria-pressed={angle === view.angle}
+              className={cn(
+                "rounded-md px-2.5 py-1 font-medium transition-colors",
+                angle === view.angle ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {view.label}
+            </button>
+          ))}
+        </div>
         <Button variant={follow ? "secondary" : "ghost"} size="sm" aria-pressed={follow} onClick={() => setFollow(!follow)}>
           Acompanhar giros
         </Button>
@@ -90,30 +93,8 @@ export function KataFigure({ kata, motion, index, stepMs, label }: { kata: strin
   );
 }
 
-/** Botões em que só um fica marcado. */
-function Choice<T extends string | number>({ label, options, value, onChange }: { label: string; options: readonly { value: T; label: string }[]; value: T | number; onChange: (value: T) => void }) {
-  return (
-    <div role="group" aria-label={label} className="inline-flex rounded-lg bg-muted p-0.5">
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          onClick={() => onChange(o.value)}
-          aria-pressed={value === o.value}
-          className={cn(
-            "rounded-md px-2.5 py-1 font-medium transition-colors",
-            value === o.value ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 type Figure3dProps = {
-  /** O karateca de corpo inteiro, no lugar do boneco desenhado. */
+  /** O karateca de corpo inteiro, no lugar do boneco de formas simples. */
   readonly realistic: boolean;
   readonly motion: KataMotion;
   readonly index: number;
@@ -123,7 +104,7 @@ type Figure3dProps = {
   readonly follow: boolean;
   readonly dragging: boolean;
   readonly label: string;
-  /** O aparelho não tem WebGL: quem chama mostra o desenho plano. */
+  /** O modelo não carregou ou o aparelho não tem WebGL: quem chama mostra uma versão mais simples. */
   readonly onUnavailable: () => void;
 } & Pick<ComponentProps<"div">, "className" | "onPointerDown" | "onPointerMove" | "onPointerUp" | "onPointerCancel">;
 

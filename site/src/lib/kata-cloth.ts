@@ -24,6 +24,12 @@ const GRAVITY = -9;
 const STEP = 1 / 120;
 const SOLVES = 4;
 const MARGIN = 0.005;
+/** O tecido descansa sobre o piso. */
+const FLOOR = 0.008;
+/** Quanto da distância em repouso o que pende solto conserva, no mínimo. */
+const OPEN = 0.86;
+/** A ponta da faixa fica ao menos a esta distância do casaco. */
+const OVER = 0.012;
 
 export class Cloth {
   readonly count: number;
@@ -42,8 +48,8 @@ export class Cloth {
   private readonly links: Uint16Array;
   /** Comprimento de cada ligação em repouso, ao quadrado. */
   private readonly lengths: Float32Array;
-  /** As ligações vêm em ordem: a trama, as diagonais e as que resistem à dobra. Aqui, onde cada grupo termina. */
-  private readonly groups: readonly [number, number, number];
+  /** As ligações vêm em ordem: a trama, as diagonais as que resistem à dobra e as que mantêm aberto o que pende solto. Aqui, onde cada grupo termina. */
+  private readonly groups: readonly [number, number, number, number];
   private settled = false;
   /** Velocidade média dos pontos, em metros por segundo. */
   speed = 0;
@@ -58,7 +64,7 @@ export class Cloth {
     this.free = Uint8Array.from({ length: this.count }, (_, i) => loose.getY(i));
     this.loose = Uint16Array.from([...this.free.keys()].filter((i) => this.free[i]));
 
-    const kinds: [number, number][][] = [[], [], []];
+    const kinds: [number, number][][] = [[], [], [], []];
     const known = new Set<number>();
     const link = (a: number, b: number, kind: number) => {
       const key = Math.min(a, b) * 65536 + Math.max(a, b);
@@ -94,10 +100,23 @@ export class Cloth {
         }
       }
     });
+    // A aba do casaco e as pontas da faixa não podem se dobrar sobre si mesmas: cada ponto guarda distância dos que estão acima.
+    for (const i of this.loose) {
+      const above = [i];
+      for (;;) {
+        const last = above[above.length - 1];
+        const next = [...neighbours[last]].reduce((best, j) => (at.getY(j) > at.getY(best) ? j : best), last);
+        if (next === last || at.getY(next) - at.getY(last) < 0.004) break;
+        above.push(next);
+        if (!this.free[next]) break;
+      }
+      for (const j of new Set([above[4], above[8], above[above.length - 1]])) if (j !== undefined && j !== i) link(i, j, 3);
+    }
     const all = kinds.flat();
-    this.groups = [kinds[0].length, kinds[0].length + kinds[1].length, all.length];
+    const ends = kinds.map((_, k) => kinds.slice(0, k + 1).flat().length);
+    this.groups = [ends[0], ends[1], ends[2], ends[3]];
     this.links = Uint16Array.from(all.flat());
-    this.lengths = Float32Array.from(all, ([a, b]) => p.fromBufferAttribute(at, a).distanceToSquared(q.fromBufferAttribute(at, b)));
+    this.lengths = Float32Array.from(all, ([a, b], c) => p.fromBufferAttribute(at, a).distanceToSquared(q.fromBufferAttribute(at, b)) * (c < ends[2] ? 1 : OPEN ** 2));
   }
 
   // Os laços abaixo rodam centenas de milhares de vezes por quadro: por isso usam só números soltos, sem criar objetos.
@@ -156,6 +175,7 @@ export class Cloth {
       this.hold(0, this.groups[0], 1, 0.4);
       if (n === 1) this.hold(this.groups[0], this.groups[1], 0.6, 0.2);
       if (n === 2) this.hold(this.groups[1], this.groups[2], 0.25, 0.25);
+      this.hold(this.groups[2], this.groups[3], 0, 0.8);
       if (n === SOLVES - 1) for (const i of this.loose) this.avoid(i * 3, obstacles);
       this.follow(k);
     }
@@ -197,6 +217,7 @@ export class Cloth {
         p[o + 1] = ty + dy * s;
         p[o + 2] = tz + dz * s;
       }
+      if (p[o + 1] < FLOOR) p[o + 1] = FLOOR;
       if (free[i]) continue;
       const away = (p[o] - below[o] - lx) * outward[o] + (p[o + 1] - below[o + 1] - ly) * outward[o + 1] + (p[o + 2] - below[o + 2] - lz) * outward[o + 2];
       if (away < MARGIN) {
@@ -208,9 +229,9 @@ export class Cloth {
     }
   }
 
-  /** Empurra um ponto para fora das coxas. */
+  /** Tira um ponto de dentro das coxas, sempre para o lado de fora do tecido: assim a aba cai por cima da perna que sobe. */
   private avoid(o: number, obstacles: readonly Capsule[]) {
-    const p = this.position;
+    const { position: p, outward: n } = this;
     for (const { from, to, radius } of obstacles) {
       const ax = to.x - from.x, ay = to.y - from.y, az = to.z - from.z;
       const dx = p[o] - from.x, dy = p[o + 1] - from.y, dz = p[o + 2] - from.z;
@@ -219,10 +240,22 @@ export class Cloth {
       const d2 = ex * ex + ey * ey + ez * ez;
       const r = radius[0] + (radius[1] - radius[0]) * t;
       if (d2 >= r * r) continue;
-      const push = r / (Math.sqrt(d2) + 1e-9) - 1;
-      p[o] += ex * push;
-      p[o + 1] += ey * push;
-      p[o + 2] += ez * push;
+      // A parte da normal que é perpendicular à perna.
+      const s = (n[o] * ax + n[o + 1] * ay + n[o + 2] * az) / (ax * ax + ay * ay + az * az);
+      const nx = n[o] - ax * s, ny = n[o + 1] - ay * s, nz = n[o + 2] - az * s;
+      const nn = nx * nx + ny * ny + nz * nz;
+      if (nn > 0.1) {
+        const along = ex * nx + ey * ny + ez * nz;
+        const push = (-along + Math.sqrt(along * along + nn * (r * r - d2))) / nn;
+        p[o] += nx * push;
+        p[o + 1] += ny * push;
+        p[o + 2] += nz * push;
+      } else {
+        const push = r / (Math.sqrt(d2) + 1e-9) - 1;
+        p[o] += ex * push;
+        p[o + 1] += ey * push;
+        p[o + 2] += ez * push;
+      }
     }
   }
 
@@ -249,6 +282,26 @@ export class Cloth {
       this.speed = sum / this.count / (seconds / steps);
     }
     this.geometry.getAttribute("position").needsUpdate = true;
+    shade(this.geometry);
+  }
+
+  /** Põe este tecido por cima de outro: as pontas da faixa caem sobre a aba do casaco. */
+  lie(on: Cloth) {
+    const [p, q, n] = [this.position, on.position, on.geometry.getAttribute("normal").array];
+    for (const i of this.loose) {
+      const o = i * 3;
+      let near = -1;
+      let least = 0.1 ** 2;
+      for (const j of on.loose) {
+        const c = j * 3;
+        const d = (p[o] - q[c]) ** 2 + (p[o + 1] - q[c + 1]) ** 2 + (p[o + 2] - q[c + 2]) ** 2;
+        if (d < least) [least, near] = [d, c];
+      }
+      if (near < 0) continue;
+      const away = (p[o] - q[near]) * n[near] + (p[o + 1] - q[near + 1]) * n[near + 1] + (p[o + 2] - q[near + 2]) * n[near + 2];
+      if (away >= OVER) continue;
+      for (let k = 0; k < 3; k++) p[o + k] += n[near + k] * (OVER - away);
+    }
     shade(this.geometry);
   }
 
