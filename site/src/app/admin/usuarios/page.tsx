@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AccessDenied, AdminPage } from "@/components/admin/admin-page";
+import { ReviewerInvite } from "@/components/admin/reviewer-invite";
 import { RoleToggle } from "@/components/admin/role-toggle";
 import { useCases } from "@/composition/container";
 import { ROLES } from "@/domain/accounts/account";
@@ -31,6 +32,7 @@ async function Users() {
           </div>
         ))}
       </dl>
+      <ReviewerInvite />
       <ul className="space-y-2">
         {result.value.map((u) => (
           <li key={u.id} className="glass flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl px-4 py-3">

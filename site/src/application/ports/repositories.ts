@@ -1,6 +1,7 @@
 import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { GlossaryCategory, GlossaryTerm } from "@/domain/glossary/glossary-term";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
+import type { Bunkai } from "@/domain/katas/bunkai";
 import type { Kata } from "@/domain/katas/kata";
 import type { Source } from "@/domain/sources/source";
 import type { Style } from "@/domain/styles/style";
@@ -46,6 +47,7 @@ export interface MasterRepository extends ListRepository<Master> {
 
 export type HistoryRepository = ListRepository<HistoryEvent>;
 export type PreceptRepository = ListRepository<Precept>;
+export type BunkaiRepository = ListRepository<Bunkai>;
 export type PhilosophyTopicRepository = ListRepository<PhilosophyTopic>;
 export type GradingRepository = ListRepository<GradingRank>;
 export type KihonRepository = ListRepository<KihonDrill>;

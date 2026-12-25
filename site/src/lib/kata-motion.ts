@@ -156,6 +156,9 @@ const YOI: Keyframe = {
   tempo: "normal",
 };
 
+/** Posições de braço que não são golpe nem defesa. */
+const RESTING: readonly string[] = ["yoi", "waist", "guard"];
+
 /** Quanto o tronco passa do ponto no kime, em graus. */
 const OVERTURN = 3;
 
@@ -367,7 +370,7 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     tempo: cue.tempo,
     strike: travel === "whirl" ? [0.4, 0.8] : kicking ? [0.36, arrive] : moves === "none" ? [0.36, 0.78] : [0.5, 0.9],
     // Na joelhada e com as mãos apoiadas no chão, nem a mão nem o pé são a arma.
-    hand: cue.stance === "hiza" || cue.stance === "crouch" ? null : hand,
+    hand: cue.stance === "hiza" || cue.stance === "crouch" || RESTING.includes(cue.arms?.name ?? "") ? null : hand,
     kick: kicking && cue.stance !== "hiza" ? cue.foot : null,
     tracks,
     steps: { left: pathOf("left"), right: pathOf("right") },
@@ -387,8 +390,11 @@ export function planKata(kataSlug: string, movements: readonly Animatable[]): Ka
     const shows: readonly string[] = cue.arms ? ARMS[cue.arms.name].shows : HOLD_SHOWS;
     return shows.includes(movements[i].technique?.slug ?? "");
   });
-  if (!matches) return null;
+  return matches ? planCues(cues) : null;
+}
 
+/** As posições de uma sequência qualquer, começando em yoi. */
+export function planCues(cues: readonly Cue[]): KataMotion {
   const frames: Keyframe[] = [YOI];
   let before: Stance = HACHIJI;
   for (const cue of cues) {
@@ -420,6 +426,9 @@ function clearestFrame(previous: Keyframe, before: Stance, cue: Cue): Keyframe {
 /** Quantos tempos tem o movimento `index`. */
 export const beatsOf = (motion: KataMotion, index: number): number => 1 + (motion[index]?.stages?.length ?? 0);
 
+/** Quanto um movimento lento demora a mais que um comum. */
+export const SLOW = 1.9;
+
 /** Quanto tempo o movimento pede em relação a um passo comum: parado é mais curto; giro grande e salto, mais longos. */
 export function paceOf(motion: KataMotion, index: number): number {
   const to = motion[index];
@@ -434,8 +443,11 @@ export function paceOf(motion: KataMotion, index: number): number {
   // Os tempos dividem o movimento em partes iguais, então vale o mais demorado.
   const poses = [from, ...(to.stages ?? []), to];
   const longest = Math.max(...poses.slice(1).map((pose, i) => beat(poses[i], pose)));
-  return beatsOf(motion, index) * longest * (to.tempo === "slow" ? 1.6 : 1);
+  return beatsOf(motion, index) * longest * (to.tempo === "slow" ? SLOW : 1);
 }
+
+/** Lento, emendado no seguinte ou comum: o que mostrar ao lado do movimento. */
+export const tempoOf = (motion: KataMotion, index: number): Tempo => motion[index]?.tempo ?? "normal";
 
 /** O movimento emenda no seguinte: chute não fica parado no ar, e uma técnica rápida puxa a próxima. */
 export const flowsOn = (motion: KataMotion, index: number): boolean => motion[index]?.kick !== null || motion[index]?.tempo === "quick";

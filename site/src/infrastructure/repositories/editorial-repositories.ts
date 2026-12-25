@@ -12,6 +12,7 @@ type Connect = () => Promise<Database>;
 const TABLES = {
   kata: t.katas,
   technique: t.techniques,
+  bunkai: t.bunkai,
   kihon: t.kihonDrills,
   master: t.masters,
   style: t.styles,

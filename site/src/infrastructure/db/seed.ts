@@ -15,6 +15,7 @@ const FILES: readonly (readonly [string, PgTable])[] = [
   ["styles", schema.styles],
   ["techniques", schema.techniques],
   ["katas", schema.katas],
+  ["bunkai", schema.bunkai],
   ["glossary", schema.glossaryTerms],
   ["masters", schema.masters],
   ["history", schema.historyEvents],

@@ -8,14 +8,16 @@ import { DetailSkeleton } from "@/components/content/detail-skeleton";
 import { Callout } from "@/components/content/callout";
 import { CitationList } from "@/components/content/citation-list";
 import { PageHero } from "@/components/content/page-hero";
+import { ReviewCallout } from "@/components/review/review-callout";
 import { ReviewBadge } from "@/components/content/review-badge";
 import { VideoEmbed } from "@/components/content/video-embed";
 import { EmbusenPlayer } from "@/components/katas/embusen-player";
+import { KataBunkai } from "@/components/katas/bunkai";
 import { MovementList } from "@/components/katas/movement-list";
 import { SequenceGuard } from "@/components/katas/sequence-guard";
 import { OnThisPage } from "@/components/content/on-this-page";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { getKata, getKataCatalog } from "@/lib/content";
+import { getKata, getKataBunkai, getKataCatalog } from "@/lib/content";
 import { kataGroupLabel, kataListLevelLabel, ruleBookLabel } from "@/lib/labels";
 
 export async function generateStaticParams() {
@@ -43,6 +45,7 @@ export default function KataPage({ params }: PageProps<"/katas/[slug]">) {
 async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }) {
   const kata = await getKata((await params).slug);
   if (!kata) notFound();
+  const bunkai = await getKataBunkai(kata.slug);
 
   return (
     <>
@@ -146,7 +149,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
               </h2>
               <EmbusenPlayer kata={kata.slug} movements={kata.movements} />
               <SequenceGuard>
-                <MovementList movements={kata.movements} />
+                <MovementList kata={{ slug: kata.slug, name: kata.name.romaji }} movements={kata.movements} />
               </SequenceGuard>
             </section>
           ) : (
@@ -155,7 +158,17 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
             </p>
           )}
 
+          {bunkai.length > 0 && (
+            <section aria-labelledby="bunkai">
+              <h2 id="bunkai" className="section-title mb-4 scroll-mt-24">
+                Bunkai
+              </h2>
+              <KataBunkai items={bunkai} />
+            </section>
+          )}
+
           <CitationList citations={kata.citations} status={kata.reviewStatus} />
+          <ReviewCallout type="kata" slug={kata.slug} title={kata.name.romaji} status={kata.reviewStatus} />
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
@@ -165,6 +178,7 @@ async function KataDetailsView({ params }: { params: Promise<{ slug: string }> }
               ...(kata.meaning || kata.origin.length > 0 ? [{ id: "nome-e-historia", label: "Nome e história" }] : []),
               ...(kata.video ? [{ id: "video", label: "Vídeo" }] : []),
               ...(kata.movements.length > 0 ? [{ id: "passo-a-passo", label: "Passo a passo" }] : []),
+              ...(bunkai.length > 0 ? [{ id: "bunkai", label: "Bunkai" }] : []),
               ...(kata.citations.length > 0 ? [{ id: "referencias", label: "Referências" }] : []),
             ]}
           />

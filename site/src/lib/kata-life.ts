@@ -51,7 +51,7 @@ function moment(motion: KataMotion, index: number, t: number) {
   // No salto, quem manda é a gravidade: o tempo corre igual do começo ao fim.
   const flying = pose.tracks.hip.some(([, height]) => height > AIRBORNE);
   const timing: Timing = flying ? { release: pose.strike[0], impact: pose.strike[1] } : pose.kick ? KICK : HAND;
-  const at = hurry(own, pose.strike, timing, to.tempo === "slow");
+  const at = hurry(own, pose.strike, timing, pose.tempo === "slow");
   return { pose, at, own, ...timing, overall: (beat + at) / poses.length };
 }
 
@@ -103,7 +103,7 @@ export class Life {
     const beatSeconds = duration / 1000 / beats;
     /** Segundos desde o impacto do golpe atual; negativo antes dele. */
     const since = t < 1 ? (own - impact) * beatSeconds : (1 - impact) * beatSeconds + Math.max(0, seconds - duration / 1000);
-    const slow = motion[index].tempo === "slow";
+    const slow = pose.tempo === "slow";
     const striking = index > 0 && (pose.hand !== null || pose.kick !== null);
 
     // Enche o peito na preparação, solta o ar no golpe e, parado, volta a respirar devagar.

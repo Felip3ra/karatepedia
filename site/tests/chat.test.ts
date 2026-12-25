@@ -14,6 +14,10 @@ describe("busca de trechos do chat", () => {
     expect(found[0].url).toBe("/katas/heian-shodan");
   });
 
+  it("acha o bunkai de uma kata quando a pergunta é sobre ele", () => {
+    expect(retrieve(documents, "qual o bunkai do age-uke da heian shodan?").some((d) => d.url === "/katas/heian-shodan#heian-shodan-age-uke")).toBe(true);
+  });
+
   it("não se deixa levar por palavras comuns como 'fica'", () => {
     expect(retrieve(documents, "onde fica?")).toEqual([]);
   });
