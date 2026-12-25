@@ -98,15 +98,25 @@ describe.each(ANIMATED_KATAS)("boneco da kata %s", (slug) => {
   it("nenhuma junta dá um tranco no meio do movimento", () => {
     beats.forEach(({ where, pair }) => {
       let previous = bodyAt(pair, 1, 0);
-      for (let frame = 1; frame <= 60; frame++) {
-        const body = bodyAt(pair, 1, frame / 60);
+      for (let frame = 1; frame <= 120; frame++) {
+        const body = bodyAt(pair, 1, frame / 120);
         for (const side of SIDES) {
           for (const limb of ["arms", "legs"] as const) {
             const step = Math.max(distance(body[limb][side].joint, previous[limb][side].joint), distance(body[limb][side].end, previous[limb][side].end));
-            expect(step, `${where}, ${limb} ${side}, quadro ${frame}`).toBeLessThan(0.25);
+            expect(step, `${where}, ${limb} ${side}, quadro ${frame}`).toBeLessThan(0.14);
           }
         }
         previous = body;
+      }
+    });
+  });
+
+  it("a ponta do pé não entra no chão durante o movimento", () => {
+    motion.slice(1).forEach((_, i) => {
+      for (let t = 0; t <= 1; t += 0.05) {
+        const { legs } = bodyAt(motion, i + 1, t);
+        // A sola fica 7 cm abaixo do tornozelo; a folga é a grossura dos dedos.
+        for (const side of SIDES) expect(legs[side].tip.z, `${slug} ${i + 1}, pé ${side}, t=${t.toFixed(2)}`).toBeGreaterThan(0.035);
       }
     });
   });
@@ -136,17 +146,14 @@ describe.each(ANIMATED_KATAS)("boneco da kata %s", (slug) => {
 });
 
 describe("giros e limites do boneco", () => {
-  it("a ponta do pé não entra no chão durante o movimento", () => {
-    for (const slug of ANIMATED_KATAS) {
-      const motion = planKata(slug, sequence(slug))!;
-      motion.slice(1).forEach((_, i) => {
-        for (let t = 0; t <= 1; t += 0.05) {
-          const { legs } = bodyAt(motion, i + 1, t);
-          // A sola fica 7 cm abaixo do tornozelo; a folga é a grossura dos dedos.
-          for (const side of SIDES) expect(legs[side].tip.z, `${slug} ${i + 1}, pé ${side}, t=${t.toFixed(2)}`).toBeGreaterThan(0.035);
-        }
-      });
-    }
+  it("no soco, o ombro avança com o punho e a palma só vira no fim", () => {
+    const motion = planKata("heian-shodan", sequence("heian-shodan"))!;
+    const body = (t: number) => bodyAt(motion, 2, t);
+    const ahead = (t: number) => body(t).arms.right.root.x - body(t).center.x;
+    // Virado para a esquerda do dojo: para a frente é x negativo.
+    expect(ahead(1)).toBeLessThan(-0.03);
+    expect(body(0.55).arms.right.palm.z).toBeGreaterThan(0.6);
+    expect(body(1).arms.right.palm.z).toBeLessThan(-0.6);
   });
 
   it("num giro, a cabeça chega antes do corpo e o quadril vai antes dos ombros", () => {

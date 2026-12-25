@@ -156,6 +156,9 @@ const YOI: Keyframe = {
   tempo: "normal",
 };
 
+/** Quanto o tronco passa do ponto no kime, em graus. */
+const OVERTURN = 3;
+
 /** Onde o quadril termina: é o pé de apoio, que não sai do lugar, que diz isso. */
 function destination(previous: Keyframe, cue: Cue, atOrigin: Readonly<Record<Side, FootState>>): { x: number; y: number } {
   const { moves } = cue;
@@ -221,6 +224,14 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
   const opens = kicking || moves === "none" ? 0.32 : 0.44;
   const opened = kicking ? arrive : moves === "none" ? 0.78 : 0.9;
   const bow = (key: "lean" | "roll" | "pelvis") => (kicking ? between(key, 0.3, arrive) : before.recoil ? between(key, 0, 0.36) : between(key, leave, settle));
+  // O quadril carrega para o lado contrário e só então dispara; passa um pouco do ponto e assenta.
+  const coil = (early: number): Track => {
+    if (!pose || !hand || kicking || airborne || travel === "whirl") return between("twist", opens - early, opened - early);
+    const sign = signOf(hand);
+    const wind = pose.end.other.wrist[0] > 0.2 ? 8 : cue.tempo === "slow" ? 8 : 20;
+    const loaded = sign * Math.max(sign * previous.twist, sign * end.twist + wind);
+    return [[Math.max(0, opens - 0.24 - early), previous.twist], [opens + 0.1 - early, loaded], [opened - early, end.twist - sign * OVERTURN], [1, end.twist]];
+  };
   const tracks: Keyframe["tracks"] = {
     x: between("x", leave, kicking ? arrive : settle),
     y: between("y", leave, kicking ? arrive : settle),
@@ -233,8 +244,8 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
           [...between("hip", leave, settle), [settle + (1 - settle) * 0.4, stance.hip - 0.014], [1, stance.hip]],
     lean: bow("lean"),
     roll: bow("roll"),
-    twist: between("twist", opens, opened),
-    hips: between("twist", opens - 0.12, opened - 0.1),
+    twist: coil(0),
+    hips: coil(0.09),
     pelvis: bow("pelvis"),
   };
 
@@ -288,7 +299,7 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     const [a, b] = [previous.feet[of], feet[of]];
     const own = of === cue.foot;
     const lifted = a.z > 0.3 && before.recoil ? before.recoil : null;
-    const recoil: readonly FootKey[] = lifted ? [[0.22, footAt(lifted, of, previous.x, previous.y, previous.yaw)]] : [];
+    const recoil: readonly FootKey[] = lifted ? [[0.15, footAt(lifted, of, previous.x, previous.y, previous.yaw)]] : [];
     if (travel === "slide") return [[0.08, a], [0.45, low(a, b, 0.5, ANKLE + 0.01)], [0.86, b]];
     if (travel === "lunge") {
       return own
@@ -312,7 +323,14 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
         : [[0.12, a], during(KNEE_UP, of, 0.27), during({ ...STANCES.mae.lead, forward: 0.68, height: 0.84 }, of, 0.36), during({ ...KNEE_UP, forward: 0, height: 0.42 }, of, 0.52), [0.8, b]];
     }
     if (moves !== of) return [[0, a], [settle, b]];
-    if (stance.path) return around([[0, a], ...stance.path.map(([at, spot]) => during(spot, of, at)), [arrive, b]], of);
+    if (stance.path) {
+      const rise = stance.path.map(([at, spot]) => during(spot, of, at));
+      // A perna estala: na primeira metade do tempo, o pé faz só um terço do caminho até o alvo.
+      const [at, folded] = rise.at(-1) ?? [0, a];
+      const third = (key: keyof FootState) => lerp(folded[key], b[key], 0.34);
+      const whip: FootKey = [lerp(at, arrive, 0.52), { x: third("x"), y: third("y"), z: third("z"), yaw: third("yaw"), pitch: third("pitch"), knee: third("knee"), kneeUp: third("kneeUp") }];
+      return around([[0, a], ...rise, ...(kicking ? [whip] : []), [arrive, b]], of);
+    }
     if (lifted) return around([[0, a], ...recoil, [arrive, b]], of);
     if (cue.raise) return around([[0, a], during({ ...KNEE_UP, out: 0.1, height: 0.5, pitch: 0, knee: [25, 1] }, of, 0.5), [0.82, b]], of);
     if (a.z > 0.3) return around([[0, a], [0.2, { ...a, z: a.z - 0.06 }], [arrive, b]], of);
@@ -389,11 +407,11 @@ export function planKata(kataSlug: string, movements: readonly Animatable[]): Ka
 /** Fica o primeiro caminho em que uma perna não atravessa a outra ou, na falta dele, o mais folgado. */
 function clearestFrame(previous: Keyframe, before: Stance, cue: Cue): Keyframe {
   let best = nextFrame(previous, before, cue, DETOURS[0]);
-  let room = legRoom(previous, best);
+  let room = legRoom(best);
   for (const detour of DETOURS.slice(1)) {
     if (room > 0.085) break;
     const other = nextFrame(previous, before, cue, detour);
-    const otherRoom = legRoom(previous, other);
+    const otherRoom = legRoom(other);
     if (otherRoom > room + 0.005) [best, room] = [other, otherRoom];
   }
   return best;
@@ -458,10 +476,11 @@ export interface Body {
 }
 
 const ease = (t: number) => t * t * (3 - 2 * t);
-/** A técnica sai devagar, acelera e chega no máximo, em vez de frear desde a metade do caminho. */
-const snap = (t: number) => ease(t ** 1.4);
+/** A técnica sai devagar, acelera quase até o fim e freia de uma vez. */
+const snap = (t: number) => t ** 3 * (4 - 3 * t);
+/** De 0 a 1, com suavidade, enquanto x vai de a até b. */
+const ramp = (x: number, a: number, b: number) => ease(Math.max(0, Math.min(1, (x - a) / (b - a))));
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
-const mix = (a: Local, b: Local, t: number): Local => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const add = (a: Vec3, b: Vec3, k = 1): Vec3 => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 const dot = (a: Vec3, b: Vec3) => a.x * b.x + a.y * b.y + a.z * b.z;
 const unit = (v: Vec3): Vec3 => {
@@ -498,7 +517,8 @@ function clearOfBody([f, r, up]: Local, twist: number): Local {
   const height = Math.max(0, Math.min(1, (0.6 - up) / 0.12, (up + 0.22) / 0.12));
   if (surface > ahead) ahead = lerp(ahead, surface, height);
   const face = 0.19 ** 2 - aside ** 2 - (up - 0.69) ** 2;
-  if (face > 0) ahead = lerp(ahead, Math.max(ahead, Math.sqrt(face)), ease(Math.max(0, Math.min(1, (ahead + 0.15) / 0.15))));
+  // Vindo de trás da cabeça, a mão só desvia aos poucos.
+  if (face > 0) ahead = lerp(ahead, Math.max(ahead, Math.sqrt(face)), ramp(ahead, -0.15, 0) * Math.max(ramp(face, 0, 0.015), ramp(ahead, -0.02, 0.02)));
   return [ahead * c - aside * s, aside * c + ahead * s, up];
 }
 
@@ -518,29 +538,56 @@ function swing(from: Vec3, to: Vec3, side: 1 | -1, k: number): Vec3 {
 
 const cross = (a: Vec3, b: Vec3): Vec3 => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
 
-/** Leva uma direção perpendicular a `from` até ficar perpendicular a `to`, pelo giro mais curto entre os dois. */
-const carry = (v: Vec3, from: Vec3, to: Vec3): Vec3 => add(v, add(from, to), -dot(to, v) / Math.max(0.02, 1 + dot(from, to)));
-
 /** A direção do cotovelo, perpendicular à linha entre o ombro e o punho. */
 const elbowSide = (reach: Vec3, elbow: Vec3): Vec3 => unit(add(elbow, reach, -dot(elbow, reach) / dot(reach, reach)));
 
-/** Distância entre dois segmentos, por amostragem. */
-function gap(a: Vec3, b: Vec3, c: Vec3, d: Vec3): number {
-  let least = Infinity;
-  for (let i = 0; i <= 6; i++) {
-    for (let j = 0; j <= 6; j++) {
-      const v = add(add(a, add(b, a, -1), i / 6), add(c, add(d, c, -1), j / 6), -1);
-      least = Math.min(least, Math.hypot(v.x, v.y, v.z));
-    }
+/** Gira uma direção até outra; se são quase opostas, passa pela frente do corpo. */
+function sweep(a: Vec3, b: Vec3, side: 1 | -1, k: number): Vec3 {
+  const c = dot(a, b);
+  if (c > 0.9995) return b;
+  if (c < -0.6) {
+    const middle = unit(add(add(a, b), { x: 0.9, y: side * 0.25, z: 0 }));
+    return unit(add(add(add(NOWHERE, a, (1 - k) ** 2), middle, 2 * k * (1 - k)), b, k * k));
   }
-  return least;
+  const angle = Math.acos(c);
+  return unit(add(add(NOWHERE, a, Math.sin((1 - k) * angle)), b, Math.sin(k * angle)));
+}
+
+/** Os eixos em torno dos quais a mão gira: para o lado do bíceps e para dentro. Valem também com o braço esticado. */
+function rollAxes(axis: Vec3, reach: Vec3, elbow: Vec3, side: 1 | -1): { up: Vec3; inward: Vec3 } {
+  const plane = cross(unit(reach), elbowSide(reach, elbow));
+  const inward = unit(add(plane, axis, -dot(plane, axis)));
+  return { up: cross(axis, inward), inward: add(NOWHERE, inward, -side) };
+}
+
+/** Quanto o antebraço girou: 0 é a palma para o bíceps, 90 para dentro e 180 para o lado do cotovelo. */
+function rollOf(palm: Vec3, axes: { up: Vec3; inward: Vec3 }): number {
+  const angle = Math.atan2(dot(palm, axes.inward), dot(palm, axes.up)) / DEG;
+  return angle < -90 ? angle + 360 : angle;
+}
+
+/** O ombro acompanha a mão: avança no soco e recua no hikite. Só com o punho fechado; a mão aberta pode estar no chão. */
+const shoulderSlide = (spot: ArmSpot) => (spot.open ? 0 : 0.045 * ramp(spot.wrist[0], 0.28, 0.48) - 0.02 * ramp(-spot.wrist[0], -0.1, 0.05));
+
+/** Distância entre os segmentos ab e cd. */
+function gap(a: Vec3, b: Vec3, c: Vec3, d: Vec3): number {
+  const unitRange = (x: number) => Math.max(0, Math.min(1, x));
+  const [u, w, r] = [add(b, a, -1), add(d, c, -1), add(a, c, -1)];
+  const [uu, ww, uw, ur, wr] = [dot(u, u), dot(w, w), dot(u, w), dot(u, r), dot(w, r)];
+  const denominator = uu * ww - uw * uw;
+  const s = denominator > 1e-9 ? unitRange((uw * wr - ur * ww) / denominator) : 0;
+  // O ponto de cd mais perto do escolhido em ab; se ele cai fora do segmento, o de ab se ajusta.
+  const free = (uw * s + wr) / ww;
+  const t = unitRange(free);
+  const v = add(add(r, u, t === free ? s : unitRange((uw * t - ur) / uu)), w, -t);
+  return Math.hypot(v.x, v.y, v.z);
 }
 
 /** A menor distância entre as pernas durante um movimento. */
-function legRoom(from: Keyframe, to: Keyframe): number {
+function legRoom(to: Keyframe): number {
   let least = Infinity;
   for (let t = 0.1; t < 0.95; t += 0.06) {
-    const { left, right } = bodyBetween(from, to, t).legs;
+    const { left, right } = legsBetween(to, t).legs;
     least = Math.min(least, gap(left.joint, left.end, right.joint, right.end), gap(left.joint, left.end, right.root, right.joint), gap(left.root, left.joint, right.joint, right.end));
   }
   return least;
@@ -556,29 +603,9 @@ export function bodyAt(motion: KataMotion, index: number, t: number): Body {
   return bodyBetween(poses[beat], poses[beat + 1], t * beats - beat);
 }
 
-function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
+/** O quadril e as pernas, sem o resto do corpo. */
+function legsBetween(to: Keyframe, t: number): Pick<Body, "center" | "legs"> {
   const now = (key: keyof Keyframe["tracks"]) => follow(to.tracks[key], t);
-  const yaw = now("yaw");
-  // Ao chegar, o olhar anterior passa a contar a partir da mesma volta do novo.
-  const glance = lerp(wrap(from.gaze - from.yaw), wrap(to.gaze - to.yaw), ease(Math.min(1, t * 1.7)));
-  // Nos giros, a cabeça vai na frente e o corpo a segue.
-  const spotting = clamp(to.yaw - yaw, 60) * ease(Math.min(1, t / 0.3));
-  const gaze = yaw + clamp(glance + spotting, Math.max(85, Math.abs(glance)));
-  const [load, hit] = to.strike;
-  // No kime, o corpo passa um pouco do ponto e volta.
-  const kime = to.hand && t > hit ? 1 + 0.06 * Math.sin((Math.PI * (t - hit)) / (1 - hit)) : 1;
-  const twist = now("twist") * kime;
-  const [lean, roll] = [now("lean") * DEG, now("roll") * DEG];
-
-  // O referencial do tronco: braços e ombros acompanham a inclinação da coluna.
-  const spine = place(yaw, [Math.sin(lean) * Math.cos(roll), Math.sin(roll), Math.cos(lean) * Math.cos(roll)]);
-  const flatRight = place(yaw, [0, 1, 0]);
-  const right = unit(add(flatRight, spine, -dot(flatRight, spine)));
-  const flatFront = place(yaw, [1, 0, 0]);
-  const square = add(flatFront, spine, -dot(flatFront, spine));
-  const front = unit(add(square, right, -dot(square, right)));
-  const inTorso = ([f, r, up]: Local): Vec3 => add(add(add(NOWHERE, front, f), right, r), spine, up);
-
   const footOf = (side: Side) => {
     const keys = to.steps[side];
     const [x, y, z, footYaw, pitch, knee, kneeUp] = FOOT_KEYS.map((key) => follow(keys.map(([at, foot]) => [at, foot[key]] as const), t));
@@ -587,8 +614,8 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     return { ankle: { x, y, z: Math.max(ANKLE + tiptoe, z) }, yaw: footYaw, pitch, pole: place(knee, [1, 0, kneeUp]), planted: keys.length < 3 };
   };
   const feet = { left: footOf("left"), right: footOf("right") };
-  const hipYaw = yaw + now("hips") * 0.6 + now("pelvis");
-  const hipOffset = (side: Side) => place(hipYaw, [0, signOf(side) * HIP_HALF, -signOf(side) * HIP_HALF * Math.sin(roll)]);
+  const hipYaw = now("yaw") + now("hips") * 0.6 + now("pelvis");
+  const hipOffset = (side: Side) => place(hipYaw, [0, signOf(side) * HIP_HALF, -signOf(side) * HIP_HALF * Math.sin(now("roll") * DEG)]);
 
   // Se o passo é longo, o quadril baixa o necessário para o pé de apoio continuar no chão.
   const ground = { x: now("x"), y: now("y"), z: 0 };
@@ -609,32 +636,60 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     const pitch = foot.pitch * DEG;
     return { root, joint, end, tip: add(end, place(foot.yaw, [0.17 * Math.cos(pitch), 0, 0.17 * Math.sin(pitch)])) };
   };
+  return { center, legs: { left: leg("left"), right: leg("right") } };
+}
 
+/** Um braço no referencial do tronco: (à frente, à direita, acima do quadril). */
+interface ArmPose {
+  readonly root: Vec3;
+  readonly joint: Vec3;
+  readonly end: Vec3;
+  readonly fingers: Vec3;
+  readonly palm: Vec3;
+  readonly open: boolean;
+  readonly grip: number;
+}
+
+function armsBetween(from: Keyframe, to: Keyframe, t: number): Record<Side, ArmPose> {
+  const twist = follow(to.tracks.twist, t);
+  const hit = to.strike[1];
+  // Sem preparação própria, a mão da técnica sai mais cedo e percorre o caminho inteiro, em vez de esperar parada.
+  const prepared = !to.hand || to.prepare[to.hand] !== undefined;
+  const load = to.strike[0] * (prepared ? 1 : 0.3);
+  const release = prepared ? snap : ease;
   const loaded = follow(to.tracks.twist, load);
+  const closed = (spot: ArmSpot) => (spot.open ? 0 : 1);
   /** O braço no referencial do tronco: (à frente, à direita, acima do quadril). */
   const poseArm = (side: Side, shift: Vec3) => {
     const sign = signOf(side);
     const a = from.arms[side];
     const b = to.arms[side];
     const middle = to.prepare[side] ?? a;
-    const [start, finish, k] = t < load ? [a, middle, ease(t / load)] : [middle, b, snap(Math.min(1, (t - load) / (hit - load)))];
+    const [start, finish, k] = t < load ? [a, middle, ease(t / load)] : [middle, b, release(Math.min(1, (t - load) / (hit - load)))];
     const shoulderAt = (angle: number): Vec3 => ({ x: -Math.sin(angle * DEG) * sign * SHOULDER_HALF, y: Math.cos(angle * DEG) * sign * SHOULDER_HALF, z: SHOULDER_UP });
     const shoulder = shoulderAt(twist);
-    const reachOf = (spot: ArmSpot) => add(vec(spot.wrist), shoulder, -1);
-    const [f, r, up] = clearOfBody(local(add(shoulder, swing(reachOf(start), reachOf(finish), sign, k))), twist);
+    // O braço nas duas pontas do caminho.
+    const [s0, s1] = [shoulderAt(t < load ? from.twist : loaded), shoulderAt(t < load ? loaded : to.twist)];
+    const [b0, b1] = [bend(s0, vec(start.wrist), UPPER_ARM, FOREARM, vec(start.elbow)), bend(s1, vec(finish.wrist), UPPER_ARM, FOREARM, vec(finish.elbow))];
+    const [u0, u1] = [unit(add(b0.joint, s0, -1)), unit(add(b1.joint, s1, -1))];
+    const [f0, f1] = [unit(add(b0.end, b0.joint, -1)), unit(add(b1.end, b1.joint, -1))];
+    // Soco e hikite correm em linha reta; nas defesas e nos golpes circulares, o cotovelo vai na frente e o antebraço estala depois.
+    const course = add(b1.end, b0.end, -1);
+    const straightness = Math.max(Math.abs(dot(unit(course), f0)), Math.abs(dot(unit(course), f1)));
+    const circular = (1 - ramp(straightness, 0.6, 0.85)) * ramp(Math.hypot(course.x, course.y, course.z), 0.05, 0.2);
+    const early = ease(t < load ? t / load : Math.min(1, (t - load) / (hit - load)));
+    const upperArm = sweep(u0, u1, sign, early);
+    const whip = add(add(shoulder, upperArm, UPPER_ARM), sweep(f0, f1, sign, k), FOREARM);
+    const [r0, r1] = [add(vec(start.wrist), s0, -1), add(vec(finish.wrist), s1, -1)];
+    const direct = add(shoulder, swing(r0, r1, sign, k));
+    const [f, r, up] = clearOfBody(local(add(direct, add(whip, direct, -1), circular)), twist);
     // Com a mão acima da cabeça, o ombro sobe junto.
-    const root = { ...shoulder, z: SHOULDER_UP + 0.045 * ease(Math.max(0, Math.min(1, (up - 0.5) / 0.35))) };
-    // O cotovelo vai de onde estava para onde termina, sem virar no meio do caminho.
-    // O cotovelo acompanha o giro do braço e, no caminho, vira aos poucos até a posição final.
-    // O sentido sai das posições inicial e final, que não mudam: calculado a cada quadro, ele poderia se inverter.
-    const [r0, r1] = [add(vec(start.wrist), shoulderAt(t < load ? from.twist : loaded), -1), add(vec(finish.wrist), shoulderAt(t < load ? loaded : to.twist), -1)];
-    const [a0, a1, now] = [unit(r0), unit(r1), unit(add({ x: f, y: r, z: up }, root, -1))];
-    const [e0, e1] = [elbowSide(r0, vec(start.elbow)), elbowSide(r1, vec(finish.elbow))];
-    const arrived = carry(e0, a0, a1);
-    const swivel = Math.atan2(dot(cross(a1, arrived), e1), dot(arrived, e1)) * k;
-    const carried = carry(e0, a0, now);
-    const pole = add(add(NOWHERE, carried, Math.cos(swivel)), cross(now, carried), Math.sin(swivel));
-    const reach = (by: Vec3) => bend(root, add({ x: f, y: r, z: up }, by), UPPER_ARM, FOREARM, pole);
+    const slide = lerp(shoulderSlide(start), shoulderSlide(finish), k);
+    const root = { ...shoulder, x: shoulder.x + slide, z: SHOULDER_UP + 0.045 * ease(Math.max(0, Math.min(1, (up - 0.5) / 0.35))) };
+    // O cotovelo segue o giro do braço.
+    const wrist = { x: f + slide, y: r, z: up };
+    const pole = elbowSide(add(wrist, root, -1), upperArm);
+    const reach = (by: Vec3) => bend(root, add(wrist, by), UPPER_ARM, FOREARM, pole);
     // O antebraço também não entra no tronco: se o meio dele entraria, a mão se afasta para o mesmo lado.
     let bones = reach(shift);
     const half = add(bones.joint, add(bones.end, bones.joint, -1), 0.6);
@@ -647,7 +702,18 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
       const out = Math.min(0.2, (1 / Math.max(depth, 0.2) - 1) * tall * 1.5);
       bones = reach(add(shift, { x: ((ahead + 0.08) * c - aside * d) * out, y: (aside * c + (ahead + 0.08) * d) * out, z: 0 }));
     }
-    return { root, start, finish, k, ...bones };
+    // A mão segue o antebraço, a não ser que a técnica dobre o punho.
+    const handOf = (spot: ArmSpot, fore: Vec3) => (spot.fingers ? unit(vec(spot.fingers)) : fore);
+    const fore = unit(add(bones.end, bones.joint, -1));
+    const fingers = unit(add(handOf(start, fore), add(handOf(finish, fore), handOf(start, fore), -1), k));
+    // O antebraço gira no próprio eixo, sempre por dentro, e no golpe só vira no fim do caminho.
+    const from0 = rollOf(vec(start.palm), rollAxes(handOf(start, f0), r0, vec(start.elbow), sign));
+    const to0 = rollOf(vec(finish.palm), rollAxes(handOf(finish, f1), r1, vec(finish.elbow), sign));
+    const turn = Math.abs(to0 - from0) > 200 ? wrap(to0 - from0) : to0 - from0;
+    const roll = (from0 + turn * (t < load ? k : ramp(k, 0.45, 1))) * DEG;
+    const axes = rollAxes(fingers, add(bones.end, root, -1), pole, sign);
+    const palm = add(add(NOWHERE, axes.up, Math.cos(roll)), axes.inward, Math.sin(roll));
+    return { ...bones, root, fingers, palm, open: Boolean((k > 0.5 ? finish : start).open), grip: lerp(closed(start), closed(finish), ease(k)) };
   };
   // Quando os antebraços se cruzam, o da técnica passa pela frente ou por cima do outro.
   const leading: Side = to.hand ?? "right";
@@ -663,18 +729,55 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     shift += overlap;
     ahead = poseArm(leading, add(NOWHERE, way, shift));
   }
+  return bySide(leading, ahead, behind);
+}
 
+/** Meia janela da média no tempo, em partes do movimento. */
+const STEADY = 0.035;
+
+/**
+ * Os braços sem solavancos: cada instante é a média dos vizinhos, e os ossos se ajustam ao resultado.
+ * A janela fecha nas pontas, então o começo e o fim do movimento não mudam.
+ */
+function steadyArms(from: Keyframe, to: Keyframe, t: number): Record<Side, ArmPose> {
+  const now = armsBetween(from, to, t);
+  const half = Math.min(STEADY, t, 1 - t);
+  if (half <= 0) return now;
+  const near = [-1, -0.5, 0.5, 1].map((k) => armsBetween(from, to, t + k * half));
+  const steady = (side: Side): ArmPose => {
+    const mean = (key: "joint" | "end" | "fingers" | "palm") => near.reduce((sum, arms) => add(sum, arms[side][key], 0.2), add(NOWHERE, now[side][key], 0.2));
+    const { root } = now[side];
+    return { ...now[side], ...bend(root, mean("end"), UPPER_ARM, FOREARM, add(mean("joint"), root, -1)), fingers: unit(mean("fingers")), palm: unit(mean("palm")) };
+  };
+  return { left: steady("left"), right: steady("right") };
+}
+
+function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
+  const now = (key: keyof Keyframe["tracks"]) => follow(to.tracks[key], t);
+  const yaw = now("yaw");
+  // Ao chegar, o olhar anterior passa a contar a partir da mesma volta do novo.
+  const glance = lerp(wrap(from.gaze - from.yaw), wrap(to.gaze - to.yaw), ease(Math.min(1, t * 1.7)));
+  // Nos giros, a cabeça vai na frente e o corpo a segue.
+  const spotting = clamp(to.yaw - yaw, 60) * ease(Math.min(1, t / 0.3));
+  const gaze = yaw + clamp(glance + spotting, Math.max(85, Math.abs(glance)));
+  const [lean, roll] = [now("lean") * DEG, now("roll") * DEG];
+
+  // O referencial do tronco: braços e ombros acompanham a inclinação da coluna.
+  const spine = place(yaw, [Math.sin(lean) * Math.cos(roll), Math.sin(roll), Math.cos(lean) * Math.cos(roll)]);
+  const flatRight = place(yaw, [0, 1, 0]);
+  const right = unit(add(flatRight, spine, -dot(flatRight, spine)));
+  const flatFront = place(yaw, [1, 0, 0]);
+  const square = add(flatFront, spine, -dot(flatFront, spine));
+  const front = unit(add(square, right, -dot(square, right)));
+  const inTorso = ([f, r, up]: Local): Vec3 => add(add(add(NOWHERE, front, f), right, r), spine, up);
+
+  const { center, legs } = legsBetween(to, t);
+  const pose = steadyArms(from, to, t);
   const arm = (side: Side): Arm => {
-    const { start, finish, k, ...bones } = side === leading ? ahead : behind;
+    const { fingers: pointing, palm, open, grip, ...bones } = pose[side];
     const [root, joint, end] = [bones.root, bones.joint, bones.end].map((p) => add(center, inTorso(local(p))));
-    const open = Boolean((k > 0.5 ? finish : start).open);
-    const closed = (spot: ArmSpot) => (spot.open ? 0 : 1);
-    const grip = lerp(closed(start), closed(finish), ease(k));
     const reach = open ? 0.17 : 0.08;
-    // A mão segue o antebraço, a não ser que a técnica dobre o punho.
-    const straight = unit(add(end, joint, -1));
-    const handOf = (spot: ArmSpot) => (spot.fingers ? unit(inTorso(spot.fingers)) : straight);
-    let fingers = start.fingers || finish.fingers ? unit(add(handOf(start), add(handOf(finish), handOf(start), -1), k)) : straight;
+    let fingers = unit(inTorso(local(pointing)));
     // Com a mão no chão, o punho dobra e os dedos ficam apoiados.
     const drop = Math.min(0, Math.max(-1, (0.02 - end.z) / reach));
     if (fingers.z < drop) {
@@ -683,7 +786,7 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
       const rest = Math.sqrt(1 - drop ** 2);
       fingers = { x: along.x * rest, y: along.y * rest, z: drop };
     }
-    return { root, joint, end, tip: add(end, fingers, reach), open, grip, palm: unit(inTorso(mix(start.palm, finish.palm, k))) };
+    return { root, joint, end, tip: add(end, fingers, reach), open, grip, palm: unit(inTorso(local(palm))) };
   };
 
   return {
@@ -693,7 +796,7 @@ function bodyBetween(from: Keyframe, to: Keyframe, t: number): Body {
     yaw,
     gaze,
     breath: 0,
-    legs: { left: leg("left"), right: leg("right") },
+    legs,
     arms: { left: arm("left"), right: arm("right") },
     hand: to.hand,
     kick: to.kick,

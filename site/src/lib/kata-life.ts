@@ -14,17 +14,24 @@ const smooth = (x: number, a: number, b: number) => {
 const add = (a: Vec3, b: Vec3, k = 1): Vec3 => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
 
 /** Quando o golpe sai e quando chega, em partes da duração do movimento. */
-const RELEASE = 0.6;
-const IMPACT = 0.84;
+const HAND = { release: 0.62, impact: 0.84 } as const;
+/** O chute chega mais tarde: a perna não fica esticada no ar, recolhe logo em seguida. */
+const KICK = { release: 0.68, impact: 0.9 } as const;
+interface Timing {
+  readonly release: number;
+  readonly impact: number;
+}
+/** Altura do quadril acima da qual o corpo está no ar. */
+const AIRBORNE = 1.1;
 /** Quanto o quadril se aproxima do pé de apoio no meio do passo, em metros. */
 const WEIGHT_SHIFT = 0.05;
 /** Por quanto tempo ele continua respirando depois de parar, em segundos. */
 export const REST_SECONDS = 12;
 
 /** Os quatro pontos por onde o tempo passa: a preparação dura mais, e o golpe, menos. */
-function hurry(t: number, [load, hit]: readonly [number, number], slow: boolean): number {
+function hurry(t: number, [load, hit]: readonly [number, number], { release, impact }: Timing, slow: boolean): number {
   if (slow) return t;
-  const from = [0, RELEASE, IMPACT, 1];
+  const from = [0, release, impact, 1];
   const to = [0, load, hit, 1];
   const slope = from.slice(1).map((x, i) => (to[i + 1] - to[i]) / (x - from[i]));
   const tangent = [slope[0], ...[1, 2].map((i) => (2 * slope[i - 1] * slope[i]) / (slope[i - 1] + slope[i])), slope[2]];
@@ -41,8 +48,11 @@ function moment(motion: KataMotion, index: number, t: number) {
   const beat = Math.min(poses.length - 1, Math.floor(t * poses.length));
   const own = t * poses.length - beat;
   const pose = poses[beat];
-  const at = hurry(own, pose.strike, to.tempo === "slow");
-  return { pose, at, own, overall: (beat + at) / poses.length };
+  // No salto, quem manda é a gravidade: o tempo corre igual do começo ao fim.
+  const flying = pose.tracks.hip.some(([, height]) => height > AIRBORNE);
+  const timing: Timing = flying ? { release: pose.strike[0], impact: pose.strike[1] } : pose.kick ? KICK : HAND;
+  const at = hurry(own, pose.strike, timing, to.tempo === "slow");
+  return { pose, at, own, ...timing, overall: (beat + at) / poses.length };
 }
 
 /** Gira um ponto em torno do quadril, para a frente do corpo. */
@@ -87,18 +97,18 @@ export class Life {
   at(motion: KataMotion, index: number, t: number, duration: number, seconds: number, now: number): Body {
     const passed = this.last === null ? 1 / 60 : clamp((now - this.last) / 1000, 0, 0.1);
     this.last = now;
-    const { pose, at, own, overall } = moment(motion, index, t);
+    const { pose, at, own, overall, release, impact } = moment(motion, index, t);
     const body = bodyAt(motion, index, overall);
     const beats = 1 + (motion[index].stages?.length ?? 0);
     const beatSeconds = duration / 1000 / beats;
     /** Segundos desde o impacto do golpe atual; negativo antes dele. */
-    const since = t < 1 ? (own - IMPACT) * beatSeconds : (1 - IMPACT) * beatSeconds + Math.max(0, seconds - duration / 1000);
+    const since = t < 1 ? (own - impact) * beatSeconds : (1 - impact) * beatSeconds + Math.max(0, seconds - duration / 1000);
     const slow = motion[index].tempo === "slow";
     const striking = index > 0 && (pose.hand !== null || pose.kick !== null);
 
     // Enche o peito na preparação, solta o ar no golpe e, parado, volta a respirar devagar.
     const calm = 0.45 * Math.sin(now / 620) * clamp((REST_SECONDS - seconds) / 3);
-    const wanted = !striking ? calm : since < 0 ? smooth(own, 0.05, RELEASE) : lerp(-0.7, calm, smooth(since, 0.35, 1.6));
+    const wanted = !striking ? calm : since < 0 ? smooth(own, 0.05, release) : lerp(-0.7, calm, smooth(since, 0.35, 1.6));
     this.breath += (wanted - this.breath) * (1 - Math.exp(-passed / (since >= 0 && since < 0.3 ? 0.05 : 0.18)));
 
     // No meio do passo, o peso fica sobre o pé que não se move.
@@ -126,7 +136,7 @@ export class Life {
     const turn = (d: Vec3) => add(tip(add(center, d), center, body.yaw, jolt), center, -1);
     const arm = (a: Arm, technique: boolean): Arm => {
       // A mão viaja relaxada e só aperta quando o golpe chega.
-      const loose = index > 0 && !slow ? 0.22 * smooth(own, 0.08, 0.3) * (1 - smooth(own, IMPACT - 0.07, IMPACT)) * (technique ? 1 : 0.7) : 0;
+      const loose = index > 0 && !slow ? 0.22 * smooth(own, 0.08, 0.3) * (1 - smooth(own, impact - 0.07, impact)) * (technique ? 1 : 0.7) : 0;
       return { ...a, root: carry(a.root), joint: carry(a.joint), end: carry(a.end), tip: carry(a.tip), palm: turn(a.palm), grip: a.grip * (1 - loose) };
     };
     return {
