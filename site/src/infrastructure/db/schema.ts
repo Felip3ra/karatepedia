@@ -1,10 +1,12 @@
 import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 import type { Role } from "@/domain/accounts/account";
 import type { ContentType, EditorialAction } from "@/domain/editorial/editorial";
+import type { ReportableType, ReportStatus } from "@/domain/editorial/error-report";
 import type { Invite, Member, Rank, Training } from "@/domain/organizations/organization";
 import type { ListedKata, RuleBook, RuleTopic } from "@/domain/competition/competition";
 import type { GlossaryCategory } from "@/domain/glossary/glossary-term";
 import type { BiographySection, HistoryEra, MasterEra, PhilosophyTopicKind, PreceptSet } from "@/domain/heritage/heritage";
+import type { BunkaiKind } from "@/domain/katas/bunkai";
 import type { KataGroup, KataMovement } from "@/domain/katas/kata";
 import type { ReviewStatus } from "@/domain/shared/review-status";
 import type { Citation, JapaneseTerm, Picture, Video } from "@/domain/shared/values";
@@ -142,6 +144,20 @@ export const philosophyTopics = pgTable("philosophy_topics", {
   paragraphs: jsonb("paragraphs").$type<string[]>().notNull(),
 });
 
+export const bunkai = pgTable("bunkai", {
+  ...cited,
+  slug: text("slug").notNull().unique(),
+  kind: text("kind").$type<BunkaiKind>().notNull(),
+  order: integer("order").notNull(),
+  kataSlug: text("kata_slug"),
+  movements: jsonb("movements").$type<number[]>().notNull().default([]),
+  title: text("title").notNull(),
+  author: text("author").notNull(),
+  situation: text("situation"),
+  paragraphs: jsonb("paragraphs").$type<string[]>().notNull(),
+  note: text("note"),
+});
+
 export const gradingRanks = pgTable("grading_ranks", {
   ...cited,
   organization: text("organization").notNull(),
@@ -276,6 +292,32 @@ export const editorialEvents = pgTable(
   },
   (t) => [index("editorial_events_content_idx").on(t.contentType, t.contentId), index("editorial_events_at_idx").on(t.at)],
 );
+
+/** Avisos de erro mandados pelos leitores. */
+export const errorReports = pgTable(
+  "error_reports",
+  {
+    id: text("id").primaryKey(),
+    contentType: text("content_type").$type<ReportableType>().notNull(),
+    contentSlug: text("content_slug").notNull(),
+    contentTitle: text("content_title").notNull(),
+    movement: integer("movement"),
+    text: text("text").notNull(),
+    reporterName: text("reporter_name"),
+    at: timestamp("at", { withTimezone: true }).notNull(),
+    status: text("status").$type<ReportStatus>().notNull().default("open"),
+    resolvedBy: text("resolved_by"),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+  },
+  (t) => [index("error_reports_status_at_idx").on(t.status, t.at)],
+);
+
+/** Convites para revisor: uso único, só o hash do código. */
+export const reviewerInvites = pgTable("reviewer_invites", {
+  tokenHash: text("token_hash").primaryKey(),
+  createdBy: text("created_by").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+});
 
 // ---------- Organizações ----------
 

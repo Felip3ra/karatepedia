@@ -16,6 +16,7 @@ const slugOf = (row: ContentRow) => (typeof row.slug === "string" ? row.slug : n
 const describers: Record<ContentType, (row: ContentRow) => Omit<ContentLabel, "slug">> = {
   kata: (r) => ({ title: term(r, "name"), url: `/katas/${str(r, "slug")}` }),
   technique: (r) => ({ title: term(r, "name"), url: `/tecnicas/${str(r, "slug")}` }),
+  bunkai: (r) => ({ title: `Bunkai: ${str(r, "title")}`, url: r.kataSlug ? `/katas/${str(r, "kataSlug")}#${str(r, "slug")}` : `/bunkai#${str(r, "slug")}` }),
   kihon: (r) => ({ title: str(r, "title"), url: `/kihon#${str(r, "slug")}` }),
   master: (r) => ({ title: term(r, "name"), url: `/mestres/${str(r, "slug")}` }),
   style: (r) => ({ title: term(r, "name"), url: `/estilos/${str(r, "slug")}` }),

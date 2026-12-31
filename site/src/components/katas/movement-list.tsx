@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { MovementView } from "@/application/use-cases/katas";
+import { ReportError } from "@/components/review/report-error";
 import { levelLabel, sideLabel } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
-export function MovementList({ movements }: { movements: readonly MovementView[] }) {
+export function MovementList({ kata, movements }: { kata: { slug: string; name: string }; movements: readonly MovementView[] }) {
   return (
     <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[1.15rem] before:top-4 before:w-px before:bg-border">
       {movements.map((m) => (
-        <li key={m.number} className="relative flex gap-4">
+        <li key={m.number} id={`movimento-${m.number}`} className="relative flex scroll-mt-24 gap-4">
           <span
             className={cn(
               "z-10 flex size-9 shrink-0 items-center justify-center rounded-full border text-sm font-bold tabular-nums",
@@ -34,10 +35,11 @@ export function MovementList({ movements }: { movements: readonly MovementView[]
                 </>
               )}
               {m.isKiai && <span className="rounded-full bg-shu-500/10 px-2 py-0.5 text-xs font-bold text-shu-600 dark:text-shu-400">Kiai!</span>}
-              <span className="ml-auto flex gap-2 text-xs text-muted-foreground">
+              <span className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
                 {sideLabel[m.side] && <span>{sideLabel[m.side]}</span>}
                 {levelLabel[m.level] && <span>{levelLabel[m.level]}</span>}
                 <span className="font-mono">{m.facing}</span>
+                <ReportError compact type="kata" slug={kata.slug} movement={m.number} label={`${kata.name}, movimento ${m.number}`} />
               </span>
             </div>
             {m.notes && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{m.notes}</p>}

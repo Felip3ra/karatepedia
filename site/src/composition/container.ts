@@ -28,6 +28,14 @@ import {
   ListReviewQueue,
   ReviewContent,
 } from "@/application/use-cases/editorial";
+import {
+  AcceptReviewerInvite,
+  CreateReviewerInvite,
+  GetReviewerInvite,
+  ListErrorReports,
+  ReportError,
+  ResolveErrorReport,
+} from "@/application/use-cases/reviewing";
 import { AskSite, GetChatDocuments } from "@/application/use-cases/chat";
 import { GetGlossary } from "@/application/use-cases/glossary";
 import {
@@ -38,6 +46,7 @@ import {
   ListMasters,
   ListStyles,
 } from "@/application/use-cases/heritage";
+import { GetBunkaiPage, GetKataBunkai } from "@/application/use-cases/bunkai";
 import { GetKataDetails, ListKatas } from "@/application/use-cases/katas";
 import { GetBodyWeapons, GetCompetitionRules, GetVitalPoints, ListSources } from "@/application/use-cases/reference";
 import { GetSearchIndex } from "@/application/use-cases/search";
@@ -46,6 +55,7 @@ import { GetExamPrep, MarkExamItem } from "@/application/use-cases/exam-prep";
 import { GetTechniqueDetails, ListTechniques } from "@/application/use-cases/techniques";
 import { GetGrading, GetKihon, GetKumite } from "@/application/use-cases/training";
 import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
+import type { Bunkai } from "@/domain/katas/bunkai";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
 import type { GradingRank, KihonDrill, KumiteForm, KumiteRequirement } from "@/domain/training/training";
 import { nextContentCache } from "@/infrastructure/cache/next-content-cache";
@@ -73,6 +83,7 @@ import {
   DrizzleEditorialStore,
   DrizzleSourceWriter,
 } from "@/infrastructure/repositories/editorial-repositories";
+import { DrizzleErrorReportRepository, DrizzleReviewerInviteStore } from "@/infrastructure/repositories/reviewing-repositories";
 import { DrizzleOrganizationRepository } from "@/infrastructure/repositories/organization-repository";
 import { DrizzleExamProgressRepository } from "@/infrastructure/repositories/exam-progress-repository";
 import { nodeTokens, ScryptPasswordHasher, systemClock } from "@/infrastructure/security/node-security";
@@ -90,6 +101,7 @@ const masters = new DrizzleSlugRepository<Master>(getDatabase, tables.masters);
 const history = new DrizzleListRepository<HistoryEvent>(getDatabase, tables.historyEvents);
 const precepts = new DrizzleListRepository<Precept>(getDatabase, tables.precepts);
 const philosophyTopics = new DrizzleListRepository<PhilosophyTopic>(getDatabase, tables.philosophyTopics);
+const bunkai = new DrizzleListRepository<Bunkai>(getDatabase, tables.bunkai);
 const grading = new DrizzleListRepository<GradingRank>(getDatabase, tables.gradingRanks);
 const kihon = new DrizzleListRepository<KihonDrill>(getDatabase, tables.kihonDrills);
 const kumiteForms = new DrizzleListRepository<KumiteForm>(getDatabase, tables.kumiteForms);
@@ -110,12 +122,16 @@ const google = new GoogleIdentityProvider(googleOptionsFromEnv(process.env));
 const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").filter((e) => e.trim());
 const editorial = new DrizzleEditorialStore(getDatabase);
 const editor = new DrizzleContentEditor(getDatabase);
+const errorReports = new DrizzleErrorReportRepository(getDatabase);
+const reviewerInvites = new DrizzleReviewerInviteStore(getDatabase);
 const organizations = new DrizzleOrganizationRepository(getDatabase);
 const examProgress = new DrizzleExamProgressRepository(getDatabase);
 
 export const useCases = {
   listKatas: new ListKatas(katas, styles),
   getKataDetails: new GetKataDetails(katas, techniques, styles, citations, kataLists),
+  getKataBunkai: new GetKataBunkai(bunkai, citations),
+  getBunkaiPage: new GetBunkaiPage(bunkai, katas, citations),
   listTechniques: new ListTechniques(techniques),
   getTechniqueDetails: new GetTechniqueDetails(techniques, katas, citations),
   getGlossary: new GetGlossary(glossary, citations),
@@ -140,6 +156,7 @@ export const useCases = {
   getChatDocuments: new GetChatDocuments({
     katas,
     techniques,
+    bunkai,
     styles,
     masters,
     glossary,
@@ -172,6 +189,13 @@ export const useCases = {
   getContentForEdit: new GetContentForEdit(editor, sources),
   saveContent: new SaveContent(editor, sources, nextContentCache, nodeTokens, systemClock),
   createSource: new CreateSource(new DrizzleSourceWriter(getDatabase), nextContentCache, nodeTokens),
+
+  reportError: new ReportError(editor, errorReports, nodeTokens, systemClock),
+  listErrorReports: new ListErrorReports(errorReports),
+  resolveErrorReport: new ResolveErrorReport(errorReports, systemClock),
+  createReviewerInvite: new CreateReviewerInvite(reviewerInvites, nodeTokens, systemClock),
+  getReviewerInvite: new GetReviewerInvite(reviewerInvites, nodeTokens, systemClock),
+  acceptReviewerInvite: new AcceptReviewerInvite(reviewerInvites, users, nodeTokens, systemClock),
 
   listOrganizations: new ListOrganizations(organizations),
   createOrganization: new CreateOrganization(organizations, users, nodeTokens, systemClock),

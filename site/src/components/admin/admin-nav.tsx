@@ -6,6 +6,7 @@ import {
   FlagIcon,
   HistoryIcon,
   LayoutDashboardIcon,
+  MessageSquareWarningIcon,
   PencilLineIcon,
   UsersRoundIcon,
 } from "lucide-react";
@@ -18,6 +19,7 @@ const items = [
   { href: "/admin/revisao", label: "Revisão", icon: ClipboardCheckIcon },
   { href: "/admin/editar", label: "Editar conteúdo", icon: PencilLineIcon },
   { href: "/admin/conferir", label: "Conferir", icon: FlagIcon },
+  { href: "/admin/avisos", label: "Avisos de erro", icon: MessageSquareWarningIcon },
   { href: "/admin/historico", label: "Histórico", icon: HistoryIcon },
   { href: "/admin/fontes/nova", label: "Nova fonte", icon: BookPlusIcon },
   { href: "/admin/usuarios", label: "Usuários", icon: UsersRoundIcon },

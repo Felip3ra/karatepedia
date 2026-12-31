@@ -11,6 +11,7 @@ import {
 } from "@/domain/chat/site-chat";
 import type { ChatModel } from "../ports/chat-model";
 import type {
+  BunkaiRepository,
   CompetitionKataListRepository,
   CompetitionRuleRepository,
   GlossaryRepository,
@@ -25,6 +26,7 @@ import type {
   StyleRepository,
   TechniqueRepository,
 } from "../ports/repositories";
+import { bunkaiUrl, movementsLabel } from "@/domain/katas/bunkai";
 import { glossaryTermUrl } from "@/domain/glossary/glossary-term";
 import type { PreceptSet } from "@/domain/heritage/heritage";
 
@@ -55,6 +57,7 @@ export class GetChatDocuments {
     private readonly repos: {
       readonly katas: KataRepository;
       readonly techniques: TechniqueRepository;
+      readonly bunkai: BunkaiRepository;
       readonly styles: StyleRepository;
       readonly masters: MasterRepository;
       readonly glossary: GlossaryRepository;
@@ -71,7 +74,7 @@ export class GetChatDocuments {
 
   async execute(): Promise<readonly ChatDocument[]> {
     const r = this.repos;
-    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, kataLists, precepts, topics] = await Promise.all([
+    const [katas, techniques, styles, masters, terms, kihon, forms, requirements, history, rules, kataLists, precepts, topics, bunkai] = await Promise.all([
       r.katas.list(),
       r.techniques.list(),
       r.styles.list(),
@@ -85,6 +88,7 @@ export class GetChatDocuments {
       r.kataLists.list(),
       r.precepts.list(),
       r.philosophyTopics.list(),
+      r.bunkai.list(),
     ]);
     const styleName = new Map(styles.map((s) => [s.id, s.name.romaji]));
     const doc = (kind: ChatDocumentKind, title: string, subtitle: string | null, url: string, text: string): ChatDocument => ({
@@ -108,6 +112,12 @@ export class GetChatDocuments {
           `${t.summary} ${t.contactSurface ? `Acerta com: ${t.contactSurface}.` : ""} ${t.executionSteps.join(" ")} Erros comuns: ${t.commonErrors.join(" ")} ${t.styleNote ?? ""}`,
         ),
       ),
+      // O nome da kata fica só no texto: no título, o bunkai passaria na frente da página da própria kata.
+      ...bunkai.map((b) => {
+        const kata = katas.find((k) => k.slug === b.kataSlug);
+        const where = kata ? `${kata.name.romaji}, ${movementsLabel(b.movements)}` : "Bunkai";
+        return doc("kata", `Bunkai: ${b.title}`, null, bunkaiUrl(b), `${where}. Segundo ${b.author}. ${b.situation ?? ""} ${b.paragraphs.join(" ")} ${b.note ?? ""}`);
+      }),
       ...styles.map((s) =>
         doc("style", s.name.romaji, join(s.name.kanji, s.name.translation), `/estilos/${s.slug}`, `Fundador: ${s.founder}. ${s.origin ?? ""} ${s.description} ${s.traits.join(" ")} ${s.kataNote ?? ""}`),
       ),

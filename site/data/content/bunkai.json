@@ -1,0 +1,1095 @@
+[
+  {
+    "id": "49302e55-2495-50ab-b5e0-1ece219ad423",
+    "slug": "analise-e-aplicacao",
+    "kind": "principle",
+    "order": 1,
+    "kataSlug": null,
+    "movements": [],
+    "title": "Análise não é aplicação",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Bunkai (分解) quer dizer análise: desmontar o movimento com um parceiro para aprender o caminho e a posição certos. Ōyō (応用) é a aplicação: o que serve de verdade para se defender.",
+      "Uma explicação do tipo “ele chuta, eu bloqueio” costuma ser análise. Ela ensina a forma, mas não foi feita para uma briga. Neste site, cada explicação diz se é análise ou aplicação."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0e23e481-c28d-5b56-9e88-bac8c19244b0",
+        "locator": "Selected Bunkai and Oyo"
+      },
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point Four"
+      }
+    ]
+  },
+  {
+    "id": "f75c3a83-e37b-5495-ac5d-890e7a11d3d7",
+    "slug": "o-nome-nao-explica",
+    "kind": "principle",
+    "order": 2,
+    "kataSlug": null,
+    "movements": [],
+    "title": "O nome não explica o movimento",
+    "author": "Iain Abernethy",
+    "situation": null,
+    "paragraphs": [
+      "Nomes como “defesa alta” e “defesa baixa” se espalharam no começo do século XX, quando o karatê entrou nas escolas e passou a ser ensinado a turmas grandes, sem as aplicações.",
+      "De perto, quase não há tempo para bloquear um golpe. Por isso, muitos movimentos chamados de uke fazem mais sentido como golpe, chave ou controle do braço."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 1"
+      }
+    ]
+  },
+  {
+    "id": "56e68580-e817-5cba-8d8e-5bfcece56570",
+    "slug": "as-duas-maos",
+    "kind": "principle",
+    "order": 3,
+    "kataSlug": null,
+    "movements": [],
+    "title": "As duas mãos trabalham",
+    "author": "Iain Abernethy",
+    "situation": null,
+    "paragraphs": [
+      "A mão que volta ao quadril (hikite) não está descansando: ela segura e puxa o braço do adversário. A preparação do movimento também faz parte dele.",
+      "Se na sua explicação uma das mãos não faz nada, provavelmente falta alguma coisa."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 1"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 6"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 8"
+      }
+    ]
+  },
+  {
+    "id": "329127f2-c24d-5b98-9b06-f5e2bf69931b",
+    "slug": "o-angulo",
+    "kind": "principle",
+    "order": 4,
+    "kataSlug": null,
+    "movements": [],
+    "title": "O giro não é para um novo adversário",
+    "author": "Iain Abernethy",
+    "situation": null,
+    "paragraphs": [
+      "Quase sempre o adversário está à sua frente. O ângulo da kata mostra onde você deve se colocar em relação a ele para a técnica funcionar.",
+      "O passo que leva até o ângulo pode servir só para ligar uma técnica à outra. O que conta é a posição final."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 5"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 8"
+      }
+    ]
+  },
+  {
+    "id": "f85577f1-b26a-57f5-8568-b2eec7630a06",
+    "slug": "a-base",
+    "kind": "principle",
+    "order": 5,
+    "kataSlug": null,
+    "movements": [],
+    "title": "A base faz parte da técnica",
+    "author": "Iain Abernethy",
+    "situation": null,
+    "paragraphs": [
+      "A base põe o peso do corpo no golpe, tira o equilíbrio do adversário ou prende o corpo dele. Olhe para o peso mudando de lugar, e não só para a pose final."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 3"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 4"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 8"
+      }
+    ]
+  },
+  {
+    "id": "39f30d2e-602c-527c-b15b-e70d102a9a93",
+    "slug": "chute-baixo",
+    "kind": "principle",
+    "order": 6,
+    "kataSlug": null,
+    "movements": [],
+    "title": "Na aplicação, o chute é baixo",
+    "author": "Iain Abernethy e André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Nas katas de hoje os chutes sobem até o peito ou a cabeça, o que treina o corpo. Com um adversário de verdade eles são baixos: Abernethy recomenda não passar do meio da coxa, e Bertel mira a virilha."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 7"
+      },
+      {
+        "sourceId": "12b52e41-ca8e-5ee4-b716-f5163d930695",
+        "locator": null
+      }
+    ]
+  },
+  {
+    "id": "7c36ff33-efba-5d48-a68b-4b7deae982a4",
+    "slug": "varios-usos",
+    "kind": "principle",
+    "order": 7,
+    "kataSlug": null,
+    "movements": [],
+    "title": "Um movimento, vários usos",
+    "author": "Iain Abernethy",
+    "situation": null,
+    "paragraphs": [
+      "O mesmo movimento pode ter usos diferentes em katas diferentes. O que vem antes e depois ajuda a escolher.",
+      "A ideia é antiga: em 1908, Itosu Ankō já pedia para estudar todos os usos possíveis de cada movimento."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 4"
+      }
+    ]
+  },
+  {
+    "id": "673b71ff-3649-5a12-a5e8-444d2120ff8e",
+    "slug": "do-exemplo-ao-principio",
+    "kind": "principle",
+    "order": 8,
+    "kataSlug": null,
+    "movements": [],
+    "title": "A kata é o começo",
+    "author": "Iain Abernethy",
+    "situation": null,
+    "paragraphs": [
+      "Primeiro se aprende a kata; depois, as aplicações; depois, a ideia por trás delas, para adaptar ao tamanho e à reação de cada pessoa. Por fim, vem o treino com um parceiro que resiste."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 7"
+      }
+    ]
+  },
+  {
+    "id": "8b933ead-ee86-5453-820e-fe79edd71f98",
+    "slug": "heian-shodan-gedan-barai-queda",
+    "kind": "application",
+    "order": 9,
+    "kataSlug": "heian-shodan",
+    "movements": [
+      1,
+      3,
+      6,
+      12,
+      14
+    ],
+    "title": "Gedan-barai que derruba",
+    "author": "Iain Abernethy",
+    "situation": "Você já cobriu a entrada e controla o braço da frente do adversário.",
+    "paragraphs": [
+      "Segure o braço e puxe para você e para baixo. O cotovelo que sobe na preparação acerta a base do crânio.",
+      "Sem soltar o braço, empurre o queixo dele com o antebraço, num círculo.",
+      "Termine o gedan-barai: ele perde o equilíbrio e cai para trás, sobre o seu joelho."
+    ],
+    "note": "O autor explica o gedan-barai em geral, sem dizer que é este ponto da kata. Aqui ele aparece onde a kata usa o movimento.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 5"
+      }
+    ]
+  },
+  {
+    "id": "13446229-ba0a-5884-b604-f072150c2768",
+    "slug": "heian-shodan-age-uke",
+    "kind": "application",
+    "order": 10,
+    "kataSlug": "heian-shodan",
+    "movements": [
+      7,
+      8,
+      9
+    ],
+    "title": "Age-uke contra quem agarra a roupa",
+    "author": "Iain Abernethy",
+    "situation": "O adversário agarra a sua roupa para segurar você ou para socar com a outra mão.",
+    "paragraphs": [
+      "Segure a mão que agarrou: é o trabalho da mão que vai ao quadril. Se der, torça enquanto puxa.",
+      "Ao descer para zenkutsu-dachi, o braço dele estica e o corpo gira, o que atrapalha o soco da outra mão.",
+      "Bata com o antebraço no braço dele: o cotovelo dobra e a cabeça vem para a frente.",
+      "Suba o age-uke contra o queixo."
+    ],
+    "note": "Cuidado no treino: o puxão joga a cabeça do parceiro para a frente. Faça a subida devagar.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 1"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 7"
+      }
+    ]
+  },
+  {
+    "id": "53fa316f-ea9e-5053-b4a0-19b34cb8a812",
+    "slug": "heian-shodan-gedan-barai-chave",
+    "kind": "application",
+    "order": 11,
+    "kataSlug": "heian-shodan",
+    "movements": [
+      10
+    ],
+    "title": "Gedan-barai como chave de braço",
+    "author": "Iain Abernethy",
+    "situation": "Os braços dos dois se chocam.",
+    "paragraphs": [
+      "Segure o pulso dele e apoie o seu antebraço logo acima do cotovelo.",
+      "Puxe a mão para o quadril, girando o braço dele, e empurre para baixo em arco.",
+      "Leve o pé de trás para o lado: o giro da kata mostra o ângulo que tira você do alcance da outra mão.",
+      "Com ele curvado, controle o ombro e avance com o golpe seguinte."
+    ],
+    "note": "É o gedan-barai que vem logo depois do último age-uke. No Shōtōkan ele é feito a 90° da linha; em outros estilos, a 45°. O autor diz que os dois funcionam.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 5"
+      }
+    ]
+  },
+  {
+    "id": "00e76363-8b94-51c2-a944-329accd31480",
+    "slug": "heian-shodan-shuto-uke",
+    "kind": "application",
+    "order": 12,
+    "kataSlug": "heian-shodan",
+    "movements": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "title": "Shutō-uke: abrir e golpear",
+    "author": "Iain Abernethy",
+    "situation": "Os braços dos dois se chocam de perto.",
+    "paragraphs": [
+      "Com o seu braço por fora: bata no cotovelo dele para baixo, enquanto a outra mão vai à orelha.",
+      "Com o braço dele fora do caminho, avance e acerte a base do crânio ou o lado do pescoço com o antebraço.",
+      "Com o seu braço por dentro: jogue o braço dele para o lado, enrole-o e bata no lado do pescoço."
+    ],
+    "note": "O autor explica o shutō-uke em geral, sem dizer que é este ponto da kata. Aqui ele aparece onde a kata usa o movimento.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 2"
+      }
+    ]
+  },
+  {
+    "id": "c4a26849-35f1-5e37-952d-308ed53c75a4",
+    "slug": "heian-nidan-abertura-analise",
+    "kind": "analysis",
+    "order": 13,
+    "kataSlug": "heian-nidan",
+    "movements": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "title": "Defesa dupla e golpe no cotovelo",
+    "author": "Explicação comum, contada por Iain Abernethy",
+    "situation": "O adversário dá dois socos seguidos.",
+    "paragraphs": [
+      "O primeiro movimento defende o soco alto com o antebraço da frente.",
+      "O segundo prende o outro soco e bate com o punho-martelo no cotovelo."
+    ],
+    "note": "O próprio autor critica esta leitura: o braço diante da testa fica sem função, e a cena é pouco provável de perto.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 6"
+      }
+    ]
+  },
+  {
+    "id": "805530bd-2178-5e20-a7bb-d389cedeeb95",
+    "slug": "heian-nidan-abertura",
+    "kind": "application",
+    "order": 14,
+    "kataSlug": "heian-nidan",
+    "movements": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "title": "Chave de ombro",
+    "author": "Iain Abernethy",
+    "situation": "Você segura o pulso do adversário.",
+    "paragraphs": [
+      "Vire de lado e passe o outro braço por fora do braço dele: é a posição do primeiro movimento.",
+      "Solte o pulso e empurre o braço dele para baixo e para longe, puxando o cotovelo para você: é o segundo movimento.",
+      "O ombro trava, e daí é fácil levá-lo ao chão."
+    ],
+    "note": "O autor descreve a abertura, para a esquerda. O outro lado é o espelho.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 6"
+      }
+    ]
+  },
+  {
+    "id": "504f85cb-1a71-5cc1-88c6-9a442a367e9e",
+    "slug": "heian-nidan-nukite",
+    "kind": "application",
+    "order": 15,
+    "kataSlug": "heian-nidan",
+    "movements": [
+      11,
+      22
+    ],
+    "title": "Defender e atacar ao mesmo tempo",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "A mão que pressiona (osae-uke) e a que ataca (nukite) chegam juntas, sem intervalo entre a defesa e o contra-ataque.",
+      "O morote-uke do movimento 22 segue a mesma ideia."
+    ],
+    "note": "Bertel diz que o movimento 11 tem mais de uma aplicação e explica a ideia comum a elas.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8e9045f0-dc5e-59a9-ab7e-3c4e5d06e05c",
+        "locator": "Some notes on Heian Nidan"
+      }
+    ]
+  },
+  {
+    "id": "bc7be844-3579-573e-b37f-a89c00867ed3",
+    "slug": "heian-nidan-morote-uke",
+    "kind": "application",
+    "order": 16,
+    "kataSlug": "heian-nidan",
+    "movements": [
+      22
+    ],
+    "title": "Morote-uke contra a mão no pescoço",
+    "author": "Iain Abernethy",
+    "situation": "O adversário agarra o seu pescoço para tirar o seu equilíbrio e preparar um soco.",
+    "paragraphs": [
+      "Desça o antebraço com força sobre o braço dele, para quebrar a postura.",
+      "O mesmo movimento limpa o caminho para o outro antebraço, que acerta o pescoço."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 6"
+      }
+    ]
+  },
+  {
+    "id": "ade548ae-9068-5ec6-a906-3fbd9870ef69",
+    "slug": "heian-nidan-age-uke",
+    "kind": "application",
+    "order": 17,
+    "kataSlug": "heian-nidan",
+    "movements": [
+      24,
+      26
+    ],
+    "title": "Age-uke como ataque",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Os dois últimos age-uke são golpes que avançam. A força vem do passo, do centro do corpo indo para a frente e do quadril."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "8e9045f0-dc5e-59a9-ab7e-3c4e5d06e05c",
+        "locator": "Some notes on Heian Nidan"
+      }
+    ]
+  },
+  {
+    "id": "180eb7ae-ade3-54a6-aa28-b64e9f793865",
+    "slug": "heian-sandan-abertura",
+    "kind": "application",
+    "order": 18,
+    "kataSlug": "heian-sandan",
+    "movements": [
+      1,
+      2
+    ],
+    "title": "O uke que bate",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "A defesa acontece na preparação, quando os braços se cruzam. O uke que vem em seguida é o golpe."
+    ],
+    "note": "Bertel descreve o início da Tekki Sandan e diz que a combinação é a mesma aqui.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point One"
+      }
+    ]
+  },
+  {
+    "id": "f8762b99-9b7a-50da-aa65-4fd0860bb105",
+    "slug": "heian-sandan-empi-uraken",
+    "kind": "application",
+    "order": 19,
+    "kataSlug": "heian-sandan",
+    "movements": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "title": "Cotovelada e uraken",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "A pisada em kiba-dachi (fumikomi) é um ataque com a borda do pé.",
+      "O uraken emenda na cotovelada e desce sobre o nariz. Bertel aprendeu com Yahara Mikio a soltá-lo com um giro grande do ombro, para que seja um golpe decisivo."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7fe15d6e-2cb4-5ea3-baac-a690e3e09215",
+        "locator": "Introduction and commentary"
+      },
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point Five"
+      }
+    ]
+  },
+  {
+    "id": "6d588f6d-d1fd-5d74-98a9-3a84493a6d7a",
+    "slug": "heian-sandan-final",
+    "kind": "application",
+    "order": 20,
+    "kataSlug": "heian-sandan",
+    "movements": [
+      19,
+      20
+    ],
+    "title": "Defesa contra quem agarra por trás",
+    "author": "André Bertel",
+    "situation": "O adversário está colado às suas costas ou agarra você por trás.",
+    "paragraphs": [
+      "O soco passa por cima do ombro enquanto o outro cotovelo bate para trás.",
+      "Com o giro do movimento 19, a mesma ação vira uma projeção grande.",
+      "No 20 não há giro: o corpo desliza para o lado, muda o centro e ajusta a posição em relação a quem está atrás."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "7fe15d6e-2cb4-5ea3-baac-a690e3e09215",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "626a2c8a-dd86-511d-9980-4bd09b2eade0",
+    "slug": "heian-yondan-juji-uke",
+    "kind": "application",
+    "order": 21,
+    "kataSlug": "heian-yondan",
+    "movements": [
+      3
+    ],
+    "title": "Jūji-uke como estrangulamento",
+    "author": "Iain Abernethy",
+    "situation": "O adversário está curvado, e você controla a nuca dele.",
+    "paragraphs": [
+      "Empurre a cabeça dele para baixo e passe o antebraço por trás do pescoço.",
+      "Com a outra mão, segure a roupa por baixo e puxe: os braços ficam cruzados como na kata.",
+      "O zenkutsu-dachi dá estabilidade e põe o peso do corpo na técnica."
+    ],
+    "note": "O autor explica o jūji-uke baixo em geral, sem dizer que é este ponto da kata. Aqui ele aparece onde a kata usa o movimento. Ele avisa: estrangulamento só se treina com um instrutor qualificado ao lado.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 3"
+      }
+    ]
+  },
+  {
+    "id": "372cb041-532d-5aac-b7b5-dd39e22d33a0",
+    "slug": "heian-yondan-chute-cotovelo",
+    "kind": "application",
+    "order": 22,
+    "kataSlug": "heian-yondan",
+    "movements": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "title": "Soltar a roupa, chutar e dar a cotovelada",
+    "author": "Iain Abernethy",
+    "situation": "O adversário agarrou a sua roupa.",
+    "paragraphs": [
+      "Dê um golpe e segure a mão que agarrou você.",
+      "Vire de lado e empurre o cotovelo dele para baixo com o seu.",
+      "Puxe a cabeça dele para trás enquanto chuta o joelho: é o braço que se move junto com o chute.",
+      "Use a mesma mão para segurar a cabeça e acerte o queixo com o cotovelo."
+    ],
+    "note": "O autor mostra um lado só. O outro é o espelho.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 7"
+      }
+    ]
+  },
+  {
+    "id": "cca469ba-1c48-5a0b-896c-459a1434ad0b",
+    "slug": "heian-yondan-yoko-geri",
+    "kind": "application",
+    "order": 23,
+    "kataSlug": "heian-yondan",
+    "movements": [
+      6,
+      9
+    ],
+    "title": "Yoko-geri para quem está ao lado",
+    "author": "André Bertel",
+    "situation": "O adversário está ao seu lado.",
+    "paragraphs": [
+      "Chute para cima de onde você está, com a borda do pé, sem virar o quadril para ele. O alvo é a virilha.",
+      "Exige menos pontaria que um mae-geri. A altura da kata é só para o treino sozinho."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "12b52e41-ca8e-5ee4-b716-f5163d930695",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "a5b893fa-d73d-5af4-8237-091115d9f358",
+    "slug": "heian-yondan-hiza",
+    "kind": "application",
+    "order": 24,
+    "kataSlug": "heian-yondan",
+    "movements": [
+      25
+    ],
+    "title": "Puxar a cabeça e subir o joelho",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Cubra-se, agarre a cabeça dele com as duas mãos e puxe para baixo, de encontro ao joelho que sobe."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "12b52e41-ca8e-5ee4-b716-f5163d930695",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "33714ee3-97ea-5cb6-b067-89e500186378",
+    "slug": "heian-godan-abertura",
+    "kind": "application",
+    "order": 25,
+    "kataSlug": "heian-godan",
+    "movements": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "title": "Golpe, soco e chave de braço",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "O uchi-uke desce junto com o peso do corpo, ao cair em kōkutsu-dachi.",
+      "Agarre o braço, puxe e soque.",
+      "Saia do lugar com o giro do corpo e dobre o antebraço à frente: é uma chave de braço (ude-gatame)."
+    ],
+    "note": "A kata mostra os dois lados: use o que combinar com a posição do adversário.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "4a503bef-466d-528e-b30d-889de0fe2600",
+    "slug": "heian-godan-mikazuki",
+    "kind": "application",
+    "order": 26,
+    "kataSlug": "heian-godan",
+    "movements": [
+      14,
+      15,
+      16
+    ],
+    "title": "Prender, chutar e puxar para o cotovelo",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "A mão estendida prende o adversário.",
+      "O mikazuki-geri acerta a parte de dentro da coxa ou a virilha, e ele se dobra.",
+      "Puxe-o de encontro ao cotovelo. A cotovelada média da kata encontra a cabeça, que desceu."
+    ],
+    "note": "Bertel considera a sequência confiável, porque não depende de pontaria.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "d572bf03-f445-5f87-9312-5395de43432c",
+    "slug": "heian-godan-seoi-nage",
+    "kind": "application",
+    "order": 27,
+    "kataSlug": "heian-godan",
+    "movements": [
+      17,
+      18,
+      19
+    ],
+    "title": "Soltar os pulsos, projetar e finalizar",
+    "author": "Iain Abernethy e André Bertel",
+    "situation": "O adversário segura os seus dois pulsos.",
+    "paragraphs": [
+      "Gire a mão direita e bata para baixo, por dentro do pulso dele. Ela se solta e já golpeia: é o morote-uke.",
+      "Aperte o pulso que continua preso e passe o braço por baixo da axila dele. É o que a kata mostra como um soco para cima.",
+      "Projete por cima do ombro (seoi-nage).",
+      "Com ele no chão, trave o ombro e passe a perna para o outro lado do corpo, para que ele não gire. Isso explica o salto e o jūji-uke em kōsa-dachi."
+    ],
+    "note": "Os dois autores, cada um por si, leem estes movimentos como uma projeção. Os pulsos presos e a chave no chão vêm só de Abernethy.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 4"
+      },
+      {
+        "sourceId": "831048a9-d2e1-532d-a527-404d97b9c524",
+        "locator": "parte 7"
+      },
+      {
+        "sourceId": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "863c1547-cfd9-5d15-ab18-a0cc1fc64d55",
+    "slug": "heian-godan-morote-uke",
+    "kind": "application",
+    "order": 28,
+    "kataSlug": "heian-godan",
+    "movements": [
+      20
+    ],
+    "title": "Morote-uke: defesa e ataque juntos",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Nas Heian, o morote-uke vem sempre sozinho, sem um golpe que o complete. Por isso ele já é as duas coisas: defende e ataca ao mesmo tempo."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "2ed60df5-c128-5a40-a867-088f90d67ae4",
+    "slug": "heian-godan-manji",
+    "kind": "application",
+    "order": 29,
+    "kataSlug": "heian-godan",
+    "movements": [
+      21,
+      22,
+      23
+    ],
+    "title": "Derrubar ou torcer o pescoço",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "O final mostra uma queda ou, como alternativa, uma chave de braço com torção do pescoço.",
+      "A kata repete a técnica do outro lado."
+    ],
+    "note": "Bertel não detalha a posição das mãos. Peça para ver com o seu instrutor.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "3b1b052f-02a3-5780-85af-d4e92e2f483e",
+        "locator": "Introduction and commentary"
+      }
+    ]
+  },
+  {
+    "id": "b4b58053-f9e5-57b1-8c8b-6a5179c62f5f",
+    "slug": "tekki-sandan-abertura",
+    "kind": "application",
+    "order": 30,
+    "kataSlug": "tekki-sandan",
+    "movements": [
+      1,
+      2
+    ],
+    "title": "O uke que bate",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "A defesa acontece na preparação, quando os braços se cruzam. O uke que vem em seguida é o golpe.",
+      "Ao formar o kiba-dachi, deixe o peso cair e tire o corpo da linha do ataque."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point One"
+      }
+    ]
+  },
+  {
+    "id": "d0160cc5-3476-59bc-9ca4-a127a0a6c1fc",
+    "slug": "tekki-sandan-uchi-otoshi",
+    "kind": "application",
+    "order": 31,
+    "kataSlug": "tekki-sandan",
+    "movements": [
+      3
+    ],
+    "title": "Bater ou prender o braço",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Um antebraço pressiona enquanto o outro desce. Juntos, antebraço e cotovelo batem no braço do adversário, prendem o braço ou fazem as duas coisas."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point Two"
+      }
+    ]
+  },
+  {
+    "id": "0e9ba930-7f6d-57be-8417-281a424283c5",
+    "slug": "tekki-sandan-hineri",
+    "kind": "application",
+    "order": 32,
+    "kataSlug": "tekki-sandan",
+    "movements": [
+      8
+    ],
+    "title": "Chave de braço ou estrangulamento",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "O giro do antebraço serve a duas técnicas de agarramento: uma chave de braço e um estrangulamento.",
+      "Gire a articulação de forma natural, sem puxar o braço na força."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point Three"
+      }
+    ]
+  },
+  {
+    "id": "6c18080a-19b9-5443-95f0-895f3d68eca8",
+    "slug": "tekki-sandan-furisute-analise",
+    "kind": "analysis",
+    "order": 33,
+    "kataSlug": "tekki-sandan",
+    "movements": [
+      11
+    ],
+    "title": "Varrer um chute",
+    "author": "André Bertel",
+    "situation": "O adversário chuta.",
+    "paragraphs": [
+      "O braço faz um círculo grande para baixo e afasta o chute."
+    ],
+    "note": "Era como Nakayama Masatoshi ensinava, para acertar o caminho do braço. Bertel avisa que não é a aplicação de verdade.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point Four"
+      }
+    ]
+  },
+  {
+    "id": "09c0dfb8-babe-5ebf-9c15-a91f7353060c",
+    "slug": "tekki-sandan-furisute",
+    "kind": "application",
+    "order": 34,
+    "kataSlug": "tekki-sandan",
+    "movements": [
+      11
+    ],
+    "title": "A segunda tentativa da chave",
+    "author": "André Bertel",
+    "situation": "O adversário escapou da primeira chave.",
+    "paragraphs": [
+      "O círculo é uma variação da chave de braço e do estrangulamento do movimento 8, para quando a primeira tentativa falha."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "f8c2ba11-6352-5391-85a6-81bdede56412",
+        "locator": "Point Four"
+      }
+    ]
+  },
+  {
+    "id": "171c97da-8a04-5209-8a34-ea3d0a54599f",
+    "slug": "sochin-muso-analise",
+    "kind": "analysis",
+    "order": 35,
+    "kataSlug": "sochin",
+    "movements": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "title": "Defender o chute e o soco",
+    "author": "André Bertel",
+    "situation": "O adversário chuta com a esquerda e soca alto com a direita.",
+    "paragraphs": [
+      "Avance e defenda o chute por dentro com gedan-barai.",
+      "Cubra o soco e siga com os seus."
+    ],
+    "note": "Serve para aprender os movimentos. Bertel diz que não funcionaria numa luta: nem o ataque nem a defesa são realistas.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0e23e481-c28d-5b56-9e88-bac8c19244b0",
+        "locator": "Selected Bunkai and Oyo"
+      }
+    ]
+  },
+  {
+    "id": "b381347f-9e9f-519a-a3e2-583dbe33e206",
+    "slug": "sochin-muso",
+    "kind": "application",
+    "order": 36,
+    "kataSlug": "sochin",
+    "movements": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "title": "Sair do agarramento golpeando",
+    "author": "André Bertel",
+    "situation": "O adversário agarra você corpo a corpo.",
+    "paragraphs": [
+      "Bata com o braço direito no lado do pescoço ou da cabeça.",
+      "Avance e acerte a garganta com o age-uke da esquerda enquanto a direita desce na virilha."
+    ],
+    "note": "Bertel descreve a abertura, que a kata repete para os lados.",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0e23e481-c28d-5b56-9e88-bac8c19244b0",
+        "locator": "Selected Bunkai and Oyo"
+      }
+    ]
+  },
+  {
+    "id": "84755ffb-5cd1-5452-af87-4ecbae726f3a",
+    "slug": "sochin-nukite-analise",
+    "kind": "analysis",
+    "order": 37,
+    "kataSlug": "sochin",
+    "movements": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "title": "Defender os socos, um a um",
+    "author": "André Bertel",
+    "situation": "O adversário soca com a direita, depois com a esquerda, e continua com socos altos.",
+    "paragraphs": [
+      "Avance com shutō-uke da esquerda contra o primeiro soco.",
+      "Pressione o segundo com osae-uke e ataque com o nukite ao mesmo tempo.",
+      "Siga com os dois chutes. A cada novo soco alto, defenda com um antebraço e responda com ura-zuki do outro."
+    ],
+    "note": null,
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0e23e481-c28d-5b56-9e88-bac8c19244b0",
+        "locator": "Selected Bunkai and Oyo"
+      }
+    ]
+  },
+  {
+    "id": "5b664746-5fec-5fae-b905-24a5ffff4256",
+    "slug": "sochin-nukite",
+    "kind": "application",
+    "order": 38,
+    "kataSlug": "sochin",
+    "movements": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "title": "Agarrar e não parar de atacar",
+    "author": "André Bertel",
+    "situation": null,
+    "paragraphs": [
+      "Agarre ou cubra-se e acerte com o shutō ou com o cotovelo.",
+      "Puxe a cabeça dele para baixo enquanto o nukite, leve e rápido, vai aos olhos.",
+      "Emende os dois chutes, o primeiro na virilha, e os ura-zuki alternados. O outro braço cobre o tempo todo."
+    ],
+    "note": "Bertel resume como uma sequência contínua de defesa e contra-ataque. Ele conta os dois chutes como dois movimentos (26 a 30).",
+    "reviewStatus": "pendingReview",
+    "picture": null,
+    "citations": [
+      {
+        "sourceId": "0e23e481-c28d-5b56-9e88-bac8c19244b0",
+        "locator": "Selected Bunkai and Oyo"
+      }
+    ]
+  }
+]

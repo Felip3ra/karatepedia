@@ -64,6 +64,20 @@
       "when": 1797975100437,
       "tag": "0008_competition_kata_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798213677866,
+      "tag": "0009_error_reports_reviewer_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798214471132,
+      "tag": "0010_bunkai",
+      "breakpoints": true
     }
   ]
 }

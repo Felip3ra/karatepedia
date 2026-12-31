@@ -22,10 +22,22 @@ type Model = "karateca" | "simples" | "plano";
 /** Quanto dura a animação de um movimento, dentro do tempo entre um e outro. O ritmo vem de `paceOf`. */
 export const movementMs = (stepMs: number, pace = 1) => Math.min(1300, stepMs * 0.7) * pace;
 
+interface KataFigureProps {
+  readonly motion: KataMotion;
+  readonly index: number;
+  readonly stepMs: number;
+  readonly label: string;
+  /** Câmera lenta: quantas vezes mais demorado que o normal. */
+  readonly slowdown?: number;
+  readonly initialAngle?: number;
+  /** Quem chama já repete o movimento: o botão de repetir some. */
+  readonly looping?: boolean;
+}
+
 /** Boneco que faz a kata, montado a partir da sequência cadastrada. Arraste para girar a câmera. */
-export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotion; index: number; stepMs: number; label: string }) {
+export function KataFigure({ motion, index, stepMs, label, slowdown = 1, initialAngle = -40, looping = false }: KataFigureProps) {
   const [model, setModel] = useState<Model>("karateca");
-  const [angle, setAngle] = useState<number>(-40);
+  const [angle, setAngle] = useState<number>(initialAngle);
   const [follow, setFollow] = useState(false);
   const [replays, setReplays] = useState(0);
   const [drag, setDrag] = useState<{ x: number; angle: number } | null>(null);
@@ -36,7 +48,7 @@ export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotio
     angle,
     follow,
     label,
-    duration: movementMs(stepMs, paceOf(motion, index)),
+    duration: movementMs(stepMs, paceOf(motion, index)) * slowdown,
     className: cn("touch-pan-y select-none", drag ? "cursor-grabbing" : "cursor-grab"),
   };
   const pointer = {
@@ -84,10 +96,12 @@ export function KataFigure({ motion, index, stepMs, label }: { motion: KataMotio
         <Button variant={follow ? "secondary" : "ghost"} size="sm" aria-pressed={follow} onClick={() => setFollow(!follow)}>
           Acompanhar giros
         </Button>
-        <Button variant="ghost" size="sm" disabled={index === 0} onClick={() => setReplays((n) => n + 1)}>
-          <RotateCcwIcon />
-          Repetir
-        </Button>
+        {!looping && (
+          <Button variant="ghost" size="sm" disabled={index === 0} onClick={() => setReplays((n) => n + 1)}>
+            <RotateCcwIcon />
+            Repetir
+          </Button>
+        )}
       </div>
     </div>
   );

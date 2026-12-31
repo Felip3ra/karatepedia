@@ -96,3 +96,15 @@ export async function setRoleAction(userId: string, role: string, enabled: boole
   const result = await useCases.setUserRole.execute(await getCurrentUser(), { userId, role: role as Role, enabled });
   return result.ok ? { message: "Papel atualizado." } : { error: result.error };
 }
+
+/** O link do convite aparece uma vez só, para quem o gerou. */
+export async function createReviewerInviteAction(): Promise<{ error?: string; link?: string }> {
+  const result = await useCases.createReviewerInvite.execute(await getCurrentUser());
+  return result.ok ? { link: `/convite/revisor/${result.value}` } : { error: result.error };
+}
+
+export async function resolveReportAction(id: string, status: "fixed" | "dismissed"): Promise<FormState> {
+  if (status !== "fixed" && status !== "dismissed") return { error: "Pedido inválido." };
+  const result = await useCases.resolveErrorReport.execute(await getCurrentUser(), { id: String(id), status });
+  return result.ok ? { message: "Aviso resolvido." } : { error: result.error };
+}

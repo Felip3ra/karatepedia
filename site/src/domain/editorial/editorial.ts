@@ -6,6 +6,7 @@ import type { Citation } from "../shared/values";
 export const CONTENT_TYPES = [
   "kata",
   "technique",
+  "bunkai",
   "kihon",
   "master",
   "style",

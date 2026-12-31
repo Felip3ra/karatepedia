@@ -3,6 +3,7 @@ import path from "node:path";
 import type { CompetitionKataList, CompetitionRule, RuleComparison } from "@/domain/competition/competition";
 import type { GlossaryTerm } from "@/domain/glossary/glossary-term";
 import type { HistoryEvent, Master, PhilosophyTopic, Precept } from "@/domain/heritage/heritage";
+import type { Bunkai } from "@/domain/katas/bunkai";
 import type { Kata } from "@/domain/katas/kata";
 import type { Source } from "@/domain/sources/source";
 import type { Style } from "@/domain/styles/style";
@@ -19,6 +20,7 @@ export const content = {
   styles: load<Style>("styles"),
   techniques: load<Technique>("techniques"),
   katas: load<Kata>("katas"),
+  bunkai: load<Bunkai>("bunkai"),
   glossary: load<GlossaryTerm>("glossary"),
   masters: load<Master>("masters"),
   history: load<HistoryEvent>("history"),
