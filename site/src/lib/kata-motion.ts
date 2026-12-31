@@ -57,6 +57,10 @@ interface Keyframe {
   /** Braços com o segundo eixo já para a direita do corpo. */
   readonly arms: Readonly<Record<Side, ArmSpot>>;
   readonly prepare: Partial<Readonly<Record<Side, ArmSpot>>>;
+  /** Por onde a mão da técnica passa antes de armar. */
+  readonly via: ArmSpot | null;
+  /** Quando os braços ficam armados; dali até a técnica sair, esperam o pé. */
+  readonly ready: number;
   /** Quando a preparação termina e quando a técnica chega. */
   readonly strike: readonly [from: number, to: number];
   /** A mão que faz a técnica e o pé que chuta. */
@@ -148,6 +152,8 @@ const YOI: Keyframe = {
   feet: YOI_FEET,
   arms: { left: mirror(ARMS.yoi.end.lead, -1), right: ARMS.yoi.end.lead },
   prepare: {},
+  via: null,
+  ready: 1,
   strike: [0.5, 0.9],
   hand: null,
   kick: null,
@@ -158,6 +164,12 @@ const YOI: Keyframe = {
 
 /** Posições de braço que não são golpe nem defesa. */
 const RESTING: readonly string[] = ["yoi", "waist", "guard"];
+
+/** Socos e estocadas saem junto com o passo; defesas e golpes em arco armam cedo e só disparam com o pé já no chão. */
+const THRUST = /zuki|nukite|tsukiage/;
+
+/** Quando o pé que recolhe e avança de novo chega mais perto do outro. */
+const DRAWN = 0.44;
 
 /** Quanto o tronco passa do ponto no kime, em graus. */
 const OVERTURN = 3;
@@ -219,7 +231,11 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     pelvis: -side * (stance.pelvis ?? 0),
   };
 
-  const arrive = stance.arrive ?? (travel === "lunge" ? 0.74 : 0.86);
+  const stepping = typeof moves !== "object" && moves !== "none" && !stance.path;
+  const cocks = stepping && hand !== null && pose?.prepare.lead !== undefined && !pose.shows.some((slug) => THRUST.test(slug));
+  // O passo que termina onde começou: o pé da frente recolhe até perto do outro e avança de novo.
+  const drawn = stepping && !cue.raise && before.path === undefined && yaw === previous.yaw && Math.hypot(feet[moves].x - previous.feet[moves].x, feet[moves].y - previous.feet[moves].y) < 0.12;
+  const arrive = stance.arrive ?? (travel === "lunge" ? 0.74 : cocks ? 0.76 : 0.86);
   // Depois de um chute, o joelho recolhe antes de o corpo sair do lugar.
   const leave = airborne ? 0.16 : before.recoil ? 0.12 : 0;
   const settle = stance.path ? stance.path[0]?.[0] ?? 0.5 : airborne ? 0.8 : arrive;
@@ -233,6 +249,7 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     const sign = signOf(hand);
     const wind = pose.end.other.wrist[0] > 0.2 ? 8 : cue.tempo === "slow" ? 8 : 20;
     const loaded = sign * Math.max(sign * previous.twist, sign * end.twist + wind);
+    if (cocks) return [[0.1, previous.twist], [0.46 - early, loaded], [0.68 - early, loaded], [0.93 - early, end.twist - sign * OVERTURN], [1, end.twist]];
     return [[Math.max(0, opens - 0.24 - early), previous.twist], [opens + 0.1 - early, loaded], [opened - early, end.twist - sign * OVERTURN], [1, end.twist]];
   };
   const tracks: Keyframe["tracks"] = {
@@ -251,6 +268,15 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
     hips: coil(0.09),
     pelvis: bow("pelvis"),
   };
+
+  if (drawn) {
+    const [own, post] = [previous.feet[moves], previous.feet[opposite(moves)]];
+    Object.assign(tracks, {
+      x: [[0, previous.x], [DRAWN, previous.x + (post.x - own.x) * 0.2], [arrive, x]],
+      y: [[0, previous.y], [DRAWN, previous.y + (post.y - own.y) * 0.2], [arrive, y]],
+      hip: [[0, previous.hip], [DRAWN, Math.max(previous.hip, stance.hip) + 0.06], [arrive, stance.hip - 0.014], [1, stance.hip]],
+    } satisfies Partial<Keyframe["tracks"]>);
+  }
 
   if (travel === "whirl") {
     // O corpo sobe girando, deita no ar com o ushiro-geri e desce sobre as mãos.
@@ -326,6 +352,10 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
         : [[0.12, a], during(KNEE_UP, of, 0.27), during({ ...STANCES.mae.lead, forward: 0.68, height: 0.84 }, of, 0.36), during({ ...KNEE_UP, forward: 0, height: 0.42 }, of, 0.52), [0.8, b]];
     }
     if (moves !== of) return [[0, a], [settle, b]];
+    if (drawn) {
+      const post = previous.feet[opposite(of)];
+      return [[0, a], [DRAWN, { ...low(a, post, 0.62, ANKLE + 0.05), yaw: a.yaw, knee: a.knee, pitch: -24 }], [arrive, b]];
+    }
     if (stance.path) {
       const rise = stance.path.map(([at, spot]) => during(spot, of, at));
       // A perna estala: na primeira metade do tempo, o pé faz só um terço do caminho até o alvo.
@@ -368,7 +398,9 @@ function nextFrame(previous: Keyframe, before: Stance, cue: Cue, detour: Detour)
         }
       : {},
     tempo: cue.tempo,
-    strike: travel === "whirl" ? [0.4, 0.8] : kicking ? [0.36, arrive] : moves === "none" ? [0.36, 0.78] : [0.5, 0.9],
+    via: pose?.prepare.via && hand ? placed(pose.prepare.via) : null,
+    ready: cocks ? 0.46 : 1,
+    strike: cocks ? [0.66, 0.93] : travel === "whirl" ? [0.4, 0.8] : kicking ? [0.36, arrive] : moves === "none" ? [0.36, 0.78] : [0.5, 0.9],
     // Na joelhada e com as mãos apoiadas no chão, nem a mão nem o pé são a arma.
     hand: cue.stance === "hiza" || cue.stance === "crouch" || RESTING.includes(cue.arms?.name ?? "") ? null : hand,
     kick: kicking && cue.stance !== "hiza" ? cue.foot : null,
@@ -668,6 +700,7 @@ function armsBetween(from: Keyframe, to: Keyframe, t: number): Record<Side, ArmP
   // Sem preparação própria, a mão da técnica sai mais cedo e percorre o caminho inteiro, em vez de esperar parada.
   const prepared = !to.hand || to.prepare[to.hand] !== undefined;
   const load = to.strike[0] * (prepared ? 1 : 0.3);
+  const ready = Math.min(to.ready, load);
   const release = prepared ? snap : ease;
   const loaded = follow(to.tracks.twist, load);
   const closed = (spot: ArmSpot) => (spot.open ? 0 : 1);
@@ -677,11 +710,18 @@ function armsBetween(from: Keyframe, to: Keyframe, t: number): Record<Side, ArmP
     const a = from.arms[side];
     const b = to.arms[side];
     const middle = to.prepare[side] ?? a;
-    const [start, finish, k] = t < load ? [a, middle, ease(t / load)] : [middle, b, release(Math.min(1, (t - load) / (hit - load)))];
+    // Antes de armar, o braço pode passar por um ponto do caminho, como o punho que sobe rente ao corpo no tettsui.
+    const via = side === to.hand ? to.via : null;
+    const first = via && t < ready / 2;
+    const [start, finish, k] = first
+      ? [a, via, ease((2 * t) / ready)]
+      : t < load
+        ? [via ?? a, middle, ease(Math.min(1, via ? (2 * t) / ready - 1 : t / ready))]
+        : [middle, b, release(Math.min(1, (t - load) / (hit - load)))];
     const shoulderAt = (angle: number): Vec3 => ({ x: -Math.sin(angle * DEG) * sign * SHOULDER_HALF, y: Math.cos(angle * DEG) * sign * SHOULDER_HALF, z: SHOULDER_UP });
     const shoulder = shoulderAt(twist);
     // O braço nas duas pontas do caminho.
-    const [s0, s1] = [shoulderAt(t < load ? from.twist : loaded), shoulderAt(t < load ? loaded : to.twist)];
+    const [s0, s1] = [shoulderAt(t < load ? (via && !first ? loaded : from.twist) : loaded), shoulderAt(t < load ? loaded : to.twist)];
     const [b0, b1] = [bend(s0, vec(start.wrist), UPPER_ARM, FOREARM, vec(start.elbow)), bend(s1, vec(finish.wrist), UPPER_ARM, FOREARM, vec(finish.elbow))];
     const [u0, u1] = [unit(add(b0.joint, s0, -1)), unit(add(b1.joint, s1, -1))];
     const [f0, f1] = [unit(add(b0.end, b0.joint, -1)), unit(add(b1.end, b1.joint, -1))];
@@ -689,7 +729,7 @@ function armsBetween(from: Keyframe, to: Keyframe, t: number): Record<Side, ArmP
     const course = add(b1.end, b0.end, -1);
     const straightness = Math.max(Math.abs(dot(unit(course), f0)), Math.abs(dot(unit(course), f1)));
     const circular = (1 - ramp(straightness, 0.6, 0.85)) * ramp(Math.hypot(course.x, course.y, course.z), 0.05, 0.2);
-    const early = ease(t < load ? t / load : Math.min(1, (t - load) / (hit - load)));
+    const early = t < load ? k : ease(Math.min(1, (t - load) / (hit - load)));
     const upperArm = sweep(u0, u1, sign, early);
     const whip = add(add(shoulder, upperArm, UPPER_ARM), sweep(f0, f1, sign, k), FOREARM);
     const [r0, r1] = [add(vec(start.wrist), s0, -1), add(vec(finish.wrist), s1, -1)];

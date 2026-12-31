@@ -568,8 +568,9 @@ export function createKataScene(canvas: HTMLCanvasElement, figure: KataFigure3d 
       key.position.copy(look).multiplyScalar(-2.4).addScaledVector(right, -1.9).setY(4);
       rim.position.copy(look).multiplyScalar(3).addScaledVector(right, 2).setY(2.4);
       camera.position.copy(at).addScaledVector(look, -5.2).setY(2.05);
-      // Nos saltos, a câmera sobe um pouco com o corpo.
-      const rise = Math.max(0, body.center.z - 0.95) * 0.7;
+      // Nos saltos e com as mãos acima da cabeça, a câmera sobe um pouco, para nada sair do quadro.
+      const above = Math.max(0, body.arms.left.tip.z - 1.7, body.arms.right.tip.z - 1.7);
+      const rise = Math.max(0, (body.center.z - 0.95) * 0.7, above ** 2 / (above + 0.1));
       camera.position.y += rise;
       camera.lookAt(at.x, 0.83 + rise, at.z);
       renderer.render(scene, camera);
