@@ -7,7 +7,7 @@ import type { MovementView } from "@/application/use-cases/katas";
 import { KataFigure, movementMs } from "@/components/katas/kata-figure";
 import { Button } from "@/components/ui/button";
 import { japaneseCount } from "@/domain/katas/count";
-import { layoutEmbusen } from "@/lib/embusen-layout";
+import { layoutEmbusen, round } from "@/lib/embusen-layout";
 import { hasJapaneseVoice, speakJapanese, subscribeVoices } from "@/lib/japanese-voice";
 import { flowsOn, paceOf, planKata, tempoOf } from "@/lib/kata-motion";
 import { levelLabel, sideLabel } from "@/lib/labels";
@@ -149,8 +149,8 @@ export function EmbusenPlayer({ kata, movements }: { kata: string; movements: re
                     <line
                       x1={m.anchor.x}
                       y1={m.anchor.y}
-                      x2={m.anchor.x + Math.sin(m.angle) * 0.55}
-                      y2={m.anchor.y - Math.cos(m.angle) * 0.55}
+                      x2={round(m.anchor.x + Math.sin(m.angle) * 0.55)}
+                      y2={round(m.anchor.y - Math.cos(m.angle) * 0.55)}
                       className="stroke-shu-500"
                       strokeWidth={0.06}
                       markerEnd="url(#seta)"

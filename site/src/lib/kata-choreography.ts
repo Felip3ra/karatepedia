@@ -285,8 +285,8 @@ const KATAS: Readonly<Record<string, readonly string[]>> = {
   ],
   "gekisai-goju": [
     "age/L san/L R W", "zukiJ/R zen/R R W", "gedanS/L shiko/L R N:W", "age/R san/R L E>", "zukiJ/L zen/L L E", "gedanS/R shiko/R L N:E", "uchi/L san/L L N",
-    "uchi/R san/R R N", "= mae/L L N", "empiUp/L zen/L L N", "uraF/L zen/L 0 N", "gedan/L zen/L 0 N", "zuki/R zen/L 0 N", "shutoK/R hachi/R R E:S>", "uchi/L san/L L S>",
-    "= mae/R R S", "empiUp/R zen/R R S", "uraF/R zen/R 0 S", "gedan/R zen/R 0 S", "zuki/L zen/R 0 S", "shutoK/L hachi/L L E:N<", "awaseZ/R zen/R L N",
+    "uchi/R san/R R N", "= mae/L L N", "empiUpH/L zen/L L N", "uraF/L zen/L 0 N", "gedan/L zen/L 0 N", "zuki/R zen/L 0 N", "shutoK/R hachi/R R E:S>", "uchi/L san/L L S>",
+    "= mae/R R S", "empiUpH/R zen/R R S", "uraF/R zen/R 0 S", "gedan/R zen/R 0 S", "zuki/L zen/R 0 S", "shutoK/L hachi/L L E:N<", "awaseZ/R zen/R L N",
     "hips/L heis/L L N + awaseZ/L zen/L R N",
   ],
   "seishan-wado": [

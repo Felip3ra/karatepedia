@@ -20,6 +20,9 @@ export interface EmbusenLayout {
 }
 
 const PADDING = 1;
+/** Seno e cosseno diferem na última casa entre o servidor e o navegador; arredondado, o traçado sai igual nos dois. */
+export const round = (value: number) => Math.round(value * 1e4) / 1e4;
+
 const SPREAD = 0.26;
 
 /**
@@ -51,7 +54,7 @@ export function layoutEmbusen(movements: readonly Placeable[]): EmbusenLayout {
       const index = stack.indexOf(m.number);
       const fan = (index / stack.length) * 2 * Math.PI - Math.PI / 2;
       const marker =
-        stack.length === 1 ? anchor : { x: anchor.x + Math.cos(fan) * SPREAD, y: anchor.y + Math.sin(fan) * SPREAD };
+        stack.length === 1 ? anchor : { x: round(anchor.x + Math.cos(fan) * SPREAD), y: round(anchor.y + Math.sin(fan) * SPREAD) };
       return { number: m.number, anchor, marker, angle: (directionAngle(m.facing) * Math.PI) / 180 };
     }),
   };
